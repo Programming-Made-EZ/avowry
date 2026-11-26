@@ -3103,3 +3103,19 @@
 {"seat": "cursor", "role": "dev, green", "context": "ctx-166g", "card": "166", "ts": "2026-11-17T17:20:14.959915Z", "event": "outcome", "outcome": "success", "duration_s": 43.0, "actual_model_by_wrapper_config": "composer-2.5", "model_reported_by_cli": null}
 {"seat": "claude", "role": "QA review", "context": "ctx-166q", "card": "166", "ts": "2026-11-17T18:16:56.579090Z", "probe_taken_at": "2026-11-17T14:16:48Z", "service": "claude", "declared_model": "claude-opus-5-5", "declared_reason": "review round 2 per R166-3", "work_type": "review", "outcome": "launched"}
 {"seat": "claude", "role": "QA review", "context": "ctx-166q", "card": "166", "ts": "2026-11-17T18:17:55.281980Z", "event": "outcome", "outcome": "success", "duration_s": 49.0, "actual_model_by_wrapper_config": "claude-opus-5-5", "model_reported_by_cli": null}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-22T03:50:27.609404Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-22T03:50:27.609892Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-22T03:50:27.610304Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: 7D34:27C2B5:875524:A9E51E:6B026692)", "taken_at": "2026-11-22T03:50:27.610632Z"}
+{"event": "probe", "service": "cursor", "result": "ok", "error": "", "taken_at": "2026-11-22T03:50:27.611068Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-22T03:50:27.611423Z"}
+{"event": "probe", "service": "muse", "result": "quota", "error": "…hem agent loop failed: model failed: API error 429 [request_id=74f2f297-3e21-43fe-a2bb-47f98613350a]: Subscription quota exhausted. Your usage window resets at 2026-11-23T00:00:00Z. (rate_limit_error)", "taken_at": "2026-11-22T03:50:27.612048Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-22T03:50:28.856230Z"}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-22T05:05:41.857383Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-22T05:05:41.857940Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-22T05:05:41.858417Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: 0CCC:327EAF:880805:AB5239:6B027830)", "taken_at": "2026-11-22T05:05:41.858881Z"}
+{"event": "probe", "service": "cursor", "result": "ok", "error": "", "taken_at": "2026-11-22T05:05:41.859418Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-22T05:05:41.860220Z"}
+{"event": "probe", "service": "muse", "result": "quota", "error": "…hem agent loop failed: model failed: API error 429 [request_id=40f142f7-0a0c-4a69-9ce7-64c8c052d1b0]: Subscription quota exhausted. Your usage window resets at 2026-11-23T00:00:00Z. (rate_limit_error)", "taken_at": "2026-11-22T05:05:41.860855Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-22T05:05:43.238023Z"}
