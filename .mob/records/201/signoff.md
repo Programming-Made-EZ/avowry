@@ -34,3 +34,8 @@ The following limits are accepted per the card slice, rulings R201-1 / R201-2, r
 2. **The .NET gate:** `dotnet test Phrase.sln --filter "Status!=Pending"` has not run yet; it is sequenced to run after this acceptance sign-off.
 3. **Shell execution:** Direct shell invocation of `scripts/check-no-holdout-in-tracked-files.py` and `python -m unittest` was not performed by this seat (read-only sign-off role with no shell commands). Verification relies on the facilitator's test run evidence (24 run, 0 failures, 1 skipped).
 4. **Non-Windows platform behavior:** Behavior on Linux and macOS environments (including PATH manipulation and git command resolution) was not independently tested.
+
+## Where the statements come from (facilitator, 2026-11-27T11:13:21Z from date -u; coach WARN AC-019)
+- **From the bundle (checked by the seat):** the criterion-to-test table and the named limits. The bundle's files are listed with blob hashes in signoff-input-manifest.md.
+- **From the facilitator's records, not checked by the seat:** the private-copy hashes (H1 3bf0847e85a82956, H2 d333cd3c9ac48bcd, H3 e29a752e6353aa94, run at 10:55:45Z); the opt-in check result (files=3, 0/0/0); the unittest result (24 run, OK, skipped=1); and that the gate runs after this seat. All of these were given in the seat's prompt, and its "What could not be checked" section says so.
+
