@@ -1680,3 +1680,10 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Staffing: Claude voters were refused by decider.py's least-recently-used rule for Claude (D164), which the 18:48 PT ruling superseded; grok and cursor-agent were not seated (the 18:52 PT cap). Two runs with two qwen roles each lost one qwen seat to the one local model slot (d287-ballots, d287-ballots-2: not counted). Both causes are logged as planned mob-defaults improvements (.mob/records/process/mob-defaults-planned.md).
 - Ballots (.mob/records/process/d287-ballots-3/): three of three Yes, cited (agy architect and dev, qwen qa).
 - Result: **adopted**.
+
+#### Decider D288: the cycle-end coach wake waits for the verdict (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d288.md), on Dispatch's request for a cycle-end checklist line (%USERPROFILE%/.mob-inbox/wake-facilitator-2026-11-27-checklist.txt); probe 09:54:40Z (agy, claude, grok and qwen ok; cursor an authentication error; codex, copilot and muse at their limits).
+- docs/process-wiki/rules/cycle-start.md step 7 becomes the given line: append the cycles.jsonl line, then run wake-coach.ps1 -Wait, do not go idle until it prints the verdict, and act on a nonzero exit (an open FAIL) before any other work. TEAM_WORKING_AGREEMENT.md's D287 wake sentence is replaced to match: the script only, never `claude --bg --resume`.
+- Ballots (.mob/records/process/d288-ballots/): three of three Yes, cited (agy architect and dev, qwen qa).
+- Result: **adopted**.
