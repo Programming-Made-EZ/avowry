@@ -17,7 +17,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 ## Cards, in PM rank order (the single source of ranks)
 
 <!-- board-table:start -->
-<!-- board-table-sha256:c0b593354421aca921eb232be28aead0aae0ac41eefe77eb64969163ce9011ac -->
+<!-- board-table-sha256:e01f6d8f439328c4da7903499b94d46dfd4b98b899ffc32f5f58ff654e69ccd4 -->
 | Rank | Card | Status | Depends on |
 |---|---|---|---|
 | 1 | 002 Complete resolver malformed-input hardening | Done | 001 |
@@ -142,7 +142,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 | 120 | 441 The bench path scrub's MINOR shapes from card 439's reviews become corpus rows, fixed where a narrow change can | Done |  |
 | 121 | 367 The four model vendors' published terms are read for what they say about publishing model output | Done | none |
 | 122 | 162 Fold the pattern steps into the grammar and cheat sheet: re-freeze and rerun the LLM check | Done | 160 |
-| 123 | 201 Migrate the sealed holdouts to avow and record a new baseline | In Progress | 199 |
+| 123 | 201 Migrate the sealed holdouts to avow and record a new baseline | Done | 199 |
 | 124 | 169 The map bytes do not depend on the culture | Done | 161 |
 | 125 | 171 The CLI reads method and type names from the adapter; Program.cs is tidy | Done | 161 |
 | 126 | 172 Trace hardening follow-ups and one shared test process helper | Done | 168 |
