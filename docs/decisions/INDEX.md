@@ -397,3 +397,4 @@ Status vocabulary: `in force`, `applied`, `superseded by Dnnn`, `reverted`.
 | [D286](process-and-staffing.md#d286) | Card 201 adopted with its task force and scope | process-and-staffing | adopted |
 | [D294](process-and-staffing.md#d294) | Card 201's retro files 16 follow-up cards and places them in the Rank order | process-and-staffing | adopted |
 | [D295](process-and-staffing.md#d295) | Card 201's retro files card 462 after card 447 | process-and-staffing | adopted |
+| [D296](process-and-staffing.md#d296) | Card 201's process improvement pick: fast-forward-only card merges, and the gate rebuilds the CLI first | process-and-staffing | adopted |

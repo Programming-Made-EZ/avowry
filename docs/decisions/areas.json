@@ -1870,5 +1870,11 @@
     "status": "adopted",
     "title": "Card 201's retro files card 462 after card 447",
     "order": 284
+  },
+  "D296": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Card 201's process improvement pick: fast-forward-only card merges, and the gate rebuilds the CLI first",
+    "order": 285
   }
 }

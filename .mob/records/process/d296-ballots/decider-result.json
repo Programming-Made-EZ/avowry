@@ -1,0 +1,160 @@
+{
+  "result": "passed",
+  "prompt_sha": "e7179b212c6dc33938aa5dbfce8a9ad335a17288789ce46869c40a5042bda401",
+  "probe": {
+    "taken_at": "2026-11-27T19:40:53.109461Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK Warning: this sign-in can end at any time from now until 2026-11-29. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs."
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026. ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Nov 28th, 2026 11:55 AM."
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: A690:C1401:5B9666:68A587:6B09DCB1)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=334b4e7d-b918-4ece-a926-5805972fcaaf]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: A merge commit on main is never made for a card",
+      "reply": "Yes\n\nCITE: A merge commit on main is never made for a card\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: A merge commit on main is never made for a card"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 134.23632339999313,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T19:40:53.109461Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3378
+    },
+    "dev": {
+      "vote": "Yes",
+      "reason": "CITE: Yes adopts the two steps as described.",
+      "reply": "Yes\n\nCITE: Yes adopts the two steps as described.\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Yes adopts the two steps as described."
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 133.78530200000387,
+      "role": "dev",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T19:40:53.109461Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3379
+    },
+    "qa": {
+      "vote": "Yes",
+      "reason": "The proposed fast-forward-only merge workflow prevents unnecessary merge commits and maintains a linear history, while rebuilding the CLI before running tests ensures that acceptance tests always validate the most recent code changes. CITE:",
+      "reply": "Yes. The proposed fast-forward-only merge workflow prevents unnecessary merge commits and maintains a linear history, while rebuilding the CLI before running tests ensures that acceptance tests always validate the most recent code changes.\nCITE: fast-forward-only card merges, and the gate rebuilds the CLI first\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "The proposed fast-forward-only merge workflow prevents unnecessary merge commits and maintains a linear history, while rebuilding the CLI before running tests ensures that acceptance tests always validate the most recent code changes. CITE:"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 181.8910003999772,
+      "role": "qa",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T19:40:53.109461Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 3380
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "dev",
+    "qa"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "93315f94e481289fff585984cfb80012d81c2f03",
+  "head_end": "93315f94e481289fff585984cfb80012d81c2f03",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "dev": "Yes",
+      "qa": "Yes"
+    },
+    "counts": {
+      "Yes": 3
+    }
+  },
+  "absent": []
+}

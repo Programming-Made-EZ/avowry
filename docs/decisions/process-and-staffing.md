@@ -1782,3 +1782,17 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/d295-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d295-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
 - Result: **adopted**.
+
+#### Decider D296: Card 201's process improvement pick: fast-forward-only card merges, and the gate rebuilds the CLI first (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d296.md), from the card 201 retro's process improvement pick, under the owner rulings of 2026-11-27 08:49 and 10:02 PT. Probe 19:40:00Z (agy and qwen ok).
+- From the next card on, the facilitator merges main into the card branch, gates the card branch's tip and fast-forwards main to it (`git merge --ff-only`); a card never lands on main as a merge commit (card 201's 81f888c did, coach FAIL AC-020). Every gate run starts with `dotnet build src/Avowry.Cli` before `dotnet test Avowry.sln --filter "Status!=Pending"`, and the gate record shows both. The agreement and CI text change only through card #446, test-first.
+- The vote's qwen role ran as a heavy run (D289). Lock lines:
+  - 2026-11-27T19:40:16Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=658871 winpid=60400
+  - 2026-11-27T19:40:16Z heavy-avowry.lock taken: PID=658871 WINPID=60400 UTC=2026-11-27T19:40:16Z OWNER=avowry D296 vote (qwen qa role)
+  - 2026-11-27T19:44:45Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d296-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d296-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.
