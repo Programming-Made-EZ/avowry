@@ -1,6 +1,6 @@
 # Session start or restart
 
-When: at every session start, restart, reboot or handoff, before any card work.
+When: at every session start, restart, reboot or handoff, before any card work. The full startup order is docs/mob/STARTUP.md (D293).
 
 - The "Restart here" block is read, and it is fresh. Evidence: the handoff's Restart here block and its As-of commit. Card: #9
 - Drivers are probed before the first card; a probe older than 60 minutes is repeated or the card refused. Gate: `facilitator.py` (card mode probes at every card start)

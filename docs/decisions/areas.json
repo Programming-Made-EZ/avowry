@@ -1876,5 +1876,11 @@
     "status": "adopted",
     "title": "Card 201's process improvement pick: fast-forward-only card merges, and the gate rebuilds the CLI first",
     "order": 285
+  },
+  "D293": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "The mob startup runbook, and the Decider protocol's references kept current",
+    "order": 286
   }
 }

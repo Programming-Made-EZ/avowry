@@ -1,0 +1,36 @@
+# Mob startup runbook
+
+A fresh Avowry session follows this page from top to bottom before any card work (owner ruling 2026-11-27 08:51 PT; Decider D293). It points to the rules rather than repeating them: the agreement (TEAM_WORKING_AGREEMENT.md), the session-start checklist (checklists/session-start.md), the cycle-start checklist (docs/process-wiki/rules/cycle-start.md) and the Decider checklist (checklists/decider.md) are the sources, and where this page and they differ, they win.
+
+## 1. Services, logins and quota
+
+- Probe every AI seat in the pool afresh: `env -u CURSOR_AGENT python <mob-defaults>/probe_all.py --repo ~/projects/phrase-lang --timeout 120` (the session's CURSOR_AGENT variable is unset for cursor-agent). The probe rows land in .mob/records/probes/. A seat that is not ok is logged and skipped; no seat is used without an ok probe from this cycle start (cycle-start step 3).
+- An expired login is the product owner's to renew; the facilitator reports which service and what the probe said, and goes on with the healthy seats.
+- Staffing follows the standing rulings: Claude is an equal driver; grok and cursor-agent take at most one non-primary fallback seat each per card, only when no claude, agy, codex or qwen seat probes ok, with the reason in the seat log; every qwen seat is a heavy run (D289); agy reads through the facilitator's committed bundles (D292). The agreement's Staffing and Driver availability sections hold the rest.
+
+## 2. Roles and sessions
+
+- The facilitator session (its name and session id) and the coach session (avowry-coach, its id in %USERPROFILE%/.mob-coach/avowry/SESSION.txt) are written in the first cycle's notes. Drivers and navigators are fresh contexts started per seat; each one's context id goes in .mob/records/seat-use.jsonl through seat_log.py.
+- The coach is woken only with `powershell -NoProfile -File %USERPROFILE%/.mob-coach/avowry/wake-coach.ps1 -Wait`, after the cycle's commit and its cycles.jsonl line (D287, D288). Exit 1 is an open FAIL: the line stops until the coach resolves it. Never edit findings.json and never resume the coach any other way.
+
+## 3. Duplicate sessions
+
+- A second session doing the same role is closed only after it is verified idle: read its process's command line by PID (never pick a process by name), confirm it is the duplicate and that it holds no lock and no running seat, then stop it by its session id (`claude stop <id>`). Write what was checked and the id that was stopped in the cycle notes. Another mob's sessions and locks are never touched.
+
+## 4. Inbox, rulings and decisions
+
+- Read the inbox (`python <mob-defaults>/inbox_open.py %USERPROFILE%/.mob-inbox/avowry.md`), acknowledge and apply every OPEN OWNER RULING with a time read from `date -u`, and log each in .mob/records/inbox-log.jsonl (cycle-start step 1).
+- Read the coach's latest.md and the open findings (cycle-start step 2), the Restart here block of HANDOFF.md (checklists/session-start.md), and the decision index docs/decisions/INDEX.md for the newest D numbers.
+
+## 5. The loop
+
+- Pick the top-ranked Ready card on the live board (or log why not), take its kickoff with a top-5 Ready snapshot and a Decider, then run the full loop: test-first red, green and refactor, review, sign-off, the gate (D296: `dotnet build src/Avowry.Cli` first, then `dotnet test Avowry.sln --filter "Status!=Pending"`, under heavy-avowry.lock), a fast-forward merge (D296), records, the retro, every retro idea filed as a card, the re-rank through a Decider, Done, and the next top card. The agreement's Continuous loop and the checklists under checklists/ hold each step.
+
+## 6. Escalation
+
+- Process questions (waking, retro and board mechanics, rotation, permission scoping, content choices) go to the mob's Decider (checklists/decider.md; the agreement's Decider protocol) and are recorded as numbered D### decisions (owner rulings 2026-11-27 08:49 and 10:02 PT).
+- Only product or owner decisions, spending, credentials, and matters the product owner's standing rules reserve go to the product owner, as a one-word decision where possible (the agreement's Escalation section).
+
+## 7. When stuck
+
+- Find the root cause, try a fix, and report both (an inbox entry or a Dispatch note); never just stop or pause. Stop only on the owner's word, on an open coach FAIL, or by skipping an out-of-quota seat (cycle-start step 6).

@@ -1796,3 +1796,19 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/d296-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d296-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
 - Result: **adopted**.
+
+#### Decider D293: the mob startup runbook, and the Decider protocol's references kept current (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d293.md), under the owner rulings of 2026-11-27 08:51 PT (a startup runbook) and 10:02 PT (the Decider protocol definition current and referenced), after card 201's Done (D291's order). Probe 20:02:29Z (agy and qwen ok).
+- docs/mob/STARTUP.md is added: seven sections in the owner's outline order (services and quota, roles and sessions, duplicate sessions, inbox and decisions, the loop, escalation, when stuck), each pointing to its source rule.
+- checklists/decider.md is brought up to date: the stale gate `mob_process.py record` is replaced by the real ones, and D171's exact CITE with one re-ask, D289's qwen heavy run, the tally copied from decider-result.json and the 08:49 PT scope are added. docs/decisions/DECIDERS.md was current and is unchanged.
+- TEAM_WORKING_AGREEMENT.md's Decider protocol Principle line and checklists/session-start.md's When line now reference checklists/decider.md, docs/decisions/DECIDERS.md and docs/mob/STARTUP.md (appended to existing lines, so no pinned line number moves).
+- The vote's qwen role ran as a heavy run (D289). Lock lines:
+  - 2026-11-27T20:02:40Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=659530 winpid=34056
+  - 2026-11-27T20:02:40Z heavy-avowry.lock taken: PID=659530 WINPID=34056 UTC=2026-11-27T20:02:40Z OWNER=avowry D293 vote (qwen qa role)
+  - 2026-11-27T20:07:13Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d293-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d293-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.
