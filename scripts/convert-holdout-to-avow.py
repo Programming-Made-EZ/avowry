@@ -9,9 +9,23 @@ import subprocess
 import sys
 from pathlib import Path
 
-HEADING_OLD = re.compile(rb"^### start\.phrase[ \t]*(\r?\n)?$")
-FENCE_OLD = re.compile(rb"^```[ \t]*phrase[ \t]*(\r?\n)?$")
-DECL_OLD = re.compile(rb'^([ \t]*)phrase[ \t]+"')
+HEADING_PREFIX = b"### start.phrase"
+FENCE_PHRASE_OPEN = re.compile(rb"^```([ \t]*)phrase")
+DECL_AT_COL0 = re.compile(rb'^phrase([ \t]+")')
+FENCE_CLOSE = re.compile(rb"^```[ \t]*(\r?\n)?$")
+
+
+def find_git_dir(path: Path) -> Path | None:
+    current = path.resolve()
+    if current.is_file():
+        current = current.parent
+    while True:
+        if (current / ".git").exists():
+            return current
+        parent = current.parent
+        if parent == current:
+            return None
+        current = parent
 
 
 def git_toplevel(path: Path) -> Path | None:
@@ -30,19 +44,13 @@ def git_toplevel(path: Path) -> Path | None:
     return Path(top).resolve() if top else None
 
 
-def path_is_tracked(path: Path) -> bool:
-    git = shutil.which("git")
-    if git is None:
-        return False
-    top = git_toplevel(path)
-    if top is None:
-        return False
+def path_is_tracked(path: Path, repo_root: Path, git: str) -> bool:
     try:
-        relative = path.resolve().relative_to(top)
+        relative = path.resolve().relative_to(repo_root)
     except ValueError:
         return False
     result = subprocess.run(
-        [git, "-C", str(top), "ls-files", "--error-unmatch", "--", str(relative).replace("\\", "/")],
+        [git, "-C", str(repo_root), "ls-files", "--error-unmatch", "--", str(relative).replace("\\", "/")],
         capture_output=True,
         text=True,
         check=False,
@@ -50,47 +58,95 @@ def path_is_tracked(path: Path) -> bool:
     return result.returncode == 0
 
 
-def convert_line(line: bytes, decl_count: list[int]) -> bytes:
-    if HEADING_OLD.match(line):
-        suffix = b""
-        if line.endswith(b"\r\n"):
-            suffix = b"\r\n"
-        elif line.endswith(b"\n"):
-            suffix = b"\n"
-        return b"### start.avowry" + suffix
-
-    if FENCE_OLD.match(line):
-        suffix = b""
-        if line.endswith(b"\r\n"):
-            suffix = b"\r\n"
-        elif line.endswith(b"\n"):
-            suffix = b"\n"
-        return b"```avowry" + suffix
-
-    match = DECL_OLD.match(line)
-    if match:
-        decl_count[0] += 1
-        return match.group(1) + b'avow to "' + line[match.end() :]
-
-    return line
+def path_is_gitignored(path: Path, repo_root: Path, git: str) -> bool:
+    result = subprocess.run(
+        [git, "-C", str(repo_root), "check-ignore", "--quiet", "--no-index", str(path)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.returncode == 0
 
 
-def convert_bytes(data: bytes) -> tuple[bytes, int]:
+def refuse_path(path: Path, *, is_output: bool) -> bool:
+    """Return True when the path must be refused (fail closed)."""
+    resolved = path.resolve()
+    if find_git_dir(resolved) is None:
+        return False
+
+    git = shutil.which("git")
+    if git is None:
+        return True
+
+    repo_root = git_toplevel(resolved)
+    if repo_root is None:
+        return True
+
+    if path_is_tracked(resolved, repo_root, git):
+        return True
+
+    if is_output and not path_is_gitignored(resolved, repo_root, git):
+        return True
+
+    return False
+
+
+def rewrite_heading(line: bytes, heading_count: list[int]) -> bytes:
+    if not line.startswith(HEADING_PREFIX):
+        return line
+    suffix = line[len(HEADING_PREFIX) :]
+    heading_count[0] += 1
+    return b"### start.avowry" + suffix
+
+
+def rewrite_fence_open(line: bytes, fence_count: list[int]) -> bytes:
+    match = FENCE_PHRASE_OPEN.match(line)
+    if match is None:
+        return line
+    fence_count[0] += 1
+    return b"```" + match.group(1) + b"avowry" + line[match.end() :]
+
+
+def rewrite_declaration(line: bytes, decl_count: list[int]) -> bytes:
+    match = DECL_AT_COL0.match(line)
+    if match is None:
+        return line
+    decl_count[0] += 1
+    return b"avow to" + match.group(1) + line[match.end() :]
+
+
+def convert_bytes(data: bytes) -> tuple[bytes, int, int, int]:
     decl_count = [0]
-    if b"\n" in data:
-        had_trailing_nl = data.endswith(b"\n") or data.endswith(b"\r\n")
-        parts = data.splitlines(keepends=True)
-        if parts and not (parts[-1].endswith(b"\n") or parts[-1].endswith(b"\r\n")):
-            converted = [convert_line(part, decl_count) for part in parts[:-1]]
-            converted.append(convert_line(parts[-1], decl_count))
-            out = b"".join(converted)
-        else:
-            out = b"".join(convert_line(part, decl_count) for part in parts)
-        if not parts:
-            out = data
-        return out, decl_count[0]
-    converted = convert_line(data, decl_count)
-    return converted, decl_count[0]
+    heading_count = [0]
+    fence_count = [0]
+    in_phrase_fence = False
+    lines = data.splitlines(keepends=True)
+    if not lines and data:
+        lines = [data]
+    out: list[bytes] = []
+    for line in lines:
+        if HEADING_PREFIX and line.startswith(HEADING_PREFIX):
+            out.append(rewrite_heading(line, heading_count))
+            continue
+
+        if in_phrase_fence and FENCE_CLOSE.match(line):
+            in_phrase_fence = False
+            out.append(line)
+            continue
+
+        if FENCE_PHRASE_OPEN.match(line):
+            rewritten = rewrite_fence_open(line, fence_count)
+            in_phrase_fence = True
+            out.append(rewritten)
+            continue
+
+        if in_phrase_fence:
+            out.append(rewrite_declaration(line, decl_count))
+            continue
+
+        out.append(line)
+
+    return b"".join(out), decl_count[0], heading_count[0], fence_count[0]
 
 
 def main(argv: list[str]) -> int:
@@ -103,16 +159,16 @@ def main(argv: list[str]) -> int:
         print("error: input is not a file", file=sys.stderr)
         return 2
 
-    if path_is_tracked(source):
+    if refuse_path(source, is_output=False):
         return 1
 
     if len(argv) == 2:
         out_path = Path(argv[1]).resolve()
-        if path_is_tracked(out_path):
+        if refuse_path(out_path, is_output=True):
             return 1
 
     payload = source.read_bytes()
-    converted, n = convert_bytes(payload)
+    converted, n_decl, n_head, n_fence = convert_bytes(payload)
 
     if len(argv) == 2:
         out_path = Path(argv[1]).resolve()
@@ -120,7 +176,7 @@ def main(argv: list[str]) -> int:
     else:
         source.write_bytes(converted)
 
-    print(n)
+    print(f"declarations={n_decl} headings={n_head} fences={n_fence}")
     return 0
 
 
