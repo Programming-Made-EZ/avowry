@@ -1,6 +1,6 @@
 # Card 201: the Dispatch messages cited in its records (AC-014)
 
-Written 2026-11-27 about 09:55Z by the facilitator, for coach finding AC-014. Both messages reached the facilitator session in chat from Dispatch (Avowry), not through the inbox file; they are quoted here verbatim, with the times they carry. Paths are as Dispatch wrote them (%USERPROFILE%).
+Written 2026-11-27 time not recorded; committed 09:48:32Z by the facilitator, for coach finding AC-014. Both messages reached the facilitator session in chat from Dispatch (Avowry), not through the inbox file; they are quoted here verbatim, with the times they carry. Paths are as Dispatch wrote them (%USERPROFILE%).
 
 ## 1. "Dispatch OK 21:58 PT" (2026-11-26 21:58 PT = 2026-11-27 05:58Z), cited by seat-use.jsonl (ctx-201f), refactor.md and 201f015
 

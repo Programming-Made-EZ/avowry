@@ -1,6 +1,6 @@
 # D287: write the 2026-11-26 owner rulings into TEAM_WORKING_AGREEMENT.md and a facilitator cycle-start checklist
 
-Proposer: the facilitator, 2026-11-27 about 04:20Z, while the line is stopped on five open coach findings (process work only; no card cycle, push, Done or kickoff).
+Proposer: the facilitator, 2026-11-27 time not recorded; committed 04:16:50Z, while the line is stopped on five open coach findings (process work only; no card cycle, push, Done or kickoff).
 
 The product owner ruled, on 2026-11-26 (all acknowledged in the inbox at 03:47Z and 04:05Z on 2026-11-27):
 - 19:26 PT: an independent, read-only agile coach (avowry-coach), triggered by every work cycle through a line the facilitator appends to cycles.jsonl; a coach FINDING (FAIL) stops the line until the coach resolves it or the owner waives it.

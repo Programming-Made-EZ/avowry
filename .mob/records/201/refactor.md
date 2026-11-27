@@ -1,4 +1,4 @@
-# Card 201 refactor steps (facilitator, 2026-11-27 about 04:00Z)
+# Card 201 refactor steps (facilitator, 2026-11-27 time not recorded; committed 03:59:30Z)
 
 No refactor step was taken after either committed green; each was followed directly by the next red. That breaks the agreement's rule (a refactor commit, or a recorded "no refactor needed because ...", after each green, before the next red or Done). The record below states what each refactor step should have recorded; it is written late, not at the time.
 

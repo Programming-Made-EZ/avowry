@@ -1,4 +1,4 @@
-# D289 lock evidence (answer to coach WARN AC-015; written 2026-11-27 about 10:40Z)
+# D289 lock evidence (answer to coach WARN AC-015; written 2026-11-27 time not recorded; committed 10:30:41Z)
 
 - The D289 record's line "10:20:00Z lock check (other mobs by PID): free" came from the facilitator's heavylock.sh, whose check then skipped a heavy-*.lock file whose PID was not alive without printing it. So the record does not show whether heavy-baccaratsim.lock (written 09:55:58Z) was still present at 10:20:00Z, or with which PID.
 - Independent evidence: the cycle-start probe at 10:19:11Z (.mob/records/probes/2026-11-27.jsonl) reported qwen "available". probe_all.py calls local_driver.heavy_run_reason before a qwen probe, which reports "gate busy: <lock>" for any heavy-*.lock whose WINPID or PID is alive. So at 10:19:11Z no other mob's heavy lock had a live process; if heavy-baccaratsim.lock was still on disk, its process had ended.

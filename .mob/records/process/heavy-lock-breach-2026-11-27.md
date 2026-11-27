@@ -1,4 +1,4 @@
-# Heavy-lock breach: qwen seats ran without Avowry's heavy lock (coach finding AC-012; written 2026-11-27 about 10:15Z)
+# Heavy-lock breach: qwen seats ran without Avowry's heavy lock (coach finding AC-012; written 2026-11-27 time not recorded; committed 10:05:23Z)
 
 ## What happened
 - D288's qa voter, qwen (qwen3.6-35b-a3b), was launched at 09:56:18Z and ran until 10:01:26Z, inside baccaratsim's heavy lock (heavy-baccaratsim.lock written 09:55:58Z, OWNER "baccaratsim S2 batch gate 42a"). A qwen model load is a heavy run.

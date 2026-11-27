@@ -36,7 +36,7 @@ Fixed in this card, test first:
 - 5: the verdict-identity check compares the page with a fixed SHA-256 of main's bytes (taken now), not with the local `main` ref (which a CI checkout may lack, and which becomes the page itself after the merge).
 Named limits (follow-ups): 2 (no test that an ignored output inside a repository is still accepted); 3 (the missing-git subtest also trips the unignored-output rule and trims PATH, which fails where Python sits beside git); 4 (two lines of dead code; a git error on the input counts as untracked, in-place mode only); and R201-1's make-holdout-tasks.py Phrase prompt line, before any baseline 2 run.
 
-## Cycle caps (D175), added late (2026-11-27 about 04:00Z)
+## Cycle caps (D175), added late (2026-11-27 time not recorded; committed 03:59:30Z)
 The slice was committed without the required Cap lines. The caps the slice should have carried (summing to three):
 Cap: criterion 1, at most 1 cycle
 Cap: criterion 2, at most 1 cycle

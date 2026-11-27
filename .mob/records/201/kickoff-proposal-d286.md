@@ -1,6 +1,6 @@
 # D286: adopt card 201 with its task force and scope
 
-Proposer: the facilitator, 2026-11-27 about 02:55Z, as Avowry resumes (owner ruling 2026-11-26 18:44 PT). The loop picker's next Ready card is 201 (migrate the sealed holdouts to avow and record a new baseline). Card 166 stays In Progress: its part 2 needs a fresh Codex model check, and Codex is at its usage limit until about 2026-11-28 11:55 local.
+Proposer: the facilitator, 2026-11-27 time not recorded; committed 02:52:41Z, as Avowry resumes (owner ruling 2026-11-26 18:44 PT). The loop picker's next Ready card is 201 (migrate the sealed holdouts to avow and record a new baseline). Card 166 stays In Progress: its part 2 needs a fresh Codex model check, and Codex is at its usage limit until about 2026-11-28 11:55 local.
 
 Owner ruling 2026-11-17 (answer to D281 part A): YES, convert the three already-unsealed holdout tasks H1 to H3; the still-sealed tasks must never be seen by author or reviewer seats.
 

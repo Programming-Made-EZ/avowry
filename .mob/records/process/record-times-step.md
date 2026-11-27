@@ -1,0 +1,5 @@
+# Record times come from the clock (answer to coach finding AC-018; written at the commit time)
+
+Several records written on 2026-11-27 carried "about HH:MMZ" times, and inbox-log rows carried read and acknowledgment times, that were later than the commits that held them: the facilitator estimated a time ahead instead of reading the clock. Each such time is now replaced by "time not recorded; committed <commit time>" (in .md records) or by a correction row (in inbox-log.jsonl, which is append-only); the facilitator's own lines in the inbox are corrected the same way.
+
+The step, from now on: every time written into a record, an inbox-log row or an inbox acknowledgment is taken from `date -u +%FT%TZ` at the moment of the event and pasted, never estimated ahead and never rounded forward. A time that was not read at the moment is written as "time not recorded". It becomes a line in the facilitator's cycle-start checklist at the next process Decider; until then the facilitator applies it by hand.

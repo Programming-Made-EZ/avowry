@@ -1,6 +1,6 @@
 # D288: the cycle-end coach wake waits for the verdict (checklist step 7 and the agreement's wake sentence)
 
-Proposer: the facilitator, 2026-11-27 about 10:00Z. Dispatch asked for a cycle-end checklist line, given in %USERPROFILE%/.mob-inbox/wake-facilitator-2026-11-27-checklist.txt, committed through normal flow. Probe at 09:54:40Z: agy, claude, grok and qwen ok; cursor unavailable (an authentication error); codex, copilot and muse at their limits.
+Proposer: the facilitator, 2026-11-27 time not recorded; committed 09:55:25Z. Dispatch asked for a cycle-end checklist line, given in %USERPROFILE%/.mob-inbox/wake-facilitator-2026-11-27-checklist.txt, committed through normal flow. Probe at 09:54:40Z: agy, claude, grok and qwen ok; cursor unavailable (an authentication error); codex, copilot and muse at their limits.
 
 The line, verbatim: "At the cycle's end: append one line to cycles.jsonl, then run powershell -NoProfile -File %USERPROFILE%\.mob-coach\avowry\wake-coach.ps1 -Wait. Do not go idle until it prints the verdict. If it exits nonzero, an open FAIL is stopping the line; act on that verdict before starting any other work."
 
