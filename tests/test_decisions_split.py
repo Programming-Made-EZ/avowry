@@ -238,5 +238,117 @@ class RecordCompletenessTests(unittest.TestCase):
         self.assertEqual(decision_files.proof(plain_records, metadata), decision_files.proof(anchored_records, metadata))
 
 
+DISCUSSION_URL = "https://github.com/Programming-Made-EZ/avowry/discussions/123"
+
+
+class IndexDiscussionColumnTests(unittest.TestCase):
+    def make_repo(self, discussion=None):
+        temporary = tempfile.TemporaryDirectory()
+        root = Path(temporary.name)
+        decisions = root / "docs" / "decisions"
+        decisions.mkdir(parents=True)
+        (decisions / "DECIDERS.md").write_text(FIXTURE_LOG, encoding="utf-8", newline="")
+        areas = json.loads(json.dumps(FIXTURE_AREAS))
+        if discussion is not None:
+            areas["D1"]["discussion"] = discussion
+        (decisions / "areas.json").write_text(json.dumps(areas, indent=2) + "\n", encoding="utf-8", newline="")
+        return temporary, root
+
+    def run_script(self, script, root):
+        return subprocess.run(
+            [sys.executable, str(script), "--root", str(root)], text=True, capture_output=True, check=False
+        )
+
+    def test_index_table_has_a_discussion_column_with_a_link_when_present_and_an_empty_cell_when_absent(self):
+        # Given D1 carries a discussion URL and D2 does not
+        temporary, root = self.make_repo(DISCUSSION_URL)
+        self.addCleanup(temporary.cleanup)
+        self.assertEqual(0, self.run_script(SPLIT, root).returncode)
+
+        # When the index is generated
+        result = self.run_script(BUILD, root)
+
+        # Then the table has five columns, a link for D1 and an empty cell for D2
+        self.assertEqual(0, result.returncode, result.stderr)
+        index = (root / "docs" / "decisions" / "INDEX.md").read_text(encoding="utf-8")
+        self.assertIn("| ID | Title | Area | Status | Discussion |\n| --- | --- | --- | --- | --- |\n", index)
+        self.assertIn(
+            "| [D1](language-and-grammar.md#d1) | Choose grammar | language-and-grammar | in force | [#123](" + DISCUSSION_URL + ") |\n",
+            index,
+        )
+        self.assertIn(
+            "| [D2](compiler-and-adapters.md#d2) | Choose compiler | compiler-and-adapters | superseded by D1 | |\n", index
+        )
+
+    def test_discussion_field_changes_nothing_outside_the_table(self):
+        # Given the same decisions rendered with and without a discussion field
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import decision_files
+
+        records = {
+            "D1": "#### Decider D1: choose grammar\n\n- Result: passed.\n\n",
+            "D2": "#### Decider D2: choose compiler\n\n- Result: passed.\n",
+        }
+        without = json.loads(json.dumps(FIXTURE_AREAS))
+        with_link = json.loads(json.dumps(FIXTURE_AREAS))
+        with_link["D1"]["discussion"] = DISCUSSION_URL
+
+        # When both indexes are rendered
+        plain = decision_files.render_index(without, records)
+        linked = decision_files.render_index(with_link, records)
+
+        # Then everything above the All decisions table is identical and the link appears only in the table
+        marker = "## All decisions"
+        self.assertEqual(plain.split(marker)[0], linked.split(marker)[0])
+        self.assertNotIn("discussions", linked.split(marker)[0])
+        self.assertIn("[#123](" + DISCUSSION_URL + ")", linked.split(marker)[1])
+        self.assertIn("| ID | Title | Area | Status | Discussion |", linked.split(marker)[1])
+
+    def test_check_refuses_a_discussion_value_that_is_not_the_exact_discussions_url_and_names_the_decision(self):
+        bad_values = [
+            "https://github.com/Programming-Made-EZ/avowry/commit/0123abc",
+            "http://github.com/Programming-Made-EZ/avowry/discussions/123",
+            "https://github.com/Programming-Made-EZ/avowry/discussions/123/",
+            "https://github.com/Programming-Made-EZ/avowry/discussions/abc",
+            "https://github.com/Programming-Made-EZ/avowry/discussions/",
+            "https://github.com/Other-Org/avowry/discussions/123",
+            "https://example.com/Programming-Made-EZ/avowry/discussions/123",
+            "https://github.com/Programming-Made-EZ/avowry/discussions/123 extra",
+        ]
+        for bad in bad_values:
+            with self.subTest(value=bad):
+                # Given a valid split and index, then D1's discussion is set to a different link
+                temporary, root = self.make_repo()
+                self.addCleanup(temporary.cleanup)
+                self.assertEqual(0, self.run_script(SPLIT, root).returncode)
+                self.assertEqual(0, self.run_script(BUILD, root).returncode)
+                areas_path = root / "docs" / "decisions" / "areas.json"
+                areas = json.loads(areas_path.read_text(encoding="utf-8"))
+                areas["D1"]["discussion"] = bad
+                areas_path.write_text(json.dumps(areas, indent=2) + "\n", encoding="utf-8", newline="")
+
+                # When the consistency check runs
+                result = self.run_script(CHECK, root)
+
+                # Then it fails and names the decision and the discussion field
+                self.assertNotEqual(0, result.returncode, "check accepted discussion value " + bad)
+                self.assertRegex(result.stderr, r"D1[^\n]*discussion|discussion[^\n]*D1")
+
+    def test_check_accepts_the_exact_discussion_url_once_the_index_is_rebuilt(self):
+        # Given a split whose D1 carries the exact discussion URL and whose index is rebuilt
+        temporary, root = self.make_repo(DISCUSSION_URL)
+        self.addCleanup(temporary.cleanup)
+        self.assertEqual(0, self.run_script(SPLIT, root).returncode)
+        self.assertEqual(0, self.run_script(BUILD, root).returncode)
+
+        # When the consistency check runs
+        result = self.run_script(CHECK, root)
+
+        # Then it passes and the index carries the link
+        self.assertEqual(0, result.returncode, result.stderr)
+        index = (root / "docs" / "decisions" / "INDEX.md").read_text(encoding="utf-8")
+        self.assertIn("[#123](" + DISCUSSION_URL + ")", index)
+
+
 if __name__ == "__main__":
     unittest.main()
