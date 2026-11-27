@@ -1702,7 +1702,7 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 
 #### Decider D290: the coach checks the whole iteration loop (ADOPTED)
 
-- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d290.md), on the owner ruling of 2026-11-27 02:19 PT (acknowledged 10:35Z). Probe 10:30:28Z (agy, claude, grok and qwen ok; cursor an authentication error; codex, copilot and muse at their limits).
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d290.md), on the owner ruling of 2026-11-27 02:19 PT (acknowledged: time not recorded; before 10:30:41Z). Probe 10:30:28Z (agy, claude, grok and qwen ok; cursor an authentication error; codex, copilot and muse at their limits).
 - TEAM_WORKING_AGREEMENT.md, the D287 section's coach checks: after every cycle the coach also checks the whole documented iteration loop (probes, top-ranked card selection, kickoff, rotation, test-first, refactor, gates, push, retro, retro ideas filed as cards, the re-rank, the next iteration on the top card); a skipped or out-of-order step is a coach FINDING.
 - The vote's qwen role ran as a heavy run (D289). Lock lines:
   - 2026-11-27T10:31:03Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
