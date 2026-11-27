@@ -1834,5 +1834,11 @@
     "status": "adopted",
     "title": "Every qwen seat is a heavy run",
     "order": 278
+  },
+  "D290": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "The coach checks the whole iteration loop",
+    "order": 279
   }
 }
