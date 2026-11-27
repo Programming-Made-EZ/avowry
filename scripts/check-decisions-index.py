@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-from decision_files import DISCUSSION_URL, area_paths, load_metadata, proof, records_from_areas, render_index
+from decision_files import area_paths, discussion_match, load_metadata, proof, records_from_areas, render_index
 
 
 def main():
@@ -29,9 +29,7 @@ def main():
             errors.append(f"{identifier} is missing from {expected}")
         elif expected not in locations[identifier]:
             errors.append(f"{identifier} is in {locations[identifier][0]}, expected {expected}")
-        if "discussion" in item and not (
-            isinstance(item["discussion"], str) and DISCUSSION_URL.fullmatch(item["discussion"])
-        ):
+        if "discussion" in item and not discussion_match(item["discussion"]):
             errors.append(
                 f"{identifier} discussion must be exactly https://github.com/Programming-Made-EZ/avowry/discussions/<digits>"
             )

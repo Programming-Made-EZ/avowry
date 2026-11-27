@@ -24,3 +24,15 @@ Diff summary:
 Run before (red): `python -m unittest tests.test_decisions_split` -> Ran 13 tests, FAILED (failures=11).
 Run after: `python -m unittest tests.test_decisions_split` -> Ran 13 tests, OK.
 `python scripts/build-decisions-index.py` -> exit 0. `python scripts/check-decisions-index.py` -> "decision index: 289 records across 5 areas, passed".
+
+## Refactor: INDEX column (D298, ctx-df1)
+
+Diff summary:
+- scripts/decision_files.py: added `discussion_match(value)`, which returns the `DISCUSSION_URL` fullmatch for a str and None for any other value. `render_index` now calls `discussion_match(item.get("discussion"))`, so a non-string value gives an empty cell and the build no longer raises TypeError.
+- scripts/check-decisions-index.py: the check is now `"discussion" in item and not discussion_match(item["discussion"])`, which removes the duplicated isinstance-and-fullmatch logic. The import of DISCUSSION_URL was dropped. The error message is unchanged.
+- No test changed or added. docs/decisions/INDEX.md is byte-identical.
+
+Run lines (times read from `date -u`, when read):
+- Before (read 2026-11-27 22:40:57 UTC): `python -m unittest tests.test_decisions_split` Ran 13 tests, OK; `python scripts/check-decisions-index.py` decision index: 292 records across 5 areas, passed.
+- After (read 2026-11-27 22:41:20 UTC): same two commands, Ran 13 tests OK, and passed. `python scripts/build-decisions-index.py` then `git diff --stat docs/decisions/INDEX.md` printed nothing.
+- Throwaway snippet outside the repository (read 2026-11-27 22:41:24 UTC): `render_index` with {"discussion": 123}, None, ["x"] and {"a": 1} returned an empty cell with no exception. A valid URL still renders `[#7](https://github.com/Programming-Made-EZ/avowry/discussions/7)`.

@@ -63,6 +63,11 @@ ANCHOR = re.compile(r'<a id="[^"]+"></a>\n')
 DISCUSSION_URL = re.compile(r"https://github\.com/Programming-Made-EZ/avowry/discussions/([0-9]+)")
 
 
+def discussion_match(value):
+    """Return the DISCUSSION_URL match for a string value, or None for anything else."""
+    return DISCUSSION_URL.fullmatch(value) if isinstance(value, str) else None
+
+
 def parse_records(text: str) -> list[tuple[str, str]]:
     """Return decision records in source order without changing any record byte.
 
@@ -175,7 +180,7 @@ def render_index(metadata: dict[str, dict], records: dict[str, str]) -> str:
     ])
     for identifier, item in metadata.items():
         link = f"{item['area']}.md#{record_anchor(records[identifier])}"
-        match = DISCUSSION_URL.fullmatch(item.get("discussion", ""))
+        match = discussion_match(item.get("discussion"))
         cell = f" [#{match.group(1)}]({match.group(0)}) |" if match else " |"
         lines.append(f"| [{identifier}]({link}) | {item['title']} | {item['area']} | {item['status']} |{cell}")
     return "\n".join(lines) + "\n"
