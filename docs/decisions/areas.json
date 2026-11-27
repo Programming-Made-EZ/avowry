@@ -1653,127 +1653,148 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 435: task force declaration and Ready text (the bench path scrub removes the whole account folder from glued, unlisted and UNC roots, non-ASCII account names and paths followed by a JSON escape)",
-    "order": 248
+    "order": 248,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/469"
   },
   "D258": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "The resume: the inbox items queued during the pause (Dimensions of Difficulty, one card template, loop checklists, constraint-first, the Lean toolkit, and the 65 harness items on the Mob Board)",
-    "order": 249
+    "order": 249,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/470"
   },
   "D259": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 435 after three reviews: ship the rework, close the card at it with its limits named, a linear scanner in a new card, and what counts as BLOCKING in a path-scrub review",
-    "order": 250
+    "order": 250,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/471"
   },
   "D260": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 435 retro pick: a push is reported only after its result is read unpiped and the remote head equals the local commit",
-    "order": 251
+    "order": 251,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/472"
   },
   "D261": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 439: task force declaration (models pinned per role) and Ready text (the bench path scrub finds path roots in one linear pass, replacing the single regex)",
-    "order": 252
+    "order": 252,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/473"
   },
   "D262": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 439: the QA role's model changes mid-card (agy's strong tier out of quota; claude opus in a new context)",
-    "order": 253
+    "order": 253,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/474"
   },
   "D263": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 439 retro pick: a scrub or parser slice measures a committed real-shape corpus before the red",
-    "order": 254
+    "order": 254,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/475"
   },
   "D264": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 441: task force declaration (models pinned per role) and Ready text (the bench path scrub's MINOR shapes from card 439's reviews become corpus rows, fixed where a narrow change can)",
-    "order": 255
+    "order": 255,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/476"
   },
   "D265": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 441 retro pick: D263's corpus also covers the function's input encodings, and each fix slice commits the fixed rule's neighbour variants before its red",
-    "order": 256
+    "order": 256,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/477"
   },
   "D266": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 430: task force declaration (models pinned per role) and Ready text (the wall-clock guard recognises the missed time-limit spellings, and the hard-limit tests run isolated)",
-    "order": 257
+    "order": 257,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/478"
   },
   "D267": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 430 retro pick: stop a waiting seat before its runs are taken over, so that one driver works in one tree",
-    "order": 258
+    "order": 258,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/479"
   },
   "D268": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 422: task force declaration (models pinned per role) and Ready text (the restored-package licence checks fail when the page is wrong)",
-    "order": 259
+    "order": 259,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/480"
   },
   "D269": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "mob-defaults #61: task force declaration (models pinned per role) and Ready text (every new seat-use row carries its service, model, work type and outcome, and a failed seat does not count as a rotation turn)",
-    "order": 260
+    "order": 260,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/481"
   },
   "D270": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 422 retro pick: a green brief names the caller of every new helper, and the first gate runs in the CI checkout shape",
-    "order": 261
+    "order": 261,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/482"
   },
   "D271": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "D263 with its D265 sub-bullet adopted after its trial on cards 441, 430 and 422 (the real-shape corpus with encodings and fix neighbours)",
-    "order": 262
+    "order": 262,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/483"
   },
   "D272": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "mob-defaults #61: the green seat moves from cursor gpt-5.3-codex (out of its monthly usage until 2026-12-14) to muse medium effort",
-    "order": 263
+    "order": 263,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/484"
   },
   "D273": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "mob-defaults #61: the fix round 2 green moves from muse (out until its 05:05:53 UTC reset) to cursor pinned --model composer-2.5, with no service holding more than two task-force seats",
-    "order": 264
+    "order": 264,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/485"
   },
   "D274": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 367 adopted with its task force, and the five unranked Ready cards ranked last",
-    "order": 265
+    "order": 265,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/486"
   },
   "D275": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 367 kickoff: the Ready follow-ups 442, 443 and 444 ranked last",
-    "order": 266
+    "order": 266,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/487"
   },
   "D276": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 367's red moves from muse to cursor composer-2.5, and the sign-off from cursor to agy",
-    "order": 267
+    "order": 267,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/488"
   },
   "D277": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 367 reads a vendor page through the built-in browser when web fetch is refused",
-    "order": 268
+    "order": 268,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/489"
   },
   "D278": {
     "area": "process-and-staffing",
@@ -1785,132 +1806,154 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 162 resumes for green 2 on a fresh Claude context, and D278 is rescinded",
-    "order": 270
+    "order": 270,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/490"
   },
   "D280": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 169 adopted with its task force; ordinal-sort tests are characterisation with mutation evidence",
-    "order": 271
+    "order": 271,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/491"
   },
   "D281": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 201 waits for the product owner's answer on the unsealed holdouts; Card 171 adopted with its task force",
-    "order": 272
+    "order": 272,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/492"
   },
   "D282": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 172 adopted with its task force (qwen seated by rotation); the avow record keeps its endpoint rule",
-    "order": 273
+    "order": 273,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/493"
   },
   "D283": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 165 adopted with its task force (claude opus as the security-role reviewer)",
-    "order": 274
+    "order": 274,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/494"
   },
   "D284": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Slice 142's explicit uses web check masks only the generated failure step ids",
-    "order": 275
+    "order": 275,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/495"
   },
   "D287": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "The 2026-11-26 owner rulings written into the working agreement and a facilitator cycle-start checklist",
-    "order": 276
+    "order": 276,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/497"
   },
   "D288": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "The cycle-end coach wake waits for the verdict",
-    "order": 277
+    "order": 277,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/498"
   },
   "D289": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Every qwen seat is a heavy run",
-    "order": 278
+    "order": 278,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/499"
   },
   "D290": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "The coach checks the whole iteration loop",
-    "order": 279
+    "order": 279,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/500"
   },
   "D291": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "The order of card 201's closing steps and the 08:48 ruling's work",
-    "order": 280
+    "order": 280,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/501"
   },
   "D292": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "agy seats read the repository through the facilitator",
-    "order": 281
+    "order": 281,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/502"
   },
   "D286": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 201 adopted with its task force and scope",
-    "order": 282
+    "order": 282,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/496"
   },
   "D294": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 201's retro files 16 follow-up cards and places them in the Rank order",
-    "order": 283
+    "order": 283,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/504"
   },
   "D295": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 201's retro files card 462 after card 447",
-    "order": 284
+    "order": 284,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/505"
   },
   "D296": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 201's process improvement pick: fast-forward-only card merges, and the gate rebuilds the CLI first",
-    "order": 285
+    "order": 285,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/506"
   },
   "D293": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "The mob startup runbook, and the Decider protocol's references kept current",
-    "order": 286
+    "order": 286,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/503"
   },
   "D297": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "The six 08:48 part (b) loop-check cards are filed and placed, with card 462, at the top of the Ready order",
-    "order": 287
+    "order": 287,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/507"
   },
   "D298": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Adopted decisions are posted to GitHub Discussions, and their links recorded",
-    "order": 288
+    "order": 288,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/508"
   },
   "D299": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Owner statements default to proposals (owner constraint recorded)",
-    "order": 289
+    "order": 289,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/509"
   },
   "D300": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Review independence comes from role and fresh perspective; cost rotation is its own rule; mob instructions are model-neutral",
-    "order": 290
+    "order": 290,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/510"
   },
   "D301": {
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Evidence behind every decision, observed as outcomes after the change",
-    "order": 291
+    "order": 291,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/511"
   }
 }
