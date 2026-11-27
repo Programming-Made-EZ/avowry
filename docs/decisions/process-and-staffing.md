@@ -1845,6 +1845,7 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
   - 2026-11-27T22:04:31Z heavy-avowry.lock released
 - Ballots (.mob/records/process/d298-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d298-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Update 2026-11-27T22:38:51Z (from date -u; the product owner's answer of 14:31 PT, applied under part 1 with no new vote): a Decisions category now exists (DIC_kwDOVSbx0s4DMIdR, Announcement format, maintainer-only), so every post goes there, not to General; none had gone to General. The docs name it (checklists/decider.md, docs/decisions/DECIDERS.md, docs/mob/STARTUP.md).
 - Result: **adopted**.
 
 #### Decider D299: owner statements default to proposals (OWNER CONSTRAINT RECORDED; ADOPTED)
