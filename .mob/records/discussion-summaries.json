@@ -247,5 +247,317 @@
   "options": "Splitting the card was considered and left as a fallback if the written plan gets too long.",
   "outcome": "Adopted by six of six. One reviewer first asked for evidence that can be checked from the repository alone; the number of allowed exceptions is now fixed in the test and the test output is saved with each run.",
   "owner": "Nothing needed."
+ },
+ "D258": {
+  "decided": "Which queued ideas from the pause the team takes on now: a way to rate how hard a task is, one card template, checklists for the work loop, a focus on the single biggest constraint, and optional lean-manufacturing tools. It also decided how to re-sort the 65 tooling items on the board.",
+  "why": "The product owner un-paused the project, and several proposals had piled up in the inbox during the pause.",
+  "changes": "The first five items become adopted practice in the team's working agreement. The 65 tooling items get a work area and a new ranking in place, after the current card is done.",
+  "options": "For the 65 items the record names one chosen option (an area and a re-rank in place) and does not list the others.",
+  "outcome": "Adopted by six of six in the first vote and six of six again in a second vote by different assistants. A first vote was void because line breaks broke the quoted phrases; the proposal was unwrapped and everyone voted again.",
+  "owner": "Nothing needed."
+ },
+ "D259": {
+  "decided": "What to do with a path-cleaning tool after three reviews: ship the improved version, close its card with the limits written down, and put a faster, simpler rewrite into a new card. It also fixed what counts as a blocking problem in such reviews.",
+  "why": "Reviews kept finding more leaks, and each patch to the single complex pattern brought new problems. The improved version was still better on every measure (leaks fell from 61,514 to 7,807; worst slowdown from 7 seconds to 2).",
+  "changes": "The improved version goes live. The remaining problems become one new card with no fourth patch round. In these reviews a leak, a regression or any super-linear slowdown on a real shape is blocking; a contrived case is minor.",
+  "options": "Continuing to patch the old pattern was set aside in favour of the rewrite.",
+  "outcome": "Adopted by six of six, though all votes came from one assistant service because the others were refused or out of quota.",
+  "owner": "Nothing needed."
+ },
+ "D260": {
+  "decided": "A new rule: the team reports a push to the shared repository as done only after reading its real result and checking that the remote copy matches the local one.",
+  "why": "On the last card two failures were noticed minutes after a push, and one commit was reported that never happened.",
+  "changes": "A trial rule is added to the working agreement. It will be judged over the next three cards by how many late-found failures and false reports remain (target zero) and whether it adds more than a minute per push.",
+  "options": "No other option is recorded.",
+  "outcome": "Adopted by six of six, and confirmed by six of six in a second vote.",
+  "owner": "Nothing needed."
+ },
+ "D261": {
+  "decided": "The plan and team for a card that rewrites a path-cleaning step so it finds folder paths in one pass instead of one big pattern. Each role is given a named assistant before any work starts.",
+  "why": "The earlier approach was slow and hard to trust, and the team wants each role's assistant and reason written down in advance.",
+  "changes": "The card's description is accepted. Its tests must list every escape rule, include a test that proves each rule matters, and a long-input speed test. Old and new versions are compared before any new code is written.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by six of six. One voter's first answer did not count because its quoted evidence failed the check, so it was asked again.",
+  "owner": "Nothing needed."
+ },
+ "D262": {
+  "decided": "Swapping the assistant that does the adversarial review on one card, from a Google model to a Claude model in a fresh session.",
+  "why": "The first reviewer ran out of its usage quota for about a week, and the other services were also unavailable or had written the code.",
+  "changes": "Review round two and later rounds use the replacement. The change is recorded on the card and will be looked at in the retrospective, including whether a reviewer from the same model family as the designer finds less.",
+  "options": "The record names no other candidate; it says the strong tier was needed for adversarial review.",
+  "outcome": "Adopted by six of six.",
+  "owner": "Nothing needed."
+ },
+ "D263": {
+  "decided": "A new trial rule: before writing a failing test for a path-cleaning or text-parsing change, the team first measures the code against a saved set of real-looking examples.",
+  "why": "On the previous card, reviews still found new blocking problems after the first fix round (two, plus three minor).",
+  "changes": "A trial rule is added to the working agreement for the next three such cards. Success means two or fewer new blocking problems after the first fix; the cost is watched so it adds no more than 20 minutes.",
+  "options": "Five of seven retrospective voices chose this idea over others.",
+  "outcome": "Adopted by six of six, and confirmed by six of six in a second vote.",
+  "owner": "Nothing needed."
+ },
+ "D264": {
+  "decided": "The plan and team for a card that turns the minor problems found earlier in the path-cleaning reviews into saved test examples, and fixes those that a small change can fix.",
+  "why": "Reviews of the previous card listed minor shapes that were left unresolved.",
+  "changes": "The card's description is accepted. Before any new test is written, a saved set of real-shape examples (at least five families) is created and measured. A minor shape stays a recorded example unless a narrow fix leaves all earlier examples unchanged.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by six of six.",
+  "owner": "Nothing needed."
+ },
+ "D265": {
+  "decided": "An addition to the trial rule about saved examples: the examples must also cover the different text encodings the code receives, and each fix first saves the nearby variants of the rule it repairs.",
+  "why": "On the last card, all five blocking review findings were shapes that had no saved example.",
+  "changes": "A sub-point is added to the trial rule. The target is zero blocking findings with no saved example, and it is dropped if it adds more than 15 minutes to a fix.",
+  "options": "Two voices preferred a shared lock helper instead; that idea was kept for another card.",
+  "outcome": "Adopted by six of six, and confirmed by six of six in a second vote.",
+  "owner": "Nothing needed."
+ },
+ "D266": {
+  "decided": "The plan and team for a card that makes the safety check on test run time recognise time-limit wordings it currently misses, and run the strict-limit tests on their own.",
+  "why": "The check missed some spellings of a time limit, so it could not be fully trusted.",
+  "changes": "The card's description is accepted. It starts from a saved set of real examples taken from real test code, one per input encoding, measured before any new test. The long ceiling check runs only while no other heavy job is running.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by six of six.",
+  "owner": "Nothing needed."
+ },
+ "D267": {
+  "decided": "A new trial rule: when the team takes over a waiting assistant's work, it must first stop that assistant, so only one worker edits one working copy.",
+  "why": "On the last card a waiting assistant woke up after the team had taken over its jobs and started building in the same folder where another assistant was editing.",
+  "changes": "A trial rule is added to the working agreement. Four of seven retrospective voices chose it over other ideas.",
+  "options": "Other ideas, such as a map of where each limit is enforced and a lock helper that checks live test processes, were left for other cards.",
+  "outcome": "Adopted by six of six, and confirmed by six of six in a second vote.",
+  "owner": "Nothing needed."
+ },
+ "D268": {
+  "decided": "The plan and team for a card that makes the checks on the licences of downloaded packages fail when the page they read is wrong.",
+  "why": "Until now such a check could pass on a wrong page.",
+  "changes": "The card's description is accepted. It begins from saved real examples of pages, build files and lock files, in several spacings and line breaks. Network checks run only while no other heavy job is running.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by six of six.",
+  "owner": "Nothing needed."
+ },
+ "D269": {
+  "decided": "The plan and team for a task on the team's shared defaults: every new record of an assistant's use must state the service, model, kind of work and result, and a seat that failed no longer counts as a turn in the rotation.",
+  "why": "The product owner's audit of how work was dispatched, and an overnight watchdog report, showed these gaps.",
+  "changes": "The task's description is accepted, with the assistants for each role written down. The work is done in a separate copy of the shared defaults using only light test runs.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by six of six.",
+  "owner": "Nothing needed."
+ },
+ "D270": {
+  "decided": "A new trial rule: a coding instruction must say where every new helper function is called, and the first test run must use the same folder layout as the automated build.",
+  "why": "On the last card, all three blocking review findings were two missing hook-ups and one problem caused by the build's different folder layout. None was a missing example.",
+  "changes": "A trial rule is added to the working agreement. All seven retrospective voices chose naming callers, and four also chose the build-layout run.",
+  "options": "No other option is recorded.",
+  "outcome": "Adopted by six of six, and confirmed by six of six in a second vote.",
+  "owner": "Nothing needed."
+ },
+ "D271": {
+  "decided": "The saved-examples rule, with its encodings sub-point, graduates from trial to a permanent working practice.",
+  "why": "The trial ran on three cards. New blocking findings after the first fix were 2, 0 and 1 against a target of two or fewer, and the extra time was about 20, 14 and 23 minutes.",
+  "changes": "The rule moves from the experimental section to the practices section of the working agreement, with a stated reason.",
+  "options": "Retrospective voices on the sub-point were four for adopting and three for revising first.",
+  "outcome": "Adopted by six of six, and confirmed by six of six in a second vote.",
+  "owner": "Nothing needed."
+ },
+ "D272": {
+  "decided": "Moving the code-writing assistant on one task from one Cursor model to the Muse tool at medium effort.",
+  "why": "The Cursor assistant hit its monthly usage limit, not due to reset until mid-December, and left a half-done change with 18 existing tests failing.",
+  "changes": "Muse writes the rest of the task, and the Cursor model is recorded as out until it resets.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by six of six counted votes. The deciding seat's reply was not read by the vote reader twice, so it was seated on Muse, where it voted yes.",
+  "owner": "Nothing needed."
+ },
+ "D273": {
+  "decided": "Moving the second fix round on the same task from Muse to a Cursor assistant pinned to one named model.",
+  "why": "Muse hit its subscription limit and stopped at once, leaving the work folder clean.",
+  "changes": "Cursor with the named model writes the fix, another assistant reviews it, Muse signs off, and no service holds more than two seats.",
+  "options": "Earlier drafts were amended three times. A reviewer voted no twice, until the proposal said the two-seat limit also applies and the model must be named.",
+  "outcome": "Adopted by six of six counted votes. The deciding seat's vote kept failing to register because the vote reader mistook its reply for a usage-limit notice; this cause was found and worked around.",
+  "owner": "Nothing needed."
+ },
+ "D274": {
+  "decided": "Adopting the next card with its team of assistants, and giving five waiting cards a place at the end of the queue.",
+  "why": "Five ready cards had no rank, so the program that picks the next card refused to pick.",
+  "changes": "One card goes ahead with named assistants for writing tests, code, review, QA and sign-off. The five unranked cards are ranked after the last one, and no ranked card moves.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted after the first runs failed on technical causes and a stale board check. After the proposal was amended to name the live board and ask for evidence, six of six voted yes.",
+  "owner": "Nothing needed."
+ },
+ "D275": {
+  "decided": "Giving three follow-up cards a place at the end of the queue.",
+  "why": "The three had no rank or card number, so the picker could not order them.",
+  "changes": "They get ranks after the existing ones, and the card in progress stays first.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by six of six.",
+  "owner": "Nothing needed."
+ },
+ "D276": {
+  "decided": "Moving the test-writing role on one card from Muse to a Cursor assistant, and the sign-off from Cursor to Agy.",
+  "why": "Muse hit its subscription limit after about three minutes, until the following week. Its partial files are kept.",
+  "changes": "The Cursor assistant writes the tests, Agy signs off, and no service holds more than two seats.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by four of four. Muse was out and another local assistant was busy.",
+  "owner": "Nothing needed."
+ },
+ "D277": {
+  "decided": "When an official vendor terms page refuses automated download, the team may read it in the built-in browser instead.",
+  "why": "Every official terms page of two vendors refused the download tool, and the writing assistant rightly stopped rather than write from memory.",
+  "changes": "The page may be read while logged out, with no terms accepted and non-essential cookies declined. The team saves notes with the web address and time, the writer cites the official pages, and the page says which vendors were read this way.",
+  "options": "Writing from memory was ruled out.",
+  "outcome": "Adopted by four of four.",
+  "owner": "Nothing needed."
+ },
+ "D279": {
+  "decided": "Resuming one card for its second code-writing step, and cancelling an earlier decision that had made it wait.",
+  "why": "The earlier decision wrongly assumed the card needed assistants that were out of quota. Most of its checks were already done.",
+  "changes": "The card resumes. The second code step uses a fresh Claude session, a fresh Claude session reviews, and a different assistant signs off, so no service holds more than two seats. Two other cards keep their places.",
+  "options": "Using Cursor for the code step was voted down because an earlier decision gave it to Claude.",
+  "outcome": "Adopted by four of four after one amendment. The first round failed on two no votes.",
+  "owner": "Nothing needed."
+ },
+ "D280": {
+  "decided": "Adopting the next card with its team of assistants.",
+  "why": "The previous card had been merged, so the next one in the queue could start.",
+  "changes": "Named assistants write the tests, code, QA review, outside review and sign-off.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted in the second round. The first round failed on one no vote, answered by an amendment explaining that existing sorting is already correct, so the tests are extra evidence and a deliberately broken version proves them.",
+  "owner": "Nothing needed."
+ },
+ "D281": {
+  "decided": "Putting one card on hold until the product owner answers a question, and adopting another card with its team.",
+  "why": "The held card converts holdout tests thought to be sealed, but the records show three of them had already been opened and run in October. Whether to convert those or seal new ones is the product owner's choice.",
+  "changes": "The held card waits and sits after another card. The adopted card gets named assistants for tests, code, QA, outside review and sign-off.",
+  "options": "For the held card the choice was converting the opened tests or sealing new ones, left to the product owner.",
+  "outcome": "Adopted by six of six.",
+  "owner": "Nothing needed."
+ },
+ "D282": {
+  "decided": "Adopting the next card with its team, and keeping the current rule for where an avow record ends.",
+  "why": "The card was next in the queue, and a review of another card had asked whether that record rule should change.",
+  "changes": "Named assistants do each role. A local assistant gives the outside review because it had not been used for about 25 hours. The record rule is unchanged, and an orders hash in the card is corrected.",
+  "options": "Changing the record rule was an open question and is not done in this card.",
+  "outcome": "Adopted by six of six.",
+  "owner": "Nothing needed."
+ },
+ "D283": {
+  "decided": "Adopting the next card with its team and a security review.",
+  "why": "The card adds an event that must carry no request data, error message, file name, line or spec text, so a security reviewer is needed.",
+  "changes": "Named assistants do each role, and a Claude reviewer does QA and security. Test runs are the team's own, under the heavy-run lock, and every proof after the code step runs the full test suite.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by six of six.",
+  "owner": "Nothing needed."
+ },
+ "D284": {
+  "decided": "How to fix a failing test on an earlier slice after a new feature changed the generated code.",
+  "why": "The new feature puts a line-based identifier into generated code, so adding one line shifts every failure identifier and the old test's whole-output comparison fails.",
+  "changes": "The test keeps its exact comparison but ignores only the generated failure identifier values, and proves each shifted identifier is right for the line one above.",
+  "options": "Dropping the line from the identifier would change every map; looking up identifiers at run time would not work because the map is never shipped. Both were rejected.",
+  "outcome": "Adopted by six of six.",
+  "owner": "Nothing needed."
+ },
+ "D286": {
+  "decided": "Adopting a card that moves three holdout tests to the project's own checking tool and records a second baseline, with no holdout content stored.",
+  "why": "The product owner had answered yes to converting the holdouts that were already unsealed.",
+  "changes": "Named assistants are given each role. Two later rulings about equal use of Claude and limits on certain assistants were already in the inbox but missed before the vote, so the remaining seats were re-staffed and the departure recorded.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by six of six. A later correction records that the two rulings arrived before the vote, not after.",
+  "owner": "Nothing needed."
+ },
+ "D287": {
+  "decided": "Writing the product owner's rulings of 26 November into the working agreement, with a checklist the team follows at the start of each cycle.",
+  "why": "The rulings covered an independent coach whose failure verdict stops the line, refusing gates, fresh checks at each cycle start and finding root causes. They needed a lasting home.",
+  "changes": "A new section in the practices part of the working agreement, and a new start-of-cycle checklist. The vote was on wording and placement only.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by three of three after two earlier runs lost a seat to the single local model slot.",
+  "owner": "Nothing needed."
+ },
+ "D288": {
+  "decided": "A change to the end-of-cycle checklist: after waking the coach, the team waits for its verdict and acts on any failure before other work.",
+  "why": "A coordinating team asked for this line in the end-of-cycle checklist.",
+  "changes": "The checklist step now says to log the cycle, wake the coach with the script and wait, and not go idle until the verdict prints. The working agreement is updated to match.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by three of three.",
+  "owner": "Nothing needed."
+ },
+ "D289": {
+  "decided": "Every use of the local Qwen assistant, including as a voter, now counts as a heavy run.",
+  "why": "A past breach of the heavy-run lock showed that Qwen's use was not being protected.",
+  "changes": "Before a Qwen run the team checks that no other project holds a heavy lock, skips Qwen if one is live, and otherwise takes and releases its own lock, recording both lines. This vote followed the new rule.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by three of three.",
+  "owner": "Nothing needed."
+ },
+ "D290": {
+  "decided": "The coach now checks the whole development loop after every cycle, and counts any skipped or out-of-order step as a finding.",
+  "why": "A ruling from the product owner on 27 November.",
+  "changes": "The coach's checks cover probes, picking the top card, kickoff, rotation, test-first, refactor, gates, push, retro, filing ideas as cards, re-ranking and starting the next card.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted on two counted yes votes and no no. A third yes vote was not counted because its quoted evidence was not exact. The record was later corrected from three of three to two counted votes.",
+  "owner": "Nothing needed."
+ },
+ "D291": {
+  "decided": "The order of one large card's closing steps, and the work from a product owner ruling on the development loop.",
+  "why": "The product owner ruled on 27 November that follow-up cards from several retrospectives be filed and ranked together, and that loop checks be built.",
+  "changes": "The card finishes its records and retro in one pass, files all the follow-up cards with ranks and one re-rank, then moves to Done. Six loop-check cards are then built test-first, one at a time, each with a coach audit. The push hold stays.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by three of three.",
+  "owner": "Nothing needed."
+ },
+ "D292": {
+  "decided": "How Agy assistants read the project: the team gives them the files in their prompt rather than letting them explore.",
+  "why": "The product owner's rulings allowed two options for handling Agy's inability to read the repository.",
+  "changes": "The team supplies a bundle or diffs, commits a manifest of what was supplied with checksums, and marks which statements came from the team's records. No tool's permission settings change. A seat needing exploration is given to Claude.",
+  "options": "The other option was a narrow read-only rule in Agy's own settings, which is reconsidered only if the cost proves blocking.",
+  "outcome": "Adopted by three of three.",
+  "owner": "Nothing needed."
+ },
+ "D293": {
+  "decided": "Adding a startup guide for the team and bringing the decision-process references up to date.",
+  "why": "The product owner asked for a startup runbook and a current, referenced decision process.",
+  "changes": "A new guide with seven sections in the owner's order. The decider checklist replaces an outdated step with the real ones and adds the recent rules. Two other documents now point to these references.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by three of three.",
+  "owner": "Nothing needed."
+ },
+ "D294": {
+  "decided": "Turning 38 follow-up items from one card's retrospective and four earlier ones into 16 new board cards and placing them in the ranking.",
+  "why": "A product owner ruling required stranded retro follow-ups be filed as cards, each ranked when created.",
+  "changes": "Sixteen new cards are filed and placed in the order, with a committed re-rank record. One item is covered by an existing card and nine need no work.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by three of three.",
+  "owner": "Nothing needed."
+ },
+ "D295": {
+  "decided": "Filing a new card for a bug in the re-ranking script and placing it right after another card.",
+  "why": "While placing the 16 cards the script failed on ranked items without a card number and its whole-board read kept hitting GitHub's rate limit. The team worked around it with a light read.",
+  "changes": "The defect becomes a new card, ranked just after an earlier follow-up card.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by three of three.",
+  "owner": "Nothing needed."
+ },
+ "D296": {
+  "decided": "From the next card on, cards land on the main branch only by fast-forward, and the build always rebuilds the command-line tool before testing.",
+  "why": "One card landed as a merge commit, which the coach flagged as a failure.",
+  "changes": "The team merges main into the card branch, tests it and fast-forwards main. Every test run starts with building the tool. Text changes go through a follow-up card done test-first.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by three of three.",
+  "owner": "Nothing needed."
+ },
+ "D297": {
+  "decided": "Filing six loop-check cards and placing them, with one earlier card, at the top of the ready queue.",
+  "why": "A product owner ruling required checks that the development loop is followed. The cards cover retro follow-ups, pushed retros, rank at creation, process picks, kickoff re-rank notes and recorded picker output.",
+  "changes": "The cards are filed and placed in a set order, then built in that order, test-first, with a coach audit per step.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by three of three.",
+  "owner": "Nothing needed."
+ },
+ "D298": {
+  "decided": "Adopted decisions will be posted to GitHub Discussions with plain-language summaries and links recorded.",
+  "why": "A product owner ruling on 27 November asked for it.",
+  "changes": "The team posts about 40 adopted decisions oldest first, one a minute, under General until a Decisions category exists. A fresh Claude writes the plain words first. Links are recorded, and the checklists and startup guide require posting before a cycle closes.",
+  "options": "No alternative is recorded.",
+  "outcome": "Adopted by three of three.",
+  "owner": "Optional: create a Decisions category in GitHub Discussions by the web page, since the team's tools cannot do it."
  }
 }
