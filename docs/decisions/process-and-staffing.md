@@ -1712,3 +1712,34 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
   - 2026-11-27T10:36:16Z heavy-avowry.lock released
 - Ballots (.mob/records/process/d290-ballots/): two counted Yes (agy architect and dev). The qwen qa ballot was a Yes but is not counted: its CITE was not an exact copy of a proposal phrase, so it is unread under D171, and the facilitator did not re-ask it once as D171 requires (a deviation). Correction (time not recorded; committed 2026-11-27 10:40:26Z) (coach finding AC-017): the record first said "three of three Yes", retyped instead of copied. Tally (copied from .mob/records/process/d290-ballots/decider-result.json): result passed; counted seats architect, dev; counted votes 2 Yes; not counted: qa (unread: no exact CITE). Under the Decider protocol's result rule (step 4: it fails only on an "absolutely no" or unresolved outliers), D290 passes on the two counted Yes votes with no No.
 - Result: **adopted**.
+
+#### Decider D291: the order of card 201's closing steps and the 08:48 PT ruling's work (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d291.md), on Dispatch's instruction (wake-facilitator-2026-11-27-0848-0849.txt) under the owner rulings of 2026-11-27 08:48 and 08:49 PT. Probe 16:54:48Z (agy, claude, grok and qwen ok; cursor unavailable; codex, copilot and muse at their limits).
+- First, card 201 is finished in one pass: the records step, then the retro. The retro files card 201's follow-ups and the stranded follow-ups of retros 165, 169, 171 and 172 together as board cards, each ranked when it is created, and ends with one board re-rank and a committed re-rank record under .mob/records (part (a) of the 08:48 ruling). Card 201 then moves to Done.
+- Then part (b) of the 08:48 ruling is built test-first as cards in the re-ranked order, one red, green and refactor at a time, each a cycle with a coach audit: the done-retro.md follow-up line (#id or "none: reason"), a pushed-retros gate, kickoff_check refusing without a re-rank note newer than the previous retro, the declaration recording the picker output (card, rank, top 5 Ready) checked against the live board, a rank set at card creation, and process picks carried to a numbered Decider.
+- The push hold stands throughout.
+- The vote's qwen role ran as a heavy run (D289). Lock lines:
+  - 2026-11-27T16:55:05Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=652309 winpid=32840
+  - 2026-11-27T16:55:05Z heavy-avowry.lock taken: PID=652309 WINPID=32840 UTC=2026-11-27T16:55:05Z OWNER=avowry D291 vote (qwen qa role)
+  - 2026-11-27T17:00:19Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d291-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d291-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.
+
+#### Decider D292: agy seats read the repository through the facilitator (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d292.md), on Dispatch's instruction (wake-facilitator-2026-11-27-0848-0849.txt) under the owner rulings of 2026-11-27 08:48 and 08:49 PT. Probe 16:54:48Z (agy, claude, grok and qwen ok; cursor unavailable; codex, copilot and muse at their limits).
+- Option (B) of the two allowed: every agy seat reads a bundle file or the diffs in its prompt, given by the facilitator; the facilitator commits a manifest of each bundle (each source path, tree, git blob and SHA-256, and the bundle's SHA-256), and the seat's record marks which statements came from the facilitator's records. No permission setting of agy, Claude Code or any other tool is changed; --dangerously-skip-permissions and anything else that gets around the safety check are not options.
+- A seat that must explore the repository is staffed with a service that can read it (claude). Option (A), a narrowly scoped read-only allow rule in agy's own settings, is reconsidered only if a later retro shows the cost blocking real work.
+- The vote's qwen role ran as a heavy run (D289). Lock lines:
+  - 2026-11-27T17:00:19Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=652445 winpid=47028
+  - 2026-11-27T17:00:20Z heavy-avowry.lock taken: PID=652445 WINPID=47028 UTC=2026-11-27T17:00:20Z OWNER=avowry D292 vote (qwen qa role)
+  - 2026-11-27T17:05:36Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d292-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d292-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.

@@ -392,3 +392,5 @@ Status vocabulary: `in force`, `applied`, `superseded by Dnnn`, `reverted`.
 | [D288](process-and-staffing.md#d288) | The cycle-end coach wake waits for the verdict | process-and-staffing | adopted |
 | [D289](process-and-staffing.md#d289) | Every qwen seat is a heavy run | process-and-staffing | adopted |
 | [D290](process-and-staffing.md#d290) | The coach checks the whole iteration loop | process-and-staffing | adopted |
+| [D291](process-and-staffing.md#d291) | The order of card 201's closing steps and the 08:48 ruling's work | process-and-staffing | adopted |
+| [D292](process-and-staffing.md#d292) | agy seats read the repository through the facilitator | process-and-staffing | adopted |

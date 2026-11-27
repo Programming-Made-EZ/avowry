@@ -1840,5 +1840,17 @@
     "status": "adopted",
     "title": "The coach checks the whole iteration loop",
     "order": 279
+  },
+  "D291": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "The order of card 201's closing steps and the 08:48 ruling's work",
+    "order": 280
+  },
+  "D292": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "agy seats read the repository through the facilitator",
+    "order": 281
   }
 }
