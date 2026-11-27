@@ -1,3 +1,5 @@
+The facilitator cycle-start checklist: inbox, coach findings, fresh probes, staffing, locks, root causes, the cycle line.
+
 The facilitator's cycle-start checklist (owner rulings 2026-11-26; TEAM_WORKING_AGREEMENT.md, D287). Run it at the start of every cycle (a card kickoff, a red, green or refactor step, a review or fix round, a process change) before any seat is used.
 
 1. Read the inbox: `python <mob-defaults>/inbox_open.py %USERPROFILE%/.mob-inbox/avowry.md`. Acknowledge and apply every OPEN OWNER RULING before going on. If any COACH FINDING is OPEN, stop the line (no next cycle, push, train, Done or kickoff) and answer it in the inbox or the card record; never edit a finding.
