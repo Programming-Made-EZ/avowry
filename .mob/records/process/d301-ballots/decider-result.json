@@ -1,0 +1,160 @@
+{
+  "result": "passed",
+  "prompt_sha": "d5ea7d37c153b2f17aa2506e76f5320a1f5729fe08042ea1822f3a9ebf1bd63a",
+  "probe": {
+    "taken_at": "2026-11-27T22:28:10.933734Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK Warning: this sign-in can end at any time from now until 2026-11-29. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs."
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026. ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Nov 28th, 2026 11:55 AM."
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 81E6:2F6502:5BCB5:6E00B:6B0A03E4)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=3cf017ec-6433-4c04-9eb0-270d856781cd]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: Evidence comes from observing outcomes after the change, not from moving a number",
+      "reply": "Yes\n\nCITE: Evidence comes from observing outcomes after the change, not from moving a number\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Evidence comes from observing outcomes after the change, not from moving a number"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 137.7138345000276,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T22:28:10.933734Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3464
+    },
+    "dev": {
+      "vote": "Yes",
+      "reason": "CITE: Evidence comes from observing outcomes after the change",
+      "reply": "Yes\n\nCITE: Evidence comes from observing outcomes after the change\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Evidence comes from observing outcomes after the change"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 115.2606272000121,
+      "role": "dev",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T22:28:10.933734Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3465
+    },
+    "qa": {
+      "vote": "Yes",
+      "reason": "CITE: Evidence comes from observing outcomes after the change",
+      "reply": "Yes\nCITE: Evidence comes from observing outcomes after the change\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Evidence comes from observing outcomes after the change"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 195.18172020002385,
+      "role": "qa",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T22:28:10.933734Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 3466
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "dev",
+    "qa"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "ace03c541f7f8b582a8e2c7af6e287a87c437436",
+  "head_end": "ace03c541f7f8b582a8e2c7af6e287a87c437436",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "dev": "Yes",
+      "qa": "Yes"
+    },
+    "counts": {
+      "Yes": 3
+    }
+  },
+  "absent": []
+}

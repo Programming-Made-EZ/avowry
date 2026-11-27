@@ -1,0 +1,160 @@
+{
+  "result": "passed",
+  "prompt_sha": "657d433b6a3776b947542a69b10be639469a7975f1dac23239a749e0a970779e",
+  "probe": {
+    "taken_at": "2026-11-27T22:23:07.194237Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK Warning: this sign-in can end at any time from now until 2026-11-29. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs."
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026. ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Nov 28th, 2026 11:55 AM."
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 84A0:28DDB7:28F00:31D0C:6B0A02B6)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=b07d05b6-5c1e-4db5-83cb-3d1e60e5c5a3]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: review independence comes from role and fresh perspective",
+      "reply": "Yes\nCITE: review independence comes from role and fresh perspective\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: review independence comes from role and fresh perspective"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 117.7575393000152,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T22:23:07.194237Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3458
+    },
+    "dev": {
+      "vote": "Yes",
+      "reason": "CITE: review observers are chosen for role diversity or a fresh perspective, not for model diversity",
+      "reply": "Yes\n\nCITE: review observers are chosen for role diversity or a fresh perspective, not for model diversity\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: review observers are chosen for role diversity or a fresh perspective, not for model diversity"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 125.93082140001934,
+      "role": "dev",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T22:23:07.194237Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3459
+    },
+    "qa": {
+      "vote": "Yes",
+      "reason": "CITE: review independence comes from role and fresh perspective",
+      "reply": "Yes\nCITE: review independence comes from role and fresh perspective\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: review independence comes from role and fresh perspective"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 208.3956482000067,
+      "role": "qa",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T22:23:07.194237Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 3460
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "dev",
+    "qa"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "ace03c541f7f8b582a8e2c7af6e287a87c437436",
+  "head_end": "ace03c541f7f8b582a8e2c7af6e287a87c437436",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "dev": "Yes",
+      "qa": "Yes"
+    },
+    "counts": {
+      "Yes": 3
+    }
+  },
+  "absent": []
+}

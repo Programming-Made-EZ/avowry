@@ -1900,5 +1900,17 @@
     "status": "adopted",
     "title": "Owner statements default to proposals (owner constraint recorded)",
     "order": 289
+  },
+  "D300": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Review independence comes from role and fresh perspective; cost rotation is its own rule; mob instructions are model-neutral",
+    "order": 290
+  },
+  "D301": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Evidence behind every decision, observed as outcomes after the change",
+    "order": 291
   }
 }

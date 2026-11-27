@@ -1854,3 +1854,33 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Where it now lives: TEAM_WORKING_AGREEMENT.md (the Decider protocol's Principle line), checklists/decider.md, docs/process-wiki/rules/cycle-start.md step 1 and docs/mob/STARTUP.md part 4. Inbox entries are classed as proposal or requirement/constraint in their acknowledgment and inbox-log row; the "OWNER RULING" label is no longer used for new entries.
 - Applied at once: the five owner proposals of 14:08 to 14:16 PT are routed to Deciders D300 (14:08, 14:12 and the amended 14:13, as one bundle) and D301 (14:15 and the refined 14:16).
 - Result: **adopted** (an owner constraint, recorded).
+
+#### Decider D300: review independence comes from role and fresh perspective; cost rotation is its own rule; mob instructions are model-neutral (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d300.md; the owner proposals in .mob/records/process/owner-proposals-2026-11-27-1408-1416.md), bundling the owner proposals of 14:08, 14:12 and 14:13 (amended 14:14) PT under D299. Probe 22:22:08Z (agy, claude and qwen ok).
+- Review observers are chosen for role diversity or a fresh perspective, not for model diversity; model variety in review is an optional soft bonus, never mandatory, never a gate and never a coach check. Model rotation exists solely to conserve cost (spreading token usage across every subscribed model) and is its own section, separate from review. Mob instructions about how models are used are general across all models; model names stay only in connection and integration docs and in historical records.
+- The standing owner cap on limited-quota services is kept, written generically ("Seats with limited quota get at most one fallback seat each per card, never the primary writing seat, per the quota probe, with the reason logged"), and DRIVERS.md lists which services are limited (today grok and cursor-agent).
+- One writing seat applies the rewrites in place at the listed lines of TEAM_WORKING_AGREEMENT.md, docs/mob/STARTUP.md and checklists/decider.md, with no pinned line number moved; the coach's brief, outside the repository, is reported to its owner.
+- The vote's qwen role ran as a heavy run (D289). Lock lines:
+  - 2026-11-27T22:22:22Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=663534 winpid=52920
+  - 2026-11-27T22:22:22Z heavy-avowry.lock taken: PID=663534 WINPID=52920 UTC=2026-11-27T22:22:22Z OWNER=avowry D300 vote (qwen qa role)
+  - 2026-11-27T22:27:30Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d300-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d300-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.
+
+#### Decider D301: evidence behind every decision, observed as outcomes after the change (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d301.md), taking the owner proposals of 14:15 PT (evidence) and 14:15 refined at 14:16 PT (Goodhart's Law) together under D299. Probe 22:22:08Z.
+- TEAM_WORKING_AGREEMENT.md's Goodhart's Law principle line is extended in place: every mob decision should have evidence behind it, some analysis showing the change produced a real benefit; the point is not to hit a target value, the mob changes behaviour it believes will produce better outcomes and then monitors those outcomes afterwards; evidence comes from observing outcomes after the change, not from moving a number. checklists/decider.md gains a line: each proposal names the outcome it expects to improve and how it will be observed, and the retro after the change records the evidence. Adopted decisions are not re-opened.
+- The vote's qwen role ran as a heavy run (D289). Lock lines:
+  - 2026-11-27T22:27:30Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=663672 winpid=37492
+  - 2026-11-27T22:27:31Z heavy-avowry.lock taken: PID=663672 WINPID=37492 UTC=2026-11-27T22:27:31Z OWNER=avowry D301 vote (qwen qa role)
+  - 2026-11-27T22:32:21Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d301-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d301-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.
