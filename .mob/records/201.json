@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "card": 201,
+ "title": "Migrate the sealed holdouts to avow and record a new baseline",
+ "process": "kickoff probe and kickoff_check.py (passed, declaration committed); Decider D286 (task force and scope, 6 of 6); a facilitator slice with rulings R201-1 and R201-2; the 18:48 and 18:52 PT owner rulings missed at the kickoff and applied from 03:59Z (declaration-amendment-1.json, deviation.md); red rounds 1 to 3 on grok, green rounds 1 and 2 on cursor, the round 3 green re-seated on claude sonnet after the cursor round 3 green was discarded; refactors 201f015 and 3296d7f; reviews by claude opus (rounds 1 to 3) and agy (the fix commits); sign-off by agy read-only through a committed bundle manifest (D292); gate on 3296d7f, then the merged-main gate on 13c39c5 (coach FAIL AC-020, option b) under Avowry's heavy lock; every cycle audited by avowry-coach (D287 to D290)",
+ "seats": [
+  {
+   "role": "ready",
+   "seat": "Claude ctx-0",
+   "model": "the facilitator session (claude opus = claude-opus-5-5); the card was Ready and the loop picker's next card; Decider D286 adopted it with its task force (grok, agy and cursor ballots)",
+   "evidence": "cb8a85e"
+  },
+  {
+   "role": "slice",
+   "seat": "Claude ctx-1",
+   "model": "the facilitator session (claude opus = claude-opus-5-5) wrote .mob/records/201/slice.md with rulings R201-1 and R201-2",
+   "evidence": "2cd98f4"
+  },
+  {
+   "role": "red",
+   "seat": "Grok ctx-201r",
+   "model": "grok grok-4.6 in normal mode in the worktree, contexts ctx-201r, ctx-201r2 and ctx-201r3 (rounds 1 to 3)",
+   "evidence": "8826d70"
+  },
+  {
+   "role": "green",
+   "seat": "Cursor ctx-201g",
+   "model": "cursor-agent composer-2.5, ctx-201g, rounds 1 and 2 (d8f5e0b, 41e7220); its round 3 green was discarded unused and round 3 was re-seated on claude sonnet = claude-sonnet-5-5, ctx-201g4 (3e885a3)",
+   "evidence": "d8f5e0b"
+  },
+  {
+   "role": "refactor",
+   "seat": "Claude ctx-201f2",
+   "model": "claude sonnet = claude-sonnet-5-5, fresh contexts ctx-201f (201f015, the dead code of review-2) and ctx-201f2 (3296d7f, one source for the heading text)",
+   "evidence": "3296d7f"
+  },
+  {
+   "role": "ship",
+   "seat": "Claude ctx-201q3",
+   "model": "claude opus = claude-opus-5-5, fresh contexts ctx-201q (rounds 1 and 2) and ctx-201q3 (round 3, SIGN-OFF with four MINOR); agy gemini-3.8-flash-medium reviewed the fix commits (ctx-201q4); gates by the facilitator under Avowry's heavy lock",
+   "evidence": "7c2794e"
+  },
+  {
+   "role": "signoff",
+   "seat": "agy ctx-201s2",
+   "model": "agy gemini-3.8-flash-medium (pinned with --model), read-only plan mode on a committed bundle manifest (D292); the first try ctx-201s was refused",
+   "evidence": "34924ae"
+  }
+ ],
+ "retro": "docs/retros/card-201-2026-11-27.md",
+ "notes": "Done checks: gate on 3296d7f (11:15:42Z to 11:35:28Z) compiler 344 of 344, acceptance 1583 of 1583; merged-main gate on 13c39c5 (13:35:22Z to 14:16:45Z) compiler 344 of 344, acceptance 1583 of 1583, check-no-holdout-in-tracked-files.py exit 0; the full Python suite's 15 failures predate card 201 (gate.md) and are filed as follow-up cards. The baseline-1 copies re-converted hash to the recorded baseline 2 (H1 3bf0847e85a82956, H2 d333cd3c9ac48bcd, H3 e29a752e6353aa94). Merged as 81f888c (not a fast-forward; gate.md says why). Local commits only: the push hold stands."
+}
