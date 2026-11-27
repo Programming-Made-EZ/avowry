@@ -10,9 +10,11 @@ import sys
 from pathlib import Path
 
 HEADING_PREFIX = b"### start.phrase"
-FENCE_PHRASE_OPEN = re.compile(rb"^```([ \t]*)phrase")
+LINE_END = rb"[ \t]*(?:\r\n|\n|\r|\Z)"
+HEADING_PHRASE = re.compile(rb"^### start\.phrase(?=" + LINE_END + rb")")
+FENCE_PHRASE_OPEN = re.compile(rb"^```([ \t]*)phrase(?=" + LINE_END + rb")")
 DECL_AT_COL0 = re.compile(rb'^phrase([ \t]+")')
-FENCE_CLOSE = re.compile(rb"^```[ \t]*(\r?\n)?$")
+FENCE_CLOSE = re.compile(rb"^```[ \t]*(?:\r\n|\n|\r)?\Z")
 
 
 def find_git_dir(path: Path) -> Path | None:
@@ -92,7 +94,7 @@ def refuse_path(path: Path, *, is_output: bool) -> bool:
 
 
 def rewrite_heading(line: bytes, heading_count: list[int]) -> bytes:
-    if not line.startswith(HEADING_PREFIX):
+    if HEADING_PHRASE.match(line) is None:
         return line
     suffix = line[len(HEADING_PREFIX) :]
     heading_count[0] += 1
@@ -123,7 +125,7 @@ def convert_bytes(data: bytes) -> tuple[bytes, int, int, int]:
     lines = data.splitlines(keepends=True)
     out: list[bytes] = []
     for line in lines:
-        if line.startswith(HEADING_PREFIX):
+        if HEADING_PHRASE.match(line):
             out.append(rewrite_heading(line, heading_count))
             continue
 
