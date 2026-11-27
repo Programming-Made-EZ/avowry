@@ -1,0 +1,36 @@
+{
+ "card": "201",
+ "probe_taken_at": "2026-11-27T02:52:02Z",
+ "seats": [
+  {
+   "role": "dev, red",
+   "service": "grok",
+   "model": "grok-4.6",
+   "reason": "writing seat in normal mode in a worktree; Claude quota is conserved"
+  },
+  {
+   "role": "dev, green",
+   "service": "cursor",
+   "model": "composer-2.5",
+   "reason": "first-choice writer for a small mechanical conversion and the repository-side records"
+  },
+  {
+   "role": "QA review",
+   "service": "claude",
+   "model": "claude-opus-5-5",
+   "reason": "a strong non-author reviewer of the repository-side diff and the sealed-content guard (D15); one Claude seat only, to conserve quota"
+  },
+  {
+   "role": "acceptance, sign-off",
+   "service": "agy",
+   "model": "gemini-3.8-flash-medium",
+   "reason": "read-only; not a writer or reviewer service"
+  }
+ ],
+ "no_fit": {
+  "codex": "usage limit until 2026-11-28 11:55 local",
+  "copilot": "no quota",
+  "muse": "limit until 2026-11-30",
+  "qwen": "gate busy (baccaratsim's heavy lock)"
+ }
+}
