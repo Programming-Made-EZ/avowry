@@ -11,7 +11,7 @@ from pathlib import Path
 
 HEADING_PREFIX = b"### start.phrase"
 LINE_END = rb"[ \t]*(?:\r\n|\n|\r|\Z)"
-HEADING_PHRASE = re.compile(rb"^### start\.phrase(?=" + LINE_END + rb")")
+HEADING_PHRASE = re.compile(b"^" + re.escape(HEADING_PREFIX) + b"(?=" + LINE_END + b")")
 FENCE_PHRASE_OPEN = re.compile(rb"^```([ \t]*)phrase(?=" + LINE_END + rb")")
 DECL_AT_COL0 = re.compile(rb'^phrase([ \t]+")')
 FENCE_CLOSE = re.compile(rb"^```[ \t]*(?:\r\n|\n|\r)?\Z")
