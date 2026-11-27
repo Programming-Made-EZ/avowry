@@ -16,3 +16,11 @@ The facilitator treated the inbox as a session-start read, not a read at every c
 
 ## Correction
 All four rulings and the 19:24 PT Dispatch note are acknowledged (03:47Z, inbox-log.jsonl). The remaining card 201 seats (the refactor steps, sign-off, retro voices, any re-seating) are staffed to the rulings; the declaration is amended (declaration-amendment-1.json). Whether the done red and green work is re-seated is the mob's decision once the line restarts. The inbox is read, with inbox_open.py, at every card and cycle boundary and before every seat launch.
+
+## Seats launched while coach FAILs were open (AC-010; written 2026-11-27 about 06:10Z)
+
+- 03:37Z: the coach wrote five COACH FINDING (FAIL) entries to the inbox; from then the line was stopped by the 19:26 PT owner ruling.
+- 03:39:53Z: the facilitator launched the red round 3 seat (grok grok-4.6, ctx-201r3; seat-use.jsonl), which committed 9bee835 at 03:42:40Z (outcome success, 300 s).
+- 03:41Z: Dispatch's stop message.
+- 03:43:02Z: the facilitator launched the green round 3 seat (cursor composer-2.5, ctx-201g). It ran to completion at about 03:45Z (it was no longer running at the 03:58Z check); its edit to scripts/convert-holdout-to-avow.py was never committed, staged or proved. Its outcome row was not written at the time: recorded here as completed, result unused. The edit is kept outside the repository as a patch (%TEMP%/avowry-fac/cursor-green-r3.patch, 44 lines) and is not part of card 201 unless the mob re-seats and re-proves that green.
+- Cause: the same as above. The facilitator did not re-read the inbox between cycles, so it did not see the 03:37Z FAILs before launching either seat, and the green's launch had already been sent by the facilitator's turn before Dispatch's stop reached this session (the stop arrived as the next message). The cycle-start checklist (docs/process-wiki/rules/cycle-start.md, D287) now puts the inbox read and the coach's findings first in every cycle, before any seat launch.

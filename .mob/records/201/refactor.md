@@ -4,3 +4,17 @@ No refactor step was taken after either committed green; each was followed direc
 
 - After green d8f5e0b (round 1): a refactor WAS needed: the converter carried dead code (review.md finding 6: an unused had_trailing_nl and two branches computing the same thing). It was removed inside green round 2 (41e7220) under R201-1, not as its own refactor step.
 - After green 41e7220 (round 2): a refactor IS still needed: two lines of new dead code (review-2.md finding 4, convert-holdout-to-avow.py about lines 124-125 and 128). No refactor step ran; red round 3 (9bee835) followed directly. The removal is the refactor step after the round 3 green, staffed to the 18:48 and 18:52 rulings, before any further red or Done.
+
+## Refactor step (ctx-201f, AC-003 repair)
+
+Behaviour-preserving removal in scripts/convert-holdout-to-avow.py (worktree ~/projects/wt-201, branch card-201, from HEAD 9bee835), closing review-2.md finding 4. Nothing else changed: no test, no other file.
+
+Removed (line numbers before the change):
+- Lines 124-125: `if not lines and data:` / `lines = [data]`. Dead: `data.splitlines(keepends=True)` returns a non-empty list for any non-empty bytes, so `not lines and data` can never be true.
+- Line 128: the `HEADING_PREFIX and` guard in `if HEADING_PREFIX and line.startswith(HEADING_PREFIX):`. Dead: HEADING_PREFIX is the constant `b"### start.phrase"` (line 12), always non-empty and truthy, so the guard never changes the result.
+
+Not touched: the path_is_tracked git-error note in finding 4 (outside this step).
+
+Before: `Ran 24 tests`, `FAILED (failures=2, skipped=1)` (both failures in test_heading_and_fence_end_anchored_and_lone_cr_closes, red round 3).
+After: `Ran 24 tests`, `FAILED (failures=2, skipped=1)` (the same two failures, nothing new).
+Command: python -m unittest tests.test_holdout_baseline_201 tests.test_make_holdout_tasks tests.test_no_holdout_in_tracked_files
