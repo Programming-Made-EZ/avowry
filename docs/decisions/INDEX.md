@@ -394,3 +394,4 @@ Status vocabulary: `in force`, `applied`, `superseded by Dnnn`, `reverted`.
 | [D290](process-and-staffing.md#d290) | The coach checks the whole iteration loop | process-and-staffing | adopted |
 | [D291](process-and-staffing.md#d291) | The order of card 201's closing steps and the 08:48 ruling's work | process-and-staffing | adopted |
 | [D292](process-and-staffing.md#d292) | agy seats read the repository through the facilitator | process-and-staffing | adopted |
+| [D286](process-and-staffing.md#d286) | Card 201 adopted with its task force and scope | process-and-staffing | adopted |

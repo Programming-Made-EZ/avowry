@@ -1743,3 +1743,12 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/d292-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d292-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
 - Result: **adopted**.
+
+#### Decider D286: Card 201 adopted with its task force and scope (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/201/kickoff-proposal-d286.md; time not recorded; committed 02:52:41Z), as Avowry resumed (owner ruling 2026-11-26 18:44 PT); probe 02:52:02Z and kickoff_check.py passed on the committed declaration (.mob/records/201/declaration.json).
+- Card 201: migrate the three unsealed holdouts (H1 to H3) to avow and record baseline 2 beside the D36 baseline 1, with no holdout content tracked and no holdout run in the card (owner YES of 2026-11-17 to D281 part A).
+- Task force as adopted: red grok grok-4.6; green cursor composer-2.5; QA review claude opus; sign-off agy gemini-3.8-flash-medium (read-only). The owner rulings of 2026-11-26 18:48 PT (Claude an equal driver) and 18:52 PT (grok and cursor-agent at most one non-primary seat each per card) arrived after this vote and were missed until 03:59Z; the remaining seats were re-staffed in .mob/records/201/declaration-amendment-1.json (refactor and green round 3 on claude sonnet, review claude opus, sign-off agy), and the seats already used against the rulings are recorded in .mob/records/201/deviation.md.
+- Ballots (.mob/records/201/d286-ballots/): architect grok Yes, coach grok Yes, dev agy Yes, qa agy Yes, auditlens cursor Yes, decider cursor Yes.
+- Tally (copied from .mob/records/201/d286-ballots/decider-result.json): result passed; counted seats architect, coach, dev, qa, auditlens, decider; counted votes 6 Yes.
+- Result: **adopted**. Written into the decision files at the card 201 records step (it had been left out at the kickoff).

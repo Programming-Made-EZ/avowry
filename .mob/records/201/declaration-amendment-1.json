@@ -1,7 +1,7 @@
 {
  "card": "201",
  "amends": ".mob/records/201/declaration.json",
- "written_at": "2026-11-27T04:00:00Z",
+ "written_at": "time not recorded; committed 2026-11-27T03:59:30Z (corrected under the record-times step; first written as 04:00:00Z, later than its commit)",
  "reason": "the 18:48 PT (Claude an equal driver) and 18:52 PT (grok and cursor-agent at most one non-primary seat each per card, only when no claude/agy/codex/qwen seat probes ok) owner rulings were missed at kickoff (deviation.md)",
  "seats_already_used_against_the_rulings": [
   {
