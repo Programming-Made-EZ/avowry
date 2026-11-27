@@ -1,5 +1,6 @@
 import hashlib
 import importlib.util
+import os
 import re
 import subprocess
 import sys
@@ -48,13 +49,27 @@ def load_make_holdout():
     return module
 
 
-def run_converter(*args, cwd=None):
+def run_converter(*args, cwd=None, env=None):
     return subprocess.run(
         [sys.executable, str(SCRIPT), *[str(a) for a in args]],
         cwd=str(cwd or ROOT),
         capture_output=True,
         text=True,
+        env=env,
     )
+
+
+def env_with_path_hiding_git(empty_bin: Path) -> dict[str, str]:
+    env = os.environ.copy()
+    for key in list(env):
+        if key.upper() == "PATH":
+            del env[key]
+    path_parts = [str(empty_bin), str(Path(sys.executable).parent)]
+    system_root = os.environ.get("SystemRoot") or os.environ.get("WINDIR")
+    if system_root:
+        path_parts.append(str(Path(system_root) / "System32"))
+    env["PATH"] = os.pathsep.join(path_parts)
+    return env
 
 
 def hash_entries_under(text: str, title_substr: str) -> list[tuple[str, str, str]]:
@@ -175,6 +190,39 @@ Write a tiny greeting that returns a short phrase of welcome; nothing here is a 
 ```
 """
     return text.replace("\n", "\r\n").encode("utf-8")
+
+
+PLANTED_PROSE_COL0 = 'phrase "PLANTED-PROSE-COL0"'
+PLANTED_PHRASE_COL0 = 'phrase "PLANTED-PHRASE-COL0"'
+PLANTED_PHRASE_INDENTED = '  phrase "PLANTED-PHRASE-INDENTED"'
+PLANTED_CSHARP_COL0 = 'phrase "PLANTED-CSHARP-COL0"'
+
+
+def synthetic_planted_keyword_lines() -> str:
+    return (
+        "# planted keyword positions (synthetic; never a real holdout)\n"
+        f"{PLANTED_PROSE_COL0}\n"
+        "\n"
+        "### start.phrase\n"
+        "```phrase\n"
+        f"{PLANTED_PHRASE_COL0}\n"
+        f"{PLANTED_PHRASE_INDENTED}\n"
+        "```\n"
+        "\n"
+        "### start.cs\n"
+        "```csharp\n"
+        f"{PLANTED_CSHARP_COL0}\n"
+        "```\n"
+    )
+
+
+def synthetic_trailing_whitespace_bytes() -> bytes:
+    return (
+        b"### start.phrase  \t\n"
+        b"```phrase  \t\n"
+        b'phrase  "KEPT-TWO-SPACES"\n'
+        b"```\n"
+    )
 
 
 def assert_output_has_counts_only(test: unittest.TestCase, result: subprocess.CompletedProcess, source: str) -> None:
@@ -300,9 +348,97 @@ class ConvertHoldoutToAvowTests(unittest.TestCase):
             # When the converter prints its report
             result = run_converter(src, dst, cwd=root)
 
-            # Then the report is counts, and no input line appears
+            # Then the report is three counts (declarations, headings, fences), and no input line appears
             self.assertEqual(0, result.returncode, result.stderr or result.stdout)
             assert_output_has_counts_only(self, result, source)
+            self.assertRegex(result.stdout, r"(?i)decl(?:aration)?s?\s*=\s*3\b")
+            self.assertRegex(result.stdout, r"(?i)headings?\s*=\s*1\b")
+            self.assertRegex(result.stdout, r"(?i)fences?\s*=\s*1\b")
+
+    def test_planted_old_keyword_rewritten_only_at_column_0_inside_phrase_fence(self):
+        # Given planted old-keyword lines in prose, a csharp fence, and a phrase fence
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = synthetic_planted_keyword_lines()
+            src = root / "H9-planted.md"
+            dst = root / "H9-planted-out.md"
+            src.write_text(source, encoding="utf-8", newline="\n")
+
+            # When the converter runs
+            result = run_converter(src, dst, cwd=root)
+
+            # Then only the column-0 line inside the phrase fence is rewritten
+            self.assertEqual(0, result.returncode, result.stderr or result.stdout)
+            converted = dst.read_text(encoding="utf-8")
+            self.assertIn(PLANTED_PROSE_COL0, converted)
+            self.assertIn(PLANTED_CSHARP_COL0, converted)
+            self.assertIn(PLANTED_PHRASE_INDENTED, converted)
+            self.assertNotIn('avow to "PLANTED-PROSE-COL0"', converted)
+            self.assertNotIn('avow to "PLANTED-CSHARP-COL0"', converted)
+            self.assertNotIn('avow to "PLANTED-PHRASE-INDENTED"', converted)
+            self.assertIn('avow to "PLANTED-PHRASE-COL0"', converted)
+            self.assertNotIn(PLANTED_PHRASE_COL0, converted)
+
+    def test_keeps_trailing_spaces_tabs_and_two_spaces_after_keyword(self):
+        # Given heading and fence lines with trailing spaces and tabs, and two spaces after the keyword
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            payload = synthetic_trailing_whitespace_bytes()
+            src = root / "H9-spacing.md"
+            dst = root / "H9-spacing-out.md"
+            src.write_bytes(payload)
+
+            # When the converter rewrites only the matched tokens
+            result = run_converter(src, dst, cwd=root)
+
+            # Then trailing whitespace and the two spaces after the keyword are kept
+            self.assertEqual(0, result.returncode, result.stderr or result.stdout)
+            self.assertEqual(
+                b"### start.avowry  \t\n"
+                b"```avowry  \t\n"
+                b'avow to  "KEPT-TWO-SPACES"\n'
+                b"```\n",
+                dst.read_bytes(),
+            )
+
+    def test_refusal_fails_closed_without_git_and_on_unignored_output(self):
+        # Given a temporary repository and a synthetic untracked holdout
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=repo, check=True, capture_output=True)
+            source = synthetic_old_language_holdout()
+            src = repo / "H9-modify.md"
+            src.write_text(source, encoding="utf-8", newline="\n")
+            before = src.read_bytes()
+
+            empty_bin = repo / "empty-bin"
+            empty_bin.mkdir()
+            dst_no_git = repo / "H9-no-git.md"
+            dst_unignored = repo / "H9-converted.md"
+
+            with self.subTest("missing git"):
+                result_no_git = run_converter(
+                    src, dst_no_git, cwd=repo, env=env_with_path_hiding_git(empty_bin)
+                )
+                self.assertNotEqual(0, result_no_git.returncode)
+                self.assertEqual(before, src.read_bytes())
+                self.assertFalse(dst_no_git.exists())
+                combined_no_git = (result_no_git.stdout or "") + (result_no_git.stderr or "")
+                for line in source.splitlines():
+                    stripped = line.strip()
+                    if stripped:
+                        self.assertNotIn(stripped, combined_no_git)
+
+            with self.subTest("untracked unignored output"):
+                result_unignored = run_converter(src, dst_unignored, cwd=repo)
+                self.assertNotEqual(0, result_unignored.returncode)
+                self.assertEqual(before, src.read_bytes())
+                self.assertFalse(dst_unignored.exists())
+                combined_unignored = (result_unignored.stdout or "") + (result_unignored.stderr or "")
+                for line in source.splitlines():
+                    stripped = line.strip()
+                    if stripped:
+                        self.assertNotIn(stripped, combined_unignored)
 
     def test_converted_synthetic_parses_as_modify_through_parse_holdout(self):
         # Given the converter has rewritten the synthetic holdout
@@ -336,17 +472,18 @@ class ConvertHoldoutToAvowTests(unittest.TestCase):
 
 class HoldoutHashFileTests(unittest.TestCase):
     def test_d36_hash_lines_are_byte_identical_under_baseline_1(self):
-        # Given the public holdout hash list
-        text = HASHES.read_text(encoding="utf-8")
+        # Given the public holdout hash list as bytes
+        raw = HASHES.read_bytes()
+        text = raw.decode("utf-8")
 
         # When baseline 1 is read
         entries = hash_entries_under(text, "baseline 1")
-        lines = text.splitlines()
 
-        # Then the three D36 lines are still those exact bytes, under that heading
-        for raw in D36_LINES:
-            self.assertIn(raw, lines)
-        expected = [HASH_LINE.fullmatch(raw).groups() for raw in D36_LINES]
+        # Then each D36 line plus CRLF is present, and the file ends with CRLF
+        for line in D36_LINES:
+            self.assertIn(line.encode("ascii") + b"\r\n", raw)
+        self.assertTrue(raw.endswith(b"\r\n"), "holdout-hashes.txt must end with CRLF")
+        expected = [HASH_LINE.fullmatch(line).groups() for line in D36_LINES]
         self.assertEqual(expected, entries)
 
     def test_baseline_2_has_exactly_h1_write_h2_modify_h3_write_with_64_hex(self):
@@ -382,8 +519,36 @@ class HoldoutHashFileTests(unittest.TestCase):
 
 
 class LocalUnsealedHoldoutTests(unittest.TestCase):
+    def test_local_check_skips_unless_env_var_even_when_folder_exists(self):
+        # Given a temporary folder standing in for the private copies, with a synthetic file in it
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "H9-write.md").write_text("synthetic-unsealed-file\n", encoding="utf-8")
+            module = sys.modules[__name__]
+            saved_folder = module.UNSEALED
+            saved_env = os.environ.pop("AVOWRY_HOLDOUT_LOCAL_CHECK", None)
+            module.UNSEALED = folder
+            try:
+                # When the local check runs without AVOWRY_HOLDOUT_LOCAL_CHECK=1
+                with self.assertRaises(unittest.SkipTest) as raised:
+                    LocalUnsealedHoldoutTests(
+                        "test_each_unsealed_h_md_matches_baseline_2_and_has_no_old_language"
+                    ).test_each_unsealed_h_md_matches_baseline_2_and_has_no_old_language()
+
+                # Then it skips, even though the folder exists
+                self.assertIn("AVOWRY_HOLDOUT_LOCAL_CHECK", str(raised.exception))
+            finally:
+                module.UNSEALED = saved_folder
+                if saved_env is not None:
+                    os.environ["AVOWRY_HOLDOUT_LOCAL_CHECK"] = saved_env
+
     def test_each_unsealed_h_md_matches_baseline_2_and_has_no_old_language(self):
-        # Given the local unsealed copies, when that folder exists under the repository root
+        # Given the local unsealed copies, only when the facilitator or owner opts in
+        if os.environ.get("AVOWRY_HOLDOUT_LOCAL_CHECK") != "1":
+            self.skipTest(
+                "AVOWRY_HOLDOUT_LOCAL_CHECK=1 is not set; "
+                "the converted-holdout hash check is local-only"
+            )
         if not UNSEALED.is_dir():
             self.skipTest(
                 "bench/holdouts-unsealed is absent under the repository root; "
@@ -433,20 +598,30 @@ class LocalUnsealedHoldoutTests(unittest.TestCase):
 
 class BaselineDocsTests(unittest.TestCase):
     def test_verdict_and_bench_readme_name_baseline_1_and_do_not_compare_rows(self):
-        # Given the published verdict and the bench README
-        for path in (VERDICT, BENCH_README):
-            text = path.read_text(encoding="utf-8")
-            lower = text.lower()
-            relative = path.relative_to(ROOT).as_posix()
+        # Given the bench README
+        text = BENCH_README.read_text(encoding="utf-8")
+        lower = text.lower()
 
-            # When a reader looks for the baseline labels
-            # Then both files name baseline 1 and say baseline 1 and baseline 2 rows are not compared
-            self.assertIn("baseline 1", lower, relative)
-            self.assertIn("baseline 2", lower, relative)
-            self.assertTrue(
-                "not compared" in lower or "never compared" in lower,
-                f"{relative} must say baseline 1 and baseline 2 rows are not compared",
-            )
+        # When a reader looks for the baseline labels
+        # Then bench/README.md names baseline 1 and says baseline 1 and baseline 2 rows are not compared
+        self.assertIn("baseline 1", lower, "bench/README.md")
+        self.assertIn("baseline 2", lower, "bench/README.md")
+        self.assertTrue(
+            "not compared" in lower or "never compared" in lower,
+            "bench/README.md must say baseline 1 and baseline 2 rows are not compared",
+        )
+
+        # And the generated verdict page is byte-identical to main
+        shown = subprocess.run(
+            ["git", "-C", str(ROOT), "show", "main:docs/results/verdict-2026-10-28.md"],
+            capture_output=True,
+            check=True,
+        )
+        self.assertEqual(
+            shown.stdout,
+            VERDICT.read_bytes(),
+            "docs/results/verdict-2026-10-28.md must be byte-identical to git show main:docs/results/verdict-2026-10-28.md",
+        )
 
 
 if __name__ == "__main__":
