@@ -1687,3 +1687,15 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - docs/process-wiki/rules/cycle-start.md step 7 becomes the given line: append the cycles.jsonl line, then run wake-coach.ps1 -Wait, do not go idle until it prints the verdict, and act on a nonzero exit (an open FAIL) before any other work. TEAM_WORKING_AGREEMENT.md's D287 wake sentence is replaced to match: the script only, never `claude --bg --resume`.
 - Ballots (.mob/records/process/d288-ballots/): three of three Yes, cited (agy architect and dev, qwen qa).
 - Result: **adopted**.
+
+#### Decider D289: every qwen seat is a heavy run (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d289.md), on Dispatch's instruction for the AC-012 repair; the breach and its root cause are in .mob/records/process/heavy-lock-breach-2026-11-27.md. Probe 10:19:10Z (agy, claude, grok and qwen ok; cursor an authentication error; codex, copilot and muse at their limits).
+- docs/process-wiki/rules/cycle-start.md step 5: every qwen seat, including a Decider vote's qwen role, is a heavy run: the other mobs' heavy locks are checked by PID immediately before it; qwen is skipped if one is live; otherwise heavy-avowry.lock is taken and released around the run, and both lock lines go in the run's record. mob-defaults is not changed (planned item 4).
+- This vote ran under the new step. Lock lines:
+  - 2026-11-27T10:20:00Z lock check (other mobs by PID): free
+  - acquired: pid=642799 winpid=53316
+  - 2026-11-27T10:20:00Z heavy-avowry.lock taken: PID=642792 WINPID=53316 UTC=2026-11-27T10:20:00Z OWNER=avowry D289 vote (qwen qa role) 
+  - 2026-11-27T10:25:41Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d289-ballots/): three of three Yes, cited (agy architect and dev, qwen qa).
+- Result: **adopted**.

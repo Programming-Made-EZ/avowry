@@ -390,3 +390,4 @@ Status vocabulary: `in force`, `applied`, `superseded by Dnnn`, `reverted`.
 | [D284](process-and-staffing.md#d284) | Slice 142's explicit uses web check masks only the generated failure step ids | process-and-staffing | adopted |
 | [D287](process-and-staffing.md#d287) | The 2026-11-26 owner rulings written into the working agreement and a facilitator cycle-start checklist | process-and-staffing | adopted |
 | [D288](process-and-staffing.md#d288) | The cycle-end coach wake waits for the verdict | process-and-staffing | adopted |
+| [D289](process-and-staffing.md#d289) | Every qwen seat is a heavy run | process-and-staffing | adopted |

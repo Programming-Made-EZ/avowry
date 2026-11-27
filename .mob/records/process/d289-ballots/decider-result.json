@@ -1,0 +1,160 @@
+{
+  "result": "passed",
+  "prompt_sha": "16ebf852aea796df581b8bb5ce950edaa60a90cf12cf96a2574e5156df5bbe70",
+  "probe": {
+    "taken_at": "2026-11-27T10:20:41.735142Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK Warning: this sign-in can end at any time from now until 2026-11-29. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs."
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026. ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Nov 28th, 2026 11:55 AM."
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 3166:29A379:69039CE:701BEB9:6B095963)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=8dfac5cf-e863-4954-a270-37ab2832b7f3]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: every qwen seat is a heavy run",
+      "reply": "Yes\nCITE: every qwen seat is a heavy run\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every qwen seat is a heavy run"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 162.39514239999698,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T10:20:41.735142Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3230
+    },
+    "dev": {
+      "vote": "Yes",
+      "reason": "CITE: every qwen seat is a heavy run",
+      "reply": "Yes\nCITE: every qwen seat is a heavy run\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every qwen seat is a heavy run"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 145.3959539999778,
+      "role": "dev",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T10:20:41.735142Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3231
+    },
+    "qa": {
+      "vote": "Yes",
+      "reason": "CITE: every qwen seat, including a Decider vote's qwen role, is a heavy run.",
+      "reply": "Yes\nCITE: every qwen seat, including a Decider vote's qwen role, is a heavy run.\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every qwen seat, including a Decider vote's qwen role, is a heavy run."
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 239.09741139999824,
+      "role": "qa",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T10:20:41.735142Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 3232
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "dev",
+    "qa"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "0705a30c56abe7d0647b1f06b8267781580799f2",
+  "head_end": "0705a30c56abe7d0647b1f06b8267781580799f2",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "dev": "Yes",
+      "qa": "Yes"
+    },
+    "counts": {
+      "Yes": 3
+    }
+  },
+  "absent": []
+}
