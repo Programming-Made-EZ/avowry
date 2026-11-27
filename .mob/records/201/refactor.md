@@ -18,3 +18,12 @@ Not touched: the path_is_tracked git-error note in finding 4 (outside this step)
 Before: `Ran 24 tests`, `FAILED (failures=2, skipped=1)` (both failures in test_heading_and_fence_end_anchored_and_lone_cr_closes, red round 3).
 After: `Ran 24 tests`, `FAILED (failures=2, skipped=1)` (the same two failures, nothing new).
 Command: python -m unittest tests.test_holdout_baseline_201 tests.test_make_holdout_tasks tests.test_no_holdout_in_tracked_files
+
+## Refactor step after green round 3 (ctx-201f2)
+
+Changed (scripts/convert-holdout-to-avow.py, worktree ~/projects/wt-201, branch card-201, base 3e885a3, uncommitted): HEADING_PHRASE is now built from HEADING_PREFIX with re.escape, so the text "### start.phrase" has one source. Behaviour-preserving; no test or other file touched.
+
+Before: `Ran 24 tests in 9.716s`, `OK (skipped=1)`.
+After: `Ran 24 tests in 9.212s`, `OK (skipped=1)`.
+Command: python -m unittest tests.test_holdout_baseline_201 tests.test_make_holdout_tasks tests.test_no_holdout_in_tracked_files
+Time of after-run record (date -u): Fri Nov 27 10:55:11 UTC 2026
