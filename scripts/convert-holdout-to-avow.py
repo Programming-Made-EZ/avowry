@@ -121,11 +121,9 @@ def convert_bytes(data: bytes) -> tuple[bytes, int, int, int]:
     fence_count = [0]
     in_phrase_fence = False
     lines = data.splitlines(keepends=True)
-    if not lines and data:
-        lines = [data]
     out: list[bytes] = []
     for line in lines:
-        if HEADING_PREFIX and line.startswith(HEADING_PREFIX):
+        if line.startswith(HEADING_PREFIX):
             out.append(rewrite_heading(line, heading_count))
             continue
 
