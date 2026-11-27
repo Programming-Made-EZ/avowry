@@ -85,3 +85,17 @@ Worktree `~/projects/wt-201`, branch `card-201` (red round 3 committed; product 
 ### Unittest
 
 Ran 24 tests in ~10.1s. **OK (skipped=1)** — skip: `test_each_unsealed_h_md_matches_baseline_2_and_has_no_old_language` (`AVOWRY_HOLDOUT_LOCAL_CHECK=1` not set).
+
+## Green round 3, re-seated (ctx-201g4)
+
+Seat: claude sonnet, claude-sonnet-5-5, ctx-201g4, fresh. Worktree ~/projects/wt-201, branch card-201, base 201f015. Clock read 10:48:43Z (UTC) at the final run. Ruling: R201-2 item 1 (review-2 finding 1).
+
+Diff summary (scripts/convert-holdout-to-avow.py only):
+- New LINE_END pattern: optional spaces or tabs, then CRLF, LF, a lone CR or end of data.
+- New HEADING_PHRASE: `^### start\.phrase` followed (lookahead) by LINE_END; used in convert_bytes and rewrite_heading in place of the startswith test. `### start.phrases` is now left byte-identical.
+- FENCE_PHRASE_OPEN: `phrase` must be followed (lookahead) by LINE_END; a `phrasebook` fence is left alone and does not open a phrase fence. Trailing spaces still convert.
+- FENCE_CLOSE: `^```[ \t]*(?:\r\n|\n|\r)?\Z`, so a ``` line ending in a lone CR closes the fence.
+- Unchanged: the three-count output, the path checks, the declaration rule, all other bytes. No test or other file changed.
+
+Before: `python -m unittest tests.test_holdout_baseline_201 tests.test_make_holdout_tasks tests.test_no_holdout_in_tracked_files` -> 24 run, 2 failures (test_heading_and_fence_end_anchored_and_lone_cr_closes), 1 skipped (as reported by the facilitator; not re-run on the clean tree).
+After: Ran 24 tests ... OK (skipped=1)
