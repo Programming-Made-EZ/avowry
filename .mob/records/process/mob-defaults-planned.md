@@ -19,3 +19,9 @@ Logged under the 2026-11-26 19:58 PT owner ruling (find the root cause, try a fi
 - Root cause: the local qwen server holds one model slot; the second qwen seat starts before the first one's model is unloaded.
 - Workaround in use: at most one qwen role per vote (D287 passed with d287-ballots-3).
 - Proposed lasting fix, test-first: the Decider runs a service's roles serially and waits for the local model slot to free (or reuses one loaded model for both roles).
+
+## 4. qwen_reply.py ignores other mobs' heavy locks (found 2026-11-27 10:12Z; coach finding AC-012)
+- Problem: a qwen Decider seat (D288 qa) launched at 09:56:18Z inside baccaratsim's heavy lock; the ballot probe said "gate idle".
+- Root cause: qwen_reply.py's gate check calls only local_driver.gate_busy (the repository's .mob/gate.lock and dotnet test processes); it never reads ~/.mob-locks/heavy-*.lock, which probe_all.py does read through local_driver.heavy_run_reason.
+- Workaround in use: the facilitator treats any qwen seat as a heavy run: it checks the other mobs' locks by PID immediately before, skips qwen while one is live, and otherwise takes and releases heavy-avowry.lock around the run.
+- Proposed lasting fix, test-first: qwen_reply.py also calls local_driver.heavy_run_reason and refuses (exit 75) while another mob's live heavy lock exists; a failing test with a planted live heavy-*.lock first.
