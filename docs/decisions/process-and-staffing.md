@@ -1753,3 +1753,18 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Tally (copied from .mob/records/201/d286-ballots/decider-result.json): result passed; counted seats architect, coach, dev, qa, auditlens, decider; counted votes 6 Yes.
 - Result: **adopted**. Written into the decision files at the card 201 records step (it had been left out at the kickoff).
 - Correction 2026-11-27T17:39:37Z (from date -u; coach finding AC-027): the entry as first committed (54acbc0) said the 18:48 and 18:52 PT rulings "arrived after this vote"; they arrived before it and were missed, as corrected above.
+
+#### Decider D294: Card 201's retro files 16 follow-up cards and places them in the Rank order (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d294.md), at card 201's retro, under D291 and the owner ruling of 2026-11-27 08:48 PT part (a). Probe 17:29:29Z (agy, claude and qwen ok).
+- The 38 follow-up items of card 201 and of the card 165, 169, 171 and 172 retros (ledger: .mob/records/201/card-drafts/LEDGER.md; drafts by claude-sonnet-5-5, ctx-201c1) become 16 new cards (drafts 446 to 461), one item is covered by #347, nine need no work (reasons in the ledger).
+- The drafts are filed with scripts/board/new_card.py --apply in number order (a draft whose issue number differs from GitHub's takes GitHub's number, and later Depends on lines are corrected), placed with scripts/board/rerank.py (after 177: 446, 447; after 144: 450, 448, 449; after 357: 452, 457, 458, 451; after 373: 456, 460, 459, 453; after 444: 461, 454, 455), and recorded in a committed re-rank record with a top-5 Ready snapshot.
+- The vote's qwen role ran as a heavy run (D289). Lock lines:
+  - 2026-11-27T17:40:56Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=655648 winpid=1704
+  - 2026-11-27T17:40:56Z heavy-avowry.lock taken: PID=655648 WINPID=1704 UTC=2026-11-27T17:40:56Z OWNER=avowry D294 vote (qwen qa role)
+  - 2026-11-27T17:45:30Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d294-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d294-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.
