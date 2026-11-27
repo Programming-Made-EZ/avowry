@@ -17,3 +17,29 @@ Owner ruling 2026-11-17: convert the three already-unsealed holdouts H1 to H3. T
 
 ## Rules
 No holdout content in any tracked file, commit message, record or seat prompt beyond what this slice already says. dotnet and compiler runs are the facilitator's, under the lock.
+
+## R201-1 (facilitator ruling, 2026-11-27 about 03:30Z): the QA review (review.md, CHANGES)
+Fixed in this card, test first (a red round by grok, then a green round by cursor; private copies re-checked by the facilitator):
+- 1 (BLOCKING): the byte-identity test reads bytes: each D36 line followed by CRLF is present and the file ends with CRLF.
+- 2: the declaration rule fires only on a line that starts at column 0 with the old keyword INSIDE a ```phrase fence (closed by the next ``` line); prose, other fences and indented lines are never rewritten. Tests with planted lines in prose, in a csharp fence and indented in a native block.
+- 3: every byte outside the rewritten token is kept: trailing spaces and tabs on the heading and fence lines, and the spacing after the keyword.
+- 4: the path refusal fails closed: no git, a failing git, a tracked input, or an output path inside the repository that is not ignored (make-holdout-tasks.py's check-ignore rule) is refused.
+- 5: the converter prints three counts (declarations, headings, fences).
+- 6: the dead code goes.
+- 7: the local check of the private copies runs only when the environment variable AVOWRY_HOLDOUT_LOCAL_CHECK=1 is set (by the facilitator or the owner); otherwise it skips with that reason, even where the folder exists.
+- 8: the baseline note leaves docs/results/verdict-2026-10-28.md (a page scripts/verdict.py generates); bench/README.md and the two headings of bench/holdout-hashes.txt carry it. The red test checks bench/README.md only and that the verdict page is byte-identical to main.
+Follow-up (named limit, before any baseline 2 run): scripts/make-holdout-tasks.py still writes "Use the provided Phrase documentation. Return only valid Phrase source." into holdout prompts, and the holdout prose may name Phrase.
+
+## R201-2 (facilitator ruling, 2026-11-27 about 03:45Z): review round 2 (review-2.md, SIGN-OFF, five MINOR)
+Fixed in this card, test first:
+- 1: the heading and fence rules are anchored at the end of the line (only `### start.phrase` and a fence whose language is exactly `phrase`, with optional trailing whitespace, then the line ending; `start.phrases` and ```phrasebook are left alone); a ``` line ending in a lone CR closes the fence too.
+- 5: the verdict-identity check compares the page with a fixed SHA-256 of main's bytes (taken now), not with the local `main` ref (which a CI checkout may lack, and which becomes the page itself after the merge).
+Named limits (follow-ups): 2 (no test that an ignored output inside a repository is still accepted); 3 (the missing-git subtest also trips the unignored-output rule and trims PATH, which fails where Python sits beside git); 4 (two lines of dead code; a git error on the input counts as untracked, in-place mode only); and R201-1's make-holdout-tasks.py Phrase prompt line, before any baseline 2 run.
+
+## Cycle caps (D175), added late (2026-11-27 about 04:00Z)
+The slice was committed without the required Cap lines. The caps the slice should have carried (summing to three):
+Cap: criterion 1, at most 1 cycle
+Cap: criterion 2, at most 1 cycle
+Cap: criterion 3, at most 1 cycle
+Cycles run: cycle 1 (red 8826d70, green d8f5e0b) covered all three criteria. Criterion 1 (the conversion tool) then ran a second cycle (R201-1: red 9698716, green 41e7220) and a third (R201-2: red 9bee835, green uncommitted), both past its cap, with no scope window committed before either red: a deviation (see deviation.md).
+Scope window for criterion 1 (committed now, covering the third cycle already started): the third cycle ends with the R201-2 green and its refactor step; any further converter change is a follow-up card, not another cycle of card 201.
