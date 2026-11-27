@@ -198,7 +198,7 @@ Claude as a voice) is a source of product ideas.
 
 ### Decider protocol (the default for every team decision)
 
-**Principle:** use the Decider for team decisions as well as conflicts, because simultaneous votes expose disagreement before work proceeds. The checklist for every run is checklists/decider.md, the record format is docs/decisions/DECIDERS.md, and a fresh session starts from docs/mob/STARTUP.md (D293).
+**Principle:** use the Decider for team decisions as well as conflicts, because simultaneous votes expose disagreement before work proceeds. The checklist for every run is checklists/decider.md, the record format is docs/decisions/DECIDERS.md, and a fresh session starts from docs/mob/STARTUP.md (D293). **Owner statements default to proposals (owner constraint, 2026-11-27 14:10 PT; D299):** "By default, everything the product owner says goes to the mob as a proposal, decided through the Decider. The only override is when the product owner explicitly says something is a requirement or a constraint; then the mob must comply. The product owner's existing standing rules count as constraints already stated: no spending without the product owner's OK, no credentials in chat, the product owner's holds (including the push hold), and the rest of the product owner's standing rules."
 
 **Decisions take the full Decider protocol below (D153's lighter path, objection windows instead of a full Decider for routine per-card decisions, expired by count on 2026-11-07 and was dropped at the card 299 retro, D199).** Every team decision, including the task-force declaration, the slice, a re-rank and a card-text fix, is a full Decider with an independent re-run; a window of objections no longer replaces it.
 

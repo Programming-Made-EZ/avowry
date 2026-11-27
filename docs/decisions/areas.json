@@ -1894,5 +1894,11 @@
     "status": "adopted",
     "title": "Adopted decisions are posted to GitHub Discussions, and their links recorded",
     "order": 288
+  },
+  "D299": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Owner statements default to proposals (owner constraint recorded)",
+    "order": 289
   }
 }

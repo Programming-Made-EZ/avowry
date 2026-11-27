@@ -19,7 +19,7 @@ A fresh Avowry session follows this page from top to bottom before any card work
 
 ## 4. Inbox, rulings and decisions
 
-- Read the inbox (`python <mob-defaults>/inbox_open.py %USERPROFILE%/.mob-inbox/avowry.md`), acknowledge and apply every OPEN OWNER RULING with a time read from `date -u`, and log each in .mob/records/inbox-log.jsonl (cycle-start step 1).
+- Read the inbox (`python <mob-defaults>/inbox_open.py %USERPROFILE%/.mob-inbox/avowry.md`), acknowledge every OPEN owner entry with a time read from `date -u` and class it: by default an owner statement is a proposal decided through the Decider, and only what the product owner explicitly calls a requirement or a constraint (with the standing rules: no spending without the product owner's OK, no credentials in chat, the holds including the push hold) is applied as stated (owner constraint 2026-11-27 14:10 PT, D299), and log each in .mob/records/inbox-log.jsonl (cycle-start step 1).
 - Read the coach's latest.md and the open findings (cycle-start step 2), the Restart here block of HANDOFF.md (checklists/session-start.md), and the decision index docs/decisions/INDEX.md for the newest D numbers.
 
 ## 5. The loop

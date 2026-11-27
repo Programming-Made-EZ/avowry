@@ -1846,3 +1846,11 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/d298-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d298-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
 - Result: **adopted**.
+
+#### Decider D299: owner statements default to proposals (OWNER CONSTRAINT RECORDED; ADOPTED)
+
+- Date: 2026-11-27. Source: the product owner's constraint of 2026-11-27 14:10 PT, relayed by Timmy and labelled a constraint, so the mob adopts it directly and records it; there is no vote and no ballot (this is the one kind of D record without one).
+- Wording recorded (the relayed text, with the product owner's first name written as "the product owner", because the repository's pre-commit check refuses personal names): "By default, everything the product owner says goes to the mob as a proposal, decided through the Decider. The only override is when the product owner explicitly says something is a requirement or a constraint; then the mob must comply. The product owner's existing standing rules count as constraints already stated: no spending without the product owner's OK, no credentials in chat, the product owner's holds (including the push hold), and the rest of the product owner's standing rules."
+- Where it now lives: TEAM_WORKING_AGREEMENT.md (the Decider protocol's Principle line), checklists/decider.md, docs/process-wiki/rules/cycle-start.md step 1 and docs/mob/STARTUP.md part 4. Inbox entries are classed as proposal or requirement/constraint in their acknowledgment and inbox-log row; the "OWNER RULING" label is no longer used for new entries.
+- Applied at once: the five owner proposals of 14:08 to 14:16 PT are routed to Deciders D300 (14:08, 14:12 and the amended 14:13, as one bundle) and D301 (14:15 and the refined 14:16).
+- Result: **adopted** (an owner constraint, recorded).

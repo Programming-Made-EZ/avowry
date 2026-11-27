@@ -401,3 +401,4 @@ Status vocabulary: `in force`, `applied`, `superseded by Dnnn`, `reverted`.
 | [D293](process-and-staffing.md#d293) | The mob startup runbook, and the Decider protocol's references kept current | process-and-staffing | adopted | |
 | [D297](process-and-staffing.md#d297) | The six 08:48 part (b) loop-check cards are filed and placed, with card 462, at the top of the Ready order | process-and-staffing | adopted | |
 | [D298](process-and-staffing.md#d298) | Adopted decisions are posted to GitHub Discussions, and their links recorded | process-and-staffing | adopted | |
+| [D299](process-and-staffing.md#d299) | Owner statements default to proposals (owner constraint recorded) | process-and-staffing | adopted | |
