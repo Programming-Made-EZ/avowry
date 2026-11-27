@@ -6,7 +6,7 @@ A fresh Avowry session follows this page from top to bottom before any card work
 
 - Probe every AI seat in the pool afresh: `env -u CURSOR_AGENT python <mob-defaults>/probe_all.py --repo ~/projects/phrase-lang --timeout 120` (the session's CURSOR_AGENT variable is unset for cursor-agent). The probe rows land in .mob/records/probes/. A seat that is not ok is logged and skipped; no seat is used without an ok probe from this cycle start (cycle-start step 3).
 - An expired login is the product owner's to renew; the facilitator reports which service and what the probe said, and goes on with the healthy seats.
-- Staffing follows the standing rulings: Claude is an equal driver; grok and cursor-agent take at most one non-primary fallback seat each per card, only when no claude, agy, codex or qwen seat probes ok, with the reason in the seat log; every qwen seat is a heavy run (D289); agy reads through the facilitator's committed bundles (D292). The agreement's Staffing and Driver availability sections hold the rest.
+- Staffing follows the standing rulings: every driver with quota is an equal member of the rotation. Seats with limited quota get at most one fallback seat each per card, never the primary writing seat, per the quota probe, with the reason logged. A seat marked as a heavy run takes and releases the heavy lock (D289); a seat that cannot read the checkout directly receives the facilitator's committed bundles (D292). DRIVERS.md names the services each rule covers today. The agreement's Staffing and Driver availability sections hold the rest.
 
 ## 2. Roles and sessions
 
@@ -20,6 +20,7 @@ A fresh Avowry session follows this page from top to bottom before any card work
 ## 4. Inbox, rulings and decisions
 
 - Read the inbox (`python <mob-defaults>/inbox_open.py %USERPROFILE%/.mob-inbox/avowry.md`), acknowledge every OPEN owner entry with a time read from `date -u` and class it: by default an owner statement is a proposal decided through the Decider, and only what the product owner explicitly calls a requirement or a constraint (with the standing rules: no spending without the product owner's OK, no credentials in chat, the holds including the push hold) is applied as stated (owner constraint 2026-11-27 14:10 PT, D299), and log each in .mob/records/inbox-log.jsonl (cycle-start step 1).
+- Discussions check (D298): run one light GraphQL query (`gh api graphql`) for the repository's `hasDiscussionsEnabled`, its `discussionCategories` (the Decisions category must be present; it is Announcement format and maintainer-only) and the account's `viewerPermission`, which must be MAINTAIN or ADMIN to post there. If it fails, docs/decisions/ and INDEX.md stay the local record, the outage is flagged to Dispatch (Timmy) in the inbox or the report, and the missing posts are backfilled once the check passes.
 - Read the coach's latest.md and the open findings (cycle-start step 2), the Restart here block of HANDOFF.md (checklists/session-start.md), and the decision index docs/decisions/INDEX.md for the newest D numbers.
 
 ## 5. The loop
