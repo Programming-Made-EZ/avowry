@@ -29,6 +29,7 @@ OLD_HEADING = re.compile(r"^### start\.phrase[ \t]*$", re.M)
 OLD_FENCE = re.compile(r"^```[ \t]*phrase[ \t]*$", re.M)
 OLD_DECLARATION = re.compile(r"^[ \t]*phrase[ \t]+\"", re.M)
 SYNTH_NONCE = "SYNTH-201-NONCE"
+VERDICT_MAIN_SHA256 = "02995381db6f14057eb83ac33280e9b58edfddb048cd1f8052d5934646287406"
 PROSE_WITH_WORD = (
     "Update the greeting so a short phrase of welcome is returned; "
     "this deliberately long prose line verifies that the word in narrative is left unchanged."
@@ -225,6 +226,29 @@ def synthetic_trailing_whitespace_bytes() -> bytes:
     )
 
 
+def synthetic_end_anchored_heading_and_fence() -> bytes:
+    return (
+        b"### start.phrases\n"
+        b"```phrasebook\n"
+        b'phrase "AFTER-PHRASEBOOK"\n'
+        b"```\n"
+        b"### start.phrase  \n"
+        b"```phrase  \n"
+        b'phrase "TRAILING-SPACES"\n'
+        b"```\n"
+    )
+
+
+def synthetic_lone_cr_fence_close() -> bytes:
+    return (
+        b"### start.phrase\n"
+        b"```phrase\n"
+        b'phrase "INSIDE-FENCE"\n'
+        b"```\r"
+        b'phrase "AFTER-CR-CLOSE"\n'
+    )
+
+
 def assert_output_has_counts_only(test: unittest.TestCase, result: subprocess.CompletedProcess, source: str) -> None:
     combined = (result.stdout or "") + (result.stderr or "")
     test.assertNotIn(SYNTH_NONCE, combined)
@@ -400,6 +424,71 @@ class ConvertHoldoutToAvowTests(unittest.TestCase):
                 b"```\n",
                 dst.read_bytes(),
             )
+
+    def test_heading_and_fence_end_anchored_and_lone_cr_closes(self):
+        # Given lookalike heading/fence lines, a real heading and fence with trailing spaces,
+        # and a phrase fence closed by a lone CR
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            with self.subTest("lookalikes stay; trailing-space phrase heading and fence still convert"):
+                payload = synthetic_end_anchored_heading_and_fence()
+                src = root / "H9-end-anchor.md"
+                dst = root / "H9-end-anchor-out.md"
+                src.write_bytes(payload)
+
+                # When the converter rewrites only end-anchored heading and fence tokens
+                result = run_converter(src, dst, cwd=root)
+
+                # Then start.phrases and phrasebook are byte-identical and phrasebook does not open a fence
+                self.assertEqual(0, result.returncode, result.stderr or result.stdout)
+                converted = dst.read_bytes()
+                self.assertEqual(
+                    b"### start.phrases\n"
+                    b"```phrasebook\n"
+                    b'phrase "AFTER-PHRASEBOOK"\n'
+                    b"```\n"
+                    b"### start.avowry  \n"
+                    b"```avowry  \n"
+                    b'avow to "TRAILING-SPACES"\n'
+                    b"```\n",
+                    converted,
+                )
+                self.assertIn(b"### start.phrases\n", converted)
+                self.assertNotIn(b"### start.avowrys", converted)
+                self.assertIn(b"```phrasebook\n", converted)
+                self.assertNotIn(b"```avowrybook", converted)
+                self.assertIn(b'phrase "AFTER-PHRASEBOOK"', converted)
+                self.assertNotIn(b'avow to "AFTER-PHRASEBOOK"', converted)
+                self.assertRegex(result.stdout, r"(?i)decl(?:aration)?s?\s*=\s*1\b")
+                self.assertRegex(result.stdout, r"(?i)headings?\s*=\s*1\b")
+                self.assertRegex(result.stdout, r"(?i)fences?\s*=\s*1\b")
+
+            with self.subTest("lone CR fence close leaves later column-0 keyword"):
+                payload = synthetic_lone_cr_fence_close()
+                src = root / "H9-lone-cr.md"
+                dst = root / "H9-lone-cr-out.md"
+                src.write_bytes(payload)
+
+                # When a ``` line ending in a lone CR closes the phrase fence
+                result = run_converter(src, dst, cwd=root)
+
+                # Then a column-0 old keyword after that close stays
+                self.assertEqual(0, result.returncode, result.stderr or result.stdout)
+                converted = dst.read_bytes()
+                self.assertEqual(
+                    b"### start.avowry\n"
+                    b"```avowry\n"
+                    b'avow to "INSIDE-FENCE"\n'
+                    b"```\r"
+                    b'phrase "AFTER-CR-CLOSE"\n',
+                    converted,
+                )
+                self.assertIn(b'phrase "AFTER-CR-CLOSE"', converted)
+                self.assertNotIn(b'avow to "AFTER-CR-CLOSE"', converted)
+                self.assertRegex(result.stdout, r"(?i)decl(?:aration)?s?\s*=\s*1\b")
+                self.assertRegex(result.stdout, r"(?i)headings?\s*=\s*1\b")
+                self.assertRegex(result.stdout, r"(?i)fences?\s*=\s*1\b")
 
     def test_refusal_fails_closed_without_git_and_on_unignored_output(self):
         # Given a temporary repository and a synthetic untracked holdout
@@ -611,16 +700,11 @@ class BaselineDocsTests(unittest.TestCase):
             "bench/README.md must say baseline 1 and baseline 2 rows are not compared",
         )
 
-        # And the generated verdict page is byte-identical to main
-        shown = subprocess.run(
-            ["git", "-C", str(ROOT), "show", "main:docs/results/verdict-2026-10-28.md"],
-            capture_output=True,
-            check=True,
-        )
+        # And the generated verdict page matches the pinned SHA-256 of main's bytes
         self.assertEqual(
-            shown.stdout,
-            VERDICT.read_bytes(),
-            "docs/results/verdict-2026-10-28.md must be byte-identical to git show main:docs/results/verdict-2026-10-28.md",
+            VERDICT_MAIN_SHA256,
+            hashlib.sha256(VERDICT.read_bytes()).hexdigest(),
+            "docs/results/verdict-2026-10-28.md must match the pinned SHA-256 of main's bytes",
         )
 
 
