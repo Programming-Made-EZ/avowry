@@ -26,4 +26,4 @@ Compare like-for-like rows using the prompt hash and suite version. Pass rate sh
 
 The self-check's repeated deterministic runs establish the harness noise floor. It should report zero change in pass rate, attempts, and tokens. If the self-check varies, treat model comparisons as untrustworthy until the harness is fixed. Real-model variation above that floor may still require repeated runs before attributing a change to Avowry.
 
-Sealed holdout task file hashes live in `holdout-hashes.txt` under **baseline 1** (the Phrase-language holdouts of D36) and **baseline 2** (converted Avowry holdout format). Every holdout benchmark result recorded so far is baseline 1. Baseline 1 rows and baseline 2 rows are never compared with each other.
+Sealed holdout task file hashes live in `holdout-hashes.txt` under **baseline 1** (the holdouts in the old language format of D36) and **baseline 2** (converted Avowry holdout format). Every holdout benchmark result recorded so far is baseline 1. Baseline 1 rows and baseline 2 rows are never compared with each other.

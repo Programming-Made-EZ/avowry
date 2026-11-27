@@ -101,3 +101,15 @@ Diff summary (scripts/convert-holdout-to-avow.py only):
 
 Before: `python -m unittest tests.test_holdout_baseline_201 tests.test_make_holdout_tasks tests.test_no_holdout_in_tracked_files` -> 24 run, 2 failures (test_heading_and_fence_end_anchored_and_lone_cr_closes), 1 skipped (as reported by the facilitator; not re-run on the clean tree).
 After: Ran 24 tests ... OK (skipped=1)
+
+## Fix round after the merged-main gate (ctx-201x1)
+
+Time: 2026-11-27 13:34 UTC. Only bench/README.md line 29 changed; no test and no other file.
+
+Diff (line 29, wording inside the parenthesis only):
+- `(the Phrase-language holdouts of D36)`
++ `(the holdouts in the old language format of D36)`
+
+Before (test_live_docs_266.py): first failure listed `bench/README.md:29: unexpected` (8 hit lines, 3 unexpected, 4 stale pins).
+After: 7 hit lines, 2 unexpected (HANDOFF.md:32 and :40), 4 stale pins; bench/README.md appears in no failure message. The remaining failures (HANDOFF.md lines, stale HANDOFF pins, missing "Card 266 green 1" commit) predate card 201 and were left alone.
+`python -m unittest tests.test_holdout_baseline_201`: Ran 16 tests, OK (skipped=1); it pins only "baseline 1", "baseline 2" and "not compared", not the changed wording.
