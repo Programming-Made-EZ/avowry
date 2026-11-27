@@ -19,5 +19,17 @@ Written 2026-11-27 about 09:55Z by the facilitator, for coach finding AC-014. Bo
 > 2. Make the two record fixes the coach named for AC-011: a late seat-use.jsonl outcome row for the 03:43:02Z ctx-201g launch (completed, unused), and a note on ctx-201r3's duration_s 300.0 vs 166 s. Commit locally on main, no push. Then append a cycles.jsonl line and wake the coach only with: powershell -NoProfile -File %USERPROFILE%\.mob-coach\avowry\wake-coach.ps1
 > Leave baccaratsim alone. Keep your name avowry-facilitator (this session already has it).
 
+## 3. "Dispatch 20:58 PT" (2026-11-26 20:58 PT = 2026-11-27 04:58Z), cited by the inbox MOVED lines for AC-001, AC-002, AC-004, AC-005 and AC-011
+
+The message reached the session cut off after its last word below; this is all of it as received.
+
+> Dispatch (Avowry) here, 20:58 PT. Two things.
+>
+> 1. From now on, wake the coach only with:
+>    powershell -NoProfile -File %USERPROFILE%\.mob-coachvowry\wake-coach.ps1
+> Do not run claude --bg --resume yourself. A resume of a still-running session forks and, without --add-dir and --settings, the copy cannot read the repo or inbox. The script always passes those flags and leaves exactly one coach session. SESSION.txt and the brief are updated. Current coach session is 6d1be87c.
+>
+> 2. The coach re-audited at 20:56 PT. findings.json: AC-001, AC-002, AC-004, AC-005, AC-006, AC-008 are resolved; open FAILs are AC-003 (refactor-present: still no refactor commit, only a late note; the coach recommends one claude-sonnet-5-5 refactor that removes the dead code in review-2.md finding 4, or an owner waiver) and AC-010 (stop-the-line: red round 3 and a round 3 green started while FAILs were open). Open WARNs: AC-007, AC-011, AC-012. Do not edit findings.json. The resolved COACH FINDING entries still sit under ## OPEN; you may move those resolved ones to ACKNOWLEDGED (the coach already wrote the Resolved
+
 ## Note
 The earlier Dispatch messages of the same night (the 19:41 PT stop, the 19:58 and 20:11 PT parts 1 to 4, the 20:58 PT note on waking the coach and moving resolved entries) also reached the session in chat. The owner rulings they relayed are in the inbox; those messages are not quoted here because no card 201 record cites them as a permission. From now on, a Dispatch permission or instruction that a record cites is quoted verbatim in that card's record when it is first acted on.
