@@ -1828,3 +1828,21 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/d297-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d297-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
 - Result: **adopted**.
+
+#### Decider D298: adopted decisions are posted to GitHub Discussions, and their links recorded (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d298.md), under the owner ruling of 2026-11-27 13:41 PT (post adopted Decider decisions to GitHub Discussions) and the 08:49 and 10:02 PT rulings. Probe 21:58:46Z (agy, claude, grok and qwen ok; cursor unavailable; codex, copilot and muse at their limits).
+- Posts go to General (as D208 to D256 did) until a Decisions category exists; the API cannot create one and this session has no browser for the web UI, so its absence is flagged to Timmy.
+- A fresh claude seat writes the plain-words part of each post into .mob/records/discussion-summaries.json, committed before posting. The adopted decisions D257 to D297 (39; D278 was rescinded and D285 has no record) and D298 are posted oldest first, one a minute, backing off on any rate-limit reply, titled "Decider DNNN: <title> (ADOPTED)". Each body holds the plain words, the full record from its area file, the vote summary from its decider-result.json where one exists, and an invitation for objections. Commit hashes are written as code (never as links), the owner is not named and no account path appears.
+- Each URL is appended to .mob/records/discussions.tsv and written as a "discussion" field in docs/decisions/areas.json; docs/decisions/INDEX.md shows it in a Discussion column, built test-first in scripts/decision_files.py before the links are written.
+- checklists/decider.md and docs/decisions/DECIDERS.md require every adopted decision to be posted and its link recorded before its cycle closes; docs/mob/STARTUP.md gains a Discussions check with the local-record fallback, an outage note to Timmy and a later backfill.
+- Correction (facilitator): the proposal says "Facts read at 21:5xZ", which is not a clock reading; the facts were read between 21:53:16Z (the inbox read, from date -u) and 21:58:46Z (the probe). The voted proposal file is left as voted.
+- The vote's qwen role ran as a heavy run (D289). Lock lines:
+  - 2026-11-27T21:59:06Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=662474 winpid=53364
+  - 2026-11-27T21:59:06Z heavy-avowry.lock taken: PID=662474 WINPID=53364 UTC=2026-11-27T21:59:06Z OWNER=avowry D298 vote (qwen qa role)
+  - 2026-11-27T22:04:31Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d298-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d298-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.

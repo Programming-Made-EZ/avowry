@@ -1888,5 +1888,11 @@
     "status": "adopted",
     "title": "The six 08:48 part (b) loop-check cards are filed and placed, with card 462, at the top of the Ready order",
     "order": 287
+  },
+  "D298": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Adopted decisions are posted to GitHub Discussions, and their links recorded",
+    "order": 288
   }
 }
