@@ -1885,3 +1885,19 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/d301-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d301-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
 - Result: **adopted**.
+
+#### Decider D302: how the task-force requirement is met (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d302.md), under the product owner's requirement of 14:58 PT ("Make the task force approach a requirement for both mobs"), which binds under D299; this decision settles only how. Probe 23:30:00Z (agy, claude, grok and qwen ok; cursor unavailable; codex, copilot and muse at their limits).
+- From the next card started (#462 is the top Ready card): before the first work commit, .mob/records/NNN/task-force.md names the roles picked from the role menu with a why each, every menu role left out with a reason, and the answer to the domain-knowledge question; the kickoff Decider's voters are those roles. At each cycle boundary the facilitator asks whether a new role is needed; a role added partway gets a `joined:` line (time from date -u, and why) before its first seat; no role is removed before the retro. Every working seat's launch names a listed role (an unlisted launch is a recorded miss). At the retro every role writes its own voice in its own fresh context (.mob/records/NNN/retro-voices/), the facilitator synthesises, and the retro's Decider decides which members to keep. Git history is never rewritten to make the record look earlier. Roles are about function and perspective, not models (D300). A code check is a later card, built test-first; until then the coach audits it.
+- Expected outcome (D301): each card's work is done by the roles it needed and every role's perspective reaches its retro; observed at each retro (no unlisted seat, a joined line for every added role, one voice per role).
+- Stated as a requirement in TEAM_WORKING_AGREEMENT.md (the Task force before every card principle line, extended in place) and docs/mob/STARTUP.md section 5.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-27T23:30:17Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=665533 winpid=36192
+  - 2026-11-27T23:30:17Z heavy-avowry.lock taken: PID=665533 WINPID=36192 UTC=2026-11-27T23:30:17Z OWNER=avowry D302 vote (qwen qa role)
+  - 2026-11-27T23:39:57Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d302-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d302-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.

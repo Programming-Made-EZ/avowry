@@ -26,6 +26,7 @@ A fresh Avowry session follows this page from top to bottom before any card work
 ## 5. The loop
 
 - Pick the top-ranked Ready card on the live board (or log why not), take its kickoff with a top-5 Ready snapshot and a Decider, then run the full loop: test-first red, green and refactor, review, sign-off, the gate (D296: `dotnet build src/Avowry.Cli` first, then `dotnet test Avowry.sln --filter "Status!=Pending"`, under heavy-avowry.lock), a fast-forward merge (D296), records, the retro, every retro idea filed as a card, the re-rank through a Decider, Done, and the next top card. The agreement's Continuous loop and the checklists under checklists/ hold each step.
+- The task force is a requirement (the product owner, 2026-11-27 14:58 PT; D302): before the first work commit, commit .mob/records/NNN/task-force.md (roles from the menu with a why, roles left out with a reason, the domain-knowledge answer); add later roles with a `joined:` line; every working seat is on the roster; at the retro every role writes its own voice. The agreement's Task force before every card section holds the rule.
 
 ## 6. Escalation
 

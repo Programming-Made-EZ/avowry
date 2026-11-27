@@ -559,5 +559,13 @@
   "options": "No alternative is recorded.",
   "outcome": "Adopted by three of three.",
   "owner": "Optional: create a Decisions category in GitHub Discussions by the web page, since the team's tools cannot do it."
+ },
+ "D302": {
+  "decided": "How the team meets the product owner's new requirement that every piece of work has a task force: the set of roles the work needs, chosen before the work starts.",
+  "why": "A review of three recent cards found the team used a fixed list of seats instead of choosing roles, changed roles midway without saying so, and wrote each retrospective without hearing from the roles themselves.",
+  "changes": "Before work starts, the team writes down the roles it picked, the roles it left out and why, and whether someone with different knowledge should join. A role added later is noted with the time and the reason. Every role writes its own view at the retrospective, and the facilitator only brings them together. Records are never back-dated.",
+  "options": "A checker that refuses to start a card without the roles written down is planned as a later piece of work; until then the independent coach checks it.",
+  "outcome": "Adopted by three of three counted votes.",
+  "owner": "Nothing needed."
  }
 }
