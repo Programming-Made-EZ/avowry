@@ -1768,3 +1768,17 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/d294-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d294-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
 - Result: **adopted**.
+
+#### Decider D295: Card 201's retro files card 462 (rerank.py's KeyError and heavy board read) after card 447 (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d295.md), at card 201's retro, under the owner rulings of 2026-11-27 08:49 and 10:02 PT. Probe 19:03:08Z (agy and qwen ok).
+- While D294 was applied, scripts/board/rerank.py failed with ERROR: None (a KeyError on ranked items without a Card number, #422 and #430) and its whole-board read kept hitting GitHub's secondary rate limit; the placements were applied with rerank.plan() on a light read. The defect is filed as card 462 (issue #462) and placed right after card 447.
+- The vote's qwen role ran as a heavy run (D289). Lock lines:
+  - 2026-11-27T19:03:20Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=657976 winpid=58316
+  - 2026-11-27T19:03:21Z heavy-avowry.lock taken: PID=657976 WINPID=58316 UTC=2026-11-27T19:03:21Z OWNER=avowry D295 vote (qwen qa role)
+  - 2026-11-27T19:08:05Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d295-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d295-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.
