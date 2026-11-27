@@ -1812,3 +1812,19 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/d293-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d293-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
 - Result: **adopted**.
+
+#### Decider D297: the six 08:48 part (b) loop-check cards are filed and placed, with card 462, at the top of the Ready order (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d297.md), under D291 step 2 and the owner ruling of 2026-11-27 08:48 PT part (b). Probe 20:16:51Z (agy, claude, grok and qwen ok; cursor unavailable; codex, copilot and muse at their limits).
+- Drafts 463 to 468 (.mob/records/process/pb-drafts/, seat ctx-pb1): 463 retro follow-ups are a #id or "none: reason"; 464 a retro is complete only once its commit is on origin/main; 465 a rank is set when a card is created; 466 a retro's process pick names a numbered Decider with a counted tally; 467 the kickoff refuses without a re-rank note newer than the previous retro; 468 the declaration records the picker output and a check compares it with the live board. Each is built inside phrase-lang; mob-defaults is not changed.
+- They are filed with new_card.py --apply and placed in the order 462, 463, 466, 464, 467, 465, 468 right before card 177, then built in that order, test-first, with a coach audit per step.
+- Card 467 reads "newer than the previous retro" in git order: a re-rank note committed in the retro's own commit or later passes; an earlier one is refused.
+- The vote's qwen role ran as a heavy run (D289). Lock lines:
+  - 2026-11-27T20:17:03Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=660163 winpid=40336
+  - 2026-11-27T20:17:04Z heavy-avowry.lock taken: PID=660163 WINPID=40336 UTC=2026-11-27T20:17:04Z OWNER=avowry D297 vote (qwen qa role)
+  - 2026-11-27T20:22:29Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d297-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d297-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.

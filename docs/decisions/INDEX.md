@@ -399,3 +399,4 @@ Status vocabulary: `in force`, `applied`, `superseded by Dnnn`, `reverted`.
 | [D295](process-and-staffing.md#d295) | Card 201's retro files card 462 after card 447 | process-and-staffing | adopted |
 | [D296](process-and-staffing.md#d296) | Card 201's process improvement pick: fast-forward-only card merges, and the gate rebuilds the CLI first | process-and-staffing | adopted |
 | [D293](process-and-staffing.md#d293) | The mob startup runbook, and the Decider protocol's references kept current | process-and-staffing | adopted |
+| [D297](process-and-staffing.md#d297) | The six 08:48 part (b) loop-check cards are filed and placed, with card 462, at the top of the Ready order | process-and-staffing | adopted |

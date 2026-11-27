@@ -1,0 +1,160 @@
+{
+  "result": "passed",
+  "prompt_sha": "a52909adc5acccaa7d00d77ba836a6cea6217cbedee4c2f968d1021351b9dfbd",
+  "probe": {
+    "taken_at": "2026-11-27T20:17:39.432398Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK Warning: this sign-in can end at any time from now until 2026-11-29. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs."
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026. ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Nov 28th, 2026 11:55 AM."
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: E896:3EA21E:7BCA57:8D13CF:6B09E54E)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=54003cc5-d755-4417-b785-594abc497001]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: file the six 08:48 part (b) loop-check cards and place them, with card 462, at the top of the Ready order",
+      "reply": "Yes\n\nCITE: file the six 08:48 part (b) loop-check cards and place them, with card 462, at the top of the Ready order\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: file the six 08:48 part (b) loop-check cards and place them, with card 462, at the top of the Ready order"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 115.06630109998514,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T20:17:39.432398Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3408
+    },
+    "dev": {
+      "vote": "Yes",
+      "reason": "CITE: file the six 08:48 part (b) loop-check cards and place them, with card 462, at the top of the Ready order",
+      "reply": "Yes\n\nCITE: file the six 08:48 part (b) loop-check cards and place them, with card 462, at the top of the Ready order\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: file the six 08:48 part (b) loop-check cards and place them, with card 462, at the top of the Ready order"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 107.60378810000839,
+      "role": "dev",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T20:17:39.432398Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3409
+    },
+    "qa": {
+      "vote": "Yes",
+      "reason": "CITE: Each check is built inside phrase-lang",
+      "reply": "Yes\nCITE: Each check is built inside phrase-lang\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Each check is built inside phrase-lang"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 235.0215751999931,
+      "role": "qa",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-27T20:17:39.432398Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 3410
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "dev",
+    "qa"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "77a1f16f2ff8f1f4c12b9ce0ca6eadefeb0483ba",
+  "head_end": "77a1f16f2ff8f1f4c12b9ce0ca6eadefeb0483ba",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "dev": "Yes",
+      "qa": "Yes"
+    },
+    "counts": {
+      "Yes": 3
+    }
+  },
+  "absent": []
+}
