@@ -69,6 +69,8 @@ Ran 23 tests in ~8.2s. **OK (skipped=1)** — skip: `test_each_unsealed_h_md_mat
 
 ## Green round 3 (R201-2)
 
+**Discarded, never used (2026-11-27T11:04:32Z, review-3 finding 4):** this section is cursor's round 3 green (ctx-201g), left uncommitted and never staged (seat-use.jsonl outcome completed-unused). The green that counts is "Green round 3, re-seated (ctx-201g4)" below, committed as 3e885a3.
+
 Worktree `~/projects/wt-201`, branch `card-201` (red round 3 committed; product fix this round). No commit. Allowed unittest command only; no holdouts-unsealed path opened; `AVOWRY_HOLDOUT_LOCAL_CHECK` unset.
 
 ### Changed

@@ -3,7 +3,7 @@
 No refactor step was taken after either committed green; each was followed directly by the next red. That breaks the agreement's rule (a refactor commit, or a recorded "no refactor needed because ...", after each green, before the next red or Done). The record below states what each refactor step should have recorded; it is written late, not at the time.
 
 - After green d8f5e0b (round 1): a refactor WAS needed: the converter carried dead code (review.md finding 6: an unused had_trailing_nl and two branches computing the same thing). It was removed inside green round 2 (41e7220) under R201-1, not as its own refactor step.
-- After green 41e7220 (round 2): a refactor IS still needed: two lines of new dead code (review-2.md finding 4, convert-holdout-to-avow.py about lines 124-125 and 128). No refactor step ran; red round 3 (9bee835) followed directly. The removal is the refactor step after the round 3 green, staffed to the 18:48 and 18:52 rulings, before any further red or Done.
+- After green 41e7220 (round 2): a refactor IS still needed: two lines of new dead code (review-2.md finding 4, convert-holdout-to-avow.py about lines 124-125 and 128). No refactor step ran; red round 3 (9bee835) followed directly. The removal is the refactor step after the round 3 green, staffed to the 18:48 and 18:52 rulings, before any further red or Done. Correction (2026-11-27T11:04:32Z, review-3 finding 3): the removal actually ran as 201f015 between red round 3 (9bee835) and the green, while the round 3 tests were failing, on Dispatch's 21:58 PT OK (dispatch-permissions.md); the refactor step after the round 3 green is 3296d7f (ctx-201f2).
 
 ## Refactor step (ctx-201f, AC-003 repair)
 

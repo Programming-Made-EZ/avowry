@@ -34,12 +34,12 @@ Follow-up (named limit, before any baseline 2 run): scripts/make-holdout-tasks.p
 Fixed in this card, test first:
 - 1: the heading and fence rules are anchored at the end of the line (only `### start.phrase` and a fence whose language is exactly `phrase`, with optional trailing whitespace, then the line ending; `start.phrases` and ```phrasebook are left alone); a ``` line ending in a lone CR closes the fence too.
 - 5: the verdict-identity check compares the page with a fixed SHA-256 of main's bytes (taken now), not with the local `main` ref (which a CI checkout may lack, and which becomes the page itself after the merge).
-Named limits (follow-ups): 2 (no test that an ignored output inside a repository is still accepted); 3 (the missing-git subtest also trips the unignored-output rule and trims PATH, which fails where Python sits beside git); 4 (two lines of dead code; a git error on the input counts as untracked, in-place mode only); and R201-1's make-holdout-tasks.py Phrase prompt line, before any baseline 2 run.
+Named limits (follow-ups): 2 (no test that an ignored output inside a repository is still accepted); 3 (the missing-git subtest also trips the unignored-output rule and trims PATH, which fails where Python sits beside git); 4 (two lines of dead code, removed in 201f015; a git error on the input counts as untracked, in-place mode only); and R201-1's make-holdout-tasks.py Phrase prompt line, before any baseline 2 run.
 
 ## Cycle caps (D175), added late (2026-11-27 time not recorded; committed 03:59:30Z)
 The slice was committed without the required Cap lines. The caps the slice should have carried (summing to three):
 Cap: criterion 1, at most 1 cycle
 Cap: criterion 2, at most 1 cycle
 Cap: criterion 3, at most 1 cycle
-Cycles run: cycle 1 (red 8826d70, green d8f5e0b) covered all three criteria. Criterion 1 (the conversion tool) then ran a second cycle (R201-1: red 9698716, green 41e7220) and a third (R201-2: red 9bee835, green uncommitted), both past its cap, with no scope window committed before either red: a deviation (see deviation.md).
+Cycles run: cycle 1 (red 8826d70, green d8f5e0b) covered all three criteria. Criterion 1 (the conversion tool) then ran a second cycle (R201-1: red 9698716, green 41e7220) and a third (R201-2: red 9bee835, green 3e885a3 after refactor 201f015, then refactor 3296d7f; the uncommitted cursor green was discarded), both past its cap, with no scope window committed before either red: a deviation (see deviation.md).
 Scope window for criterion 1 (committed now, covering the third cycle already started): the third cycle ends with the R201-2 green and its refactor step; any further converter change is a follow-up card, not another cycle of card 201.
