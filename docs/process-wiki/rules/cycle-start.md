@@ -1,0 +1,9 @@
+The facilitator's cycle-start checklist (owner rulings 2026-11-26; TEAM_WORKING_AGREEMENT.md, D287). Run it at the start of every cycle (a card kickoff, a red, green or refactor step, a review or fix round, a process change) before any seat is used.
+
+1. Read the inbox: `python <mob-defaults>/inbox_open.py %USERPROFILE%/.mob-inbox/avowry.md`. Acknowledge and apply every OPEN OWNER RULING before going on. If any COACH FINDING is OPEN, stop the line (no next cycle, push, train, Done or kickoff) and answer it in the inbox or the card record; never edit a finding.
+2. Read %USERPROFILE%/.mob-coach/avowry/latest.md and findings.json; any open FAIL stops the line.
+3. Probe every AI seat in the pool afresh (claude, agy, codex, qwen, cursor-agent, grok, copilot, muse and any other), with this session's CURSOR_AGENT variable unset for cursor-agent. Log every seat that is not ok in the cycle notes and skip it for this cycle. No seat is used without an ok probe from this cycle start.
+4. Staff to the rulings: Claude is an equal driver; grok and cursor-agent take at most one non-primary seat each per card, only when no claude, agy, codex or qwen seat probes ok, with the reason in the seat log.
+5. Heavy runs: check the other mobs' locks by PID, take Avowry's own lock, and queue behind theirs; never touch another mob's lock or session.
+6. If something cannot be done, find the root cause, try a fix, and report the problem and the attempt as an inbox entry or a Dispatch note. Stop only on the owner's word or OK, on an open coach FAIL, or by skipping an out-of-quota seat.
+7. At the cycle's end: append one line to %USERPROFILE%/.mob-coach/avowry/cycles.jsonl (ts, cycle_id, card, step, sha, driver) and wake the coach as SESSION.txt describes (resume only if idle; only append if busy; never start or stop a copy).

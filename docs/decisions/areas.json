@@ -1816,5 +1816,11 @@
     "status": "adopted",
     "title": "Slice 142's explicit uses web check masks only the generated failure step ids",
     "order": 275
+  },
+  "D287": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "The 2026-11-26 owner rulings written into the working agreement and a facilitator cycle-start checklist",
+    "order": 276
   }
 }

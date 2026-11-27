@@ -388,3 +388,4 @@ Status vocabulary: `in force`, `applied`, `superseded by Dnnn`, `reverted`.
 | [D282](process-and-staffing.md#d282) | Card 172 adopted with its task force (qwen seated by rotation); the avow record keeps its endpoint rule | process-and-staffing | adopted |
 | [D283](process-and-staffing.md#d283) | Card 165 adopted with its task force (claude opus as the security-role reviewer) | process-and-staffing | adopted |
 | [D284](process-and-staffing.md#d284) | Slice 142's explicit uses web check masks only the generated failure step ids | process-and-staffing | adopted |
+| [D287](process-and-staffing.md#d287) | The 2026-11-26 owner rulings written into the working agreement and a facilitator cycle-start checklist | process-and-staffing | adopted |

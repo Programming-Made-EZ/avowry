@@ -1672,3 +1672,11 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Option A adopted: the Slice 142 test keeps the as-is orders hash exact and compares the explicit file's output after masking only the FailureStepIds constant values, and proves each shifted id equals SourceMapIds.StepId at the declaration line one lower. Rejected: B (drop the line from the step id: changes card 161's scheme and every map) and C (look ids up from the map at run time: the map is never deployed).
 - Ballots (.mob/records/165/d284-ballots/): six of six Yes, cited (grok, agy, cursor).
 - Result: **adopted**.
+
+#### Decider D287: the 2026-11-26 owner rulings written into the working agreement and a facilitator cycle-start checklist (ADOPTED)
+
+- Date: 2026-11-27. Proposer: the facilitator (.mob/records/process/proposal-d287.md), while the line was stopped on five open coach findings; probe 04:16Z (agy, claude, cursor, grok and qwen ok; codex, copilot and muse at their limits).
+- The owner rulings of 2026-11-26 (19:26 the independent coach and a coach FAIL stopping the line; 19:26 the refusing kickoff, pre-train and pre-push gates; 19:27 the agreement amendment; 19:55 fresh probes at every cycle start; 19:58 find the root cause, do not just stop) are written into TEAM_WORKING_AGREEMENT.md (a new section in Practices) and a new facilitator cycle-start checklist (docs/process-wiki/rules/cycle-start.md). The vote was on wording and placement; the rulings themselves are standing owner rulings.
+- Staffing: Claude voters were refused by decider.py's least-recently-used rule for Claude (D164), which the 18:48 PT ruling superseded; grok and cursor-agent were not seated (the 18:52 PT cap). Two runs with two qwen roles each lost one qwen seat to the one local model slot (d287-ballots, d287-ballots-2: not counted). Both causes are logged as planned mob-defaults improvements (.mob/records/process/mob-defaults-planned.md).
+- Ballots (.mob/records/process/d287-ballots-3/): three of three Yes, cited (agy architect and dev, qwen qa).
+- Result: **adopted**.

@@ -20,6 +20,7 @@ Index of the process wiki: one line per page, each page read just in time.
 | rules/stand-downs | docs/process-wiki/rules/stand-downs.md | enabled | Stand-downs: a micro-retro at each cycle boundary with one adjustment, reviewed at the next. |
 | rules/seat-rotation | docs/process-wiki/rules/seat-rotation.md | enabled | Seat rotation: least-recently-used seating and the facilitator checklist before each window. |
 | rules/safety-and-push | docs/process-wiki/rules/safety-and-push.md | enabled | Safety and push: detect after the fact, commit and push often, delete nothing outside the tree. |
+| rules/cycle-start | docs/process-wiki/rules/cycle-start.md | enabled | The facilitator cycle-start checklist: inbox, coach findings, fresh probes, staffing, locks, root causes, the cycle line. |
 
 Routes: one row per brief; a brief's Pages line must equal its row, in the same order.
 
