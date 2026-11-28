@@ -14,7 +14,9 @@ HEADING = "## Named limits and follow-ups"
 
 def retro(section_lines, heading=HEADING, date="2026-11-27"):
     """A fixture retro: a title, a Date line, then the section (or none when heading is None)."""
-    lines = ["# Retro: card 9001 (a fixture)", "", "Cards: 9001", "", "Date: " + date, ""]
+    lines = ["# Retro: card 9001 (a fixture)", "", "Cards: 9001", ""]
+    if date is not None:
+        lines.extend(["Date: " + date, ""])
     if heading is not None:
         lines.append(heading)
         lines.append("")
@@ -192,6 +194,113 @@ class RetroFollowupsCheckTests(unittest.TestCase):
 
         # Then it exits 0
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
+    # Boundary tests, declared in slice Amendment 1: behaviour already correct, proven by the reverts they catch
+
+    def check_one_bullet(self, bullet):
+        folder = self.make_folder()
+        text = retro([bullet])
+        path = self.write_retro(folder, "card-9001-2026-11-27.md", text)
+        return path, text, self.run_script(str(path))
+
+    def test_bare_hash_without_digits_is_not_a_card_id_and_exits_1(self):
+        # Given (criterion 1, #id shape; boundary test, declared in slice Amendment 1) a bullet with a "#" and no digits
+        bullet = "- see the #id column"
+
+        # When the checker runs on that retro
+        path, text, result = self.check_one_bullet(bullet)
+
+        # Then it exits 1 naming the file and the line
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertIn(path.name + ":" + str(self.line_number_of(text, bullet)), result.stdout + result.stderr)
+
+    def test_bare_digits_without_a_hash_are_not_a_card_id_and_exit_1(self):
+        # Given (criterion 1, #id shape; boundary test, declared in slice Amendment 1) a bullet with digits and no "#"
+        bullet = "- card 514"
+
+        # When the checker runs on that retro
+        path, text, result = self.check_one_bullet(bullet)
+
+        # Then it exits 1 naming the file and the line
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertIn(path.name + ":" + str(self.line_number_of(text, bullet)), result.stdout + result.stderr)
+
+    def test_none_with_a_reason_of_exactly_three_words_exits_0(self):
+        # Given (criterion 1, three-word minimum, passing side; boundary test, declared in slice Amendment 1) a none: reason of three words
+        bullet = "- an old limit: none: not needed today"
+
+        # When the checker runs on that retro
+        path, text, result = self.check_one_bullet(bullet)
+
+        # Then it exits 0
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
+    def scan_one_retro(self, name, text):
+        root = self.make_root()
+        self.write_retro(root / "docs" / "retros", name, text)
+        return self.run_script("--root", str(root))
+
+    def test_date_line_wins_over_a_disagreeing_file_name_when_it_is_new(self):
+        # Given (criterion 2, date source; boundary test, declared in slice Amendment 1) a failing retro named for 2026-11-01 with Date: 2026-11-28
+        text = retro(["- prose with no id and no none"], date="2026-11-28")
+
+        # When the checker runs with no argument
+        result = self.scan_one_retro("card-9003-2026-11-01.md", text)
+
+        # Then the Date: line wins, the retro is checked, and the run exits 1 naming it
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertIn("card-9003-2026-11-01.md", result.stdout + result.stderr)
+
+    def test_date_line_wins_over_a_disagreeing_file_name_when_it_is_old(self):
+        # Given (criterion 2, date source; boundary test, declared in slice Amendment 1) a failing retro named for 2026-11-28 with Date: 2026-11-01
+        text = retro(["- prose with no id and no none"], date="2026-11-01")
+
+        # When the checker runs with no argument
+        result = self.scan_one_retro("card-9004-2026-11-28.md", text)
+
+        # Then the Date: line wins, the retro is left as written, and the run exits 0
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
+    def test_retro_with_only_a_date_line_is_checked(self):
+        # Given (criterion 2, date source; boundary test, declared in slice Amendment 1) a failing retro with a Date: line and no date in its name
+        text = retro(["- prose with no id and no none"], date="2026-11-28")
+
+        # When the checker runs with no argument
+        result = self.scan_one_retro("notes-on-a-card.md", text)
+
+        # Then it is checked and the run exits 1 naming it
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertIn("notes-on-a-card.md", result.stdout + result.stderr)
+
+    def test_retro_with_only_a_dated_file_name_is_checked(self):
+        # Given (criterion 2, date source; boundary test, declared in slice Amendment 1) a failing retro with no Date: line and a dated name
+        text = retro(["- prose with no id and no none"], date=None)
+
+        # When the checker runs with no argument
+        result = self.scan_one_retro("card-9005-2026-11-28.md", text)
+
+        # Then it is checked and the run exits 1 naming it
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertIn("card-9005-2026-11-28.md", result.stdout + result.stderr)
+
+    def test_two_failing_files_with_three_findings_are_all_reported(self):
+        # Given (criterion 2, every failing file and line; boundary test, declared in slice Amendment 1) two failing retros, one with two bad bullets
+        root = self.make_root()
+        retros = root / "docs" / "retros"
+        first = retro(["- first bad bullet", "- second bad bullet"])
+        second = retro(["- third bad bullet"], date="2026-11-28")
+        self.write_retro(retros, "card-9001-2026-11-27.md", first)
+        self.write_retro(retros, "card-9002-2026-11-28.md", second)
+
+        # When the checker runs with no argument over that root
+        result = self.run_script("--root", str(root))
+
+        # Then it exits 1 and names all three findings
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        output = result.stdout + result.stderr
+        self.assertIn("card-9001-2026-11-27.md:" + str(self.line_number_of(first, "first bad")), output)
+        self.assertIn("card-9001-2026-11-27.md:" + str(self.line_number_of(first, "second bad")), output)
+        self.assertIn("card-9002-2026-11-28.md:" + str(self.line_number_of(second, "third bad")), output)
 
     # Criterion 3: the checklist names the check
 
