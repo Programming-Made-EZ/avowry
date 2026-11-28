@@ -1,0 +1,30 @@
+{
+ "read_at": "2026-11-28T01:34:20Z",
+ "top5": [
+  {
+   "rank": 129,
+   "card": 462,
+   "title": "(462) rerank.py places cards even when a ranked item has no Card number, and reads the board without card bodies"
+  },
+  {
+   "rank": 130,
+   "card": 463,
+   "title": "(463) Every retro written from now on lists each follow-up as a #id or \"none: reason\", and a checker refuses a retro that does not"
+  },
+  {
+   "rank": 131,
+   "card": 466,
+   "title": "(466) A retro's process improvement pick names a numbered Decider with a counted tally, or says none with a reason"
+  },
+  {
+   "rank": 132,
+   "card": 464,
+   "title": "(464) A retro is not complete until its commit is reachable from origin/main, checked from the local remote-tracking ref without the network"
+  },
+  {
+   "rank": 133,
+   "card": 467,
+   "title": "(467) The kickoff refuses unless a re-rank note was committed in or after the previous retro's commit"
+  }
+ ]
+}
