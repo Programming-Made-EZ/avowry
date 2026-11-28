@@ -46,45 +46,65 @@ def adopting_decider(text):
     return (found.group(1).upper(), found.end()) if found else None
 
 
+def section_body(lines, heading):
+    """The (line number, line) pairs after the heading line at index `heading`, up to the next section."""
+    body = []
+    for index in range(heading + 1, len(lines)):
+        if SECTION_END.match(lines[index]):
+            break
+        body.append((index + 1, lines[index]))
+    return body
+
+
+def line_holding(body, position, default):
+    """The line number of the body line holding character `position` of the joined text, else `default`."""
+    offset = 0
+    for number, line in body:
+        if offset + len(line) >= position:
+            return number
+        offset += len(line) + 1
+    return default
+
+
+def decider_in_index(decider, root):
+    """True when docs/decisions/INDEX.md under `root` lists the Decider; false when the file is absent."""
+    index_path = Path(root) / "docs" / "decisions" / "INDEX.md"
+    index_text = index_path.read_text(encoding="utf-8") if index_path.is_file() else ""
+    return bool(re.search(rf"\[{re.escape(decider)}[\]/]", index_text))
+
+
+def check_none_pick(body, heading_line):
+    """Findings for a pick with no Decider: passes on a reasoned 'none', else says what is missing."""
+    if any(REASONED_NONE.search(line) for _, line in body):
+        return []
+    for number, line in body:
+        if ANY_NONE.search(line):
+            return [(number, SHORT_NONE)]
+    return [(heading_line, NO_DECIDER)]
+
+
 def check_retro(path, root):
     """Return the findings for one retro as (line number, reason) pairs."""
     lines = path.read_text(encoding="utf-8").splitlines()
     heading = next((i for i, line in enumerate(lines) if SECTION_HEADING.match(line)), None)
     if heading is None:
         return [(1, MISSING_SECTION)]
-    body = []
-    for index in range(heading + 1, len(lines)):
-        if SECTION_END.match(lines[index]):
-            break
-        body.append((index + 1, lines[index]))
+    heading_line = heading + 1
+    body = section_body(lines, heading)
     text = "\n".join(line for _, line in body)
 
     found = adopting_decider(text)
     if found is None:
-        for number, line in body:
-            if REASONED_NONE.search(line):
-                return []
-        for number, line in body:
-            if ANY_NONE.search(line):
-                return [(number, SHORT_NONE)]
-        return [(heading + 1, NO_DECIDER)]
+        return check_none_pick(body, heading_line)
 
     decider, end = found
-    offset = 0
-    pick_line = heading + 1
-    for number, line in body:
-        if offset + len(line) >= end:
-            pick_line = number
-            break
-        offset += len(line) + 1
+    pick_line = line_holding(body, end, heading_line)
     tally = TALLY.search(text, end)
     if tally is None:
         return [(pick_line, f"missing '<n> of <m>' tally for {decider}")]
     if int(tally.group(1)) > int(tally.group(2)):
         return [(pick_line, f"tally '{tally.group(0)}' must have n at most m")]
-    index_path = Path(root) / "docs" / "decisions" / "INDEX.md"
-    index_text = index_path.read_text(encoding="utf-8") if index_path.is_file() else ""
-    if not re.search(rf"\[{re.escape(decider)}[\]/]", index_text):
+    if not decider_in_index(decider, root):
         return [(pick_line, f"Decider {decider} not found in docs/decisions/INDEX.md")]
     return []
 
