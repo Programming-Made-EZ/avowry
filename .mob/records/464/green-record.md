@@ -23,3 +23,36 @@ scripts/check-retro-pushed.py imports scripts/check-retro-followups.py by path (
 - No push, no fetch, no network, no gh was run.
 
 Next: the QA revert table on this green commit, started by the facilitator seating the QA reviewer after the coach's verdict, before the refactor (D308, D310).
+
+## Refactor (ctx-464f)
+
+Commit 6e38f7f on card-464 (local only; scripts/check-retro-pushed.py only; tests, other files and the import-by-path reuse untouched).
+
+What changed: check_retro was split into three small functions (path_in_repository, newest_commit, require_remote_ref) with the same git calls in the same order; the three duplicated print lines now go through one report(path, commit, message, ok) helper (stdout when ok, stderr otherwise); the literals "origin" and "-" are named REMOTE_NAME and NO_COMMIT; the 0/1 ancestry branches were merged into one test. The word "fetch" does not appear; nothing pushes or touches the network.
+
+Comparison (original copied to a temp folder before any edit; both run on the same temporary fixtures, bare origin by file path; stdout, stderr and exit code compared byte for byte):
+
+| Fixture | Exit | Identical |
+|---|---|---|
+| pushed | 0 | yes |
+| unpushed | 1 | yes |
+| edited-after-push | 1 | yes |
+| no-origin | 1 | yes |
+| no-origin-main-ref | 1 | yes |
+| retro-no-commit | 1 | yes |
+| path-outside-repo | 1 | yes |
+| origin-main-is-blob | 1 | yes |
+| multi-mixed | 1 | yes |
+| relative-path-arg-cwd-root | 0 | yes |
+| no-args-dated-undated | 1 | yes |
+| no-args-no-retros | 0 | yes |
+| help | 0 | yes |
+| bad-option | 2 | yes |
+| git-missing | 1 | yes |
+| nonexistent-root | 1 | yes |
+
+16 of 16 identical (including --help, a bad option, git missing via an empty PATH, a missing root, and the no-argument mode with dated, name-dated, Date:-line and undated retros).
+
+Runs (times from date -u): python -m unittest tests.test_retro_pushed_464 on the refactored file, 2026-11-28T15:09:26Z to 15:10:00Z, 21 tests OK. Fixture comparison finished before the commit at 2026-11-28T15:10:46Z.
+
+Next: the QA re-run of the caught mutations on this refactor commit, started by the facilitator after the coach's verdict (D310 (b)).
