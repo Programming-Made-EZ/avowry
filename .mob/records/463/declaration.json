@@ -1,0 +1,49 @@
+{
+ "card": "463",
+ "probe_taken_at": "2026-11-28T07:07:08Z",
+ "seats": [
+  {
+   "role": "architect",
+   "service": "agy",
+   "model": "gemini-3.8-flash-medium",
+   "reason": "read-only design check on a committed bundle (D292)"
+  },
+  {
+   "role": "test author (red)",
+   "service": "claude",
+   "model": "claude-sonnet-5-5",
+   "reason": "writing seat; mid tier for test writing"
+  },
+  {
+   "role": "developer (green, refactor)",
+   "service": "claude",
+   "model": "claude-sonnet-5-5",
+   "reason": "writing seat, fresh context per step; mid tier for a small script"
+  },
+  {
+   "role": "QA reviewer",
+   "service": "claude",
+   "model": "claude-opus-5-5",
+   "reason": "large tier for an independent non-author review"
+  },
+  {
+   "role": "product manager (acceptance sign-off)",
+   "service": "agy",
+   "model": "gemini-3.8-flash-medium",
+   "reason": "read-only sign-off on a committed bundle"
+  },
+  {
+   "role": "QA reviewer (kickoff vote)",
+   "service": "qwen",
+   "model": "local",
+   "reason": "the QA role's kickoff Decider vote, a heavy run (D289)"
+  }
+ ],
+ "no_fit": {
+  "grok": "limited-quota service: at most one fallback seat per card, only when no other writer probes ok; claude and agy probe ok",
+  "codex": "usage limit",
+  "copilot": "no quota",
+  "muse": "limit",
+  "cursor": "unavailable at the probe"
+ }
+}
