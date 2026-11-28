@@ -1981,6 +1981,7 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Never end a turn to wait for a seat's completion notice",
-    "order": 295
+    "order": 295,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/517"
   }
 }
