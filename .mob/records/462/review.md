@@ -41,3 +41,12 @@ Throwaway check through the real set_fields.gh_runner (subprocess.run replaced w
 - PAGE_QUERY and QUERY were checked by reading and by counting braces only. No GraphQL parser is installed (graphql-core is missing), and no schema validation was possible offline.
 - That the project owner resolves as an organization comes only from errors-seen.txt item 3 (light-query.graphql worked live with `organization(login: ...)`). I did not verify it myself.
 - NewCardTests in tests/board/test_board_newcard.py could not run on the scratch copy, because they need scripts/check-story-persona.py. In the worktree all 10 tests passed. The gate (dotnet) and the other suites (test_apply_value_verdicts, test_live_docs_266) were not run by me.
+
+## Dispositions of the QA MINOR findings (facilitator, 2026-11-28T02:43:06Z from date -u)
+
+- No test pins the page-2 query, the ids read from page 1 only, or a rate limit on a later page; the fake ignores the query text: one follow-up card at the retro (a fake that checks the query text, serves the ids only on page 1 and fails a rate limit on page 2), as QA suggests.
+- The query also asks for the issue title, which criterion 2's list leaves out: put to the product manager at sign-off (accept as harmless and amend the slice, or refuse and send back to the developer).
+- The docstring line still says one paged query yields the ids: a follow-up for the same card as the first item (a one-line text fix).
+- The read's "nothing was written" wording and the missing-id refusal and rate-limit note on a failed edit are untested: part of the same follow-up card.
+- Exit codes are checked only as non-zero, which is what the card asks: no change (recorded).
+- The remaining MINOR findings concern removing the read's rate-limit wrapper and the missing-id check passing all tests: part of the same follow-up card.
