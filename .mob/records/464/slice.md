@@ -1,0 +1,20 @@
+# Card 464 slice (written 2026-11-28T13:40:27Z from date -u)
+
+Criteria: the card's three (board/464-*.md): (1) in a temporary repository whose origin is a local bare repository, a committed retro exits 1 naming the retro and its commit before `git push origin main` and 0 after; the check reads refs/remotes/origin/main and runs no fetch, ls-remote or gh; (2) a retro pushed and then edited and committed again exits 1, and a repository with no origin remote or no refs/remotes/origin/main exits 1 with "cannot tell", never 0; (3) with no argument only retros dated 2026-11-27 or later are checked; checklists/done-retro.md gains the line "a retro is not complete until its commit is on origin/main" naming scripts/check-retro-pushed.py as Evidence:, guarded by a test.
+
+Cap: criterion 1, at most 2 cycles
+Cap: criterion 2, at most 2 cycles
+Cap: criterion 3, at most 2 cycles
+
+Scope window: scripts/check-retro-pushed.py (new), tests/test_retro_pushed_464.py (new), checklists/done-retro.md (one new line). The retro date and cutoff rules are reused from scripts/check-retro-followups.py by import, with no behaviour change to it. Under the push hold the real retros report "not pushed", which the card names as the check working, so no test expects the real folder to exit 0.
+
+Existing tests and callers of what changes (D304; searched at 2026-11-28T13:40:27Z with grep over scripts/, tests/, checklists/ and the mob-defaults folder):
+- checklists/done-retro.md is read by mob-defaults' loop_checklists.py (outside the repository, not changed) and guarded by tests/test_retro_followups_463.py and tests/test_retro_pick_466.py (each guards its own line); the red runs tests.test_retro_followups_463, tests.test_retro_pick_466 and loop_checklists before and after (baseline: 5 older decider.md problems).
+- scripts/check-retro-followups.py is imported by scripts/check-retro-pick.py; if this card imports it too, nothing in it changes.
+- docs/retros/ is read by scripts/mob_process.py (tests/test_mob_process.py); the red runs tests.test_mob_process before and after.
+
+D310 (a): the facilitator runs loop_checklists.py on the architect's exact checklist line before the red is seated, and the gate runs loop_checklists.py with no new problem against the baseline. D310 (b): the QA revert table runs on the green before the refactor, ends with the count line, and its caught mutations are re-run on the refactor commit before the sign-off; the test author lists each boundary the design names before the red is committed.
+
+Characterisation tests: none are planned. Any test that passes before the green is declared here before the red is committed (TWA line 88).
+
+Merge and gate (D296): main merged into card-464, the gate on its tip under the heavy lock (the CLI built first, then dotnet test Avowry.sln --filter "Status!=Pending", plus this card's tests, loop_checklists and the full Python suite), then a fast-forward. No push.
