@@ -2009,6 +2009,7 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 466 adopted with its task force and slice",
-    "order": 299
+    "order": 299,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/522"
   }
 }
