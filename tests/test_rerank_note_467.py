@@ -74,7 +74,7 @@ RUNBOOK_LINE_HASHES = [
     "4bfaa5a84ecf71154ab92e2f4ce14012a11188cd64be47ebb404e8e54ffbc258",
     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
 ]
-FIRST_BULLET_OF_SECTION_5_INDEX = 27  # line 28
+FIRST_BULLET_OF_SECTION_5_OFFSET = 2  # lines after the "## 5. The loop" heading: the blank line, then the first bullet
 
 AUTHOR_ENV = {
     "GIT_AUTHOR_NAME": "Mob",
@@ -646,9 +646,11 @@ class RunbookGuardTests(unittest.TestCase):
         lines = self.runbook_lines()
         heading = lines.index("## 5. The loop")
         # When section 5 is read
-        # Then the first bullet is followed directly by the exact check bullet, which appears once in the file
+        # Then the first bullet sits FIRST_BULLET_OF_SECTION_5_OFFSET lines below the heading (so lines added or
+        # removed above section 5 do not matter) and is followed directly by the exact check bullet, which
+        # appears once in the file
         first_bullet = next(i for i in range(heading, len(lines)) if lines[i].startswith("- "))
-        self.assertEqual(first_bullet, FIRST_BULLET_OF_SECTION_5_INDEX)
+        self.assertEqual(first_bullet - heading, FIRST_BULLET_OF_SECTION_5_OFFSET)
         self.assertEqual(lines[first_bullet + 1], RUNBOOK_BULLET)
         self.assertEqual(lines.count(RUNBOOK_BULLET), 1)
 
