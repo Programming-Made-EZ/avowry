@@ -26,11 +26,13 @@ _spec = importlib.util.spec_from_file_location(
 followups = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(followups)
 
+REMOTE_NAME = "origin"
 REMOTE_REF = "refs/remotes/origin/main"
+NO_COMMIT = "-"
 
 
 class CannotTell(Exception):
-    def __init__(self, reason, commit="-"):
+    def __init__(self, reason, commit=NO_COMMIT):
         super().__init__(reason)
         self.reason = reason
         self.commit = commit
@@ -43,27 +45,44 @@ def git(root, *args):
         raise CannotTell("git executable not found")
 
 
-def check_retro(path, root):
-    """Return the retro's newest commit when it is on origin/main, or raise CannotTell; None when not pushed."""
+def path_in_repository(path, root):
+    """Return the retro's path relative to the repository root, or raise CannotTell."""
     try:
-        relative = Path(path).resolve().relative_to(Path(root).resolve())
+        return Path(path).resolve().relative_to(Path(root).resolve())
     except ValueError:
         raise CannotTell("path outside repository")
+
+
+def newest_commit(root, relative):
+    """Return the newest commit that touched the retro, or raise CannotTell when there is none."""
     logged = git(root, "log", "-n", "1", "--format=%H", "--", relative.as_posix())
     commit = logged.stdout.strip() if logged.returncode == 0 else ""
     if not commit:
         raise CannotTell("retro has no commit yet")
-    remotes = git(root, "remote").stdout.split()
-    if "origin" not in remotes:
+    return commit
+
+
+def require_remote_ref(root, commit):
+    """Raise CannotTell (naming the commit) unless origin and its main ref exist locally."""
+    if REMOTE_NAME not in git(root, "remote").stdout.split():
         raise CannotTell("no origin remote", commit)
     if git(root, "rev-parse", "--verify", "--quiet", REMOTE_REF).returncode != 0:
         raise CannotTell("no " + REMOTE_REF, commit)
+
+
+def check_retro(path, root):
+    """Return (commit, pushed) for the retro's newest commit against origin/main, or raise CannotTell."""
+    commit = newest_commit(root, path_in_repository(path, root))
+    require_remote_ref(root, commit)
     ancestry = git(root, "merge-base", "--is-ancestor", commit, REMOTE_REF)
-    if ancestry.returncode == 0:
-        return commit, True
-    if ancestry.returncode == 1:
-        return commit, False
+    if ancestry.returncode in (0, 1):
+        return commit, ancestry.returncode == 0
     raise CannotTell("cannot compare with " + REMOTE_REF, commit)
+
+
+def report(path, commit, message, ok):
+    """Print one result line: stdout when ok, stderr otherwise."""
+    print(f"{path}:{commit}: {message}", file=None if ok else sys.stderr)
 
 
 def main(argv):
@@ -79,13 +98,13 @@ def main(argv):
         try:
             commit, pushed = check_retro(path, args.root)
         except CannotTell as error:
-            print(f"{path}:{error.commit}: cannot tell: {error.reason}", file=sys.stderr)
+            report(path, error.commit, "cannot tell: " + error.reason, ok=False)
             failed = True
             continue
         if pushed:
-            print(f"{path}:{commit}: pushed to origin/main")
+            report(path, commit, "pushed to origin/main", ok=True)
         else:
-            print(f"{path}:{commit}: not reachable from origin/main", file=sys.stderr)
+            report(path, commit, "not reachable from origin/main", ok=False)
             failed = True
     return 1 if failed else 0
 
