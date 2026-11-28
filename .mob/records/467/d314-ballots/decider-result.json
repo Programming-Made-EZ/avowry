@@ -1,0 +1,226 @@
+{
+  "result": "passed",
+  "prompt_sha": "817705574b34367203b2611d65560ed8993d809db41ac83f62990be16d7f7ed0",
+  "probe": {
+    "taken_at": "2026-11-28T21:38:15.112097Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 140A:E2617:91D48F0:9F495FC:6B0B49B0)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=a77fc215-f916-4850-8477-791b95ad8eca]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: all five roles stay on the task force for the next similar checker card",
+      "reply": "Yes\n\nCITE: all five roles stay on the task force for the next similar checker card\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: all five roles stay on the task force for the next similar checker card"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 318.89695689996006,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T21:38:15.112097Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4327
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: all five roles stay on the task force for the next similar checker card.",
+      "reply": "Yes\n\nCITE: all five roles stay on the task force for the next similar checker card.\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: all five roles stay on the task force for the next similar checker card."
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 292.742016800039,
+      "role": "testauthor",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T21:38:15.112097Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4328
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: all five roles stay on the task force for the next similar checker card",
+      "reply": "I will wait for the git log command to complete.\nYes\n\nCITE: all five roles stay on the task force for the next similar checker card\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: all five roles stay on the task force for the next similar checker card"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 323.16890260000946,
+      "role": "developer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T21:38:15.112097Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4329
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: all five roles stay on the task force for the next similar checker card.",
+      "reply": "Yes\nCITE: all five roles stay on the task force for the next similar checker card.\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: all five roles stay on the task force for the next similar checker card."
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 308.02877770003397,
+      "role": "productmanager",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T21:38:15.112097Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4330
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: no guard is narrowed or found broken by a merge after the sign-off",
+      "reply": "Yes\nCITE: no guard is narrowed or found broken by a merge after the sign-off\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: no guard is narrowed or found broken by a merge after the sign-off"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 419.8243717000005,
+      "role": "qareviewer",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T21:38:15.112097Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 4331
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "6cd580c50aff2cd67bcfed9b64f933f5fb67eb55",
+  "head_end": "6cd580c50aff2cd67bcfed9b64f933f5fb67eb55",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 5
+    }
+  },
+  "absent": []
+}
