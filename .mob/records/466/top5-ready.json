@@ -1,0 +1,30 @@
+{
+ "read_at": "2026-11-28T10:29:00Z",
+ "top5": [
+  {
+   "rank": 131,
+   "card": 466,
+   "title": "(466) A retro's process improvement pick names a numbered Decider with a counted tally, or says none with a reason"
+  },
+  {
+   "rank": 132,
+   "card": 464,
+   "title": "(464) A retro is not complete until its commit is reachable from origin/main, checked from the local remote-tracking ref without the network"
+  },
+  {
+   "rank": 133,
+   "card": 467,
+   "title": "(467) The kickoff refuses unless a re-rank note was committed in or after the previous retro's commit"
+  },
+  {
+   "rank": 134,
+   "card": 465,
+   "title": "(465) A new card is given a Rank when it is created, so it never sits on the board outside the Ready order"
+  },
+  {
+   "rank": 135,
+   "card": 468,
+   "title": "(468) The kickoff declaration records the picker output (card, rank, top 5 Ready) and a check compares it with the live board"
+  }
+ ]
+}

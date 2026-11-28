@@ -4,7 +4,7 @@ Limited-quota services today: grok and cursor-agent (the standing cap in the agr
 
 Standing rule: see TEAM_WORKING_AGREEMENT.md, Driver availability. A driver is never assumed permanently out; it is re-probed at every card boundary and every 30 to 60 minutes while out.
 
-Latest full cycle-start probe: 2026-11-28 05:37:05Z (.mob/records/probes/2026-11-28.jsonl): agy, claude, grok and qwen ok; cursor unavailable; codex, copilot and muse at their limits. The rows below keep their last detailed notes; the probe file is the current state (D287: every seat is probed at each cycle start).
+Latest full cycle-start probe: 2026-11-28 10:28:39Z (.mob/records/probes/2026-11-28.jsonl): agy, claude, grok and qwen ok; cursor unavailable; codex, copilot and muse at their limits. The rows below keep their last detailed notes; the probe file is the current state (D287: every seat is probed at each cycle start).
 
 | Driver | Status | Last probe | Known reset | Note |
 |---|---|---|---|---|
