@@ -47,3 +47,5 @@ released
 Result: GREEN. The full Python suite's 15 failures are the same list, by name, as card 463's gate (the older failures of card #447: test_live_docs_266 and test_rename_196/197); no new failure. retro-pick printed twice because the gate script carried the check twice (a facilitator edit applied twice); both runs exit 0.
 
 Next: the fast-forward of main to this commit, then the retro voices, started by the facilitator after the coach's verdict (D308, AC-099).
+
+Correction (written 2026-11-28T12:50:01Z from date -u; coach WARN AC-116): the Next line above was wrong. Under D296 the fast-forward of main is part of the gate step (merge main into the card branch, gate the tip, then fast-forward), as on card 463, so main was fast-forwarded to this commit at 12:48:01Z with the gate record, before the coach's verdict, by design. The step that waits for the verdict is the retro. Next: the retro voices, started by the facilitator after the coach's verdict on this correction (D308, AC-099).
