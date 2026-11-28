@@ -137,3 +137,22 @@ Commit: 35ae9a1 on card-467 (only tests/test_rerank_note_467.py), local only, no
 Facilitator note (2026-11-28T19:25:10Z from date -u): this change to the test file came after the product manager's sign-off (on 05938a4); it narrows only the runbook guard to the card's scope (section 5), the criteria and their other tests are unchanged, and the sign-off's criterion-to-test map still holds (criterion 3's guard test is the renamed one).
 
 Next: the gate on the merged tip, started by the facilitator after the coach's verdict (D296).
+
+## Position test fixed (ctx-467r4)
+
+Test author claude-sonnet-5-5, ctx-467r4, fresh, 2026-11-28 (times from date -u). Worktree ~/projects/wt-467, branch card-467, HEAD 35ae9a1 before the change. Only tests/test_rerank_note_467.py changed, with the edit tool. In test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet the absolute FIRST_BULLET_OF_SECTION_5_INDEX = 27 is replaced by FIRST_BULLET_OF_SECTION_5_OFFSET = 2: the first bullet must sit 2 lines below the "## 5. The loop" heading (the heading, a blank line, then the bullet), and the check bullet must follow it directly and appear once in the file. The Given/When/Then comment says so. Every other test is unchanged.
+
+Checks on a scratch copy of STARTUP.md in a temp folder (the committed test file loaded in place with RUNBOOK pointed at the copy, RunbookGuardTests only; the worktree STARTUP.md was never touched; the copy was written with the file tool, mutated and undone with the edit tool, and the temp folder was removed after). Times UTC on 2026-11-28:
+- R15 (a line added at the end of section 4), 19:57:23: both runbook tests pass (2 OK).
+- R18 (the "An expired login" line of section 1 deleted), 19:57:29: both runbook tests pass (2 OK).
+- R03 (check bullet moved below the task-force bullet), 19:57:40: fails 1, the position test, as recorded.
+- R12 (a second copy of the bullet added at the end of section 5), 19:57:51: fails 2, both runbook tests, as recorded.
+- R17 (bullet moved from section 5 to the end of section 7), 19:58:01: fails 2, both runbook tests, as recorded.
+- R11 (first bullet and task-force bullet swapped, check bullet left second), 19:58:12: fails 1, test_every_other_line_of_runbook_section_5_is_unchanged (the position test passes), as recorded.
+The baseline copy (cmp-identical to the worktree file) passed both tests before the mutations.
+
+Run on the worktree: `python -m unittest tests.test_rerank_note_467`, 2026-11-28T19:58:16Z to 19:59:10Z: Ran 38 tests in 53.688s, OK.
+
+Commit: c91e0f8 on card-467 (only tests/test_rerank_note_467.py), local only, no push, no Co-Authored-By trailer. `git -C ~/projects/wt-467 status --short` empty after the commit. No file was written through the shell except by the commit itself.
+
+Next: QA's check of the position fix, then the product manager's notice, then the gate, started by the facilitator after the coach's verdict (D296).
