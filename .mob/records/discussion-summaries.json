@@ -599,5 +599,13 @@
   "options": "No alternatives are recorded; this was the top-ranked piece of work.",
   "outcome": "Adopted by five of five counted votes, one from each chosen role.",
   "owner": "Nothing needed."
+ },
+ "D307": {
+  "decided": "When a piece of work is finished and nothing is waiting on the product owner, the team's coordinator starts the next piece at once instead of pausing.",
+  "why": "After the last piece of work was finished, the coordinator stopped for almost half an hour with the next piece already chosen and nothing to wait for.",
+  "changes": "Once a piece of work is closed and recorded, the coordinator goes straight to the next one's start-up checks. It stops only when the product owner is needed, a hold or an open coach finding stops the line, or nothing ready can start, and it says which.",
+  "options": "No alternatives are recorded.",
+  "outcome": "Adopted by three of three counted votes.",
+  "owner": "Nothing needed."
  }
 }

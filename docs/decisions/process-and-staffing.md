@@ -1967,3 +1967,19 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/463/d306-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/463/d306-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D307: After a card's Done, start the next card's cycle-start in the same turn (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/process/proposal-d307.md), taking Dispatch's proposal of 2026-11-27 23:15 PT (classed a proposal under D299) to a Decider. Probe 07:23:41Z (agy, claude and qwen ok).
+- What happened: after closing card 462 and posting D305 at 10:39 PM PT the facilitator ended its turn, having named card 463 as next, and sat idle until woken at 11:05 PM PT; nothing was waiting on the owner. It is D305's failure at the end of a card.
+- The rule: after a card is Done and its records are committed, if nothing is waiting on the owner and no hold or open coach FAIL stops the line, the next Ready card's cycle-start (inbox, probe, the live top-5 snapshot, the task force) starts in the same turn; the turn ends only when the owner is needed, a hold or an open FAIL stops the line, or every Ready card is blocked, and the report says which. Written beside D305's line in docs/mob/STARTUP.md section 7 and appended to step 7 of docs/process-wiki/rules/cycle-start.md (no new line).
+- Expected outcome (D301): no idle gap between a Done and the next cycle-start when nothing waits on the owner; observed at the next Done.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T07:24:01Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=677390 winpid=25348
+  - 2026-11-28T07:24:01Z heavy-avowry.lock taken: PID=677390 WINPID=25348 UTC=2026-11-28T07:24:01Z OWNER=avowry D307 vote (qwen qa role)
+  - 2026-11-28T07:31:51Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d307-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d307-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.

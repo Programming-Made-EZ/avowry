@@ -1,0 +1,160 @@
+{
+  "result": "passed",
+  "prompt_sha": "0ef13b58471543c7631bafbc798f9cbaf8cab7c57e7267d4d801a2c04a6f9763",
+  "probe": {
+    "taken_at": "2026-11-28T07:24:45.760657Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK Warning: this sign-in can end at any time from now until 2026-11-29. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs."
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026. ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Nov 28th, 2026 11:55 AM."
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 8A06:251446:5C89227:6410F58:6B0A81A4)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=02c4fc29-9196-4ade-8e62-f7eb4f3450ed]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: after a card's Done, start the next card's cycle-start in the same turn",
+      "reply": "Yes\n\nCITE: after a card's Done, start the next card's cycle-start in the same turn\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: after a card's Done, start the next card's cycle-start in the same turn"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 208.27234389999649,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T07:24:45.760657Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3678
+    },
+    "dev": {
+      "vote": "Yes",
+      "reason": "CITE: no idle gap between a card's Done and the next card's cycle-start",
+      "reply": "Yes\nCITE: no idle gap between a card's Done and the next card's cycle-start\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: no idle gap between a card's Done and the next card's cycle-start"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 192.47726850002073,
+      "role": "dev",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T07:24:45.760657Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3679
+    },
+    "qa": {
+      "vote": "Yes",
+      "reason": "CITE: no idle gap between a card's Done and the next card's cycle-start",
+      "reply": "Yes\nCITE: no idle gap between a card's Done and the next card's cycle-start\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: no idle gap between a card's Done and the next card's cycle-start"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 320.6663638000027,
+      "role": "qa",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T07:24:45.760657Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 3680
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "dev",
+    "qa"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "748ca42dc5f46f0115a62a333002483ca0f54864",
+  "head_end": "748ca42dc5f46f0115a62a333002483ca0f54864",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "dev": "Yes",
+      "qa": "Yes"
+    },
+    "counts": {
+      "Yes": 3
+    }
+  },
+  "absent": []
+}
