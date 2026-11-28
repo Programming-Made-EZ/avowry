@@ -40,3 +40,5 @@ Should a member with different domain knowledge or context join? No: the knowled
 ## Joined (roles added later; each line before that role's first seat)
 
 (none yet)
+
+Inbox read for this cycle start (coach note at the kickoff audit): `inbox_open.py` at 2026-11-28T13:42:42Z (from date -u) gave "open entries: 0; unparsed lines: 0"; the earlier read right after card 466's Done verdict gave the same result but its time was not recorded.
