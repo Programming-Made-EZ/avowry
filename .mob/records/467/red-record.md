@@ -88,3 +88,33 @@ Output lines (section 4)
 - The tests expect the exact lines of Note 1 and design section 4; the green names any branch beyond them.
 
 Next: the green, started by the facilitator seating the developer after the coach's verdict (D308, AC-099).
+
+## Boundary tests (ctx-467r2)
+
+Test author: claude sonnet, claude-sonnet-5-5, ctx-467r2, fresh. B1 to B6 added to tests/test_rerank_note_467.py only, as declared in slice Amendment 1 and given in review.md (each with a Given/When/Then comment naming its B id and mutation ids). Every git call in the tests is `git -C <path>` inside the test's temporary directory; B3 overwrites only the temporary repository's .git/index, B4 and B5 remove only a loose tree object of the temporary repository. They passed on arrival, by design (Amendment 1).
+
+Revert table: each mutation applied to a scratch copy of scripts/check-rerank-note.py in a temp folder outside the worktree (one fresh copy per mutation, with the tests and STARTUP.md), then the B tests run against the copy (`python -m unittest tests.test_rerank_note_467 -k test_b`, 6 tests; the unmutated copy: 6 ran, none failed). Run 2026-11-28T18:28:26Z to 18:29:09Z.
+
+| B id | mutation | result |
+|---|---|---|
+| B1 | Q17 (`??` test removed) | failed: test_b1 |
+| B1 | Q19 (both prefix tests removed) | failed: test_b1, test_b2 |
+| B2 | Q18 (`A ` test removed) | failed: test_b2 |
+| B2 | Q19 | failed: test_b1, test_b2 |
+| B3 | Q15 (status raise removed) | failed: test_b3 |
+| B3 | Q16 (`cannot check status` text changed) | failed: test_b3 |
+| B4 | Q06 (`cannot read commit log` text changed) | failed: test_b4, test_b5 |
+| B4 | Q07 (log raise removed) | failed: test_b4, test_b5 |
+| B5 | Q06 | failed: test_b4, test_b5 |
+| B5 | Q07 | failed: test_b4, test_b5 |
+| B6 | Q47 (leader chosen by committer time) | failed: test_b6 |
+
+Every B test failed on every mutation named for it. No other B test failed on a mutation not named for it, except B4 and B5 sharing Q06 and Q07 and B1 and B2 sharing Q19, as expected.
+
+Runs with times (from `date -u`):
+- `python -m unittest tests.test_rerank_note_467`: 2026-11-28T18:27:14Z to 18:28:11Z, Ran 38 tests, OK.
+- Mutation runs: 2026-11-28T18:28:26Z to 18:29:09Z (table above).
+
+Commit: 376813a on card-467 (only tests/test_rerank_note_467.py, +107 lines), local only, no push. `git -C ~/projects/wt-467 status --short` empty after the commit.
+
+Next: the refactor, started by the facilitator seating the developer after the coach's verdict (D308, AC-099).
