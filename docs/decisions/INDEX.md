@@ -411,3 +411,4 @@ Status vocabulary: `in force`, `applied`, `superseded by Dnnn`, `reverted`.
 | [D306](process-and-staffing.md#d306) | Card 463 adopted with its task force and slice | process-and-staffing | adopted | [#518](https://github.com/Programming-Made-EZ/avowry/discussions/518) |
 | [D307](process-and-staffing.md#d307) | After a card's Done, start the next card's cycle-start in the same turn | process-and-staffing | adopted | [#519](https://github.com/Programming-Made-EZ/avowry/discussions/519) |
 | [D308](process-and-staffing.md#d308) | Card 463's retro: the task force stays, one follow-up card is filed and placed, and the process pick | process-and-staffing | adopted | [#521](https://github.com/Programming-Made-EZ/avowry/discussions/521) |
+| [D309](process-and-staffing.md#d309) | Card 466 adopted with its task force and slice | process-and-staffing | adopted | |

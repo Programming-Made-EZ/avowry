@@ -615,5 +615,13 @@
   "options": "Dropping roles was considered; every role voted to stay.",
   "outcome": "Adopted by five of five counted votes, one from each role.",
   "owner": "Nothing needed."
+ },
+ "D309": {
+  "decided": "The team took up its next piece of work: a check that each retrospective's chosen process change names the team decision that adopted it and its vote count.",
+  "why": "A process change written only as a sentence in a retrospective can be applied as if it had been agreed, without anyone voting on it.",
+  "changes": "The same five roles as the last similar piece of work were chosen before starting. Two recent retrospectives name their adopting decision without its vote count; correcting them is part of the work.",
+  "options": "No alternatives are recorded; this was the top-ranked piece of work.",
+  "outcome": "Adopted by five of five counted votes, one from each chosen role.",
+  "owner": "Nothing needed."
  }
 }

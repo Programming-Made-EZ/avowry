@@ -2000,3 +2000,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/463/d308-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/463/d308-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D309: Card 466 adopted with its task force and slice (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/466/kickoff-proposal-d309.md), at the kickoff of card 466, the top-ranked Ready card on the live board (read 2026-11-28T10:29:00Z; .mob/records/466/top5-ready.json). Probe 10:28:37Z (agy, claude, grok and qwen ok; codex, copilot and muse at their limits; cursor unavailable); kickoff_check.py passed on the committed declaration.
+- Card 466: a retro's process improvement pick names the adopting Decider with its counted tally, or says none with a reason, checked by scripts/check-retro-pick.py; checklists/done-retro.md names the check.
+- Task force (D302; .mob/records/466/task-force.md, committed in 0d25e63 before any work commit): architect, test author (red), developer (green, refactor), QA reviewer and product manager, card 463's roles kept per D308; the other menu roles left out with their reasons. The voters were those roles.
+- Slice: one Cap line per criterion (at most 2 cycles each); scope the new checker, its tests, the checklist item, and one-line corrections to the picks of the card 462 and 463 retros, which name their Deciders without the counted tally; the existing tests and callers listed before the red (D304); the QA revert table on the green before the refactor and a Next line on every step record (D308).
+- Expected outcome (D301): the next retro's pick names the adopting Decider with its counted tally, and the checker refuses a pick that does not.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T10:30:38Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=683085 winpid=45944
+  - 2026-11-28T10:30:38Z heavy-avowry.lock taken: PID=683085 WINPID=45944 UTC=2026-11-28T10:30:38Z OWNER=avowry D309 vote (qwen qa role)
+  - 2026-11-28T10:39:40Z heavy-avowry.lock released
+- Ballots (.mob/records/466/d309-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/466/d309-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.
