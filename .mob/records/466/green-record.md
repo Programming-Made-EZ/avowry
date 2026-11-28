@@ -18,3 +18,13 @@ Commit: see the sha in the report (4 files only; no push).
 Could not do: leave loop_checklists.py with no new problem (see above).
 
 Next: the QA revert table on this green commit, started by the facilitator seating the QA reviewer, before the refactor (D308).
+
+## Green fix
+
+Facilitator decision: keep the template's evidence. checklists/done-retro.md line 12 now reads "Evidence: `scripts/check-retro-pick.py` and the tally in the retro. Card: #23".
+
+- `python -m unittest tests.test_retro_pick_466`: 11:00:21Z to 11:00:23Z, 13 tests OK.
+- `python ~/mob-crosscli/loop_checklists.py ~/projects/wt-466/checklists`: 11:00:23Z to 11:00:24Z, only the 5 older decider.md problems (no done-retro.md line).
+- Commit: d0451072dfb289e02f7c8f1743139b816e1535d3 (only checklists/done-retro.md; no push).
+
+Next: the QA revert table on the green fix commit, started by the facilitator seating the QA reviewer, before the refactor (D308).
