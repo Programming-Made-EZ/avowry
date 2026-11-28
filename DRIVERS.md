@@ -4,7 +4,7 @@ Limited-quota services today: grok and cursor-agent (the standing cap in the agr
 
 Standing rule: see TEAM_WORKING_AGREEMENT.md, Driver availability. A driver is never assumed permanently out; it is re-probed at every card boundary and every 30 to 60 minutes while out.
 
-Latest full cycle-start probe: 2026-11-28 16:35:34Z (.mob/records/probes/2026-11-28.jsonl): agy, claude, grok and qwen ok; cursor unavailable; codex, copilot and muse at their limits. Since card 466 (AC-099, D310) every seat, and every resumed seat (AC-152), is launched on a probe taken for it after the coach's verdict; the rows below keep their last detailed notes, and the probe file is the current state (D287).
+Latest full cycle-start probe: 2026-11-28 21:37:01Z (.mob/records/probes/2026-11-28.jsonl): agy, claude, grok and qwen ok; cursor unavailable; codex, copilot and muse at their limits. Since card 466 (AC-099, D310) every seat, and every resumed seat (AC-152), is launched on a probe taken for it after the coach's verdict; qwen's Decider votes take about 8 minutes, so the vote runs with a timeout of at least 25 minutes (card 467, AC-174). The rows below keep their last detailed notes, and the probe file is the current state (D287).
 
 | Driver | Status | Last probe | Known reset | Note |
 |---|---|---|---|---|
