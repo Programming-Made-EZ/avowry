@@ -118,3 +118,22 @@ Runs with times (from `date -u`):
 Commit: 376813a on card-467 (only tests/test_rerank_note_467.py, +107 lines), local only, no push. `git -C ~/projects/wt-467 status --short` empty after the commit.
 
 Next: the refactor, started by the facilitator seating the developer after the coach's verdict (D308, AC-099).
+
+## Runbook guard narrowed (ctx-467r3)
+
+Test author claude-sonnet-5-5, ctx-467r3, fresh, 2026-11-28 (times from date -u). Worktree ~/projects/wt-467, branch card-467, HEAD d04b357 before the change. Only tests/test_rerank_note_467.py changed (edit tool; no shell file writes). test_every_other_runbook_line_is_unchanged is now test_every_other_line_of_runbook_section_5_is_unchanged: it takes the lines from "## 5. The loop" up to "## 6. Escalation", removes Note 1's bullet, and requires the rest to equal the pinned hashes of section 5 (the pinned slice is found by the hashes of the two headings); it also requires the bullet to be present in section 5. Lines outside section 5 are not pinned. The Given/When/Then comment was rewritten to say so. Every other test is unchanged.
+
+Four checks, each on scratch copies of the test file and STARTUP.md in a temp folder (run as RunbookGuardTests; the worktree was never touched; the temp folder was removed after):
+- (a) Note 1's bullet removed: both runbook tests FAIL (the section 5 test and the bullet-after-first-bullet test).
+- (b) another line of section 5 changed (the task force bullet): test_every_other_line_of_runbook_section_5_is_unchanged FAILS.
+- (c) the bullet moved below the second bullet: test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet FAILS.
+- (d) a line added to section 7: neither runbook test fails (2 tests OK).
+
+Run on the worktree: `python -m unittest tests.test_rerank_note_467`, 2026-11-28T19:23:18Z to 19:24:11Z: Ran 38 tests in 52.113s, OK.
+
+Commit: 35ae9a1 on card-467 (only tests/test_rerank_note_467.py), local only, no push, no Co-Authored-By trailer. `git -C ~/projects/wt-467 status --short` empty after the commit.
+
+
+Facilitator note (2026-11-28T19:25:10Z from date -u): this change to the test file came after the product manager's sign-off (on 05938a4); it narrows only the runbook guard to the card's scope (section 5), the criteria and their other tests are unchanged, and the sign-off's criterion-to-test map still holds (criterion 3's guard test is the renamed one).
+
+Next: the gate on the merged tip, started by the facilitator after the coach's verdict (D296).
