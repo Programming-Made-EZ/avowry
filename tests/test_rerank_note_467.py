@@ -529,6 +529,113 @@ class RerankNoteCheckTests(unittest.TestCase):
         # Then it exits 1 with the git-not-found line on stderr
         self.assert_fails_with(done, "git executable not found")
 
+    # --- Boundary tests B1 to B6 (QA review of the green; declared in slice Amendment 1; they pass on arrival) ---
+
+    def recreate_removed_note(self, retro, note):
+        """Retro, then note, then the note removed in a later commit, then the note file written again (untracked)."""
+        self.commit_new([retro])
+        self.commit_new([note])
+        self.git(self.repo, "rm", "-q", "--", note)
+        self.clock += 1
+        self.git(self.repo, "commit", "-q", "-m", "remove note")
+        self.write(note, "# re-created\n")
+
+    def remove_loose_tree_of(self, commit):
+        """Remove the loose root tree object of a commit from the temporary repository's .git only."""
+        tree = self.git(self.repo, "rev-parse", "%s^{tree}" % commit)
+        obj = self.repo / ".git" / "objects" / tree[:2] / tree[2:]
+        self.assertTrue(self.inside_tmp(obj))
+        self.assertTrue(obj.is_file(), "expected a loose object at %s" % obj)
+        os.chmod(obj, 0o700)
+        obj.unlink()
+
+    def test_b1_note_recreated_untracked_after_its_removal_is_not_committed(self):
+        # B1 (catches Q17, Q19)
+        # Given a retro committed, a note committed after it, the note removed in a later commit,
+        #   then the note file written again and left untracked (status starts with ??)
+        retro = retro_path("card-9001-2026-11-27")
+        note = note_path("n1")
+        self.recreate_removed_note(retro, note)
+        self.assertTrue(self.status().startswith("??"))
+        # When the check runs
+        done = self.run_check()
+        # Then it exits 1, stdout is empty and stderr is exactly the not-committed line
+        self.assert_fails_with(done, "%s: not committed" % note)
+
+    def test_b2_note_recreated_and_added_after_its_removal_is_not_committed(self):
+        # B2 (catches Q18, Q19)
+        # Given the B1 history, then git add of the re-created note (status starts with "A ")
+        retro = retro_path("card-9001-2026-11-27")
+        note = note_path("n1")
+        self.recreate_removed_note(retro, note)
+        self.git(self.repo, "add", "--", note)
+        self.assertTrue(self.status().startswith("A "))
+        # When the check runs
+        done = self.run_check()
+        # Then it exits 1 with exactly the not-committed line on stderr
+        self.assert_fails_with(done, "%s: not committed" % note)
+
+    def test_b3_failing_status_stops_the_check(self):
+        # B3 (catches Q15, Q16)
+        # Given a retro committed and a note committed after it, then the temporary repository's
+        #   .git/index overwritten with garbage bytes
+        retro = retro_path("card-9001-2026-11-27")
+        note = note_path("n1")
+        self.commit_new([retro])
+        self.commit_new([note])
+        index = self.repo / ".git" / "index"
+        self.assertTrue(self.inside_tmp(index))
+        index.write_bytes(b"this is not a git index\x00\xff\xfe" * 8)
+        # When the check runs
+        done = self.run_check()
+        # Then it exits 1, stdout is empty and stderr is exactly the cannot-check-status line
+        self.assert_fails_with(done, "%s: cannot check status" % note)
+
+    def test_b4_failing_log_for_a_retro_stops_the_check(self):
+        # B4 (catches Q06, Q07)
+        # Given a retro in C1, an unrelated file in C2 and a note in C3, then the loose root tree
+        #   object of C1 removed from the temporary repository's .git/objects
+        retro = retro_path("card-9001-2026-11-27")
+        note = note_path("n1")
+        c1 = self.commit_new([retro])
+        self.commit_new(["unrelated.txt"])
+        self.commit_new([note])
+        self.remove_loose_tree_of(c1)
+        # When the check runs
+        done = self.run_check()
+        # Then it exits 1 with exactly the retro's cannot-read-commit-log line on stderr
+        self.assert_fails_with(done, "%s: cannot read commit log" % retro)
+
+    def test_b5_failing_log_for_a_note_stops_the_check(self):
+        # B5 (catches Q06, Q07)
+        # Given a note in C1, an unrelated file in C2 and a retro in C3, then the loose root tree
+        #   object of C1 removed
+        retro = retro_path("card-9001-2026-11-27")
+        note = note_path("n1")
+        c1 = self.commit_new([note])
+        self.commit_new(["unrelated.txt"])
+        self.commit_new([retro])
+        self.remove_loose_tree_of(c1)
+        # When the check runs
+        done = self.run_check()
+        # Then it exits 1 with exactly the note's cannot-read-commit-log line on stderr
+        self.assert_fails_with(done, "%s: cannot read commit log" % note)
+
+    def test_b6_previous_retro_is_chosen_by_history_not_by_commit_clock(self):
+        # B6 (catches Q47)
+        # Given retro card-1-a committed with author and committer date 2026-11-20, a note committed
+        #   next with 2026-11-21, then retro card-2-b committed last with 2026-11-02
+        retro_a = retro_path("card-1-a")
+        retro_b = retro_path("card-2-b")
+        note = note_path("n1")
+        self.commit_new([retro_a], date="2026-11-20T12:00:00Z")
+        self.commit_new([note], date="2026-11-21T12:00:00Z")
+        self.commit_new([retro_b], date="2026-11-02T12:00:00Z")
+        # When the check runs
+        done = self.run_check()
+        # Then it exits 1 with exactly the older-than-the-retro line naming card-2-b on stderr
+        self.assert_fails_with(done, "%s: older than the retro (%s)" % (note, retro_b))
+
 
 class RunbookGuardTests(unittest.TestCase):
     def runbook_lines(self):
