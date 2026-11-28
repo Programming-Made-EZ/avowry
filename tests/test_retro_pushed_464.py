@@ -397,6 +397,73 @@ class RetroPushedCheckTests(unittest.TestCase):
         # And the design's line is appended after them (the design appends at the end)
         self.assertEqual(NEW_CHECKLIST_LINE, lines[-1] if lines else None)
 
+    # Boundary tests B1 to B3 (declared in slice Amendment 1; they pass on arrival by design and are proven by the mutations they catch)
+
+    def test_b1_a_ref_git_cannot_compare_with_exits_1_cannot_tell_with_the_commit(self):
+        # B1 (mutations M10, M11, M12, M18, M30)
+        # Given a repository with a local bare origin, the seed pushed, a retro committed after it, and
+        # refs/remotes/origin/main pointed at a blob, so rev-parse succeeds but merge-base --is-ancestor exits 128
+        work = self.seeded_work()
+        path = self.commit_retro(work)
+        commit = self.newest_commit(work, path)
+        blob = self.git(work, "hash-object", "-w", str(path))
+        self.git(work, "update-ref", "refs/remotes/origin/main", blob)
+
+        # When the checker runs on the retro
+        result = self.run_script("--root", str(work), str(path))
+
+        # Then it exits 1 (never 0) with exactly the sixth cannot-tell reason and the commit, and stdout is empty
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertEqual(
+            ["%s:%s: cannot tell: cannot compare with refs/remotes/origin/main" % (path, commit)],
+            self.lines(result.stderr),
+        )
+        self.assertEqual("", result.stdout)
+
+    def test_b2_the_date_line_wins_over_the_file_name_and_an_undated_retro_is_skipped(self):
+        # B2 (mutations M50, M62, M51)
+        # Given two unpushed retros: card-9001-2026-11-26.md whose Date: line says 2026-11-27,
+        # and notes.md with no Date: line and no date in its name
+        work = self.seeded_work()
+        dated = self.commit_retro(work, name="card-9001-2026-11-26.md", text=retro_text(date="2026-11-27"))
+        notes = self.commit_retro(
+            work, name="notes.md", text="# Notes\n\nNo date line here.\n", message="notes"
+        )
+        commit = self.newest_commit(work, dated)
+
+        # When the checker runs with --root and no retro argument
+        result = self.run_script("--root", str(work))
+
+        # Then it exits 1 naming only the Date:-line retro, and notes.md is named nowhere
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertEqual(["%s:%s: not reachable from origin/main" % (dated, commit)], self.lines(result.stderr))
+        self.assertNotIn(notes.name, result.stdout + result.stderr)
+
+    def test_b3_the_root_default_is_the_folder_above_the_scripts_folder(self):
+        # B3 (mutations M56, M57)
+        # Given a repository with a local bare origin, the seed pushed, an unpushed retro dated 2026-11-27,
+        # and copies of the two scripts in <work>/scripts/
+        work = self.seeded_work()
+        path = self.commit_retro(work, name="card-9001-2026-11-27.md", text=retro_text(date="2026-11-27"))
+        commit = self.newest_commit(work, path)
+        scripts = work / "scripts"
+        scripts.mkdir()
+        for name in ("check-retro-pushed.py", "check-retro-followups.py"):
+            (scripts / name).write_bytes((ROOT / "scripts" / name).read_bytes())
+
+        # When that copy runs with no --root and no argument, from the temporary directory (not <work>)
+        result = subprocess.run(
+            [sys.executable, str(scripts / "check-retro-pushed.py")],
+            text=True,
+            capture_output=True,
+            check=False,
+            cwd=str(self.tmp),
+        )
+
+        # Then it exits 1 and names the retro under <work>, so the default root is <work>
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertEqual(["%s:%s: not reachable from origin/main" % (path, commit)], self.lines(result.stderr))
+
 
 if __name__ == "__main__":
     unittest.main()
