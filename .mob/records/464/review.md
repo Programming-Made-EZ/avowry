@@ -127,3 +127,115 @@ B3. The --root default is the script's own repository, the folder above `scripts
 This seat was launched on its own probe after the coach's verdict. It is a fresh context and is not the author of the design, the red or the green. It ran no push, no gh and no network call, made no commit, and changed nothing in the worktree. `git -C ~/projects/wt-464 status --short` was empty at the end.
 
 Next: the boundary tests B1, B2 and B3 by the test author, started by the facilitator after the coach's verdict (D308, D310).
+
+## Re-run on the refactor (6e38f7f)
+
+Asked by the coordinator under D310 (b). card-464 now holds 481664a (B1 to B3, 21 tests) and 6e38f7f (the refactor: check_retro split into path_in_repository, newest_commit and require_remote_ref; a report() helper; REMOTE_NAME and NO_COMMIT; the two ancestry branches merged into `in (0, 1)`).
+
+Method: the same as before. Each mutation went to its own scratch copy of the files at 6e38f7f (the five files listed above, with the 21-test file), and each copy ran `python -m unittest tests.test_retro_pushed_464`. The worktree was never changed. No push, no gh, no network, no commit. Time is `date -u` when the row's run finished.
+
+The rows re-run are the 59 mutations caught before plus the 10 that B1 to B3 now cover: 69 rows and the control. The four MINOR rows (M05, M23, M25, M39) were not re-run.
+
+Mapping to the refactored code:
+- Applied with the same text, because the code moved but its text is unchanged: M01 to M04, M06, M07, M10, M11, M13 to M21, M24, M28 to M30, M41, M42, M45 to M73. These now sit in newest_commit, path_in_repository, require_remote_ref or check_retro.
+- Needed a new form:
+  - M08: `ancestry.returncode == 0` forced to `False`.
+  - M09: `in (0, 1)` changed to `in (0,)`.
+  - M12: the guard changed to `if True:` with `returncode != 1`.
+  - M22 and M26: now on the `REMOTE_NAME` check in require_remote_ref.
+  - M27: now on `NO_COMMIT = "-"`.
+  - M31 to M34: now on the `ok=` argument of each report() call, or on removing the pushed report() call.
+  - M35 to M37: now on the message argument of report().
+  - M38: `report(path.name, ...)` for the not-reachable line.
+  - M43 and M44: next to the report() calls.
+- M40 changed in reach. The separator now lives in report(), which all three lines share, so the mutation now changes every line, where before it changed only the cannot-tell line. It cannot be narrowed to the cannot-tell line without undoing the refactor. This is not a weaker test: the cannot-tell tests still fail on it.
+- No mutation stopped applying.
+
+| id | mutation as applied to 6e38f7f | result | time (date -u) |
+|---|---|---|---|
+| M00 | control: no mutation | passed all (21 OK) | 2026-11-28T15:19:54Z |
+| M01 | newest_commit: drop `-n 1` | fails: test_retro_edited_and_committed_after_the_push_exits_1 | 2026-11-28T15:19:55Z |
+| M02 | newest_commit: oldest commit (`--reverse`, first line) | fails: test_retro_edited_and_committed_after_the_push_exits_1 | 2026-11-28T15:19:55Z |
+| M03 | newest_commit: drop the `-- <path>` filter | fails: test_one_unpushed_retro_among_pushed_ones_exits_1_and_reports_each, test_retro_with_no_commit_yet_exits_1_cannot_tell_with_a_dash_commit, test_b2 | 2026-11-28T15:19:54Z |
+| M04 | newest_commit: short hash `%h` | fails: 11 tests incl. test_unpushed_retro_exits_1_naming_the_retro_and_its_commit, test_b1, test_b2, test_b3 | 2026-11-28T15:19:55Z |
+| M06 | check_retro: merge-base arguments swapped | fails: 8 tests incl. test_unpushed_retro_exits_1_naming_the_retro_and_its_commit | 2026-11-28T15:19:54Z |
+| M07 | REMOTE_REF = refs/heads/main | fails: 10 tests incl. test_origin_without_refs_remotes_origin_main_exits_1_cannot_tell, test_b1 | 2026-11-28T15:19:55Z |
+| M08 | check_retro: pushed flag forced False (exit 0 means not pushed) | fails: test_pushed_retro_exits_0_with_the_pushed_line_on_stdout, test_one_unpushed_retro_among_pushed_ones_exits_1_and_reports_each, test_git_commands_run_by_the_checker_include_no_fetch_or_ls_remote | 2026-11-28T15:19:54Z |
+| M09 | check_retro: `in (0,)` (exit 1 becomes cannot tell) | fails: 7 tests incl. test_unpushed_retro_exits_1_naming_the_retro_and_its_commit | 2026-11-28T15:20:59Z |
+| M10 | check_retro: any other code returns pushed (exit 0) | fails: test_b1 | 2026-11-28T15:20:59Z |
+| M11 | check_retro: any other code returns not pushed | fails: test_b1 | 2026-11-28T15:21:00Z |
+| M12 | check_retro: `if True:` with `returncode != 1` (128 counts as pushed) | fails: test_b1 | 2026-11-28T15:20:59Z |
+| M13 | reason text: git executable not found | fails: test_git_executable_missing_exits_1_cannot_tell | 2026-11-28T15:21:00Z |
+| M14 | reason text: path outside repository (path_in_repository) | fails: test_path_outside_the_repository_exits_1_cannot_tell, test_default_root_is_the_scripts_own_repository_so_a_temporary_path_is_outside_it | 2026-11-28T15:21:01Z |
+| M15 | reason text: retro has no commit yet (newest_commit) | fails: test_retro_with_no_commit_yet_exits_1_cannot_tell_with_a_dash_commit | 2026-11-28T15:21:01Z |
+| M16 | reason text: no origin remote (require_remote_ref) | fails: test_no_origin_remote_exits_1_cannot_tell | 2026-11-28T15:21:00Z |
+| M17 | reason text: no refs/remotes/origin/main (require_remote_ref) | fails: test_origin_without_refs_remotes_origin_main_exits_1_cannot_tell | 2026-11-28T15:22:05Z |
+| M18 | reason text: cannot compare with refs/remotes/origin/main | fails: test_b1 | 2026-11-28T15:22:05Z |
+| M19 | git(): FileNotFoundError not caught | fails: test_git_executable_missing_exits_1_cannot_tell | 2026-11-28T15:22:05Z |
+| M20 | path_in_repository: ValueError escapes | fails: test_path_outside_the_repository_exits_1_cannot_tell, test_default_root_is_the_scripts_own_repository_so_a_temporary_path_is_outside_it | 2026-11-28T15:22:05Z |
+| M21 | newest_commit: empty commit not caught | fails: test_retro_with_no_commit_yet_exits_1_cannot_tell_with_a_dash_commit | 2026-11-28T15:22:06Z |
+| M22 | require_remote_ref: REMOTE_NAME check removed | fails: test_no_origin_remote_exits_1_cannot_tell | 2026-11-28T15:22:05Z |
+| M24 | require_remote_ref: ref check removed | fails: test_origin_without_refs_remotes_origin_main_exits_1_cannot_tell | 2026-11-28T15:22:05Z |
+| M26 | require_remote_ref: ref check before the origin check | fails: test_no_origin_remote_exits_1_cannot_tell | 2026-11-28T15:22:07Z |
+| M27 | NO_COMMIT = "" | fails: test_retro_with_no_commit_yet_exits_1_cannot_tell_with_a_dash_commit, test_git_executable_missing_exits_1_cannot_tell, test_path_outside_the_repository_exits_1_cannot_tell, test_default_root_is_the_scripts_own_repository_so_a_temporary_path_is_outside_it | 2026-11-28T15:23:10Z |
+| M28 | no origin remote raised without the commit | fails: test_no_origin_remote_exits_1_cannot_tell | 2026-11-28T15:23:10Z |
+| M29 | no ref raised without the commit | fails: test_origin_without_refs_remotes_origin_main_exits_1_cannot_tell | 2026-11-28T15:23:11Z |
+| M30 | cannot compare raised without the commit | fails: test_b1 | 2026-11-28T15:23:11Z |
+| M31 | pushed report() with ok=False (stderr) | fails: test_pushed_retro_exits_0_with_the_pushed_line_on_stdout, test_one_unpushed_retro_among_pushed_ones_exits_1_and_reports_each | 2026-11-28T15:23:11Z |
+| M32 | not-reachable report() with ok=True (stdout) | fails: 7 tests incl. test_unpushed_retro_exits_1_naming_the_retro_and_its_commit | 2026-11-28T15:23:12Z |
+| M33 | cannot-tell report() with ok=True (stdout) | fails: all 7 cannot-tell tests (incl. test_b1) | 2026-11-28T15:23:12Z |
+| M34 | pushed report() call removed | fails: test_pushed_retro_exits_0_with_the_pushed_line_on_stdout, test_one_unpushed_retro_among_pushed_ones_exits_1_and_reports_each | 2026-11-28T15:23:12Z |
+| M35 | report() message: "pushed" | fails: test_pushed_retro_exits_0_with_the_pushed_line_on_stdout, test_one_unpushed_retro_among_pushed_ones_exits_1_and_reports_each | 2026-11-28T15:24:16Z |
+| M36 | report() message: "not pushed" | fails: 7 tests incl. test_unpushed_retro_exits_1_naming_the_retro_and_its_commit | 2026-11-28T15:24:16Z |
+| M37 | report() message: "unknown: " + reason | fails: all 7 cannot-tell tests (incl. test_b1) | 2026-11-28T15:24:18Z |
+| M38 | not-reachable report(path.name, ...) | fails: 8 tests incl. test_unpushed_retro_exits_1_naming_the_retro_and_its_commit | 2026-11-28T15:24:17Z |
+| M40 | report(): separator `{path} {commit}` (all three lines now) | fails: 15 tests incl. all 7 cannot-tell tests | 2026-11-28T15:24:18Z |
+| M41 | exit: always 0 | fails: 15 tests (every exit-1 test, incl. test_b1 to test_b3) | 2026-11-28T15:24:17Z |
+| M42 | exit: 2 on failure | fails: 15 tests (every exit-1 test) | 2026-11-28T15:24:18Z |
+| M43 | exit: cannot tell sets failed = False | fails: all 7 cannot-tell tests (incl. test_b1) | 2026-11-28T15:24:18Z |
+| M44 | exit: not reachable does not set failed | fails: 8 tests incl. test_unpushed_retro_exits_1_naming_the_retro_and_its_commit | 2026-11-28T15:25:22Z |
+| M45 | exit: the last retro's result wins | fails: 18 tests | 2026-11-28T15:25:15Z |
+| M46 | flow: no `continue` after cannot tell | fails: test_no_origin_remote_exits_1_cannot_tell, test_origin_without_refs_remotes_origin_main_exits_1_cannot_tell, test_b1 | 2026-11-28T15:25:23Z |
+| M47 | cutoff: 2026-11-28 | fails: test_no_argument_checks_a_retro_dated_2026_11_27_and_exits_1_when_it_is_unpushed, test_no_argument_checks_only_the_cutoff_retro_when_old_and_new_are_both_unpushed, test_b2, test_b3 | 2026-11-28T15:25:21Z |
+| M48 | cutoff: 2026-11-26 | fails: test_no_argument_skips_a_retro_dated_2026_11_26, test_no_argument_checks_only_the_cutoff_retro_when_old_and_new_are_both_unpushed | 2026-11-28T15:25:25Z |
+| M49 | cutoff: strictly after (`>`) | fails: test_no_argument_checks_a_retro_dated_2026_11_27_and_exits_1_when_it_is_unpushed, test_no_argument_checks_only_the_cutoff_retro_when_old_and_new_are_both_unpushed, test_b2, test_b3 | 2026-11-28T15:25:22Z |
+| M50 | date source: file name only | fails: test_b2 | 2026-11-28T15:25:23Z |
+| M51 | date source: an undated retro checked | fails: test_b2 | 2026-11-28T15:25:25Z |
+| M52 | mode: path arguments ignored | fails: test_a_path_argument_is_checked_whatever_its_date, test_path_outside_the_repository_exits_1_cannot_tell, test_default_root_is_the_scripts_own_repository_so_a_temporary_path_is_outside_it | 2026-11-28T15:26:21Z |
+| M53 | mode: path arguments filtered by date | fails: test_a_path_argument_is_checked_whatever_its_date | 2026-11-28T15:26:27Z |
+| M54 | mode: no argument checks nothing | fails: test_no_argument_checks_a_retro_dated_2026_11_27_and_exits_1_when_it_is_unpushed, test_no_argument_checks_only_the_cutoff_retro_when_old_and_new_are_both_unpushed, test_b2, test_b3 | 2026-11-28T15:26:27Z |
+| M55 | mode: no argument checks every retro | fails: test_no_argument_skips_a_retro_dated_2026_11_26, test_no_argument_checks_only_the_cutoff_retro_when_old_and_new_are_both_unpushed, test_b2 | 2026-11-28T15:26:30Z |
+| M56 | --root default: `parents[2]` | fails: test_b3 | 2026-11-28T15:26:29Z |
+| M57 | --root default: `parents[0]` | fails: test_b3 | 2026-11-28T15:26:30Z |
+| M58 | --root default: `.` | fails: test_default_root_is_the_scripts_own_repository_so_a_temporary_path_is_outside_it, test_b3 | 2026-11-28T15:26:31Z |
+| M59 | --root ignored for git | fails: 13 tests | 2026-11-28T15:26:24Z |
+| M60 | --root ignored for docs/retros | fails: test_no_argument_checks_a_retro_dated_2026_11_27_and_exits_1_when_it_is_unpushed, test_no_argument_checks_only_the_cutoff_retro_when_old_and_new_are_both_unpushed, test_b2 | 2026-11-28T15:27:26Z |
+| M61 | reuse: a wrong file imported by path | fails: 18 tests | 2026-11-28T15:27:23Z |
+| M62 | reuse: own default_retros by file-name date | fails: test_b2 | 2026-11-28T15:27:34Z |
+| M63 | network: a `git fetch` (from the temp repo itself) | fails: test_script_source_runs_no_fetch_ls_remote_or_gh, test_git_commands_run_by_the_checker_include_no_fetch_or_ls_remote | 2026-11-28T15:27:40Z |
+| M64 | network: `"fe" + "tch"` | fails: test_git_commands_run_by_the_checker_include_no_fetch_or_ls_remote | 2026-11-28T15:27:42Z |
+| M65 | network: `"ls-" + "remote"` | fails: test_git_commands_run_by_the_checker_include_no_fetch_or_ls_remote | 2026-11-28T15:27:41Z |
+| M66 | network: `["gh", "api"]` in the source | fails: test_script_source_runs_no_fetch_ls_remote_or_gh | 2026-11-28T15:27:37Z |
+| M67 | network: `["git", "ls-remote"]` in the source | fails: test_script_source_runs_no_fetch_ls_remote_or_gh | 2026-11-28T15:27:37Z |
+| M68 | checklist: line removed | fails: both checklist tests | 2026-11-28T15:28:23Z |
+| M69 | checklist: "on origin" | fails: both checklist tests | 2026-11-28T15:28:25Z |
+| M70 | checklist: Evidence names another script | fails: both checklist tests | 2026-11-28T15:28:31Z |
+| M71 | checklist: line moved up | fails: test_done_retro_checklist_keeps_every_existing_line_unchanged | 2026-11-28T15:28:32Z |
+| M72 | checklist: line duplicated | fails: test_done_retro_checklist_holds_the_design_line_naming_the_script_as_evidence | 2026-11-28T15:28:33Z |
+| M73 | checklist: an older line changed | fails: test_done_retro_checklist_keeps_every_existing_line_unchanged | 2026-11-28T15:28:35Z |
+
+In the table, test_b1, test_b2 and test_b3 stand for test_b1_a_ref_git_cannot_compare_with_exits_1_cannot_tell_with_the_commit, test_b2_the_date_line_wins_over_the_file_name_and_an_undated_retro_is_skipped and test_b3_the_root_default_is_the_folder_above_the_scripts_folder.
+
+All 69 rows are caught, so 0 pass all.
+
+covered by new tests: none; guarded elsewhere: none (by nothing); MINOR: none
+
+Totals: 0 + 0 + 0 = 0, which matches the 0 passed-all rows. The four earlier MINOR rows (M05, M23, M25, M39) stand as written above and were not re-run.
+
+Mutations that now pass all: none. Every one of the 10 rows that survived the green (M10, M11, M12, M18, M30, M50, M51, M56, M57, M62) is now caught by B1, B2 or B3, and the refactor lost none of the 59 earlier catches.
+
+`git -C ~/projects/wt-464 status --short` was empty after the re-run.
+
+Next: the product manager's sign-off on a committed bundle, started by the facilitator after the coach's verdict (D310).
+
+Facilitator note (2026-11-28T15:30:08Z from date -u): the first line of this file stays CHANGES, the verdict on the green when it was written; the changes it asked for (B1 to B3) are done and the re-run above finds every mutation caught on the refactor. The re-run seat's duration, 691.7 s, is the agent harness's own duration for the resumed run (launch row 15:18:02Z), as the first run's 945.6 s was.
