@@ -1,0 +1,10 @@
+You are the ROLE of Avowry card 464's task force, giving your own retro voice: claude MODEL, context CTX, fresh. Repository ~/projects/phrase-lang (main). Read the card board/464-a-retro-is-not-complete-until-its-commit-is-reachable-from-origin-main-checked-from-the-local-remote-tracking-ref-without-the-network.md and these records in .mob/records/464/: task-force.md, slice.md, architect.md, red-record.md, green-record.md, review.md, signoff.md, gate.md and ac-139-repair.md; and scripts/check-retro-pushed.py and tests/test_retro_pushed_464.py. Do not read .mob/records/464/retro-voices/.
+
+Write ONLY the file .mob/records/464/retro-voices/FILE, from your role's point of view, at most one page of Markdown:
+1. What held and what failed, with the record that shows it.
+2. One process improvement you would pick for the next similar card, the outcome it should improve and how that would be observed afterwards (not a number to hit).
+3. Follow-ups your role sees, each one line, each ending with what should carry it (a new card, or "none: <a reason of at least three words>").
+4. Should your role stay on the task force for the next similar card? Keep or drop, with a reason.
+Start the file with a comment line naming you (MODEL, CTX) and a time read from `date -u`, labelled as when it was read.
+
+Rules: write the file with your file-writing tool, never through a shell string; write no other file; no gh or network calls; no git commit, push, stash or checkout; no deletes; never open anything on a path containing holdouts-unsealed; never write a real home path or account name (write ~). Reply with the four headings and your keep/drop answer, briefly.
