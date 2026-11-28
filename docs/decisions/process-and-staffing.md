@@ -1918,3 +1918,19 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/462/d303-ballots/): architect Yes, testauthor Yes, developer Yes, apispecialist Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/462/d303-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, apispecialist, productmanager, qareviewer; counted votes 6 Yes.
 - Result: **adopted**.
+
+#### Decider D304: Card 462's retro: the task force stays, two follow-up cards are filed and placed, and the process pick (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/462/retro-proposal-d304.md), synthesising the six retro voices of card 462 (.mob/records/462/retro-voices/), each written in its own fresh context (D302). Probe 05:37:05Z.
+- Members: all six roles (architect, test author, developer, GitHub API specialist, QA reviewer, product manager) voted keep in their voices and stay on the task force for the next similar board-tooling card.
+- Follow-ups filed with new_card.py --apply as cards 514 (rerank.py's tests pin the page-2 query, the first-page ids and a later-page rate limit; the docstring fixed) and 515 (gh_runner does not retry a rate limit on short waits), and placed right after card 468 by scripts/board/rerank.py itself in one run (155 Rank changes, finished 06:06:00Z): the expected outcome of D303 observed.
+- Process pick: Before the red of a card that changes an existing module, the slice lists the existing tests and callers of that module (found with a search of tests/ and scripts/) and names who updates each fake; the red runs those suites, and the green brief names them. Expected outcome (D301): no green step breaks older tests by surprise and no seat is resumed off the record; observed at the next such card's green record, which shows those suites passing before and after with no "needs a decision" line.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T05:50:35Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=674892 winpid=37004
+  - 2026-11-28T05:50:35Z heavy-avowry.lock taken: PID=674892 WINPID=37004 UTC=2026-11-28T05:50:35Z OWNER=avowry D304 vote (qwen qa role)
+  - 2026-11-28T06:00:55Z heavy-avowry.lock released
+- Ballots (.mob/records/462/d304-ballots/): architect Yes, testauthor Yes, developer Yes, apispecialist Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/462/d304-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, apispecialist, productmanager, qareviewer; counted votes 6 Yes.
+- Result: **adopted**.

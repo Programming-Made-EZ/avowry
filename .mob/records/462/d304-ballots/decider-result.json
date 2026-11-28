@@ -1,0 +1,259 @@
+{
+  "result": "passed",
+  "prompt_sha": "665a4fee5bfe3f135a6329283c1231fc5f2d5ec54b6d8cc453416d3c1c418046",
+  "probe": {
+    "taken_at": "2026-11-28T05:51:20.898333Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK Warning: this sign-in can end at any time from now until 2026-11-29. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs."
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026. ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Nov 28th, 2026 11:55 AM."
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: B14C:B2F79:19F81C:1FEF37:6B0A6BBE)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=db9621da-2556-4aa2-8de1-d9b4c9324a6e]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: every role votes keep, and all six stay on the task force",
+      "reply": "Yes\n\nCITE: every role votes keep, and all six stay on the task force\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every role votes keep, and all six stay on the task force"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 249.30924770000274,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T05:51:20.898333Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3626
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: every role votes keep, and all six stay on the task force",
+      "reply": "Yes\n\nCITE: every role votes keep, and all six stay on the task force\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every role votes keep, and all six stay on the task force"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 262.40682299999753,
+      "role": "testauthor",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T05:51:20.898333Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3627
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: the task force stays, two follow-up cards are filed and placed",
+      "reply": "Yes\n\nCITE: the task force stays, two follow-up cards are filed and placed\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: the task force stays, two follow-up cards are filed and placed"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 245.53522449999582,
+      "role": "developer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T05:51:20.898333Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3628
+    },
+    "apispecialist": {
+      "vote": "Yes",
+      "reason": "CITE: the task force stays, two follow-up cards are filed and placed",
+      "reply": "Yes\n\nCITE: the task force stays, two follow-up cards are filed and placed\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: the task force stays, two follow-up cards are filed and placed"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 264.44283580000047,
+      "role": "apispecialist",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T05:51:20.898333Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3629
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: the task force stays, two follow-up cards are filed and placed, and the process pick",
+      "reply": "Yes\n\nCITE: the task force stays, two follow-up cards are filed and placed, and the process pick\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: the task force stays, two follow-up cards are filed and placed, and the process pick"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 276.32442070002435,
+      "role": "productmanager",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T05:51:20.898333Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3630
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: before the red of a card that changes an existing module",
+      "reply": "Yes\nCITE: before the red of a card that changes an existing module\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: before the red of a card that changes an existing module"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 372.6406324999989,
+      "role": "qareviewer",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T05:51:20.898333Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 3631
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "apispecialist",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "8e89fb889e8908c77119ace8ef97d7fe93f5a714",
+  "head_end": "8e89fb889e8908c77119ace8ef97d7fe93f5a714",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "apispecialist": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 6
+    }
+  },
+  "absent": []
+}

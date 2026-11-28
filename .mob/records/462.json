@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "card": 462,
+ "title": "rerank.py places cards even when a ranked item has no Card number, and reads the board without card bodies",
+ "process": "kickoff with task-force.md committed before any work commit (D302) and Decider D303 (the six roles as voters); the architect's design note; a red with Given/When/Then repaired after coach FAIL AC-058; the old RerankTests fake updated by the test author; green and refactor by the developer; the GitHub API specialist's and the QA reviewer's reviews; the product manager's sign-off; the gate with the CLI built first under the heavy lock and a fast-forward merge (D296); a retro from each role's own voice and Decider D304",
+ "seats": [
+  {
+   "role": "ready",
+   "seat": "Claude ctx-0",
+   "model": "the facilitator session (claude opus = claude-opus-5-5); card 462 was the top-ranked Ready card; Decider D303 adopted it with its task force (the six roles as voters)",
+   "evidence": "f5fd99a"
+  },
+  {
+   "role": "slice",
+   "seat": "agy ctx-462a",
+   "model": "agy gemini-3.8-flash-medium, the architect role, read-only on a committed bundle (D292); the facilitator wrote slice.md with its Cap lines",
+   "evidence": "055b8bc"
+  },
+  {
+   "role": "red",
+   "seat": "Claude ctx-462r",
+   "model": "claude sonnet = claude-sonnet-5-5, the test author role, fresh context (resumed for the Given/When/Then repair and the old fake)",
+   "evidence": "b69b303"
+  },
+  {
+   "role": "green",
+   "seat": "Claude ctx-462g",
+   "model": "claude sonnet = claude-sonnet-5-5, the developer role, fresh context",
+   "evidence": "155e8bb"
+  },
+  {
+   "role": "refactor",
+   "seat": "Claude ctx-462f",
+   "model": "claude sonnet = claude-sonnet-5-5, the developer role, a new fresh context",
+   "evidence": "b9b546d"
+  },
+  {
+   "role": "ship",
+   "seat": "Claude ctx-462q",
+   "model": "claude opus = claude-opus-5-5, the QA reviewer role (non-author), with the GitHub API specialist (agy, ctx-462api2) reviewing; the gate by the facilitator under the heavy lock",
+   "evidence": "ef3c11c"
+  },
+  {
+   "role": "signoff",
+   "seat": "agy ctx-462pm",
+   "model": "agy gemini-3.8-flash-medium, the product manager role, read-only on a committed bundle (D292)",
+   "evidence": "594f01e"
+  }
+ ],
+ "retro": "docs/retros/card-462-2026-11-28.md",
+ "notes": "Gate on 665c27b (02:52:29Z to 03:29:14Z): compiler 344 of 344, acceptance 1583 of 1583, board tests 21 OK; the full Python suite only the 15 older failures of card #447. Main fast-forwarded to 35823d1. Follow-ups #514 and #515 placed by rerank.py itself. Local commits only: the push hold stands."
+}

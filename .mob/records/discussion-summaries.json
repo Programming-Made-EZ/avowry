@@ -575,5 +575,13 @@
   "options": "No alternatives are recorded; this was the top-ranked piece of work.",
   "outcome": "Adopted by six of six counted votes, one from each chosen role.",
   "owner": "Nothing needed."
+ },
+ "D304": {
+  "decided": "What the team learned from fixing the board-reordering tool, and what it does next.",
+  "why": "Each of the six roles that worked on the fix wrote its own view of what went well and badly; all six asked to stay on for similar work, and two gaps remained.",
+  "changes": "The six roles stay together for the next similar piece of work. Two new pieces of work are added: stronger tests for the tool's later pages and limits, and a fix so the tools stop retrying too quickly when the service says to slow down. From now on, before tests are written for a change to existing code, the team lists the other tests and code that depend on it.",
+  "options": "Dropping roles was considered; every role voted to stay.",
+  "outcome": "Adopted by six of six counted votes, one from each role. The fixed tool reordered the board in one run.",
+  "owner": "Nothing needed."
  }
 }

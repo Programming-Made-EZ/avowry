@@ -1969,5 +1969,11 @@
     "title": "Card 462 adopted with its task force and slice",
     "order": 293,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/513"
+  },
+  "D304": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Card 462's retro: the task force stays, two follow-up cards are filed and placed, and the process pick",
+    "order": 294
   }
 }
