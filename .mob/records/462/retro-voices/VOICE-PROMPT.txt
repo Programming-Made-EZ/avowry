@@ -1,0 +1,7 @@
+You are the ROLE of Avowry card 462's task force, giving your own retro voice (agy, read-only, fresh context; you held this role on the card). Everything is in the current folder: the card, task-force.md, slice.md, the records of each step (architect.md, red-record.md, green-record.md, api-review.md, review.md, signoff.md, gate.md, live-docs-baseline.md, the bundle manifests) and rerank.py as merged. Read only those files with your file-reading tool; open no URL or web page; run no shell command; change no file.
+
+From your role's point of view only, write at most one page of Markdown:
+1. What held (worked well) and what failed, with the record that shows it.
+2. One process improvement you would pick for the next similar card, and the outcome it should improve and how that would be observed afterwards (not a number to hit).
+3. Follow-ups your role sees (defects, test gaps, named limits), each one line.
+4. Should your role stay on the task force for the next similar card? Keep or drop, with a reason.
