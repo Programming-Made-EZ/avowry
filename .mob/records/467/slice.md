@@ -20,3 +20,13 @@ Characterisation tests: none are planned. Any test that passes before the green 
 Merge and gate (D296): main merged into card-467, the gate on its tip under the heavy lock (the CLI built first, then dotnet test Avowry.sln --filter "Status!=Pending", plus this card's tests, loop_checklists and the full Python suite; retro-pushed's lines compared with the expected list, D312 (c)), then a fast-forward. No push.
 
 Next: the kickoff Decider D313, its proposal on its own line and verdict first, started by the facilitator after the coach's verdict on these records (AC-126).
+
+## Note 1 (written 2026-11-28T17:41:02Z from date -u): what the design left loose, settled by the facilitator before the red, and the D310 (a) outside check
+
+- `git rev-parse --show-toplevel`: git missing (the call cannot start) prints `git executable not found` on stderr, exit 1; exit 128 prints `<repo>: not a git repository`; any other nonzero exit prints `<repo>: cannot run git` on stderr, exit 1.
+- The runbook sentence, exactly, as a new bullet directly after the first bullet of section 5 of docs/mob/STARTUP.md: - Run `python scripts/check-rerank-note.py --repo .` next to `kickoff_check.py` and stop when it exits 1.
+- A tracked note with uncommitted edits counts by its last commit (git status shows it modified, not untracked or added); only an untracked (`??`) or added-but-uncommitted (`A `) note is "not committed". An uncommitted note makes the check exit 1 even when a committed note passes, as criterion 2 asks.
+- D310 (a) outside check: no outside script or test reads docs/mob/STARTUP.md (a search of scripts/, tests/ and the mob-defaults folder at 2026-11-28T17:41:02Z finds none), so no outside checker applies; the card's own guard test will hold the sentence. The real .mob/records/rerank/ folder has 6 notes and none is uncommitted (git status --porcelain is empty), so the real kickoff is not blocked by the uncommitted-note rule.
+- The seat-use outcome row for ctx-467a was read back from the file before this commit (AC-175 rule).
+
+Next: the red, started by the facilitator seating the test author after the coach's verdict on this note (D308, D312, AC-099).
