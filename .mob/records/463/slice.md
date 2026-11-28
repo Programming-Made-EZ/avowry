@@ -16,3 +16,12 @@ Existing tests and callers of what changes (D304; searched at 2026-11-28T07:09:4
 Characterisation tests: none are planned. Any test that passes before the green is declared here before the red is committed (TWA line 88).
 
 Merge and gate (D296): main merged into card-463, the gate on its tip under the heavy lock (the CLI built first, then dotnet test Avowry.sln --filter "Status!=Pending", plus this card's tests and the full Python suite), then a fast-forward. No push.
+
+## Amendment 1 (2026-11-28T08:58:28Z from date -u; after the QA review, before any new test)
+
+The QA review (review.md, SIGN-OFF) found revert rows that pass every test in code the criteria depend on, and asked for tests in this card for four of them. These tests are declared here, before they are written, as boundary tests on behaviour that is already correct: they will pass on arrival, so each is proven instead by the revert it must catch (TEAM_WORKING_AGREEMENT.md line 88: declared up front with the reason; mutation evidence recorded):
+- the #id shape: a bare "#" and bare digits are refused (reverts I2 and I3);
+- the three-word minimum on the passing side: a reason of exactly three words passes (reverts N4 and N5);
+- the date source: a Date: line wins over a disagreeing file name, and each source works alone (reverts D4, D5 and D6);
+- every failing file and line is reported: two failing files with three findings (reverts A5 and X5).
+The test author writes them, runs each listed revert on a scratch copy to show it now fails a test, and records the table. The other "passed all" rows (the colon after none, the section end, a #id mentioned in prose, silent skips and tracebacks) go to follow-up cards at the retro.
