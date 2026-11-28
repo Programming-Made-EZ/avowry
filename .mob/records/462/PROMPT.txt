@@ -1,0 +1,8 @@
+You are the architect seat for Avowry card 462 (agy, read-only, fresh context). Everything you need is in the files of the current folder: the card (462-*.md), slice.md, rerank.py, set_fields.py, light-query.graphql and errors-seen.txt. Read only those files with your file-reading tool; run no shell command; change no file.
+
+Settle the design the test author and developer will follow, in at most one page:
+1. Criterion 1: for a ranked item with no Card number, does rerank.plan() place the cards and keep that item's relative order (using a stable key such as the issue number), or stop with an error naming its issue number? Pick one, with the reason, and say what plan() returns or raises.
+2. Criterion 2: the board read. rerank.py today calls `gh project item-list ... --limit 1000` (bodies included). Specify the replacement: a paged `gh api graphql` query with exactly which fields, the page size, and how the items are turned into the dicts plan() reads (keys "id", "rank", "card number", plus the issue number). Also how the Rank field id and the project id are found without `gh project view` or `gh project field-list` (both failed under the limit).
+3. Criterion 3: how a rate-limit failure is detected (the gh error text), what rerank.py prints and exits with, and how it guarantees no Rank is written (plan everything before the first write; a failure mid-apply must say how many changes were written). Also how dry run and apply print the same planned changes.
+4. What the tests must fake (the runner's calls and replies) so no test calls GitHub.
+Print the design as Markdown.

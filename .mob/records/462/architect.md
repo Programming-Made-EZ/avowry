@@ -84,3 +84,7 @@ No test invokes the network. Tests inject a fake `gh_runner(args, **kwargs)` cal
    * **Missing Card Number**: Node with non-null `rank` and null `card`; assert `ValueError` naming the issue number and CLI exit code `2`.
    * **Read Rate Limit**: Raise `RuntimeError("GraphQL: API rate limit exceeded")` on read; assert exit code `1`, output contains `"rate limit"`, and no `item-edit` calls were recorded.
    * **Mid-Apply Failure**: Raise after $N$ calls to `item-edit`; assert error message states `failed after writing N of M changes`.
+
+## Where the statements rest (facilitator; coach WARN AC-056)
+- From the repository files in the bundle (card, slice, rerank.py, set_fields.py): the current behaviour and the contracts named for plan() and main().
+- From the facilitator's notes in the bundle: the failures it cites (KeyError: None from issues #422 and #430 without a Card number; the secondary rate limit on the body-heavy read; `gh project field-list` failing as "unknown owner type") come from errors-seen.txt, and the paged query it builds on comes from light-query.graphql; both are committed beside this note.

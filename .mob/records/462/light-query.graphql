@@ -1,0 +1,5 @@
+query($c:String){organization(login:"Programming-Made-EZ"){projectV2(number:1){id field(name:"Rank"){... on ProjectV2Field{id}} cf:field(name:"Card number"){... on ProjectV2Field{id}} items(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{id
+ content{... on Issue{number title}}
+ status:fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}}
+ rank:fieldValueByName(name:"Rank"){... on ProjectV2ItemFieldNumberValue{number}}
+ card:fieldValueByName(name:"Card number"){... on ProjectV2ItemFieldNumberValue{number}}}}}}}
