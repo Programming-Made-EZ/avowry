@@ -47,3 +47,29 @@ Every git call in the test file is `git -C <path>` with the path asserted inside
 Fixtures did run before the script check in the failing tests only where the script check came later; the fixture code (init, bare origin, push) was exercised in all tests that set up a repository before calling run_script, and none raised a RuntimeError.
 
 Next: the green, started by the facilitator seating the developer after the coach's verdict (D308, AC-099).
+
+## Boundary tests (ctx-464r2)
+
+Test author: claude sonnet, claude-sonnet-5-5, ctx-464r2, fresh. Added B1, B2 and B3 to tests/test_retro_pushed_464.py (the only file changed), as declared in slice Amendment 1. They pass on arrival, by design. Each mutation was applied to a scratch copy of the worktree in the system temp folder (never in the worktree) and `python -m unittest tests.test_retro_pushed_464` was run on the copy; times are `date -u` when each run finished.
+
+| B id | mutation | result | time (date -u) |
+|---|---|---|---|
+| B1 | M10 (unknown merge-base code counts as pushed) | fails: test_b1_a_ref_git_cannot_compare_with_exits_1_cannot_tell_with_the_commit (only B1) | 2026-11-28T14:58:46Z |
+| B1 | M11 (unknown code counts as not pushed) | fails: B1 only | 2026-11-28T14:59:20Z |
+| B1 | M12 (`!= 1` counts as pushed) | fails: B1 only | 2026-11-28T14:59:55Z |
+| B1 | M18 (sixth reason text) | fails: B1 only | 2026-11-28T15:00:30Z |
+| B1 | M30 (dash instead of the commit) | fails: B1 only | 2026-11-28T15:01:05Z |
+| B2 | M50 (date from the file name only) | fails: test_b2_the_date_line_wins_over_the_file_name_and_an_undated_retro_is_skipped (only B2) | 2026-11-28T15:01:40Z |
+| B2 | M51 (an undated retro checked) | fails: B2 only | 2026-11-28T15:02:15Z |
+| B2 | M62 (own default_retros by file-name date) | fails: B2 only | 2026-11-28T15:02:50Z |
+| B3 | M56 (`parents[2]`) | fails: test_b3_the_root_default_is_the_folder_above_the_scripts_folder (only B3) | 2026-11-28T15:03:24Z |
+| B3 | M57 (`parents[0]`) | fails: B3 only | 2026-11-28T15:03:59Z |
+
+Every B test fails on every mutation named for it.
+
+Runs:
+- Unmutated worktree, `python -m unittest tests.test_retro_pushed_464`: Ran 21 tests, OK (18 + 3), 2026-11-28T15:04:03Z to 2026-11-28T15:04:37Z.
+
+Commit: 481664a on card-464 (local only, no push).
+
+Next: the refactor, started by the facilitator seating the developer after the coach's verdict (D308, AC-099).
