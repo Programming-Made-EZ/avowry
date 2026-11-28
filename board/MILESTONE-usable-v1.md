@@ -17,7 +17,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 ## Cards, in PM rank order (the single source of ranks)
 
 <!-- board-table:start -->
-<!-- board-table-sha256:2160ac16ddb33eeaa9877d48b76657a0612f1608c4ed11cead50177759ec3fc2 -->
+<!-- board-table-sha256:bfffb49732ecf7be1d6e0bb4c187ae1a00dbe3df404cbf56898a0a787d27c973 -->
 | Rank | Card | Status | Depends on |
 |---|---|---|---|
 | 1 | 002 Complete resolver malformed-input hardening | Done | 001 |
@@ -152,7 +152,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 | 130 | 463 Every retro written from now on lists each follow-up as a #id or "none: reason", and a checker refuses a retro that does not | Done | none |
 | 131 | 466 A retro's process improvement pick names a numbered Decider with a counted tally, or says none with a reason | Done | 463 (the retro section reader and the 2026-11-27 cutoff are reused from `scripts/check-retro-followups.py`) |
 | 132 | 464 A retro is not complete until its commit is reachable from origin/main, checked from the local remote-tracking ref without the network | Done | none |
-| 133 | 467 The kickoff refuses unless a re-rank note was committed in or after the previous retro's commit | Ready | none |
+| 133 | 467 The kickoff refuses unless a re-rank note was committed in or after the previous retro's commit | Done | none |
 | 134 | 465 A new card is given a Rank when it is created, so it never sits on the board outside the Ready order | Ready | 462 (`rerank.plan()` must place cards when a ranked item has no Card number, and the board read must carry no card bodies) |
 | 135 | 468 The kickoff declaration records the picker output (card, rank, top 5 Ready) and a check compares it with the live board | Ready | 462 (the light board read without card bodies) |
 | 136 | 514 rerank.py's tests pin the page-2 query, the first-page ids and a rate limit on a later page | Ready | 462 |
