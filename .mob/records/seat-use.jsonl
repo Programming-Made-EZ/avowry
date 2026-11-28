@@ -3712,3 +3712,11 @@
 {"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-28T07:50:28.888624Z"}
 {"seat": "claude", "role": "developer (green, refactor)", "context": "ctx-463g", "card": "463", "ts": "2026-11-28T07:50:43.927603Z", "probe_taken_at": "2026-11-28T07:50:27Z", "service": "claude", "declared_model": "claude-sonnet-5-5", "declared_reason": "task-force role developer (D306), green step, the only writer, card-463 worktree; probed ok at 2026-11-28T07:50:27Z", "work_type": "code", "outcome": "launched"}
 {"seat": "claude", "role": "developer (green, refactor)", "context": "ctx-463g", "card": "463", "ts": "2026-11-28T07:54:04.515764Z", "event": "outcome", "outcome": "success", "duration_s": 145.8, "actual_model_by_wrapper_config": "claude-sonnet-5-5", "model_reported_by_cli": null}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-28T08:45:13.930013Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-28T08:45:13.930434Z"}
+{"event": "probe", "service": "codex", "result": "quota", "error": "…ain at 11:55 AM. ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 11:55 AM.", "taken_at": "2026-11-28T08:45:13.930896Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: C9D8:3F4AE7:627851B:6A8E4CE:6B0A94A8)", "taken_at": "2026-11-28T08:45:13.931328Z"}
+{"event": "probe", "service": "cursor", "result": "error", "error": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable.", "taken_at": "2026-11-28T08:45:13.931804Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-28T08:45:13.932199Z"}
+{"event": "probe", "service": "muse", "result": "quota", "error": "…hem agent loop failed: model failed: API error 429 [request_id=971c7e97-8400-492f-b46a-a4326f2c431c]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)", "taken_at": "2026-11-28T08:45:13.932954Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-28T08:45:15.238963Z"}
