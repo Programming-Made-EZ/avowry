@@ -15,23 +15,51 @@ import re
 import sys
 from pathlib import Path
 
-FIRST_CHECKED_DATE = "2026-11-27"
-SECTION_HEADING = re.compile(r"^##\s+Named limits and follow-ups\s*$", re.IGNORECASE)
-END_HEADING = re.compile(r"^#{1,2}\s+")
+# Retros dated on or after this day are checked when no path is given (ISO dates compare as text).
+CUTOFF_DATE = "2026-11-27"
+
+# The section: a level-2 heading, ended by the next level-1 or level-2 heading.
+SECTION_TITLE = "Named limits and follow-ups"
+SECTION_HEADING = re.compile(rf"^##\s+{re.escape(SECTION_TITLE)}\s*$", re.IGNORECASE)
+SECTION_END = re.compile(r"^#{1,2}\s+")
 BULLET = re.compile(r"^\s*[-*]\s+")
+
+# What a follow-up bullet must carry: a card #id, or "none:" and a reason of 3 or more words.
 CARD_ID = re.compile(r"#\d+")
 REASONED_NONE = re.compile(r"\bnone:\s+(\S+\s+){2,}\S+", re.IGNORECASE)
 ANY_NONE = re.compile(r"\bnone\b", re.IGNORECASE)
+
+# Where a retro's date comes from: its "Date:" line first, else its file name.
 DATE_LINE = re.compile(r"^Date:\s*(\d{4}-\d{2}-\d{2})", re.MULTILINE)
 NAME_DATE = re.compile(r"(?:^|/)card-\d+-(\d{4}-\d{2}-\d{2})\.md$")
 
+MISSING_SECTION = f"missing '## {SECTION_TITLE}' section"
+EMPTY_SECTION = "section has no follow-up lines"
+SHORT_NONE = "'none' requires a reason of at least 3 words"
+NO_ID_OR_NONE = "follow-up line must carry a card #id or reasoned 'none: <reason of at least 3 words>'"
+
 
 def retro_date(path, text):
-    found = DATE_LINE.search(text)
-    if found:
-        return found.group(1)
-    named = NAME_DATE.search(path.as_posix())
-    return named.group(1) if named else None
+    """The retro's own Date: line, else the date in its file name, else None."""
+    found = DATE_LINE.search(text) or NAME_DATE.search(path.as_posix())
+    return found.group(1) if found else None
+
+
+def section_bullets(lines, heading):
+    """Yield (line index, line) for each bullet between the heading and the next heading."""
+    for index in range(heading + 1, len(lines)):
+        line = lines[index]
+        if SECTION_END.match(line):
+            return
+        if BULLET.match(line):
+            yield index, line
+
+
+def bullet_problem(line):
+    """The reason a follow-up bullet fails, or None when it passes."""
+    if CARD_ID.search(line) or REASONED_NONE.search(line):
+        return None
+    return SHORT_NONE if ANY_NONE.search(line) else NO_ID_OR_NONE
 
 
 def check_retro(path):
@@ -39,27 +67,22 @@ def check_retro(path):
     lines = path.read_text(encoding="utf-8").splitlines()
     heading = next((i for i, line in enumerate(lines) if SECTION_HEADING.match(line)), None)
     if heading is None:
-        return [(1, "missing '## Named limits and follow-ups' section")]
-    findings = []
-    bullets = 0
-    for index in range(heading + 1, len(lines)):
-        line = lines[index]
-        if END_HEADING.match(line):
-            break
-        if not BULLET.match(line):
-            continue
-        bullets += 1
-        if CARD_ID.search(line) or REASONED_NONE.search(line):
-            continue
-        if ANY_NONE.search(line):
-            findings.append((index + 1, "'none' requires a reason of at least 3 words"))
-        else:
-            findings.append(
-                (index + 1, "follow-up line must carry a card #id or reasoned 'none: <reason of at least 3 words>'")
-            )
-    if bullets == 0:
-        findings.append((heading + 1, "section has no follow-up lines"))
-    return findings
+        return [(1, MISSING_SECTION)]
+    bullets = list(section_bullets(lines, heading))
+    if not bullets:
+        return [(heading + 1, EMPTY_SECTION)]
+    problems = ((index + 1, bullet_problem(line)) for index, line in bullets)
+    return [(number, reason) for number, reason in problems if reason]
+
+
+def default_retros(root):
+    """The retros under <root>/docs/retros/ dated on or after the cutoff."""
+    checked = []
+    for path in sorted((Path(root) / "docs" / "retros").glob("*.md")):
+        date = retro_date(path, path.read_text(encoding="utf-8"))
+        if date is not None and date >= CUTOFF_DATE:
+            checked.append(path)
+    return checked
 
 
 def main(argv):
@@ -68,14 +91,7 @@ def main(argv):
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[1]))
     args = parser.parse_args(argv)
 
-    if args.retros:
-        paths = [Path(name) for name in args.retros]
-    else:
-        paths = []
-        for path in sorted((Path(args.root) / "docs" / "retros").glob("*.md")):
-            date = retro_date(path, path.read_text(encoding="utf-8"))
-            if date is not None and date >= FIRST_CHECKED_DATE:
-                paths.append(path)
+    paths = [Path(name) for name in args.retros] if args.retros else default_retros(args.root)
 
     failed = False
     for path in paths:
