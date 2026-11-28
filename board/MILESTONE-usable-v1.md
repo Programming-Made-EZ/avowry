@@ -17,7 +17,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 ## Cards, in PM rank order (the single source of ranks)
 
 <!-- board-table:start -->
-<!-- board-table-sha256:0d8910b7ab856886abce39d1893901077967ee2fbeef7c61e75791ed35f2db13 -->
+<!-- board-table-sha256:8811bce024206499cf6ecd5d29b9c0cd41644f4354a9db8280821eff80349b2d -->
 | Rank | Card | Status | Depends on |
 |---|---|---|---|
 | 1 | 002 Complete resolver malformed-input hardening | Done | 001 |
@@ -149,7 +149,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 | 127 | 165 Failure observer: the generated API raises a neutral failure event; tracing plugs in outside the runtime | Done | 161 |
 | 128 | 166 Move the generated [Phrase] link into the source map; the grammar and the bench scorer follow | In Progress | 161, 162 |
 | 129 | 462 rerank.py places cards even when a ranked item has no Card number, and reads the board without card bodies | Done | none |
-| 130 | 463 Every retro written from now on lists each follow-up as a #id or "none: reason", and a checker refuses a retro that does not | Ready | none |
+| 130 | 463 Every retro written from now on lists each follow-up as a #id or "none: reason", and a checker refuses a retro that does not | Done | none |
 | 131 | 466 A retro's process improvement pick names a numbered Decider with a counted tally, or says none with a reason | Ready | 463 (the retro section reader and the 2026-11-27 cutoff are reused from `scripts/check-retro-followups.py`) |
 | 132 | 464 A retro is not complete until its commit is reachable from origin/main, checked from the local remote-tracking ref without the network | Ready | none |
 | 133 | 467 The kickoff refuses unless a re-rank note was committed in or after the previous retro's commit | Ready | none |
