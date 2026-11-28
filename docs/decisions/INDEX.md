@@ -405,4 +405,4 @@ Status vocabulary: `in force`, `applied`, `superseded by Dnnn`, `reverted`.
 | [D300](process-and-staffing.md#d300) | Review independence comes from role and fresh perspective; cost rotation is its own rule; mob instructions are model-neutral | process-and-staffing | adopted | [#510](https://github.com/Programming-Made-EZ/avowry/discussions/510) |
 | [D301](process-and-staffing.md#d301) | Evidence behind every decision, observed as outcomes after the change | process-and-staffing | adopted | [#511](https://github.com/Programming-Made-EZ/avowry/discussions/511) |
 | [D302](process-and-staffing.md#d302) | How the task-force requirement is met | process-and-staffing | adopted | [#512](https://github.com/Programming-Made-EZ/avowry/discussions/512) |
-| [D303](process-and-staffing.md#d303) | Card 462 adopted with its task force and slice | process-and-staffing | adopted | |
+| [D303](process-and-staffing.md#d303) | Card 462 adopted with its task force and slice | process-and-staffing | adopted | [#513](https://github.com/Programming-Made-EZ/avowry/discussions/513) |

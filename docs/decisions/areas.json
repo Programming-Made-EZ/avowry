@@ -1967,6 +1967,7 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 462 adopted with its task force and slice",
-    "order": 293
+    "order": 293,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/513"
   }
 }
