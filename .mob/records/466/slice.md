@@ -17,3 +17,9 @@ Existing tests and callers of what changes (D304; searched at 2026-11-28T10:29:5
 Characterisation tests: none are planned. Any test that passes before the green is declared here before the red is committed (TWA line 88). D308: the QA revert table runs on the green before the refactor, and every step record ends with a "Next:" line.
 
 Merge and gate (D296): main merged into card-466, the gate on its tip under the heavy lock (the CLI built first, then dotnet test Avowry.sln --filter "Status!=Pending", plus this card's tests and the full Python suite), then a fast-forward. No push.
+
+## Amendment 1 (written 2026-11-28T11:39:11Z from date -u): the boundary tests the QA review asked for, declared before they are written
+
+The QA revert table on the green (review.md, D308: before the refactor) found 24 mutations that passed every test; nine are on code a criterion depends on. Boundary tests B1 to B9, exactly as review.md gives them (each Given/When/Then and its mutations), are added by the test author in a fresh context before the refactor. They will pass on arrival, because the green code already behaves this way; that is by design (TEAM_WORKING_AGREEMENT.md line 88), and each is proven instead by the mutations it catches, recorded in the boundary-test record as a revert table. They stay inside the scope window (tests/test_retro_pick_466.py only) and each criterion's Cap (one further cycle per criterion). The other 15 passed-all rows: M33/M34 are guarded by tests.test_retro_followups_463 through the import; the remaining eight are MINOR findings for the retro's follow-ups.
+
+Next: boundary tests B1 to B9, started by the facilitator seating the test author after the coach's verdict on this amendment (D308, AC-099).
