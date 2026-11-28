@@ -143,3 +143,7 @@ B6. The previous retro is chosen by history even when its commit clock is earlie
 This seat (QA reviewer, ctx-467q) was launched on its own probe after the coach's verdict.
 
 Next: the boundary tests B1 to B6 by the test author, started by the facilitator after the coach's verdict (D308, D310).
+
+## Correction (coach WARN AC-184; facilitator, 2026-11-28T18:23:10Z from date -u)
+
+The totals on lines 68 and 72 are wrong: the table holds 48 rows (Q01 to Q48), of which 27 were caught and 21 passed all, not 52 rows with 31 caught. The seat's own scratch files agree with the table: mutations.json and results.jsonl in its temp folder each hold 48 mutation ids. The cause is an arithmetic slip in the seat's totals (its hand-back report repeated the same 52 and 31); no mutation ran without being tabled. The count line itself is right and stands unchanged: 8 covered by new tests, 1 guarded elsewhere and 12 MINOR make the 21 passed-all rows; 21 + 27 = 48.
