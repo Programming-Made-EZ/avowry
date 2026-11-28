@@ -1,0 +1,10 @@
+You are the architect seat for Avowry card 467 (agy, read-only, fresh context). The files in the current folder are exactly: 467-the-kickoff-refuses-unless-a-re-rank-note-was-committed-in-or-after-the-previous-retro-s-commit.md (the card), task-force.md, slice.md, STARTUP.md (docs/mob/STARTUP.md, the runbook whose section 5 gains a sentence), 2026-11-28-card-464-retro.md (a real re-rank note under .mob/records/rerank/) and check-retro-pushed.py (card 464's checker, an example of a local-git checker and its output lines). Read only those files with your file-reading tool; open no URL or web page; run no shell command; change no file.
+
+Settle the design the test author and developer will follow, in at most one page:
+1. How scripts/check-rerank-note.py finds the previous retro: the retro under docs/retros/ whose newest commit is latest in history (which git commands, run in which folder, and how ties and retros with no commit are handled).
+2. How it finds the re-rank notes under .mob/records/rerank/ and decides that a note was committed in the same commit as that retro or a later one, using git ancestry only (no clock or file times), and how it detects a note that exists in the working tree but is not committed.
+3. A contract table (D312 (a)): for every git call the script makes, each outcome (each exit code and "anything else"), what the script does, the stream and exact output line, and the path form in that line (relative to the repository root, forward slashes).
+4. The exit codes and the exact lines for: a note found in or after the retro's commit; no note; a note older than the retro; a note not committed; no retro at all; not a git repository.
+5. The exact sentence for docs/mob/STARTUP.md section 5 that says to run `python scripts/check-rerank-note.py --repo .` next to kickoff_check.py and stop when it exits 1, and where in section 5 it goes, without changing any other line.
+6. The fixtures the tests need: temporary git repositories with fixed author and dates, retros and notes committed in different orders, a note left uncommitted; no test touches the real repository.
+Print the design as Markdown.
