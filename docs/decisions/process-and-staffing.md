@@ -2017,3 +2017,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/466/d309-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/466/d309-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D310: Card 466's retro: the task force stays, two follow-up cards are filed and placed, and a four-part process pick (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/466/retro-proposal-d310.md), synthesising the five retro voices of card 466 (.mob/records/466/retro-voices/), each in its own fresh context on its own probe (D302); the QA voice's settlements weighed as one view (coach WARN AC-123). Probe 13:11:08Z.
+- Members: all five roles (architect, test author, developer, QA reviewer, product manager) voted keep and stay on the task force for the next similar checker card.
+- Follow-ups filed with new_card.py --apply as card 523 (tests pinning the pick checker's untested rules: M50, M52, M09, M49, M28) and card 524 (a committed refactor comparison script), placed after card 520 by scripts/board/rerank.py in one run (155 Rank changes, finished 13:29:03Z). No card for the word "counted" in a tally (M12/M13): criterion 1 defines the tally as "<n> of <m>", and a word rule needs a Decider first.
+- Process pick, written into step 7 of docs/process-wiki/rules/cycle-start.md and section 7 of docs/mob/STARTUP.md: (a) outside checkers run on a design's checked text before the red, and the gate runs loop_checklists.py; (b) the QA table ends with a fixed count line that an amendment quotes, the QA seat re-runs the caught mutations on the refactor commit, and the test author lists the design's boundaries before the red; (c) records before their cycle line, Next lines only for steps that wait, the whole latest.md read after every wake, neutral retro voice prompts; (d) a harness or system reminder is never a turn's reply (Dispatch's proposal of 2026-11-28 00:45 PT).
+- Expected outcome (D301): the next similar card's green adds no finding an outside checker would have shown, its slice needs no correction after an amendment, the refactor has a non-author check, and no coach WARN repeats one of card 466's; observed in that card's records and the coach's verdicts.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T13:11:22Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=688474 winpid=40916
+  - 2026-11-28T13:11:22Z heavy-avowry.lock taken: PID=688474 WINPID=40916 UTC=2026-11-28T13:11:22Z OWNER=avowry D310 vote (qwen qa role)
+  - 2026-11-28T13:19:45Z heavy-avowry.lock released
+- Ballots (.mob/records/466/d310-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/466/d310-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

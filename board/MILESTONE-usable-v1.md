@@ -17,7 +17,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 ## Cards, in PM rank order (the single source of ranks)
 
 <!-- board-table:start -->
-<!-- board-table-sha256:8811bce024206499cf6ecd5d29b9c0cd41644f4354a9db8280821eff80349b2d -->
+<!-- board-table-sha256:70d0c04c7cf676abfabcd99729ccf01c774232be9d34e2812f53b6acf42869a6 -->
 | Rank | Card | Status | Depends on |
 |---|---|---|---|
 | 1 | 002 Complete resolver malformed-input hardening | Done | 001 |
@@ -158,159 +158,161 @@ Principle: the product owner needs one unmistakable signal for when the language
 | 136 | 514 rerank.py's tests pin the page-2 query, the first-page ids and a rate limit on a later page | Ready | 462 |
 | 137 | 515 The board scripts' gh runner does not retry a rate-limit failure on short waits | Ready | none |
 | 138 | 520 The retro follow-up checker accepts only a filed #id at the line's end or a real reason, and reports what it skips | Ready | 463 |
-| 139 | 177 CI installs the packed tool on Windows and Linux | Ready | 176 |
-| 140 | 446 The gate builds the CLI before the tests, so an older CLI build cannot fail every CLI test | Ready | none |
-| 141 | 447 The full Python suite passes on main and runs in CI, so a stale pin fails the day it goes stale | Ready | none |
-| 142 | 200 An avowry fmt command that rewrites sources to the canonical form | Ready | 199, 192 |
-| 143 | 180 A test that runs the getting-started guide's commands | Ready | 179, 176 |
-| 144 | 181 A cold model completes the getting-started guide | Ready | 179, 180 |
-| 145 | 187 A known-limitations page | Ready | none |
-| 146 | 163 Generated endpoint files are named *.cs.cs: decide and document the convention | Ready | none |
-| 147 | 182 Actionable messages on the getting-started path | Ready | 179 |
-| 148 | 164 #line directives: the debugger and C# compiler errors point at .phrase lines | Ready | 161 |
-| 149 | 184 Version 0.1.0 and a changelog | Ready | 176 |
-| 150 | 153 Verdict page states the success criteria | Ready | 138 |
-| 151 | 185 An issues route, a contributing note and a security note | Ready | none |
-| 152 | 188 Publish the first version | Ready | 176, 177, 179, 183, 184, 185, 186, 187 |
-| 153 | 344 Install Avowry as one native binary so a machine without .NET can compile Avowry source | Ready | 176 (done) |
-| 154 | 360 Avowry evaluates a program's specs itself, with no target toolchain | Ready | none for the C# path. Prerequisite of card 345's "specs passing under a WASI host". Independent of card 344 (344 compiles without .NET and leaves specs as target-toolchain tests). The Wasm load uses card 345's component when that card exists. |
-| 155 | 345 Verify a tiny program as a Wasm component under a WASI host | Ready | card 344 |
-| 156 | 346 Produce passing specs for a tiny program in Python or TypeScript | Ready | card 344 (packaging only) |
-| 157 | 347 Add the C# adapter so the .NET SDK is a requirement of that adapter alone | Ready | card 344 and card 345 or card 346 |
-| 158 | 348 Ship ensure and record update as readable Avowry source with the toolchain | Ready | card 344 |
-| 159 | 349 Expose check, build, spec and trace as MCP tools in the same binary | Ready | card 344 |
-| 160 | 325 Test and code identifiers name the product Avowry, not Phrase | Ready | card 266 (the guard and the history decision) |
-| 161 | 155 Verdict page as a judgment backed by data | Ready | 153 |
-| 162 | 204 Reconcile the personas with the v0.1 bar in Avowry terms, then rerun the LLM check for Ari | Ready | 162 |
-| 163 | 145 Store operations as Phrase steps, not native code | Ready | 135 |
-| 164 | 146 Validation rules as Phrase: not blank and a maximum length | Ready | 145 |
-| 165 | 147 A list endpoint without a fake flag | Ready | 145 |
-| 166 | 148 Composite steps: a phrase calls a phrase and changes one field of a record | Ready | 145 |
-| 167 | 134 ZOMBIES spec-coverage warnings | Ready | 138 |
-| 168 | 149 Undetected-defect rate: planted defects against Phrase specs and model-written C# tests | Ready | 134 |
-| 169 | 150 Intent recovery: can a fresh reader state what each unit must do | Ready | 134 |
-| 170 | 151 Review speed and accuracy: approving and rejecting AI-written changes | Ready | 134 |
-| 171 | 289 Drift resistance: planted unintended changes across edits and model regenerations | Ready | 134 |
-| 172 | 140 Cheat sheet plus library index: the hybrid prompt, measured | Ready | 134 |
-| 173 | 143 Split the documentation: a smaller core cheat sheet and a web sheet | Ready | 142, 140 |
-| 174 | 144 Rerun Copilot's unavailable holdout rows after its quota returns | Ready | 102 |
-| 175 | 450 Holdout task prompts say Avowry, not the old language, before any baseline 2 run | Ready | 201 |
-| 176 | 448 The holdout converter's end-of-file and lone-CR cases are pinned by tests, and an indented or longer closing fence closes the fence | Ready | 201 |
-| 177 | 449 The holdout converter's refusal rules are tested in both directions, and a git error on the input refuses | Ready | 201 |
-| 178 | 107 Spec to code with a model: does a Phrase spec get verified-correct code more reliably | Ready | 106 |
-| 179 | 108 A second target's Specs project from the same specs | Ready | 106 |
-| 180 | 109 C# implementation emission one phrase kind at a time | Ready | 108 |
-| 181 | 115 Which cheaper models can each CLI run headless and cold | Ready | 102 |
-| 182 | 116 Pre-register the cheaper-model experiment before any row | Ready | 115 |
-| 183 | 117 Run the cheaper models in both arms | Ready | 116 |
-| 184 | 118 Cost per passing task: the cheaper-model report | Ready | 117 |
-| 185 | 120 Pre-register the codebase-size experiment before any row | Ready | 119, 116 |
-| 186 | 123 Run the codebase-size experiment in both arms | Ready | 120 |
-| 187 | 124 Codebase-size report: how cost and pass rate change with size | Ready | 123 |
-| 188 | 125 Choose and pin public C# repositories for the real-code tier | Ready | 120 |
-| 189 | 126 Port a representative slice of the pinned public repo to Phrase | Ready | 125 |
-| 190 | 127 Write the growth-study backlog and pre-register the study | Ready | 120 |
-| 191 | 128 Run the growth study in both arms from shared checkpoints | Ready | 127, 119 |
-| 192 | 129 Growth-study curve: cost and pass rate against codebase size | Ready | 128 |
-| 193 | 089 Option and nested-record fields compile | Ready | 042 |
-| 194 | 053 Docs: one diagnostics table, not two | Ready | none |
-| 195 | 054 Benchmark task 005 gets a failure-path spec (suite change, versioned) | Ready | none |
-| 196 | 056 An endpoint with an output cannot say `succeeds` (PH333) | Ready | 134 |
-| 197 | 022 Keyword model ADR: what a keyword is | Ready | none |
-| 198 | 058 A validation phrase returns its validated value (first slice, language decision first) | Ready | 022, 134 |
-| 199 | 013 Make GRAMMAR.md say what the resolver does | Ready | none |
-| 200 | 019 Publish exact diagnostic message templates in GRAMMAR.md | Ready | 018 |
-| 201 | 014 Document the native C# environment and show passing-guard examples | Ready | none |
-| 202 | 046 Docs: GRAMMAR and README name the adapter contract and the HTTP status mapping | Ready | 040, 049 |
-| 203 | 017 Benchmark v1: score by running the generated specs | Ready | 016, 050 |
-| 204 | 024 Pattern discovery: find the recurring patterns worth a keyword | Ready | 017 |
-| 205 | 027 Benchmark: catalogue tasks that measure LLM work removed and learnability | Ready | 017, 024 |
-| 206 | 060 Catalogue tasks for concurrent work and event publication (measure the demand) | Ready | 022, 033, 034 (language foundations) |
-| 207 | 081 Measure stored and published outcomes under today's grammar | Ready | 037, 054 |
-| 208 | 020 Did-you-mean suggestions for failure codes and other unknown names | Ready | 017 |
-| 209 | 052 phrase build reports errors as file:line:col and names its target | Ready | 051 |
-| 210 | 023 Ordinary control flow: if/else and loops | Ready | 022, 050 |
-| 211 | 033 Generic type parameters on phrases | Ready | 022, 032, 040 |
-| 212 | 034 Behavioral holes and spec test doubles | Ready | 033 |
-| 213 | 059 ADR: deterministic asynchronous and event semantics | Ready | 022, 033, 034 (language foundations) |
-| 214 | 082 ADR: a spec actor is who observes an outcome | Ready | 022, 058, 059, 081 |
-| 215 | 025 Base library v0: structure and a seed of about 12 keywords, with C# adapter implementations | Ready | 024, 034, 050 |
-| 216 | 015 Proposal: make the spec `when` line optional | Ready | 037 |
-| 217 | 021 Proposal: consistent given/responds syntax | Ready | 017 |
-| 218 | 035 Proposal: parameterizable failure codes | Ready | 033 |
-| 219 | 038 Dogfood: the mob status API, written in Phrase | Ready | 138, 036 |
-| 220 | 026 Catalogue dedup linter: flag near-duplicate keywords | Ready | 138, 025 |
-| 221 | 061 Spike: a scripted scheduler, fake clock and event capture make an async spec deterministic | Ready | 022, 033, 034 (language foundations); 025, 047 (a base library and the first effect) |
-| 222 | 083 Spike: an in-memory store and an event capture assert one scripted observation | Ready | 082, 034, 047, 061 |
-| 223 | 028 Second adapter spike: prove the keyword model is language-neutral | Ready | 138, 025 |
-| 224 | 029 LLM-as-compiler with hash pinning for keywords without an adapter implementation | Ready | 028 |
-| 225 | 030 Synthesize Phrase from existing code (spike: C# to Phrase) | Ready | 138, 024, 025 |
-| 226 | 295 A legacy system's exercised behaviour is pinned as reviewable avowries before anyone changes it | Ready | 030 (synthesize Avowry from existing code; this card supplies the behaviour oracle that synthesis is checked against) |
-| 227 | 296 Behaviour characterized from a legacy system runs the same on a second target | Ready | 295; 108 (a second target's specs project); a real, non-spike second adapter (no card yet: card 028 is its spike and informs risk only, it is not evidence of a supported adapter) |
-| 228 | 031 Converter between LLM-optimized Phrase and a human-friendly rendering (spike) | Ready | 030 |
-| 229 | 156 Personas capture the same ten fields | Ready | 154 |
-| 230 | 304 The two card-214 readiness tests pass without the thread-pool floor on the development machine | Ready | card 217 (the shared async runner, the guard and the run-pair record) |
-| 231 | 302 The C# baseline benchmark children never build concurrently | Ready | card 264 (the launcher) |
-| 232 | 316 The gate runs the changed area's narrow suites and checks each step's failure path | Done | none |
-| 233 | 317 A card that names no consumer value cannot reach Ready | Done | none |
-| 234 | 305 A Codex build seat's commands go through the delete scan | Done | card 297 (the command probe and placement), card 228 (the scan for hidden, encoded and file-content forms) |
-| 235 | 312 A Decider record is rejected when its result does not follow from its votes | Done | none |
-| 236 | 311 A Decider vote is scored as written and the agile coach flags any deviation at the vote | Done | none |
-| 237 | 310 The board keeps moving when one driver's quota runs out, with Muse trialled as a fourth driver | Done | none |
-| 238 | 308 The product owner's rulings and the team's replies are recorded where a check can verify them | Done | none |
-| 239 | 309 A reviewer reads a card cold in the format that gives the fewest misreads | Done | none |
-| 240 | 306 The zero-harness-tests diagnostic is capped like the other failure summaries | Done | card 303 |
-| 241 | 258 The loop-state lock test is not flaky | Done | none |
-| 242 | 268 The mob summary publish tests pass in every shell | Done | none |
-| 243 | 291 A Grok decision seat ends its turn with a vote, and a vote after narration is read | Done | card 229 (the whole-prompt launch) |
-| 244 | 274 The final-review record can say unclear and keep the reviewer's verdict | Done | none |
-| 245 | 252 Seat transcripts are scanned automatically for subagent and headless seats | Done | card 228 (the scan) |
-| 246 | 253 Codex rollouts are read by the delete scan | Done | card 228 (the readers) |
-| 247 | 283 The delete guard does not flag a read-only python command | Done | none |
-| 248 | 254 The delete scan cuts its known false positives | Done | card 228 |
-| 249 | 231 Uncommitted work in a watched repository older than about 30 minutes fails the checks | Done | none |
-| 250 | 281 Muse seats run with a known workspace trust | Done | none |
-| 251 | 192 Source files end in .avowry; the repository's own sources switch in the same card | Superseded/Withdrawn | 191 |
-| 252 | 183 Add the licence file | Done | none |
-| 253 | 154 Docs state principles and rationale, not who said them | Done | 153 |
-| 254 | 106 Mutation check: the generated C# specs catch broken implementations | Done | 087 |
-| 255 | 119 Generate matching Phrase and C# codebases of 1, 10 and 50 endpoints | Done | 111 |
-| 256 | 130 Plain C# codebases in ordinary hand-written style | Done | 119 |
-| 257 | 121 Snapshot a real project slice privately and scrub it | Superseded/Withdrawn | 120 |
-| 258 | 122 Port the real slice to Phrase in the private folder | Superseded/Withdrawn | 121 |
-| 259 | 090 Benchmark: a docs-in-context mode that gives a model the real docs | Done | 085 |
-| 260 | 091 Benchmark: cold runs, a fresh session in an empty folder for every attempt | Done | 090 |
-| 261 | 092 Benchmark: scrub a stored reply before cutting it to 200 characters | Done | 085 |
-| 262 | 037 Benchmark: docs in the prompt, and cold runs | Done | 090, 091, 092 (sliced: docs-in-context mode, cold runs and the reply-head scrub moved to those cards; this card is now the baseline RUN) |
-| 263 | 088 Head-to-head: Phrase vs plain C# on the frozen bar | Superseded/Withdrawn | 085, 086, 094, 087, 037 |
-| 264 | 055 A declared failure with no failure-path spec is an error (PH336) | Superseded/Withdrawn | 054, 018 |
-| 265 | 057 Docs: the consumer-observable outcome rule is written down | Superseded/Withdrawn | 055 |
-| 266 | 008 Close the language gaps the demo app exposes | Superseded/Withdrawn | 025, 050, 052 |
-| 267 | 009 Demo app: a Tasks API written entirely in .phrase | Superseded/Withdrawn | 008 |
-| 268 | 010 End-to-end: real HTTP behaves as the specs say | Superseded/Withdrawn | 009 |
-| 269 | 011 LLM-customer check: a model adds an endpoint from the docs alone | Superseded/Withdrawn | 009, 010, 057 |
-| 270 | 012 Usable v1: acceptance test passes on main and gates CI | Superseded/Withdrawn | 009, 010, 011 |
-| 271 | 422 The restored-package licence checks fail when the page is wrong | Done |  |
-| 272 | 430 The wall-clock guard recognises the missed time-limit spellings, and the hard-limit tests run isolated | Done |  |
-| 273 | 352 The column in an unsupported-construct diagnostic is asserted by a test | Ready | 189 (done) |
-| 274 | 353 An unsupported-construct message names what to change | Ready | 189 (done) |
-| 275 | 357 A Fail call with a space before the parenthesis is checked like any other undeclared native Fail | Ready | 202 (done) |
-| 276 | 452 An endpoint whose failures have no declaration builds with zero warnings and takes no failure observer | Ready | none |
-| 277 | 457 An adapter that leaves a method or file map empty gets a clear error, not an unhandled KeyNotFoundException | Ready | none |
-| 278 | 458 avowry trace reports a missing generated file and an assembly mismatch together, and has no unreachable branch | Ready | none |
-| 279 | 451 An effect or type named like a generated failure-observer name is rejected with AV341, not left as a C# error | Ready | none |
-| 280 | 372 A reserved-name error for a field names the type's line, not the field's line | Ready | none |
-| 281 | 373 The reserved-name guard's tests do not pin all hits sorted by line, case-differing method names, or the unconditional rejection | Ready | none |
-| 282 | 456 The map culture scan always has something to scan, ignores Math.Min and Math.Max, and covers every helper the writer calls | Ready | none |
-| 283 | 460 The nested dotnet helper scans catch the forms that fool them today, including a Kill method group | Ready | none |
-| 284 | 459 Test 171-3 checks the method inside its class, and the handler method name has one definition in the adapter | Ready | none |
-| 285 | 453 The rule for which declaration line feeds a failure's step id lives once, in the compiler | Ready | 452 |
-| 286 | 442 The bench path scrub's MINOR shapes and named limits from card 441's reviews become corpus rows, fixed where a narrow change can | Ready |  |
-| 287 | 443 The wall-clock guard judges a nested test class by its own collection and recognises the remaining time-limit spellings | Ready |  |
-| 288 | 444 The lock properties are checked through every override, and the old-prefix guard's MOB.md exclusion carries a reason | Ready |  |
-| 289 | 461 A timed-out test process reports its command and its output, and a process that survives the kill still reports the timeout | Ready | none |
-| 290 | 454 A blocking failure observer cannot starve the thread pool, because event dispatch is bounded | Ready | none |
-| 291 | 455 TRACEABILITY says which failures are observed and when the map is read, and a test comment matches the runner | Ready | none |
+| 139 | 523 The retro pick checker's untested rules are pinned: the reuse of the older checker, the template's evidence, the bare D fallback, a multi-line pick and a missing decision index | Ready | 466 |
+| 140 | 524 A committed refactor comparison script runs a checker before and after a refactor on the same fixtures and reports any byte difference | Ready | 466 |
+| 141 | 177 CI installs the packed tool on Windows and Linux | Ready | 176 |
+| 142 | 446 The gate builds the CLI before the tests, so an older CLI build cannot fail every CLI test | Ready | none |
+| 143 | 447 The full Python suite passes on main and runs in CI, so a stale pin fails the day it goes stale | Ready | none |
+| 144 | 200 An avowry fmt command that rewrites sources to the canonical form | Ready | 199, 192 |
+| 145 | 180 A test that runs the getting-started guide's commands | Ready | 179, 176 |
+| 146 | 181 A cold model completes the getting-started guide | Ready | 179, 180 |
+| 147 | 187 A known-limitations page | Ready | none |
+| 148 | 163 Generated endpoint files are named *.cs.cs: decide and document the convention | Ready | none |
+| 149 | 182 Actionable messages on the getting-started path | Ready | 179 |
+| 150 | 164 #line directives: the debugger and C# compiler errors point at .phrase lines | Ready | 161 |
+| 151 | 184 Version 0.1.0 and a changelog | Ready | 176 |
+| 152 | 153 Verdict page states the success criteria | Ready | 138 |
+| 153 | 185 An issues route, a contributing note and a security note | Ready | none |
+| 154 | 188 Publish the first version | Ready | 176, 177, 179, 183, 184, 185, 186, 187 |
+| 155 | 344 Install Avowry as one native binary so a machine without .NET can compile Avowry source | Ready | 176 (done) |
+| 156 | 360 Avowry evaluates a program's specs itself, with no target toolchain | Ready | none for the C# path. Prerequisite of card 345's "specs passing under a WASI host". Independent of card 344 (344 compiles without .NET and leaves specs as target-toolchain tests). The Wasm load uses card 345's component when that card exists. |
+| 157 | 345 Verify a tiny program as a Wasm component under a WASI host | Ready | card 344 |
+| 158 | 346 Produce passing specs for a tiny program in Python or TypeScript | Ready | card 344 (packaging only) |
+| 159 | 347 Add the C# adapter so the .NET SDK is a requirement of that adapter alone | Ready | card 344 and card 345 or card 346 |
+| 160 | 348 Ship ensure and record update as readable Avowry source with the toolchain | Ready | card 344 |
+| 161 | 349 Expose check, build, spec and trace as MCP tools in the same binary | Ready | card 344 |
+| 162 | 325 Test and code identifiers name the product Avowry, not Phrase | Ready | card 266 (the guard and the history decision) |
+| 163 | 155 Verdict page as a judgment backed by data | Ready | 153 |
+| 164 | 204 Reconcile the personas with the v0.1 bar in Avowry terms, then rerun the LLM check for Ari | Ready | 162 |
+| 165 | 145 Store operations as Phrase steps, not native code | Ready | 135 |
+| 166 | 146 Validation rules as Phrase: not blank and a maximum length | Ready | 145 |
+| 167 | 147 A list endpoint without a fake flag | Ready | 145 |
+| 168 | 148 Composite steps: a phrase calls a phrase and changes one field of a record | Ready | 145 |
+| 169 | 134 ZOMBIES spec-coverage warnings | Ready | 138 |
+| 170 | 149 Undetected-defect rate: planted defects against Phrase specs and model-written C# tests | Ready | 134 |
+| 171 | 150 Intent recovery: can a fresh reader state what each unit must do | Ready | 134 |
+| 172 | 151 Review speed and accuracy: approving and rejecting AI-written changes | Ready | 134 |
+| 173 | 289 Drift resistance: planted unintended changes across edits and model regenerations | Ready | 134 |
+| 174 | 140 Cheat sheet plus library index: the hybrid prompt, measured | Ready | 134 |
+| 175 | 143 Split the documentation: a smaller core cheat sheet and a web sheet | Ready | 142, 140 |
+| 176 | 144 Rerun Copilot's unavailable holdout rows after its quota returns | Ready | 102 |
+| 177 | 450 Holdout task prompts say Avowry, not the old language, before any baseline 2 run | Ready | 201 |
+| 178 | 448 The holdout converter's end-of-file and lone-CR cases are pinned by tests, and an indented or longer closing fence closes the fence | Ready | 201 |
+| 179 | 449 The holdout converter's refusal rules are tested in both directions, and a git error on the input refuses | Ready | 201 |
+| 180 | 107 Spec to code with a model: does a Phrase spec get verified-correct code more reliably | Ready | 106 |
+| 181 | 108 A second target's Specs project from the same specs | Ready | 106 |
+| 182 | 109 C# implementation emission one phrase kind at a time | Ready | 108 |
+| 183 | 115 Which cheaper models can each CLI run headless and cold | Ready | 102 |
+| 184 | 116 Pre-register the cheaper-model experiment before any row | Ready | 115 |
+| 185 | 117 Run the cheaper models in both arms | Ready | 116 |
+| 186 | 118 Cost per passing task: the cheaper-model report | Ready | 117 |
+| 187 | 120 Pre-register the codebase-size experiment before any row | Ready | 119, 116 |
+| 188 | 123 Run the codebase-size experiment in both arms | Ready | 120 |
+| 189 | 124 Codebase-size report: how cost and pass rate change with size | Ready | 123 |
+| 190 | 125 Choose and pin public C# repositories for the real-code tier | Ready | 120 |
+| 191 | 126 Port a representative slice of the pinned public repo to Phrase | Ready | 125 |
+| 192 | 127 Write the growth-study backlog and pre-register the study | Ready | 120 |
+| 193 | 128 Run the growth study in both arms from shared checkpoints | Ready | 127, 119 |
+| 194 | 129 Growth-study curve: cost and pass rate against codebase size | Ready | 128 |
+| 195 | 089 Option and nested-record fields compile | Ready | 042 |
+| 196 | 053 Docs: one diagnostics table, not two | Ready | none |
+| 197 | 054 Benchmark task 005 gets a failure-path spec (suite change, versioned) | Ready | none |
+| 198 | 056 An endpoint with an output cannot say `succeeds` (PH333) | Ready | 134 |
+| 199 | 022 Keyword model ADR: what a keyword is | Ready | none |
+| 200 | 058 A validation phrase returns its validated value (first slice, language decision first) | Ready | 022, 134 |
+| 201 | 013 Make GRAMMAR.md say what the resolver does | Ready | none |
+| 202 | 019 Publish exact diagnostic message templates in GRAMMAR.md | Ready | 018 |
+| 203 | 014 Document the native C# environment and show passing-guard examples | Ready | none |
+| 204 | 046 Docs: GRAMMAR and README name the adapter contract and the HTTP status mapping | Ready | 040, 049 |
+| 205 | 017 Benchmark v1: score by running the generated specs | Ready | 016, 050 |
+| 206 | 024 Pattern discovery: find the recurring patterns worth a keyword | Ready | 017 |
+| 207 | 027 Benchmark: catalogue tasks that measure LLM work removed and learnability | Ready | 017, 024 |
+| 208 | 060 Catalogue tasks for concurrent work and event publication (measure the demand) | Ready | 022, 033, 034 (language foundations) |
+| 209 | 081 Measure stored and published outcomes under today's grammar | Ready | 037, 054 |
+| 210 | 020 Did-you-mean suggestions for failure codes and other unknown names | Ready | 017 |
+| 211 | 052 phrase build reports errors as file:line:col and names its target | Ready | 051 |
+| 212 | 023 Ordinary control flow: if/else and loops | Ready | 022, 050 |
+| 213 | 033 Generic type parameters on phrases | Ready | 022, 032, 040 |
+| 214 | 034 Behavioral holes and spec test doubles | Ready | 033 |
+| 215 | 059 ADR: deterministic asynchronous and event semantics | Ready | 022, 033, 034 (language foundations) |
+| 216 | 082 ADR: a spec actor is who observes an outcome | Ready | 022, 058, 059, 081 |
+| 217 | 025 Base library v0: structure and a seed of about 12 keywords, with C# adapter implementations | Ready | 024, 034, 050 |
+| 218 | 015 Proposal: make the spec `when` line optional | Ready | 037 |
+| 219 | 021 Proposal: consistent given/responds syntax | Ready | 017 |
+| 220 | 035 Proposal: parameterizable failure codes | Ready | 033 |
+| 221 | 038 Dogfood: the mob status API, written in Phrase | Ready | 138, 036 |
+| 222 | 026 Catalogue dedup linter: flag near-duplicate keywords | Ready | 138, 025 |
+| 223 | 061 Spike: a scripted scheduler, fake clock and event capture make an async spec deterministic | Ready | 022, 033, 034 (language foundations); 025, 047 (a base library and the first effect) |
+| 224 | 083 Spike: an in-memory store and an event capture assert one scripted observation | Ready | 082, 034, 047, 061 |
+| 225 | 028 Second adapter spike: prove the keyword model is language-neutral | Ready | 138, 025 |
+| 226 | 029 LLM-as-compiler with hash pinning for keywords without an adapter implementation | Ready | 028 |
+| 227 | 030 Synthesize Phrase from existing code (spike: C# to Phrase) | Ready | 138, 024, 025 |
+| 228 | 295 A legacy system's exercised behaviour is pinned as reviewable avowries before anyone changes it | Ready | 030 (synthesize Avowry from existing code; this card supplies the behaviour oracle that synthesis is checked against) |
+| 229 | 296 Behaviour characterized from a legacy system runs the same on a second target | Ready | 295; 108 (a second target's specs project); a real, non-spike second adapter (no card yet: card 028 is its spike and informs risk only, it is not evidence of a supported adapter) |
+| 230 | 031 Converter between LLM-optimized Phrase and a human-friendly rendering (spike) | Ready | 030 |
+| 231 | 156 Personas capture the same ten fields | Ready | 154 |
+| 232 | 304 The two card-214 readiness tests pass without the thread-pool floor on the development machine | Ready | card 217 (the shared async runner, the guard and the run-pair record) |
+| 233 | 302 The C# baseline benchmark children never build concurrently | Ready | card 264 (the launcher) |
+| 234 | 316 The gate runs the changed area's narrow suites and checks each step's failure path | Done | none |
+| 235 | 317 A card that names no consumer value cannot reach Ready | Done | none |
+| 236 | 305 A Codex build seat's commands go through the delete scan | Done | card 297 (the command probe and placement), card 228 (the scan for hidden, encoded and file-content forms) |
+| 237 | 312 A Decider record is rejected when its result does not follow from its votes | Done | none |
+| 238 | 311 A Decider vote is scored as written and the agile coach flags any deviation at the vote | Done | none |
+| 239 | 310 The board keeps moving when one driver's quota runs out, with Muse trialled as a fourth driver | Done | none |
+| 240 | 308 The product owner's rulings and the team's replies are recorded where a check can verify them | Done | none |
+| 241 | 309 A reviewer reads a card cold in the format that gives the fewest misreads | Done | none |
+| 242 | 306 The zero-harness-tests diagnostic is capped like the other failure summaries | Done | card 303 |
+| 243 | 258 The loop-state lock test is not flaky | Done | none |
+| 244 | 268 The mob summary publish tests pass in every shell | Done | none |
+| 245 | 291 A Grok decision seat ends its turn with a vote, and a vote after narration is read | Done | card 229 (the whole-prompt launch) |
+| 246 | 274 The final-review record can say unclear and keep the reviewer's verdict | Done | none |
+| 247 | 252 Seat transcripts are scanned automatically for subagent and headless seats | Done | card 228 (the scan) |
+| 248 | 253 Codex rollouts are read by the delete scan | Done | card 228 (the readers) |
+| 249 | 283 The delete guard does not flag a read-only python command | Done | none |
+| 250 | 254 The delete scan cuts its known false positives | Done | card 228 |
+| 251 | 231 Uncommitted work in a watched repository older than about 30 minutes fails the checks | Done | none |
+| 252 | 281 Muse seats run with a known workspace trust | Done | none |
+| 253 | 192 Source files end in .avowry; the repository's own sources switch in the same card | Superseded/Withdrawn | 191 |
+| 254 | 183 Add the licence file | Done | none |
+| 255 | 154 Docs state principles and rationale, not who said them | Done | 153 |
+| 256 | 106 Mutation check: the generated C# specs catch broken implementations | Done | 087 |
+| 257 | 119 Generate matching Phrase and C# codebases of 1, 10 and 50 endpoints | Done | 111 |
+| 258 | 130 Plain C# codebases in ordinary hand-written style | Done | 119 |
+| 259 | 121 Snapshot a real project slice privately and scrub it | Superseded/Withdrawn | 120 |
+| 260 | 122 Port the real slice to Phrase in the private folder | Superseded/Withdrawn | 121 |
+| 261 | 090 Benchmark: a docs-in-context mode that gives a model the real docs | Done | 085 |
+| 262 | 091 Benchmark: cold runs, a fresh session in an empty folder for every attempt | Done | 090 |
+| 263 | 092 Benchmark: scrub a stored reply before cutting it to 200 characters | Done | 085 |
+| 264 | 037 Benchmark: docs in the prompt, and cold runs | Done | 090, 091, 092 (sliced: docs-in-context mode, cold runs and the reply-head scrub moved to those cards; this card is now the baseline RUN) |
+| 265 | 088 Head-to-head: Phrase vs plain C# on the frozen bar | Superseded/Withdrawn | 085, 086, 094, 087, 037 |
+| 266 | 055 A declared failure with no failure-path spec is an error (PH336) | Superseded/Withdrawn | 054, 018 |
+| 267 | 057 Docs: the consumer-observable outcome rule is written down | Superseded/Withdrawn | 055 |
+| 268 | 008 Close the language gaps the demo app exposes | Superseded/Withdrawn | 025, 050, 052 |
+| 269 | 009 Demo app: a Tasks API written entirely in .phrase | Superseded/Withdrawn | 008 |
+| 270 | 010 End-to-end: real HTTP behaves as the specs say | Superseded/Withdrawn | 009 |
+| 271 | 011 LLM-customer check: a model adds an endpoint from the docs alone | Superseded/Withdrawn | 009, 010, 057 |
+| 272 | 012 Usable v1: acceptance test passes on main and gates CI | Superseded/Withdrawn | 009, 010, 011 |
+| 273 | 422 The restored-package licence checks fail when the page is wrong | Done |  |
+| 274 | 430 The wall-clock guard recognises the missed time-limit spellings, and the hard-limit tests run isolated | Done |  |
+| 275 | 352 The column in an unsupported-construct diagnostic is asserted by a test | Ready | 189 (done) |
+| 276 | 353 An unsupported-construct message names what to change | Ready | 189 (done) |
+| 277 | 357 A Fail call with a space before the parenthesis is checked like any other undeclared native Fail | Ready | 202 (done) |
+| 278 | 452 An endpoint whose failures have no declaration builds with zero warnings and takes no failure observer | Ready | none |
+| 279 | 457 An adapter that leaves a method or file map empty gets a clear error, not an unhandled KeyNotFoundException | Ready | none |
+| 280 | 458 avowry trace reports a missing generated file and an assembly mismatch together, and has no unreachable branch | Ready | none |
+| 281 | 451 An effect or type named like a generated failure-observer name is rejected with AV341, not left as a C# error | Ready | none |
+| 282 | 372 A reserved-name error for a field names the type's line, not the field's line | Ready | none |
+| 283 | 373 The reserved-name guard's tests do not pin all hits sorted by line, case-differing method names, or the unconditional rejection | Ready | none |
+| 284 | 456 The map culture scan always has something to scan, ignores Math.Min and Math.Max, and covers every helper the writer calls | Ready | none |
+| 285 | 460 The nested dotnet helper scans catch the forms that fool them today, including a Kill method group | Ready | none |
+| 286 | 459 Test 171-3 checks the method inside its class, and the handler method name has one definition in the adapter | Ready | none |
+| 287 | 453 The rule for which declaration line feeds a failure's step id lives once, in the compiler | Ready | 452 |
+| 288 | 442 The bench path scrub's MINOR shapes and named limits from card 441's reviews become corpus rows, fixed where a narrow change can | Ready |  |
+| 289 | 443 The wall-clock guard judges a nested test class by its own collection and recognises the remaining time-limit spellings | Ready |  |
+| 290 | 444 The lock properties are checked through every override, and the old-prefix guard's MOB.md exclusion carries a reason | Ready |  |
+| 291 | 461 A timed-out test process reports its command and its output, and a process that survives the kill still reports the timeout | Ready | none |
+| 292 | 454 A blocking failure observer cannot starve the thread pool, because event dispatch is bounded | Ready | none |
+| 293 | 455 TRACEABILITY says which failures are observed and when the map is read, and a test comment matches the runner | Ready | none |
 <!-- board-table:end -->
 
 Ranks are the PM's and move at each retro; ideas are triaged by expected metric impact. Milestones are in `board/MILESTONES.md`.

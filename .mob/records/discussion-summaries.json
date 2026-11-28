@@ -623,5 +623,13 @@
   "options": "No alternatives are recorded; this was the top-ranked piece of work.",
   "outcome": "Adopted by five of five counted votes, one from each chosen role.",
   "owner": "Nothing needed."
+ },
+ "D310": {
+  "decided": "What the team learned from building the check on retrospective decisions, and what it changes next.",
+  "why": "The work passed, but the independent coach stopped it twice: once because three steps ran without the coach checking between them, and once because a written count was wrong. A one-line checklist change also slipped past the tests and was caught only by an outside check.",
+  "changes": "The five roles stay together. Two new pieces of work: tests for the rules the new check relies on, and a saved script to compare a program before and after a clean-up. The outside checks now run before the tests are written and in the final check, the independent review also covers the clean-up step, and four working habits the coach asked for are written into the start-up rules.",
+  "options": "A rule that a vote count must use the word 'counted' was considered and left for a later decision.",
+  "outcome": "Adopted by five of five counted votes, one from each role.",
+  "owner": "Nothing needed."
  }
 }
