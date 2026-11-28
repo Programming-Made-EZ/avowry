@@ -189,6 +189,151 @@ class RetroPickCheckTests(unittest.TestCase):
         # Then the adopting Decider is D296, which is in the index, so it exits 0
         self.assertEqual(0, result.returncode, result.stderr)
 
+    # Boundary tests B1 to B9 (declared in slice Amendment 1, from the QA review; they pass on arrival)
+
+    def test_b1_a_later_sections_decider_does_not_satisfy_the_pick_section(self):
+        # B1 (criterion 1; kills M04, M05)
+        # Given a retro dated 2026-11-27 whose pick section says only "Run the slice first." and whose
+        # next section has "Decider D296 (3 of 3 counted Yes)"
+        text = chr(10).join(
+            [
+                "# Retro: card 9001 (a fixture)",
+                "",
+                "Date: 2026-11-27",
+                "",
+                HEADING,
+                "",
+                "Run the slice first.",
+                "",
+                "## Named limits and follow-ups",
+                "",
+                "- Decider D296 (3 of 3 counted Yes) is cited here.",
+                "",
+            ]
+        )
+        heading_line = self.line_number_of(text, HEADING)
+
+        # When the checker runs over its root
+        path, result = self.check_one(text)
+
+        # Then it exits 1 naming the missing Decider on the heading line
+        self.assertEqual(1, result.returncode)
+        expected = "%s:%d: missing Decider D<digits> or reasoned 'none: <reason>'" % (path, heading_line)
+        self.assertIn(expected, self.error_lines(result))
+
+    def test_b2_the_decider_after_adopted_as_wins_over_an_earlier_decider_mention(self):
+        # B2 (criterion 2; kills M06, M07)
+        # Given a pick "Follows Decider D999 in spirit. Adopted as Decider D296 (3 of 3 counted Yes)."
+        text = retro(["Follows Decider D999 in spirit. Adopted as Decider D296 (3 of 3 counted Yes)."])
+
+        # When the checker runs
+        path, result = self.check_one(text)
+
+        # Then it exits 0 (the adopting Decider is D296, not the earlier "Decider D999")
+        self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_b3_decider_with_tally_and_no_adopted_as_passes_despite_an_earlier_bare_d_number(self):
+        # B3 (criterion 1; kills M08, M10)
+        # Given a pick "Expected outcome (D301). Decider D296 (3 of 3 counted Yes)." (no "adopted as";
+        # the earlier D301 is not in the index)
+        text = retro(["Expected outcome (D301). Decider D296 (3 of 3 counted Yes)."])
+
+        # When the checker runs
+        path, result = self.check_one(text)
+
+        # Then it exits 0
+        self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_b4_a_tally_of_9_of_10_is_n_at_most_m(self):
+        # B4 (criterion 1, n at most m; kills M18)
+        # Given a pick "Adopted as Decider D296 (9 of 10 counted Yes)."
+        text = retro(["Adopted as Decider D296 (9 of 10 counted Yes)."])
+
+        # When the checker runs
+        path, result = self.check_one(text)
+
+        # Then it exits 0 (the numbers are compared as numbers, not as text)
+        self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_b5_a_two_word_none_reason_exits_1(self):
+        # B5 (criterion 2; kills M19, M21)
+        # Given a pick "none: too short" (a 2-word reason)
+        text = retro(["none: too short"])
+        pick_line = self.line_number_of(text, "none: too short")
+
+        # When the checker runs
+        path, result = self.check_one(text)
+
+        # Then it exits 1 saying a 'none' reason needs at least 3 words
+        self.assertEqual(1, result.returncode)
+        expected = "%s:%d: 'none' requires a reason of at least 3 words" % (path, pick_line)
+        self.assertIn(expected, self.error_lines(result))
+
+    def test_b6_a_three_word_none_reason_exits_0(self):
+        # B6 (criterion 2; kills M20)
+        # Given a pick "none: no process change." (exactly 3 words)
+        text = retro(["none: no process change."])
+
+        # When the checker runs
+        path, result = self.check_one(text)
+
+        # Then it exits 0
+        self.assertEqual(0, result.returncode, result.stderr)
+
+    def test_b7_a_decider_that_is_only_a_prefix_of_an_index_entry_is_not_found(self):
+        # B7 (criterion 2; kills M25, M26)
+        # Given an INDEX.md listing D296 and D304 only and a pick "Adopted as Decider D29 (3 of 3 counted Yes)."
+        text = retro(["Adopted as Decider D29 (3 of 3 counted Yes)."])
+        pick_line = self.line_number_of(text, "Adopted as Decider D29")
+
+        # When the checker runs
+        path, result = self.check_one(text)
+
+        # Then it exits 1 saying D29 is not found in the index
+        self.assertEqual(1, result.returncode)
+        expected = "%s:%d: Decider D29 not found in docs/decisions/INDEX.md" % (path, pick_line)
+        self.assertIn(expected, self.error_lines(result))
+
+    def test_b8_a_named_retro_file_is_checked_whatever_its_date(self):
+        # B8 (criterion 1; kills M35)
+        # Given a retro card-9000-2026-11-26.md, dated 2026-11-26, with no pick section
+        root = self.make_root()
+        path = self.write_retro(
+            root, "card-9000-2026-11-26.md", retro([], heading=None, date="2026-11-26")
+        )
+
+        # When the checker runs with that file as its argument
+        result = self.run_script("--root", str(root), str(path))
+
+        # Then it exits 1 with "<file>:1: missing '## Process improvement pick' section"
+        self.assertEqual(1, result.returncode)
+        expected = "%s:1: missing '## Process improvement pick' section" % path
+        self.assertIn(expected, self.error_lines(result))
+
+    def test_b9_the_default_root_is_the_scripts_repository(self):
+        # B9 (criterion 3; kills M39)
+        # Given a temporary root holding copies of check-retro-pick.py and check-retro-followups.py, the
+        # fixture INDEX.md, and docs/retros/card-9001-2026-11-27.md with no pick section
+        root = self.make_root()
+        (root / "scripts").mkdir()
+        for name in ("check-retro-pick.py", "check-retro-followups.py"):
+            (root / "scripts" / name).write_text(
+                (ROOT / "scripts" / name).read_text(encoding="utf-8"), encoding="utf-8", newline=""
+            )
+        path = self.write_retro(root, "card-9001-2026-11-27.md", retro([], heading=None))
+
+        # When the copied script runs with no argument and no --root
+        result = subprocess.run(
+            [sys.executable, str(root / "scripts" / "check-retro-pick.py")],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+
+        # Then it exits 1 naming card-9001-2026-11-27.md:1 (the default root is the script's repository)
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertIn("card-9001-2026-11-27.md:1: missing '## Process improvement pick' section", result.stderr)
+
     # Criterion 3: older retros, the real folder and the checklist line
 
     def test_retro_dated_before_the_cutoff_is_not_checked(self):
