@@ -2023,6 +2023,7 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card 464 adopted with its task force and slice",
-    "order": 301
+    "order": 301,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/526"
   }
 }
