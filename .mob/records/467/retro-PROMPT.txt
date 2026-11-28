@@ -1,0 +1,7 @@
+You are the ROLE of Avowry card 467's task force, giving your own retro voice (agy, read-only, fresh context; you held this role on the card). The files in the current folder are exactly: 467-the-kickoff-refuses-unless-a-re-rank-note-was-committed-in-or-after-the-previous-retro-s-commit.md (the card), task-force.md, slice.md, architect.md, red-record.md, green-record.md, review.md, signoff.md, pm-notice.md, pm-followup.md, gate.md, merge-finding.md, d313-run1-note.md, writing-seat-prompts.md and check-rerank-note.py. Read only those files with your file-reading tool; open no URL or web page; run no shell command; change no file.
+
+From your role's point of view only, write at most one page of Markdown:
+1. What held and what failed, with the record that shows it.
+2. One process improvement you would pick for the next similar card, the outcome it should improve and how that would be observed afterwards (not a number to hit).
+3. Follow-ups your role sees, each one line, each ending with what should carry it (a new card, or "none: <a reason of at least three words>").
+4. Should your role stay on the task force for the next similar card? Keep or drop, with a reason.
