@@ -1,0 +1,259 @@
+{
+  "result": "passed",
+  "prompt_sha": "2227cc59abd2dd31aad0a67b6ce72c156081e917b2e460fc1931fd239133f40d",
+  "probe": {
+    "taken_at": "2026-11-28T01:36:36.510669Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK Warning: this sign-in can end at any time from now until 2026-11-29. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs."
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026. ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Nov 28th, 2026 11:55 AM."
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 3D48:2EBCBE:4392DF5:48AE643:6B0A300D)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=da2aafd9-ab29-4ca0-8925-9c75e892376a]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: Adopt card 462 with the task force and slice below",
+      "reply": "Yes\n\nCITE: Adopt card 462 with the task force and slice below\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Adopt card 462 with the task force and slice below"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 212.75296979999985,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T01:36:36.510669Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3512
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: card 462 is taken up with its task force and slice",
+      "reply": "Yes\n\nCITE: card 462 is taken up with its task force and slice\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: card 462 is taken up with its task force and slice"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 217.73581519999425,
+      "role": "testauthor",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T01:36:36.510669Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3513
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: card 462 is taken up with its task force and slice",
+      "reply": "Yes\n\nCITE: card 462 is taken up with its task force and slice\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: card 462 is taken up with its task force and slice"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 220.78125759999966,
+      "role": "developer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T01:36:36.510669Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3514
+    },
+    "apispecialist": {
+      "vote": "Yes",
+      "reason": "CITE: card 462 is taken up with its task force and slice",
+      "reply": "Yes\n\nCITE: card 462 is taken up with its task force and slice\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: card 462 is taken up with its task force and slice"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 216.67285599999013,
+      "role": "apispecialist",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T01:36:36.510669Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3515
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: card 462 is taken up with its task force and slice",
+      "reply": "Yes\n\nCITE: card 462 is taken up with its task force and slice\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: card 462 is taken up with its task force and slice"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 213.93264019998605,
+      "role": "productmanager",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T01:36:36.510669Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 3516
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: Adopt card 462 with the task force and slice below",
+      "reply": "Yes\nCITE: Adopt card 462 with the task force and slice below\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Adopt card 462 with the task force and slice below"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 322.6181029000145,
+      "role": "qareviewer",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T01:36:36.510669Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 3517
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "apispecialist",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "f5fd99a271981c997c2d89f5a13b0b351dc89cb7",
+  "head_end": "f5fd99a271981c997c2d89f5a13b0b351dc89cb7",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "apispecialist": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 6
+    }
+  },
+  "absent": []
+}

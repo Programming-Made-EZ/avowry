@@ -567,5 +567,13 @@
   "options": "A checker that refuses to start a card without the roles written down is planned as a later piece of work; until then the independent coach checks it.",
   "outcome": "Adopted by three of three counted votes.",
   "owner": "Nothing needed."
+ },
+ "D303": {
+  "decided": "The team took up its next piece of work: fixing the tool that reorders the work board, which failed on a board item with a missing field and asked the board for far more data than it needs.",
+  "why": "When the team last reordered the board, the tool crashed and kept running into the service's request limits, so the new order had to be applied by hand.",
+  "changes": "The team chose the roles this work needs before starting: someone to settle the design, someone to write the tests first, someone to write the fix, a specialist in the board service's interface and its limits, an independent reviewer and someone to accept the result. The roles left out are written down with a reason.",
+  "options": "No alternatives are recorded; this was the top-ranked piece of work.",
+  "outcome": "Adopted by six of six counted votes, one from each chosen role.",
+  "owner": "Nothing needed."
  }
 }

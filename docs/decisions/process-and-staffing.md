@@ -1901,3 +1901,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/d302-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d302-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
 - Result: **adopted**.
+
+#### Decider D303: Card 462 adopted with its task force and slice (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/462/kickoff-proposal-d303.md), at the kickoff of card 462, the top-ranked Ready card on the live board (read 2026-11-28T01:34:20Z; .mob/records/462/top5-ready.json). Probe 01:33:17Z (agy, claude, grok and qwen ok; codex, copilot and muse at their limits; cursor unavailable); kickoff_check.py passed on the committed declaration.
+- Card 462: rerank.py places cards even when a ranked item has no Card number, reads the board without card bodies, and names a rate limit instead of hiding it.
+- Task force (D302; .mob/records/462/task-force.md, committed in f5fd99a before any work commit): architect, test author (red), developer (green, refactor), GitHub API specialist (the domain-knowledge answer), QA reviewer and product manager (acceptance sign-off); UX, security, agile coach, enablement, DevOps and the product-language domain expert left out, each with a reason. The voters were those roles.
+- Slice: one Cap line per criterion (at most 2 cycles each); scope scripts/board/rerank.py and tests/test_rerank_462.py; merge and gate by D296.
+- Expected outcome (D301): a re-rank adopted by a Decider is applied by rerank.py in one run; observed at the next re-rank.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T01:35:55Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=668200 winpid=50800
+  - 2026-11-28T01:35:55Z heavy-avowry.lock taken: PID=668200 WINPID=50800 UTC=2026-11-28T01:35:55Z OWNER=avowry D303 vote (qwen qa role)
+  - 2026-11-28T01:45:15Z heavy-avowry.lock released
+- Ballots (.mob/records/462/d303-ballots/): architect Yes, testauthor Yes, developer Yes, apispecialist Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/462/d303-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, apispecialist, productmanager, qareviewer; counted votes 6 Yes.
+- Result: **adopted**.
