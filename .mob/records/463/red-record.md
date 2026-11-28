@@ -26,3 +26,33 @@ Summary line: `Ran 10 tests in 0.045s` / `FAILED (failures=10)`.
 After-red rerun of `python -m unittest tests.test_mob_process` (finished 07:46:49Z, read from date -u): Ran 86 tests in 118.861s, OK.
 
 Interface the tests assume (from architect.md): args are retro paths; `--root <dir>` with docs/retros/*.md and no path scans retros dated >= 2026-11-27 (Date: line wins, else the filename date); findings print as `<file>:<line>: ...` on stdout or stderr; the heading line is named for an empty section.
+
+## Boundary tests (ctx-463r2)
+
+Seat: claude sonnet (claude-sonnet-5-5), fresh, test author, worktree ~/projects/wt-463, branch card-463. Tests only; no production code touched. Declared in slice Amendment 1. Only tests/test_retro_followups_463.py changed (LF endings kept); the fixture helper retro() now accepts date=None to leave out the Date: line (existing callers unchanged).
+
+New tests (8), all passing on arrival by design:
+- test_bare_hash_without_digits_is_not_a_card_id_and_exits_1
+- test_bare_digits_without_a_hash_are_not_a_card_id_and_exit_1
+- test_none_with_a_reason_of_exactly_three_words_exits_0
+- test_date_line_wins_over_a_disagreeing_file_name_when_it_is_new
+- test_date_line_wins_over_a_disagreeing_file_name_when_it_is_old
+- test_retro_with_only_a_date_line_is_checked
+- test_retro_with_only_a_dated_file_name_is_checked
+- test_two_failing_files_with_three_findings_are_all_reported
+
+Revert table (each applied one at a time to a scratch copy of the repository outside it in a temp folder; the real script was never edited; the copy passed 18 of 18 before and after):
+
+| Revert | Failing tests |
+|---|---|
+| I2 any "#" passes | test_bare_hash_without_digits_is_not_a_card_id_and_exits_1 |
+| I3 any digits pass | test_bare_digits_without_a_hash_are_not_a_card_id_and_exit_1 |
+| N4 minimum 4 words | test_none_with_a_reason_of_exactly_three_words_exits_0 |
+| N5 minimum 5 words | test_none_with_a_reason_of_exactly_three_words_exits_0 |
+| D4 file-name date wins | test_date_line_wins_over_a_disagreeing_file_name_when_it_is_new, ..._when_it_is_old |
+| D5 Date: line ignored | the same two, plus test_retro_with_only_a_date_line_is_checked |
+| D6 file-name fallback removed | test_retro_with_only_a_dated_file_name_is_checked |
+| A5 stop after first failing file | test_two_failing_files_with_three_findings_are_all_reported |
+| X5 only first finding per file | test_two_failing_files_with_three_findings_are_all_reported |
+
+Run line (worktree, read from date -u at 2026-11-28T09:01:29Z): `python -m unittest tests.test_retro_followups_463` gave Ran 18 tests, OK. git status shows only tests/test_retro_followups_463.py modified.
