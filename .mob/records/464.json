@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "card": 464,
+ "title": "A retro is not complete until its commit is reachable from origin/main, checked from the local remote-tracking ref without the network",
+ "process": "kickoff with task-force.md committed before any work commit (D302) and Decider D311, its proposal on its own line first; the repair of coach FAIL AC-139 (a near miss on the push hold); the architect's design on a rebuilt bundle and the outside check of its checklist line (D310 (a)); red and green; the QA revert table on the green (D308) with its count line; boundary tests declared in Amendment 1 quoting it; the refactor and QA's re-run on it (D310 (b)); the product manager's sign-off; the gate with the CLI built first and loop_checklists under the heavy lock and a fast-forward merge (D296); a retro from each role's own voice and Decider D312",
+ "seats": [
+  {
+   "role": "ready",
+   "seat": "Claude ctx-0",
+   "model": "the facilitator session (claude opus = claude-opus-5-5); card 464 was the top-ranked Ready card; Decider D311 adopted it with its task force (the five roles as voters)",
+   "evidence": "a6290ba"
+  },
+  {
+   "role": "slice",
+   "seat": "agy ctx-464a",
+   "model": "agy gemini-3.8-flash-medium, the architect role, read-only on a committed bundle rebuilt after the AC-139 repair (D292); the facilitator's outside check (D310 (a)) and slice Note 1",
+   "evidence": "1a10df7"
+  },
+  {
+   "role": "red",
+   "seat": "Claude ctx-464r",
+   "model": "claude sonnet = claude-sonnet-5-5, the test author role, fresh contexts ctx-464r (red) and ctx-464r2 (the declared boundary tests B1 to B3)",
+   "evidence": "ebb0d3b"
+  },
+  {
+   "role": "green",
+   "seat": "Claude ctx-464g",
+   "model": "claude sonnet = claude-sonnet-5-5, the developer role, fresh context",
+   "evidence": "0bd0add"
+  },
+  {
+   "role": "refactor",
+   "seat": "Claude ctx-464f",
+   "model": "claude sonnet = claude-sonnet-5-5, the developer role, a new fresh context, after the boundary tests",
+   "evidence": "6e38f7f"
+  },
+  {
+   "role": "ship",
+   "seat": "Claude ctx-464q",
+   "model": "claude opus = claude-opus-5-5, the QA reviewer role (non-author): the revert table on the green and its re-run on the refactor (D310 (b)); the gate by the facilitator under the heavy lock",
+   "evidence": "379ae9b"
+  },
+  {
+   "role": "signoff",
+   "seat": "agy ctx-464pm",
+   "model": "agy gemini-3.8-flash-medium, the product manager role, read-only on a committed bundle (D292)",
+   "evidence": "fe6d637"
+  }
+ ],
+ "retro": "docs/retros/card-464-2026-11-28.md",
+ "notes": "Gate on 73b9c71 (15:38:04Z to 16:17:50Z): compiler 344 of 344, acceptance 1583 of 1583, card and board tests 147 OK; the full Python suite only the 15 older failures of card #447; retro-pushed exit 1 as expected under the push hold. Main fast-forwarded to 334d38a. Follow-up #527 placed by rerank.py. Local commits only: the push hold stands; origin/main 2cd98f4."
+}

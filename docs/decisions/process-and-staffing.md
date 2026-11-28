@@ -2051,3 +2051,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/464/d311-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/464/d311-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D312: Card 464's retro: the task force stays, one follow-up card is filed and placed, and a three-part process pick (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/464/retro-proposal-d312.md, committed with its own line and coach verdict before the voters, AC-126), synthesising the five retro voices of card 464 (.mob/records/464/retro-voices/), each in its own fresh context on its own probe; the claude-held roles' voices are fresh contexts speaking from the records, from a neutral committed template. Voters' probe 16:35:32Z.
+- Members: all five roles (architect, test author, developer, QA reviewer, product manager) voted keep and stay on the task force for the next similar checker card.
+- Follow-up filed with new_card.py --apply as card 527 (the retro push check names each retro relative to the repository root, never by an absolute path holding the home folder) and placed after card 524 by scripts/board/rerank.py in one run (154 Rank changes, finished 16:50:04Z). No card for M05, M23 and M25, hook wiring, or mob-defaults changes, each with a reason in the retro.
+- Process pick, written into step 7 of docs/process-wiki/rules/cycle-start.md and section 7 of docs/mob/STARTUP.md: (a) a contract table before the red: every outcome of every subprocess or external call, its stream, exact line and path form, each mapped to a test before the red, and any branch beyond it named in the green record; (b) a seat's outcome row only from the harness's completion notice; (c) while the push hold stands, the gate compares check-retro-pushed.py's lines with the expected list of unpushed retros.
+- Expected outcome (D301): on the next similar card, QA's first new-test list holds nothing the design's table did not name, no note is needed to settle an output form between design and red, and no seat row is corrected after the fact.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T16:35:51Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=698393 winpid=21028
+  - 2026-11-28T16:35:51Z heavy-avowry.lock taken: PID=698393 WINPID=21028 UTC=2026-11-28T16:35:51Z OWNER=avowry D312 vote (qwen qa role)
+  - 2026-11-28T16:44:29Z heavy-avowry.lock released
+- Ballots (.mob/records/464/d312-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/464/d312-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

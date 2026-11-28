@@ -639,5 +639,13 @@
   "options": "No alternatives are recorded; this was the top-ranked piece of work.",
   "outcome": "Adopted by five of five counted votes, one from each chosen role.",
   "owner": "Nothing needed."
+ },
+ "D312": {
+  "decided": "What the team learned from building the check that a retrospective has reached the shared copy of the project, and what it changes next.",
+  "why": "The work passed, but the independent review still found untested cases the design had left open, a record of how long one step took had to be corrected, and a shell slip nearly sent unfinished work to the shared copy before a safety check stopped it.",
+  "changes": "The five roles stay together. One new piece of work makes the check name files without the computer's home folder. Designs now list every outcome of every outside command before tests are written, step durations are recorded only when a step has truly finished, and the final check compares the expected list of unsent retrospectives.",
+  "options": "Hooking the check into sending work was considered and declined, because it would block the very send that carries the retrospective.",
+  "outcome": "Adopted by five of five counted votes, one from each role.",
+  "owner": "Nothing needed."
  }
 }
