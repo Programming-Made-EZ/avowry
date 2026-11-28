@@ -631,5 +631,13 @@
   "options": "A rule that a vote count must use the word 'counted' was considered and left for a later decision.",
   "outcome": "Adopted by five of five counted votes, one from each role.",
   "owner": "Nothing needed."
+ },
+ "D311": {
+  "decided": "The team took up its next piece of work: a check that a retrospective has been sent to the shared copy of the project before the work is called finished.",
+  "why": "A retrospective that exists only on one machine can be lost, yet today a piece of work can be marked finished on it.",
+  "changes": "The same five roles as the last similar piece of work were chosen before starting. The check reads only what the machine already knows, so it works while sending to the shared copy is on hold, and it will say the current retrospectives are not yet sent.",
+  "options": "No alternatives are recorded; this was the top-ranked piece of work.",
+  "outcome": "Adopted by five of five counted votes, one from each chosen role.",
+  "owner": "Nothing needed."
  }
 }

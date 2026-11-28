@@ -2034,3 +2034,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/466/d310-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/466/d310-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D311: Card 464 adopted with its task force and slice (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/464/kickoff-proposal-d311.md, committed with its own line and coach verdict before the voters, AC-126), at the kickoff of card 464, the top-ranked Ready card on the live board (read 2026-11-28T13:39:41Z; .mob/records/464/top5-ready.json). Voters' probe 13:45:32Z; kickoff_check.py passed on the committed declaration.
+- Card 464: a retro is not complete until its commit is reachable from origin/main, checked by scripts/check-retro-pushed.py from local git refs only (no fetch, ls-remote or gh); checklists/done-retro.md gains the line naming the check.
+- Task force (D302; .mob/records/464/task-force.md, committed in a6290ba before any work commit): architect, test author (red), developer (green, refactor), QA reviewer and product manager, card 466's roles kept per D310; the other menu roles left out with their reasons. The voters were those roles.
+- Slice: one Cap line per criterion (at most 2 cycles each); scope the new checker, its tests and one checklist line; the existing tests and callers listed before the red (D304); the D310 rules: the outside checker on the architect's checklist line before the red, the QA revert table on the green with its count line and re-run on the refactor commit, loop_checklists in the gate. Under the push hold the real retros report not pushed, which the card names as the check working.
+- Expected outcome (D301): a card is no longer marked Done on a retro whose commit is only local without the check saying so.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T13:45:46Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=689718 winpid=51784
+  - 2026-11-28T13:45:46Z heavy-avowry.lock taken: PID=689718 WINPID=51784 UTC=2026-11-28T13:45:46Z OWNER=avowry D311 vote (qwen qa role)
+  - 2026-11-28T13:53:59Z heavy-avowry.lock released
+- Ballots (.mob/records/464/d311-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/464/d311-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.
