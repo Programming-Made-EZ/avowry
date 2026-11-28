@@ -2068,3 +2068,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/464/d312-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/464/d312-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D313: Card 467 adopted with its task force and slice (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/467/kickoff-proposal-d313.md, committed with its own line and coach verdict before the voters, AC-126), at the kickoff of card 467, the top-ranked Ready card on the live board (read 2026-11-28T16:59:25Z; .mob/records/467/top5-ready.json). kickoff_check.py passed on the committed declaration.
+- The first vote run (probe 17:02:47Z, lock taken 17:03:13Z) was cut off by the facilitator's 590 s shell timeout with no result; its lock was released at the facilitator's hand after checking its process was gone (attempt-1 lock lines kept beside the ballots). The vote was run again on a fresh probe (17:13:40Z) with a longer timeout; these are its ballots.
+- Card 467: the kickoff refuses unless a re-rank note was committed in or after the previous retro's commit, checked by scripts/check-rerank-note.py from git history only; docs/mob/STARTUP.md section 5 names the check beside kickoff_check.py.
+- Task force (D302; .mob/records/467/task-force.md, committed in d8273ae before any work commit): architect, test author (red), developer (green, refactor), QA reviewer and product manager, card 464's roles kept per D312. Slice: one Cap per criterion; the D304 callers; the D310 and D312 rules, including the contract table of every git call's outcomes before the red.
+- Expected outcome (D301): at the next kickoff after the card, the kickoff stops with the retro named when no re-rank note was committed in or after the previous retro's commit.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T17:13:59Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=699563 winpid=56388
+  - 2026-11-28T17:13:59Z heavy-avowry.lock taken: PID=699563 WINPID=56388 UTC=2026-11-28T17:13:59Z OWNER=avowry D313 vote (qwen qa role)
+  - 2026-11-28T17:25:40Z heavy-avowry.lock released
+- Ballots (.mob/records/467/d313-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/467/d313-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

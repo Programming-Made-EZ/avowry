@@ -1,0 +1,226 @@
+{
+  "result": "passed",
+  "prompt_sha": "645140003af3cd805e9c80f4dbd5ab654f6f4ce04f58f56d88c6c300030906bb",
+  "probe": {
+    "taken_at": "2026-11-28T17:14:45.102354Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK Warning: this sign-in can end at any time from now until 2026-11-29. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs."
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026ain at 11:55 AM. ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 11:55 AM."
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 93B0:11CD93:2C92777:3152211:6B0B0BEB)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=b2a3ed0e-499a-4a16-a096-f7b8ccbce088]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: card 467 is taken up with its task force and slice",
+      "reply": "Yes\nCITE: card 467 is taken up with its task force and slice\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: card 467 is taken up with its task force and slice"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 297.2782906999928,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T17:14:45.102354Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4112
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: Adopt card 467 with the task force and slice below",
+      "reply": "Yes\n\nCITE: Adopt card 467 with the task force and slice below\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Adopt card 467 with the task force and slice below"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 311.10596019998775,
+      "role": "testauthor",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T17:14:45.102354Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4113
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: card 467 is taken up with its task force and slice",
+      "reply": "Yes\n\nCITE: card 467 is taken up with its task force and slice\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: card 467 is taken up with its task force and slice"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 292.8050815000024,
+      "role": "developer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T17:14:45.102354Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4114
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: Adopt card 467 with the task force and slice below",
+      "reply": "Yes\n\nCITE: Adopt card 467 with the task force and slice below\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Adopt card 467 with the task force and slice below"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 314.1144917999918,
+      "role": "productmanager",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T17:14:45.102354Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4115
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: Adopt card 467 with the task force and slice below",
+      "reply": "Yes\nCITE: Adopt card 467 with the task force and slice below\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Adopt card 467 with the task force and slice below"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 461.2314752000093,
+      "role": "qareviewer",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-28T17:14:45.102354Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 4116
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "6be2d01d90208bed7a0c621a89bd7e2ea3c077f4",
+  "head_end": "6be2d01d90208bed7a0c621a89bd7e2ea3c077f4",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 5
+    }
+  },
+  "absent": []
+}

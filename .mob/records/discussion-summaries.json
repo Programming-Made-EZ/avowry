@@ -647,5 +647,13 @@
   "options": "Hooking the check into sending work was considered and declined, because it would block the very send that carries the retrospective.",
   "outcome": "Adopted by five of five counted votes, one from each role.",
   "owner": "Nothing needed."
+ },
+ "D313": {
+  "decided": "The team took up its next piece of work: a check that the work list was re-ordered after the last retrospective before the next piece of work starts.",
+  "why": "If nobody re-orders the list after a retrospective, the next piece of work may be picked from an order that no longer reflects what was learned.",
+  "changes": "The same five roles as the last similar piece of work were chosen before starting. The check reads only the project's own history, and the start-up instructions will name it.",
+  "options": "No alternatives are recorded; this was the top-ranked piece of work.",
+  "outcome": "Adopted by five of five counted votes, one from each chosen role, on the second run after the first was cut off by a time limit.",
+  "owner": "Nothing needed."
  }
 }

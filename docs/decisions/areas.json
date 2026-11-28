@@ -2032,5 +2032,11 @@
     "title": "Card 464's retro: the task force stays, one follow-up card is filed and placed, and a three-part process pick",
     "order": 302,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/528"
+  },
+  "D313": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Card 467 adopted with its task force and slice",
+    "order": 303
   }
 }

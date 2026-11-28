@@ -1,0 +1,5 @@
+2026-11-28T17:03:13Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+seen: no other heavy-*.lock file
+acquired: pid=699338 winpid=62452
+2026-11-28T17:03:13Z heavy-avowry.lock taken: PID=699338 WINPID=62452 UTC=2026-11-28T17:03:13Z OWNER=avowry D313 vote (qwen qa role) 
+2026-11-28T17:13:32Z heavy-avowry.lock released by the facilitator after the vote script was cut off by its 590 s timeout (no result); its process (WINPID 62452) was checked first
