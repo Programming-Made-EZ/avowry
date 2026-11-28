@@ -1983,3 +1983,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/d307-ballots/): architect Yes, dev Yes, qa Yes.
 - Tally (copied from .mob/records/process/d307-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
 - Result: **adopted**.
+
+#### Decider D308: Card 463's retro: the task force stays, one follow-up card is filed and placed, and the process pick (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/463/retro-proposal-d308.md), synthesising the five retro voices of card 463 (.mob/records/463/retro-voices/), each written in its own fresh context (D302). Probe 10:04:45Z.
+- Members: all five roles (architect, test author, developer, QA reviewer, product manager) voted keep and stay on the task force for the next similar checker card.
+- Follow-up filed with new_card.py --apply as card 520 (the checker accepts only a filed #id at the line's end or a real reason, refuses a deferring reason and a missing colon, reports what it skips, pins the section end) and placed right after card 515 by scripts/board/rerank.py in one run (154 Rank changes, finished 10:19:05Z).
+- The idle stop (coach AC-087): after the green the facilitator's turn ended with no next step started, and the line sat about 50 minutes; root cause: D305 and D307 say to continue, but no step record named its next step.
+- Process pick: (a) the QA revert table runs on the green commit before the refactor seat starts, and any boundary tests it asks for go to the test author before the refactor; (b) every step record ends with "Next: <step>, started by <role or the facilitator>", and the facilitator starts that step in the same turn as the record's commit; (b) is appended to step 7 of docs/process-wiki/rules/cycle-start.md and to docs/mob/STARTUP.md section 7. Expected outcome (D301): no test added after the refactor it should have guarded, and no idle gap after a step record; observed at the next card.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T10:04:59Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=682308 winpid=42316
+  - 2026-11-28T10:04:59Z heavy-avowry.lock taken: PID=682308 WINPID=42316 UTC=2026-11-28T10:04:59Z OWNER=avowry D308 vote (qwen qa role)
+  - 2026-11-28T10:14:33Z heavy-avowry.lock released
+- Ballots (.mob/records/463/d308-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/463/d308-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

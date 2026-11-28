@@ -607,5 +607,13 @@
   "options": "No alternatives are recorded.",
   "outcome": "Adopted by three of three counted votes.",
   "owner": "Nothing needed."
+ },
+ "D308": {
+  "decided": "What the team learned from building the retrospective follow-up check, and what it does next.",
+  "why": "All five roles wrote their own views. The work went well, but tests that should have guarded the change were added late, and the work stood still for about fifty minutes after one step because nothing named the next step.",
+  "changes": "The five roles stay together. One new piece of work tightens the new check. The independent review's experiments now run before the clean-up step, and every step's record ends by naming the next step and who starts it, which the coordinator then starts at once.",
+  "options": "Dropping roles was considered; every role voted to stay.",
+  "outcome": "Adopted by five of five counted votes, one from each role.",
+  "owner": "Nothing needed."
  }
 }

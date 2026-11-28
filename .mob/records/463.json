@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "card": 463,
+ "title": "Every retro written from now on lists each follow-up as a #id or none: reason, and a checker refuses a retro that does not",
+ "process": "kickoff with task-force.md committed before any work commit (D302) and Decider D306; the slice listing the existing tests and callers (D304); the architect's design; red, green and refactor; the QA reviewer's revert table; boundary tests declared in slice Amendment 1 and proven by reverts; the product manager's sign-off; the gate with the CLI built first under the heavy lock and a fast-forward merge (D296); a retro from each role's own voice and Decider D308",
+ "seats": [
+  {
+   "role": "ready",
+   "seat": "Claude ctx-0",
+   "model": "the facilitator session (claude opus = claude-opus-5-5); card 463 was the top-ranked Ready card; Decider D306 adopted it with its task force (the five roles as voters)",
+   "evidence": "e5425e8"
+  },
+  {
+   "role": "slice",
+   "seat": "agy ctx-463a",
+   "model": "agy gemini-3.8-flash-medium, the architect role, read-only on a committed bundle (D292); the facilitator wrote slice.md with its Cap lines and the D304 caller list",
+   "evidence": "173ced3"
+  },
+  {
+   "role": "red",
+   "seat": "Claude ctx-463r",
+   "model": "claude sonnet = claude-sonnet-5-5, the test author role, fresh contexts ctx-463r (red) and ctx-463r2 (the declared boundary tests)",
+   "evidence": "50ba817"
+  },
+  {
+   "role": "green",
+   "seat": "Claude ctx-463g",
+   "model": "claude sonnet = claude-sonnet-5-5, the developer role, fresh context",
+   "evidence": "beaacbd"
+  },
+  {
+   "role": "refactor",
+   "seat": "Claude ctx-463f",
+   "model": "claude sonnet = claude-sonnet-5-5, the developer role, a new fresh context",
+   "evidence": "22b603b"
+  },
+  {
+   "role": "ship",
+   "seat": "Claude ctx-463q",
+   "model": "claude opus = claude-opus-5-5, the QA reviewer role (non-author) with a revert table; the gate by the facilitator under the heavy lock",
+   "evidence": "f08ac5b"
+  },
+  {
+   "role": "signoff",
+   "seat": "agy ctx-463pm",
+   "model": "agy gemini-3.8-flash-medium, the product manager role, read-only on a committed bundle (D292)",
+   "evidence": "cb5249e"
+  }
+ ],
+ "retro": "docs/retros/card-463-2026-11-28.md",
+ "notes": "Gate on 7d82a68 (09:14:45Z to 09:55:07Z): compiler 344 of 344, acceptance 1583 of 1583, card tests and test_mob_process 104 OK; the full Python suite only the 15 older failures of card #447. Main fast-forwarded to a84144d. Follow-up #520 placed by rerank.py. Local commits only: the push hold stands."
+}
