@@ -42,6 +42,21 @@ class FakeGH:
             for n, r in (ranks or {}).items()
         ]
 
+    def graphql_board(self):
+        def number(value):
+            return {"number": value} if value is not None else None
+
+        nodes = [
+            {"id": x["id"], "content": {"number": x["content"]["number"], "title": x.get("title")},
+             "status": {"name": x["status"]} if x.get("status") else None,
+             "rank": number(x.get("rank")), "card": number(x.get("card number"))}
+            for x in self.items
+        ]
+        rank_field = next(f for f in FIELDS if f["name"] == "Rank")
+        return {"data": {"organization": {"projectV2": {
+            "id": "PVT_1", "field": {"id": rank_field["id"]},
+            "items": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": nodes}}}}}
+
     def __call__(self, args, **kwargs):
         cmd = list(args)
         self.calls.append(cmd)
@@ -54,6 +69,8 @@ class FakeGH:
             body = Path(cmd[cmd.index("--body-file") + 1]).read_text(encoding="utf-8")
             self.issues.append({"number": number, "title": cmd[cmd.index("--title") + 1], "body": body, "state": "OPEN", "url": f"https://github.com/{SLUG}/issues/{number}"})
             return f"https://github.com/{SLUG}/issues/{number}"
+        if cmd[:2] == ["api", "graphql"]:
+            return json.dumps(self.graphql_board())
         if cmd[:2] == ["project", "view"]:
             return json.dumps({"id": "PVT_1"})
         if cmd[:2] == ["project", "field-list"]:
