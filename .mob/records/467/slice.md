@@ -1,0 +1,22 @@
+# Card 467 slice (written 2026-11-28T16:59:48Z from date -u)
+
+Criteria: the card's three (board/467-*.md): (1) in a temporary git repository with a committed retro and no note under .mob/records/rerank/, `python scripts/check-rerank-note.py --repo R` exits 1 naming the retro; after a note is committed in the same commit as the retro or a later one it exits 0; (2) a note committed before the newest retro's commit, and a note present in the working tree but not committed, each exit 1 saying "older than the retro" or "not committed"; clock and file times play no part; (3) the previous retro is the one whose newest commit is latest in history, and docs/mob/STARTUP.md section 5 says to run `python scripts/check-rerank-note.py --repo .` next to kickoff_check.py and stop when it exits 1, guarded by a test.
+
+Cap: criterion 1, at most 2 cycles
+Cap: criterion 2, at most 2 cycles
+Cap: criterion 3, at most 2 cycles
+
+Scope window: scripts/check-rerank-note.py (new), tests/test_rerank_note_467.py (new), docs/mob/STARTUP.md section 5 (one sentence). No change to mob-defaults (kickoff_check.py is not cleared for change; this check runs beside it).
+
+Existing tests and callers of what changes (D304; searched at 2026-11-28T16:59:48Z with grep over scripts/, tests/, docs/mob/ and the mob-defaults folder):
+- docs/mob/STARTUP.md is read by tests that guard the runbook (the red lists them by grep before writing tests) and by no script; the red runs those tests and tests.test_mob_process before and after.
+- .mob/records/rerank/ is written by hand and by the retro records; no script reads it today.
+- docs/retros/ is read by scripts/mob_process.py (tests/test_mob_process.py) and the three retro checkers (tests.test_retro_followups_463, tests.test_retro_pick_466, tests.test_retro_pushed_464); none changes.
+
+D312 (a): the architect's design includes a contract table: for each git call, every outcome (each exit code and "anything else"), the stream and exact line, and the path form; the test author maps each row to a test before the red; the green record names any branch beyond the table. D310 (a): the facilitator runs the outside checker on any checked text the design gives before the red. D310 (b): the QA revert table runs on the green with its count line and is re-run on the refactor commit. D312 (b): seat outcome rows only from completion notices.
+
+Characterisation tests: none are planned. Any test that passes before the green is declared here before the red is committed (TWA line 88).
+
+Merge and gate (D296): main merged into card-467, the gate on its tip under the heavy lock (the CLI built first, then dotnet test Avowry.sln --filter "Status!=Pending", plus this card's tests, loop_checklists and the full Python suite; retro-pushed's lines compared with the expected list, D312 (c)), then a fast-forward. No push.
+
+Next: the kickoff Decider D313, its proposal on its own line and verdict first, started by the facilitator after the coach's verdict on these records (AC-126).

@@ -1,0 +1,30 @@
+{
+ "read_at": "2026-11-28T16:59:25Z",
+ "top5": [
+  {
+   "rank": 133,
+   "card": 467,
+   "title": "(467) The kickoff refuses unless a re-rank note was committed in or after the previous retro's commit"
+  },
+  {
+   "rank": 134,
+   "card": 465,
+   "title": "(465) A new card is given a Rank when it is created, so it never sits on the board outside the Ready order"
+  },
+  {
+   "rank": 135,
+   "card": 468,
+   "title": "(468) The kickoff declaration records the picker output (card, rank, top 5 Ready) and a check compares it with the live board"
+  },
+  {
+   "rank": 136,
+   "card": 514,
+   "title": "(514) rerank.py's tests pin the page-2 query, the first-page ids and a rate limit on a later page"
+  },
+  {
+   "rank": 137,
+   "card": 515,
+   "title": "(515) The board scripts' gh runner does not retry a rate-limit failure on short waits"
+  }
+ ]
+}
