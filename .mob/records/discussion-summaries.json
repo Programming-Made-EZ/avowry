@@ -583,5 +583,13 @@
   "options": "Dropping roles was considered; every role voted to stay.",
   "outcome": "Adopted by six of six counted votes, one from each role. The fixed tool reordered the board in one run.",
   "owner": "Nothing needed."
+ },
+ "D305": {
+  "decided": "The team's coordinator never pauses to wait for a signal that a helper has finished; it records the helper's result straight away and carries on.",
+  "why": "Twice in one evening the work stood still for about two hours: a helper had finished, but the signal the coordinator waited for never woke it up.",
+  "changes": "When a helper hands back its work, the coordinator logs the result at once and moves to the next step. If it needs a result that is still coming, it keeps checking for it instead of stopping. The rule is written into the startup and cycle checklists.",
+  "options": "Relying on the finish signal was ruled out, because it can arrive without waking the session.",
+  "outcome": "Adopted by three of three counted votes.",
+  "owner": "Nothing needed."
  }
 }

@@ -36,3 +36,4 @@ A fresh Avowry session follows this page from top to bottom before any card work
 ## 7. When stuck
 
 - Find the root cause, try a fix, and report both (an inbox entry or a Dispatch note); never just stop or pause. Stop only on the owner's word, on an open coach FAIL, or by skipping an out-of-quota seat (cycle-start step 6).
+- After a background seat hands back, log its outcome at once (from its report and the file it wrote; the duration if already present, otherwise from the hand-back and the file times, labelled as such) and continue to the next step in the same turn; if a running command or seat's result is needed, keep the turn and poll its output or result file instead of ending the turn; never rely on a completion notice to start a new turn (D305).

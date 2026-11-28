@@ -1934,3 +1934,19 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/462/d304-ballots/): architect Yes, testauthor Yes, developer Yes, apispecialist Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/462/d304-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, apispecialist, productmanager, qareviewer; counted votes 6 Yes.
 - Result: **adopted**.
+
+#### Decider D305: Never end a turn to wait for a seat's completion notice (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/process/proposal-d305.md), taking Dispatch's proposal of 2026-11-27 21:48 PT (classed a proposal under D299) to a Decider. Probe 06:28:33Z (agy and qwen ok).
+- Root cause (Dispatch's entry): on card 462's retro the facilitator twice ended its turn after a background seat handed back, to wait for the later completion notice carrying the seat's duration; that notice was written to the transcript without starting a new turn, so the session sat idle for about two hours with the seat already finished.
+- The rule: After a background seat hands back, log its outcome at once (from its report and the file it wrote; the duration if already present, otherwise from the hand-back and the file times, labelled as such) and continue to the next step in the same turn; if a running command or seat's result is needed, keep the turn and poll its output or result file instead of ending the turn; never rely on a completion notice to start a new turn (D305). It is written in docs/mob/STARTUP.md section 7 and appended to step 7 of docs/process-wiki/rules/cycle-start.md (no new line), and noted in HANDOFF.md's Restart here.
+- Expected outcome (D301): no stall after a seat hands back; observed at the next card's cycles (each outcome row follows its hand-back closely; no Dispatch resume needed).
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T06:28:47Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=675986 winpid=51320
+  - 2026-11-28T06:28:47Z heavy-avowry.lock taken: PID=675986 WINPID=51320 UTC=2026-11-28T06:28:47Z OWNER=avowry D305 vote (qwen qa role)
+  - 2026-11-28T06:35:52Z heavy-avowry.lock released
+- Ballots (.mob/records/process/d305-ballots/): architect Yes, dev Yes, qa Yes.
+- Tally (copied from .mob/records/process/d305-ballots/decider-result.json): result passed; counted seats architect, dev, qa; counted votes 3 Yes.
+- Result: **adopted**.
