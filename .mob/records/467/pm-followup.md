@@ -10,4 +10,4 @@ Criterion 3 still passes and remains solidly backed by tests that fail on partia
 2. **Live repository verification**: Dynamic execution of `python scripts/check-rerank-note.py --repo .` against the live repository was not run.
 3. **Downstream gate execution**: The full gate suite (`dotnet build`, `dotnet test`, Python test suite, checklists, and merge) runs downstream of this follow-up sign-off.
 
-Next: the gate on the merged tip c91e0f8, started by the facilitator after the coach's verdict (D296).
+Next (corrected by the facilitator at 2026-11-28T20:24:13Z, coach WARN AC-207): main merged into card-467 again (main has records-only commits since the first merge), then the gate on that new merged tip and a fast-forward of main to the gate commit, started by the facilitator after the coach's verdict (D296).
