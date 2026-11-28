@@ -40,3 +40,7 @@ SIGN-OFF
    - Independent verification of `loop_checklists.py` against [done-retro.md](done-retro.md).
    - Whether the card IDs referenced in retros (`#514`, `#515`, etc.) exist on the actual project board (no network/board access).
    - Whether future human or agent facilitators will adhere to the checklist requirement in practice.
+
+## The card file (facilitator, 2026-11-28T09:14:17Z from date -u; coach WARN AC-092)
+
+The card file was in the bundle folder: a listing of the folder after the seat ran shows 463-every-retro-written-from-now-on-list... (the full long name is in pm-bundle-manifest.md, with its git blob). The seat reported it could not check it, most likely because the prompt named it by the pattern 463-*.md and the real name is 120 characters long; it judged the criteria from slice.md, whose first paragraph restates the card's three criteria, and from review.md and red-record.md. Next time a bundle prompt names every file exactly.
