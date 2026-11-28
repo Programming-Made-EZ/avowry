@@ -17,3 +17,4 @@ When: after the card's last commit is pushed, before the next card starts.
 - A template card is filed for any change that isn't product-specific. Evidence: the Mob Board card linked from the retro.
 - Any Decider run at the retro follows `checklists/decider.md`. Evidence: the Decider record.
 - Every retro follow-up is a #id or none: <reason>. Evidence: `scripts/check-retro-followups.py`. Card: #463
+- A retro is not complete until its commit is on origin/main. Evidence: `scripts/check-retro-pushed.py`. Card: #464
