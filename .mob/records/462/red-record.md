@@ -16,3 +16,6 @@ Passing today (characterisation): test_board_without_such_item_plans_as_before, 
 
 Summary line: FAILED (failures=9)   (Ran 11 tests)
 Existing rerank tests: tests.board.test_board_newcard: Ran 10 tests, OK.
+
+## Red repair: Given/When/Then comments (ctx-462r)
+Added a Given/When/Then comment block (with the criterion it covers) to all 11 tests in tests/test_rerank_462.py, per TEAM_WORKING_AGREEMENT.md line 88; no assertion, fixture or test name changed. Rerun: Ran 11 tests, FAILED (failures=9); same two passing tests (test_board_without_such_item_plans_as_before, test_unranked_item_without_card_number_does_not_stop_the_plan). Time read from `date -u` at the rerun: 2026-11-28T02:09:36Z (when read).
