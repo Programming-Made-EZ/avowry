@@ -214,3 +214,88 @@ No mutation passes all on the refactor. The refactor keeps every caught behaviou
 The Correction (coach WARN AC-184) above is itself wrong, and the seat's first totals were right: the first table holds 52 rows, Q01 to Q48 mutating the script and R01 to R04 mutating docs/mob/STARTUP.md, of which 31 were caught and 21 passed all (21 + 31 = 52). The seat's mutations.json and results.jsonl each hold 52 entries. The facilitator's check counted only rows and ids matching Q followed by two digits, so it missed the four R rows; the coach's count of 48 missed them the same way. The count line and the 21 passed-all rows were right throughout. The re-run section above re-runs 39 rows (27 script rows and 4 runbook rows caught before, and the 8 rows B1 to B6 cover); all 39 are caught.
 
 Next: the product manager's sign-off on a committed bundle, started by the facilitator after the coach's verdict (D310).
+
+## Re-check of the narrowed runbook guard (35ae9a1)
+
+QA reviewer, claude-opus-5-5, ctx-467q (resumed by the coordinator's message after coach FAIL AC-198); written 2026-11-28T19:44Z from date -u. This is the non-author check of 35ae9a1, which narrowed test_every_other_runbook_line_is_unchanged to test_every_other_line_of_runbook_section_5_is_unchanged after main was merged into card-467 (d04b357).
+
+What changed. The merge added one line to section 7 of docs/mob/STARTUP.md (the AC-189 FILE WRITING line), which broke the whole-file pin. The narrowed test takes section 5 from the `## 5. The loop` line up to the `## 6. Escalation` line. It finds the matching slice of the old per-line pins (RUNBOOK_LINE_HASHES) by the SHA-256 of those two heading lines. It then requires section 5, with the bullet removed, to equal that slice in order, and section 5 to be exactly one line longer. test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet is unchanged: it still requires the first bullet after the heading to sit at the absolute index FIRST_BULLET_OF_SECTION_5_INDEX = 27 (line 28).
+
+Method. ~/projects/wt-467 is at 35ae9a1 and `git status --short` is empty. The script is unchanged since 05938a4; scratch copy s1.py is byte-identical (`cmp`). I read the merged STARTUP.md and wrote it with the file tool to three scratch copies (b1.md to b3.md), each `cmp`-identical to the worktree file. Each mutation was made with the edit tool on one copy and undone with the edit tool, and `cmp` confirmed every copy matched the worktree again before the next round. The same runner as in the re-run section above loads the committed test file in place, read-only (`python -B`), with RUNBOOK pointed at the scratch copy, and runs the module with unittest, i.e. `python -m unittest tests.test_rerank_note_467` against the copy. Baseline on the unmutated merged copy: 19:33:13Z-19:34:07Z, ran 38, passed all. All rows ran 38 tests; times are UTC on 2026-11-28. No file was written through the shell in this check.
+
+| id | rule | mutation (scratch STARTUP.md at 35ae9a1) | result | time |
+|---|---|---|---|---|
+| R01 | bullet text | `--repo .` dropped from the bullet | failed 2: test_every_other_line_of_runbook_section_5_is_unchanged, test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet | 19:34:18-19:35:22 |
+| R02 | bullet present | bullet removed | failed 2: both runbook tests | 19:34:18-19:35:22 |
+| R03 | bullet position | bullet moved below the task-force bullet (still in section 5) | failed 1: test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet | 19:34:18-19:35:22 |
+| R04 | bullet text | `stop when it exits 1` -> `stop when it fails` | failed 2: both runbook tests | 19:35:41-19:36:45 |
+| R05 | non-bullet section 5 line unchanged | task-force bullet `is a requirement` -> `is a rule` | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged | 19:35:41-19:36:45 |
+| R06 | non-bullet section 5 line present | task-force bullet deleted | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged | 19:35:41-19:36:46 |
+| R07 | section 7 out of scope | a line added at the end of section 7 | passed all (as required: out of scope) | 19:37:03-19:38:08 |
+| R08 | nothing else added to section 5 | a line added after the task-force bullet | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged | 19:37:03-19:38:08 |
+| R09 | end heading (its hash locates the pinned slice) | `## 6. Escalation` -> `## 6. Escalation and owners` | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged (ValueError from `lines.index("## 6. Escalation")`) | 19:37:03-19:38:08 |
+| R10 | start heading (its hash locates the pinned slice) | `## 5. The loop` -> `## 5. The loop (kickoff)` | failed 2: both runbook tests (ValueError from `lines.index("## 5. The loop")`) | 19:38:37-19:39:42 |
+| R11 | order of section 5 lines | first bullet and task-force bullet swapped, check bullet left as the second bullet | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged (the position test passes, since index 27 is still a bullet and the next line is still the check bullet) | 19:38:37-19:39:42 |
+| R12 | bullet appears once | a second copy of the bullet added at the end of section 5 | failed 2: both runbook tests | 19:38:37-19:39:41 |
+| R13 | section 5 blank line (part of the pinned slice) | the blank line before `## 6. Escalation` deleted | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged | 19:40:08-19:41:20 |
+| R14 | section 1 out of scope (line edited) | `An expired login is` -> `An expired login is always` | passed all (out of scope) | 19:40:08-19:41:20 |
+| R15 | section 4 out of scope (line added above section 5) | a line added at the end of section 4 | failed 1: test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet (a false alarm: the first bullet of section 5 moves to index 28 against the absolute pin 27) | 19:40:08-19:41:20 |
+| R16 | section 6 out of scope (line added below section 5) | a line added at the end of section 6 | passed all (out of scope) | 19:41:39-19:43:07 |
+| R17 | bullet in section 5, not elsewhere | bullet moved from section 5 to the end of section 7 | failed 2: both runbook tests | 19:41:39-19:43:07 |
+| R18 | section 1 out of scope (line deleted above section 5) | the `An expired login` line of section 1 deleted | failed 1: test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet (a false alarm: the first bullet moves to index 26) | 19:41:39-19:43:07 |
+
+covered by new tests: none; guarded elsewhere: none; MINOR: R07, R14, R16 (out of scope by design: after AC-198 the guard pins section 5 only, so lines outside it are not pinned; these passes are the narrowing working as intended, and no action is needed)
+
+Totals (checked against this table's 18 rows, all with the R prefix): 15 failed + 3 passed all = 18; the 3 passed-all rows (R07, R14, R16) are the 3 in the count line, and 0 + 0 + 3 = 3. Of the 15 failures, 13 are intended catches (R01 to R06, R08 to R13, R17). The other 2 are false alarms on out-of-scope lines (R15, R18).
+
+What this means. Every section 5 change is caught: text, deletion, addition, order, the blank lines, both headings, a duplicate bullet, and the bullet leaving the section. Lines below section 5 (sections 6 and 7) are out of scope and pass. Edits that keep the line count above section 5 also pass (R14). But adding or deleting any line in sections 1 to 4 still fails the position test (R15, R18). FIRST_BULLET_OF_SECTION_5_INDEX = 27 is an absolute line index, so the next merge from main that adds a line above section 5 will fail the guard the same way AC-198 did. The narrowing covers only the half of the file below section 5.
+
+Change needed (a guard fix by the test author, not a new boundary test for the script):
+- Given docs/mob/STARTUP.md at 35ae9a1 with one line added at the end of section 4 (and, as a second case, one line deleted from section 1)
+- When the RunbookGuardTests run
+- Then both runbook tests pass, because the position check is relative to the section 5 heading (the first bullet is the first "- " line after `## 5. The loop`, and the check bullet follows it directly) instead of the absolute index 27. R03, R11, R12 and R17 must still fail exactly as in the table above.
+
+The heading hashes are used soundly. Each heading occurs once in the old pins and once in the file. Renaming either heading stops the test (R09, R10) instead of slicing the wrong lines, and the pinned slice is the five old lines of section 5 (heading, blank, first bullet, task-force bullet, blank).
+
+Next (corrected by the facilitator at 2026-11-28T19:46:51Z, coach WARN AC-199): the position fix by the test author (ctx-467r4), then QA's check of it, then the product manager's notice, then the gate, each started by the facilitator after the coach's verdict (D296).
+
+## Check of the position fix (c91e0f8)
+
+QA reviewer, claude-opus-5-5, ctx-467q (resumed by the coordinator's message); written 2026-11-28T20:17Z from date -u. This is the non-author check of c91e0f8. test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet now requires the first bullet to sit FIRST_BULLET_OF_SECTION_5_OFFSET = 2 lines below `## 5. The loop`, instead of at the absolute index 27. The fix is the "Position test fixed (ctx-467r4)" section of red-record.md. c91e0f8 changes only tests/test_rerank_note_467.py (5 lines added, 3 removed). docs/mob/STARTUP.md and the script are unchanged since 35ae9a1.
+
+Method. Same as the re-check above. ~/projects/wt-467 is at c91e0f8 and `git status --short` is empty. The scratch copies b1.md to b3.md and s1.py are `cmp`-identical to the worktree files. Each mutation was made and undone with the edit tool, and every copy was confirmed identical again after each round. Before each run I counted the changed lines in a diff against the worktree file, to confirm the mutation was really in place. The runner loads the committed test file in place, read-only (`python -B`), with RUNBOOK pointed at the copy; that is `python -m unittest tests.test_rerank_note_467` against the copy. Baseline: 20:03:02Z-20:04:02Z, ran 38, passed all. Every row ran 38 tests; times are UTC on 2026-11-28. No file was written through the shell.
+
+Slip, corrected. My first round-1 run (20:04:12Z-20:05:19Z) came back "passed all" for R01 to R03. The three edits had been refused ("File has not been read yet"), so that run tested unmutated copies. I discarded it, read the copies, made the edits again, checked the diff counts, and re-ran; the results below are from the re-run. A second baseline run at 20:03:02Z that my command labelled "R07" was also on an unmutated copy. It is not counted; R07 below is the real run.
+
+| id | rule | mutation (scratch STARTUP.md at c91e0f8) | result | time |
+|---|---|---|---|---|
+| R01 | bullet text | `--repo .` dropped from the bullet | failed 2: test_every_other_line_of_runbook_section_5_is_unchanged, test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet | 20:05:36-20:06:42 |
+| R02 | bullet present | bullet removed | failed 2: both runbook tests | 20:05:36-20:06:42 |
+| R03 | bullet position | bullet moved below the task-force bullet | failed 1: test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet | 20:05:36-20:06:42 |
+| R04 | bullet text | `stop when it exits 1` -> `stop when it fails` | failed 2: both runbook tests | 20:06:53-20:07:59 |
+| R05 | non-bullet section 5 line unchanged | task-force bullet `is a requirement` -> `is a rule` | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged | 20:06:53-20:07:59 |
+| R06 | non-bullet section 5 line present | task-force bullet deleted | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged | 20:06:53-20:07:58 |
+| R07 | section 7 out of scope | a line added at the end of section 7 | passed all (as required) | 20:08:17-20:09:24 |
+| R08 | nothing else added to section 5 | a line added after the task-force bullet | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged | 20:08:17-20:09:24 |
+| R09 | end heading | `## 6. Escalation` -> `## 6. Escalation and owners` | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged | 20:08:17-20:09:24 |
+| R10 | start heading | `## 5. The loop` -> `## 5. The loop (kickoff)` | failed 2: both runbook tests | 20:09:48-20:10:54 |
+| R11 | order of section 5 lines | first bullet and task-force bullet swapped | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged | 20:09:48-20:10:54 |
+| R12 | bullet appears once | a second copy of the bullet at the end of section 5 | failed 2: both runbook tests | 20:09:48-20:10:54 |
+| R13 | section 5 blank line | the blank line before `## 6. Escalation` deleted | failed 1: test_every_other_line_of_runbook_section_5_is_unchanged | 20:11:16-20:12:24 |
+| R14 | section 1 out of scope (line edited) | `An expired login is` -> `An expired login is always` | passed all (out of scope) | 20:11:16-20:12:23 |
+| R15 | section 4 out of scope (line added above section 5) | a line added at the end of section 4 | passed all (fixed: this was a false alarm at 35ae9a1) | 20:11:16-20:12:23 |
+| R16 | section 6 out of scope | a line added at the end of section 6 | passed all (out of scope) | 20:12:42-20:13:48 |
+| R17 | bullet in section 5, not elsewhere | bullet moved to the end of section 7 | failed 2: both runbook tests | 20:12:42-20:13:48 |
+| R18 | section 1 out of scope (line deleted above section 5) | the `An expired login` line deleted | passed all (fixed: this was a false alarm at 35ae9a1) | 20:12:42-20:13:48 |
+| R19 | offset: one blank line between heading and first bullet | a second blank line inserted after `## 5. The loop` (offset 3) | failed 2: both runbook tests | 20:14:12-20:15:18 |
+| R20 | offset with a shifted heading | a line added at the end of section 4 (heading moves to line 27) and the bullet moved below the task-force bullet | failed 1: test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet (the shift no longer hides or causes anything; the misplaced bullet is still caught) | 20:14:12-20:15:18 |
+| R21 | offset: blank line present | the blank line after `## 5. The loop` deleted (offset 1) | failed 2: both runbook tests | 20:14:12-20:15:18 |
+| R22 | offset: first bullet is a "- " line | first bullet's marker `- ` -> `* ` (the first "- " line becomes the check bullet, offset 3) | failed 2: both runbook tests | 20:15:30-20:16:27 |
+
+covered by new tests: none; guarded elsewhere: none; MINOR: R07, R14, R15, R16, R18 (out of scope by design: lines outside section 5 are not pinned after AC-198; R15 and R18 now pass as the fix intends; these are expected passes and no action is needed)
+
+Totals (checked against this table's 22 rows, all with the R prefix): 17 failed + 5 passed all = 22. The 5 passed-all rows (R07, R14, R15, R16, R18) are the 5 in the count line, and 0 + 0 + 5 = 5. The 17 failures are all intended catches: R01 to R06, R08 to R13, R17 and R19 to R22. None is a false alarm.
+
+Result. The fix works. R15 and R18, the two false alarms at 35ae9a1, now pass all, and every intended catch from the re-check still fails with the same tests. The offset rows show the relative check holds its own boundary: one blank line too many (R19), too few (R21), or a first bullet that is not a "- " line (R22) each fail. A shifted heading combined with a misplaced bullet (R20) is still caught. No boundary test and no further change is needed.
+
+Next: a short follow-up to the product manager, then the gate, started by the facilitator after the coach's verdict (D296).

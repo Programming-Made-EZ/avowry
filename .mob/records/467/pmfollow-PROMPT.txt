@@ -1,0 +1,5 @@
+You are the product manager (acceptance sign-off) for Avowry card 467 (agy, read-only, fresh context), receiving the follow-up you were promised. The files in the current folder are exactly: pm-notice.md (your SIGN-OFF STANDS on the narrowed guard, which accepted a planned position fix), red-record.md (its last section, "Position test fixed (ctx-467r4)", gives the fix and the author's checks), review.md (its last section, "Check of the position fix (c91e0f8)", is the QA reviewer's non-author check) and test_rerank_note_467.py (the test file on c91e0f8). Read only those files with your file-reading tool; open no URL or web page; run no shell command; change no file.
+
+The fix: test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet now finds the first bullet of section 5 two lines below the "## 5. The loop" heading instead of at absolute line 27. Decide whether criterion 3 still passes and is still backed by a test that fails on partial work.
+
+Print your verdict as Markdown: first line exactly SIGN-OFF STANDS or CHANGES; then one short paragraph with the evidence; then what you could not check.

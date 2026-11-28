@@ -1,0 +1,14 @@
+SIGN-OFF STANDS
+
+<!-- Product manager notice of the narrowed runbook guard (agy gemini-3.8-flash-medium, ctx-467pn, read-only on the bundle in pmnotice-bundle-manifest.md; coach FAIL AC-198); saved 2026-11-28T19:52:38Z from date -u; 104 s; agy's file links removed. -->
+
+Criterion 3 still passes and remains solidly backed by tests that fail on partial work. The card specification explicitly bounds repository changes in the runbook to [`docs/mob/STARTUP.md` section 5](467-the-kickoff-refuses-unless-a-re-rank-note-was-committed-in-or-after-the-previous-retro-s-commit.md#L9), so narrowing [`test_every_other_line_of_runbook_section_5_is_unchanged`](test_rerank_note_467.py#L655-L675) to pin only the lines between `## 5. The loop` and `## 6. Escalation` accurately aligns the guard with the card's scope without weakening acceptance criteria. In [review.md](review.md#L218-L260), the QA non-author re-check of commit `35ae9a1` across 18 mutations confirms that the guard catches an omitted check bullet (R02), altered bullet text (R01, R04), a misplaced bullet (R03, R17), and modifications, reorderings, or heading renames within section 5 (R05, R06, R08, R09, R10, R11, R12, R13), while correctly permitting out-of-scope edits below section 5 (R07, R16). Furthermore, the planned position fix for [`test_runbook_section_5_holds_the_check_bullet_after_the_first_bullet`](test_rerank_note_467.py#L644-L653)—locating the first bullet relative to the `## 5. The loop` heading rather than asserting an absolute line index `FIRST_BULLET_OF_SECTION_5_INDEX = 27`—is acceptable, as it resolves false failures caused by line additions or deletions in upstream sections 1–4 (R15, R18) while continuing to strictly enforce that the check bullet directly follows the first bullet of section 5.
+
+## What Could Not Be Checked
+
+1. **Live test suite execution**: In accordance with read-only constraints, `python -m unittest tests.test_rerank_note_467` was not executed directly to observe the 38 passing tests on commit `35ae9a1`; this is accepted based on the test runs recorded in [red-record.md](red-record.md#L132) and [review.md](review.md#L224).
+2. **Planned relative position fix implementation**: The planned test edit making the bullet index relative to the section 5 heading and its subsequent QA re-check have not yet been committed or reported.
+3. **Live repository verification**: Execution of `python scripts/check-rerank-note.py --repo .` against the live repository's committed retro and re-rank note was not dynamically verified.
+4. **Final gate execution**: The heavy gate suite (`dotnet build`, `dotnet test`, Python test suite, checklists, and merge) runs downstream of this notice step.
+
+Next: the position fix by the test author (ctx-467r4), then QA's check of it and a short follow-up to the product manager, then the gate, each started by the facilitator after the coach's verdict (D296).
