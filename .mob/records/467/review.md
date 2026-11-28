@@ -257,4 +257,4 @@ Change needed (a guard fix by the test author, not a new boundary test for the s
 
 The heading hashes are used soundly. Each heading occurs once in the old pins and once in the file. Renaming either heading stops the test (R09, R10) instead of slicing the wrong lines, and the pinned slice is the five old lines of section 5 (heading, blank, first bullet, task-force bullet, blank).
 
-Next: the product manager's notice of the narrowed guard, then the gate, started by the facilitator after the coach's verdict (D296).
+Next (corrected by the facilitator at 2026-11-28T19:46:51Z, coach WARN AC-199): the position fix by the test author (ctx-467r4), then QA's check of it, then the product manager's notice, then the gate, each started by the facilitator after the coach's verdict (D296).
