@@ -3,6 +3,9 @@
 
 Usage: rerank.py --after NNN --cards 084,085,086 [--apply]
 
+The board is read with one paged `gh api graphql` query that asks only for item id, issue number and title, Status, Rank and Card number (never the card
+bodies) and also yields the project id and the Rank field id. Everything is planned before the first write; a failure mid-apply stops and says how many
+of the planned changes were written; a rate-limit failure is named and nothing is written. A ranked item without a Card number stops the plan, naming its issue.
 Rank is the only field written (one item-edit per changed item). Default is a dry run. Cards without a Rank that are not named stay unranked.
 Every named card and the anchor must be on the board, or nothing is written. Never deletes; the owner is hard-wired. A re-rank is a
 board decision: the loop's retro hook calls this only after a passed Decider (or on the product owner's direction); a human phone edit of Rank is the
@@ -22,7 +25,76 @@ def _card(item):
     return int(value) if value is not None else None
 
 
+QUERY = """
+query($owner: String!, $project: Int!, $cursor: String) {
+  organization(login: $owner) {
+    projectV2(number: $project) {
+      id
+      field(name: "Rank") { ... on ProjectV2Field { id } }
+      items(first: 100, after: $cursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes {
+          id
+          content { ... on Issue { number title } }
+          status: fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
+          rank: fieldValueByName(name: "Rank") { ... on ProjectV2ItemFieldNumberValue { number } }
+          card: fieldValueByName(name: "Card number") { ... on ProjectV2ItemFieldNumberValue { number } }
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def _number(value):
+    return int(value["number"]) if value and value.get("number") is not None else None
+
+
+def _is_rate_limit(exc):
+    return "rate limit" in str(exc).lower()
+
+
+def read_board(gh, owner=OWNER):
+    """Read every board item (no bodies) with a paged graphql query; return (items, project_id, rank_field_id)."""
+    items, project_id, rank_field_id, cursor = [], None, None, None
+    while True:
+        command = ["api", "graphql", "-f", f"query={QUERY}", "-f", f"owner={owner}", "-F", f"project={PROJECT}"]
+        if cursor:
+            command += ["-f", f"cursor={cursor}"]
+        try:
+            payload = set_fields.parse_json(gh(command))
+        except RuntimeError as exc:
+            if _is_rate_limit(exc):
+                raise RuntimeError(f"GitHub API rate limit hit while reading the board; nothing was written: {exc}") from exc
+            raise
+        project = ((payload.get("data") or {}).get("organization") or {}).get("projectV2")
+        if not project:
+            raise RuntimeError("the board read returned no project")
+        if project_id is None:
+            project_id = project.get("id")
+            rank_field_id = (project.get("field") or {}).get("id")
+        for node in (project.get("items") or {}).get("nodes") or []:
+            content = node.get("content") or {}
+            items.append({
+                "id": node["id"],
+                "rank": _number(node.get("rank")),
+                "card number": _number(node.get("card")),
+                "issue": content.get("number"),
+                "title": content.get("title"),
+                "status": (node.get("status") or {}).get("name"),
+            })
+        page = (project.get("items") or {}).get("pageInfo") or {}
+        if not page.get("hasNextPage"):
+            return items, project_id, rank_field_id
+        cursor = page.get("endCursor")
+
+
 def plan(items, after, cards):
+    for x in items:
+        if x.get("rank") is not None and _card(x) is None:
+            who = f"issue #{x['issue']}" if x.get("issue") is not None else f"item {x.get('id')}"
+            raise ValueError(f"ranked item for {who} has no Card number")
     by_card = {_card(x): x for x in items if _card(x) is not None}
     for number in [after, *cards]:
         if number not in by_card:
@@ -40,16 +112,20 @@ def plan(items, after, cards):
 
 def rerank(gh, after, cards, owner=OWNER, dry_run=True):
     set_fields.validate_target(owner, set_fields.REPO)
-    items = set_fields.parse_json(gh(["project", "item-list", str(PROJECT), "--owner", owner, "--format", "json", "--limit", "1000"])).get("items", [])
+    items, project_id, rank_field_id = read_board(gh, owner)
     changes = plan(items, after, list(cards))
     if dry_run or not changes:
         return changes
-    project_id = set_fields.parse_json(gh(["project", "view", str(PROJECT), "--owner", owner, "--format", "json"])).get("id")
-    fields = set_fields.parse_json(gh(["project", "field-list", str(PROJECT), "--owner", owner, "--format", "json"])).get("fields", [])
-    rank_field = next(f for f in fields if f.get("name") == "Rank")
+    if not project_id or not rank_field_id:
+        raise RuntimeError("the board read found no project id or Rank field; nothing was written")
+    written = 0
     for number, item, new_rank in changes:
-        gh(["project", "item-edit", "--id", item["id"], "--project-id", project_id, "--field-id", rank_field["id"], "--number", str(new_rank)])
-        item["rank"] = new_rank
+        try:
+            gh(["project", "item-edit", "--id", item["id"], "--project-id", project_id, "--field-id", rank_field_id, "--number", str(new_rank)])
+        except RuntimeError as exc:
+            note = " (GitHub API rate limit)" if _is_rate_limit(exc) else ""
+            raise RuntimeError(f"failed after writing {written} of {len(changes)} changes{note}: {exc}") from exc
+        written += 1
     return changes
 
 
