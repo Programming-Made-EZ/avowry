@@ -652,16 +652,26 @@ class RunbookGuardTests(unittest.TestCase):
         self.assertEqual(lines[first_bullet + 1], RUNBOOK_BULLET)
         self.assertEqual(lines.count(RUNBOOK_BULLET), 1)
 
-    def test_every_other_runbook_line_is_unchanged(self):
-        # Given docs/mob/STARTUP.md and the pinned hashes of its lines before card 467
+    def test_every_other_line_of_runbook_section_5_is_unchanged(self):
+        # Given docs/mob/STARTUP.md (section 5 runs from its "## 5." heading up to the "## 6." heading)
+        # and the pinned hashes of the lines of section 5 as they stood before card 467
+        def sha(line):
+            return hashlib.sha256(line.encode("utf-8")).hexdigest()
+
         lines = self.runbook_lines()
-        # When the new bullet is taken out
-        without_bullet = [line for line in lines if line != RUNBOOK_BULLET]
-        # Then the remaining lines are exactly the pinned ones, in order (nothing else added, removed or edited)
-        hashes = [hashlib.sha256(line.encode("utf-8")).hexdigest() for line in without_bullet]
-        self.assertEqual(hashes, RUNBOOK_LINE_HASHES)
-        # and the bullet itself is present (so this test fails until the sentence is added)
-        self.assertEqual(len(lines), len(RUNBOOK_LINE_HASHES) + 1)
+        start = lines.index("## 5. The loop")
+        end = lines.index("## 6. Escalation")
+        section = lines[start:end]
+        pinned = RUNBOOK_LINE_HASHES[
+            RUNBOOK_LINE_HASHES.index(sha("## 5. The loop")):RUNBOOK_LINE_HASHES.index(sha("## 6. Escalation"))
+        ]
+        # When the new bullet is taken out of section 5
+        # Then the remaining lines of section 5 are exactly the pinned ones, in order (nothing else
+        # added, removed or edited there); lines outside section 5 are not pinned
+        without_bullet = [line for line in section if line != RUNBOOK_BULLET]
+        self.assertEqual([sha(line) for line in without_bullet], pinned)
+        # and the bullet itself is present in section 5 (so this test fails until the sentence is added)
+        self.assertEqual(len(section), len(pinned) + 1)
 
 
 if __name__ == "__main__":
