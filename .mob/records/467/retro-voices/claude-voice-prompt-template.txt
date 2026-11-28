@@ -1,0 +1,12 @@
+You are the ROLE of Avowry card 467's task force, giving your own retro voice: claude MODEL, context CTX, fresh. Repository ~/projects/phrase-lang (main). Read the card board/467-the-kickoff-refuses-unless-a-re-rank-note-was-committed-in-or-after-the-previous-retro-s-commit.md and these records in .mob/records/467/: task-force.md, slice.md, architect.md, red-record.md, green-record.md, review.md, signoff.md, pm-notice.md, pm-followup.md, gate.md, merge-finding.md, d313-run1-note.md and writing-seat-prompts.md; and scripts/check-rerank-note.py and tests/test_rerank_note_467.py. Do not read .mob/records/467/retro-voices/.
+
+Write ONLY the file .mob/records/467/retro-voices/FILE, from your role's point of view, at most one page of Markdown:
+1. What held and what failed, with the record that shows it.
+2. One process improvement you would pick for the next similar card, the outcome it should improve and how that would be observed afterwards (not a number to hit).
+3. Follow-ups your role sees, each one line, each ending with what should carry it (a new card, or "none: <a reason of at least three words>").
+4. Should your role stay on the task force for the next similar card? Keep or drop, with a reason.
+Start the file with a comment line naming you (MODEL, CTX) and a time read from `date -u`, labelled as when it was read.
+
+FILE WRITING (the AC-139 rule): write and edit files only with your file-writing or edit tool. Never write or change a file through a shell string, a heredoc, sed, a python one-liner or any other shell command; if you catch yourself doing so, stop, restore the file with git checkout, redo the change with the edit tool, and say so in your record.
+
+Rules: write no other file; no gh or network calls; no git commit, push, stash or checkout; no deletes; never open anything on a path containing holdouts-unsealed; never write a real home path or account name (write ~). Reply with the four headings and your keep/drop answer, briefly.
