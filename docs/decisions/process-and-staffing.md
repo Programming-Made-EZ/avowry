@@ -2085,3 +2085,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/467/d313-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/467/d313-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D314: Card 467's retro: the task force stays, one follow-up card is filed and placed, and a three-part process pick (ADOPTED)
+
+- Date: 2026-11-28. Proposer: the facilitator (.mob/records/467/retro-proposal-d314.md, committed with its own line and coach verdict before the voters, AC-126), synthesising the five retro voices of card 467 (.mob/records/467/retro-voices/), each in its own fresh context on the service that held the role; the two agy voices shared one probe, each claude voice had its own. Voters' probe 21:37:00Z.
+- Members: all five roles (architect, test author, developer, QA reviewer, product manager) voted keep and stay on the task force for the next similar checker card.
+- Follow-up filed with new_card.py --apply as card 530 (the re-rank note check asks git once per folder, and its quiet edges are pinned: a subfolder --repo, a relative --repo and non-Markdown entries) and placed after card 527 by scripts/board/rerank.py in one run (154 Rank changes). No card for wiring the check into kickoff_check.py (mob-defaults needs a Dispatch OK) or for a fake git to reach the three other-exit rows.
+- Process pick, written into step 7 of docs/process-wiki/rules/cycle-start.md and section 7 of docs/mob/STARTUP.md: (a) bounded guards: a test pinning a shared file pins only the card's section, relative to its heading, and QA's first table tries edge rows just above and below it; (b) QA's totals count every row and give the count per id prefix; (c) before a record calls a branch unreachable, it records one real attempt to provoke it.
+- Expected outcome (D301): on the next similar card, no guard is narrowed or found broken by a merge after the sign-off, no count is corrected twice, and no row a record called unreachable is found reachable by QA.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-28T21:37:22Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=708011 winpid=34028
+  - 2026-11-28T21:37:22Z heavy-avowry.lock taken: PID=708011 WINPID=34028 UTC=2026-11-28T21:37:22Z OWNER=avowry D314 vote (qwen qa role)
+  - 2026-11-28T21:48:27Z heavy-avowry.lock released
+- Ballots (.mob/records/467/d314-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/467/d314-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

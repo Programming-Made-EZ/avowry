@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "card": 467,
+ "title": "The kickoff refuses unless a re-rank note was committed in or after the previous retro's commit",
+ "process": "kickoff with task-force.md committed before any work commit (D302) and Decider D313 (its proposal on its own line first; its first run cut off and run again); the architect's design with the contract table (D312 (a)) and Note 1; red and green; the QA revert table on the green with its count line; boundary tests declared in Amendment 1; the refactor and QA's re-run on it; the product manager's sign-off; after the first merge the guard narrowed and its position fixed, each checked by QA, with a PM notice and follow-up; a second merge and the gate with the CLI built first, loop_checklists and the retro-pushed comparison under the heavy lock and a fast-forward merge (D296); a retro from each role's own voice and Decider D314",
+ "seats": [
+  {
+   "role": "ready",
+   "seat": "Claude ctx-0",
+   "model": "the facilitator session (claude opus = claude-opus-5-5); card 467 was the top-ranked Ready card; Decider D313 adopted it with its task force (the five roles as voters)",
+   "evidence": "d8273ae"
+  },
+  {
+   "role": "slice",
+   "seat": "agy ctx-467a",
+   "model": "agy gemini-3.8-flash-medium, the architect role, read-only on a committed bundle (D292), with the D312 (a) contract table; the facilitator's slice Note 1",
+   "evidence": "32e5e3a"
+  },
+  {
+   "role": "red",
+   "seat": "Claude ctx-467r",
+   "model": "claude sonnet = claude-sonnet-5-5, the test author role, fresh contexts ctx-467r (red), ctx-467r2 (B1 to B6), ctx-467r3 (the guard narrowed) and ctx-467r4 (the position fix)",
+   "evidence": "a7d8c97"
+  },
+  {
+   "role": "green",
+   "seat": "Claude ctx-467g",
+   "model": "claude sonnet = claude-sonnet-5-5, the developer role, fresh context",
+   "evidence": "8515fcf"
+  },
+  {
+   "role": "refactor",
+   "seat": "Claude ctx-467f",
+   "model": "claude sonnet = claude-sonnet-5-5, the developer role, a new fresh context, after the boundary tests",
+   "evidence": "05938a4"
+  },
+  {
+   "role": "ship",
+   "seat": "Claude ctx-467q",
+   "model": "claude opus = claude-opus-5-5, the QA reviewer role (non-author): the revert table on the green, its re-run on the refactor and its checks of each later test change; the gate by the facilitator under the heavy lock",
+   "evidence": "6f51bd8"
+  },
+  {
+   "role": "signoff",
+   "seat": "agy ctx-467pm",
+   "model": "agy gemini-3.8-flash-medium, the product manager role, read-only on committed bundles: the sign-off (ctx-467pm), the notice (ctx-467pn) and the follow-up (ctx-467pf)",
+   "evidence": "e5df8c9"
+  }
+ ],
+ "retro": "docs/retros/card-467-2026-11-28.md",
+ "notes": "Gate on ed10c1f (20:26Z to 21:15:29Z): compiler 344 of 344, acceptance 1583 of 1583, card and board tests 185 OK; the full Python suite only the 15 older failures of card #447; retro-pushed's lines a MATCH. Main fast-forwarded to f04760d. Follow-up #530 placed by rerank.py. Local commits only: the push hold stands; origin/main 2cd98f4."
+}

@@ -655,5 +655,13 @@
   "options": "No alternatives are recorded; this was the top-ranked piece of work.",
   "outcome": "Adopted by five of five counted votes, one from each chosen role, on the second run after the first was cut off by a time limit.",
   "owner": "Nothing needed."
+ },
+ "D314": {
+  "decided": "What the team learned from building the check that the work list was re-ordered after the last retrospective, and what it changes next.",
+  "why": "The check works, but a test guarding the start-up instructions was written too broadly and broke twice when other work changed the same file, which cost an hour of repairs; a count was also corrected twice, and two branches called untestable turned out to be testable.",
+  "changes": "The five roles stay together. One new piece of work makes the check faster and pins a few small cases. Tests that guard a shared file now guard only their own part of it, the independent review tries edits just around that part, counts are given by kind of row, and nothing is called untestable without one real try.",
+  "options": "Joining the new check into the existing start-up tool was considered and left until changes to the shared tooling are cleared.",
+  "outcome": "Adopted by five of five counted votes, one from each role.",
+  "owner": "Nothing needed."
  }
 }
