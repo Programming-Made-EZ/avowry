@@ -1,0 +1,10 @@
+You are the architect seat for Avowry card 463 (agy, read-only, fresh context). Everything you need is in the files of the current folder: the card (463-*.md), task-force.md, slice.md, done-retro.md (the checklist), the two retros dated 2026-11-27 or later (card-201-2026-11-27.md and card-462-2026-11-28.md), an older retro for contrast (card-172-2026-11-17.md) and mob_process.py (whose retro_cards function already reads a retro's "Cards:" line). Read only those files with your file-reading tool; open no URL or web page; run no shell command; change no file.
+
+Settle the design the test author and developer will follow, in at most one page:
+1. How scripts/check-retro-followups.py finds a retro's date (the file name card-NNN-YYYY-MM-DD.md, the "Date:" line, or both, and which wins) and which retros it checks with no argument (dated 2026-11-27 or later).
+2. How it finds the "Named limits and follow-ups" section (heading text and level, where it ends) and which lines in it are follow-up lines (bullets only? introductory sentences ignored?).
+3. What counts as a #id (a `#` and digits) and as a reasoned none (`none: ` and a reason of at least three words), where in the line they may appear, and how a line with both is treated.
+4. The exit codes and the exact error line format (file, line number, the reason), and what a missing section and an empty section print.
+5. The checklist line for checklists/done-retro.md in that file's existing format (it is read by an outside script that parses its lines), with the checker named as Evidence:.
+6. What the tests need as fixtures (temporary retro files), so no test reads or changes the real docs/retros folder except the one check that the real folder passes.
+Print the design as Markdown.
