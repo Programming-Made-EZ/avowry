@@ -14,6 +14,12 @@ import sys
 
 RETRO_DIR = "docs/retros"
 NOTE_DIR = ".mob/records/rerank"
+MARKDOWN_SUFFIX = ".md"
+
+GIT_EXIT_NOT_A_REPOSITORY = 128
+GIT_EXIT_NOT_ANCESTOR = 1
+# `git status --porcelain` prefixes of a note that has never been committed: untracked, added.
+UNCOMMITTED_STATUS_PREFIXES = ("??", "A ")
 
 
 class Failure(Exception):
@@ -34,11 +40,21 @@ def git(root, *args):
     return done.returncode, done.stdout
 
 
+def is_ancestor(root, older, newer, error):
+    """True when `older` is an ancestor of (or the same as) `newer`; Failure(error) if git cannot tell."""
+    code, _ = git(root, "merge-base", "--is-ancestor", older, newer)
+    if code == 0:
+        return True
+    if code != GIT_EXIT_NOT_ANCESTOR:
+        raise Failure(error)
+    return False
+
+
 def markdown_files(root, rel_dir):
     folder = os.path.join(root, *rel_dir.split("/"))
     if not os.path.isdir(folder):
         return []
-    names = sorted(n for n in os.listdir(folder) if n.endswith(".md"))
+    names = sorted(n for n in os.listdir(folder) if n.endswith(MARKDOWN_SUFFIX))
     return ["%s/%s" % (rel_dir, n) for n in names if os.path.isfile(os.path.join(folder, n))]
 
 
@@ -61,11 +77,8 @@ def previous_retro(root):
         if commit == best[1]:
             best = (min(best[0], retro), commit)
             continue
-        code, _ = git(root, "merge-base", "--is-ancestor", best[1], commit)
-        if code == 0:
+        if is_ancestor(root, best[1], commit, "%s: cannot determine ancestry" % retro):
             best = (retro, commit)
-        elif code != 1:
-            raise Failure("%s: cannot determine ancestry" % retro)
     return best
 
 
@@ -73,14 +86,14 @@ def is_uncommitted(root, note):
     code, out = git(root, "status", "--porcelain", "--", note)
     if code != 0:
         raise Failure("%s: cannot check status" % note)
-    if out.startswith("??") or out.startswith("A "):
+    if out.startswith(UNCOMMITTED_STATUS_PREFIXES):
         return True
     return not newest_commit(root, note)
 
 
 def run(repo):
     code, out = git(repo, "rev-parse", "--show-toplevel")
-    if code == 128:
+    if code == GIT_EXIT_NOT_A_REPOSITORY:
         raise Failure("%s: not a git repository" % repo)
     if code != 0:
         raise Failure("%s: cannot run git" % repo)
@@ -100,13 +113,9 @@ def run(repo):
 
     for note in notes:
         note_commit = newest_commit(root, note)
-        if note_commit == retro_commit:
+        error = "%s: cannot determine ancestry against %s" % (note, retro_path)
+        if note_commit == retro_commit or is_ancestor(root, retro_commit, note_commit, error):
             return "%s: committed in or after %s" % (note, retro_path)
-        code, _ = git(root, "merge-base", "--is-ancestor", retro_commit, note_commit)
-        if code == 0:
-            return "%s: committed in or after %s" % (note, retro_path)
-        if code != 1:
-            raise Failure("%s: cannot determine ancestry against %s" % (note, retro_path))
     raise Failure("%s: older than the retro (%s)" % (notes[0], retro_path))
 
 
