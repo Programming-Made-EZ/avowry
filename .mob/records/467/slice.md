@@ -30,3 +30,13 @@ Next: the kickoff Decider D313, its proposal on its own line and verdict first, 
 - The seat-use outcome row for ctx-467a was read back from the file before this commit (AC-175 rule).
 
 Next: the red, started by the facilitator seating the test author after the coach's verdict on this note (D308, D312, AC-099).
+
+## Amendment 1 (written 2026-11-28T18:24:49Z from date -u): the boundary tests the QA review asked for, declared before they are written
+
+The QA review's count line, quoted word for word (D310 (b)):
+
+covered by new tests: Q06, Q07, Q15, Q16, Q17, Q18, Q19, Q47; guarded elsewhere: Q23 (by git itself: `merge-base --is-ancestor X X` exits 0, so the mutant is equivalent and the same-commit outcome stays held by test_note_committed_in_the_same_commit_as_the_retro_exits_0 and Q24); MINOR: Q02, Q03, Q05, Q13, Q14, Q26, Q27, Q28, Q33, Q41, Q42, Q46
+
+Boundary tests B1 to B6, exactly as review.md gives them (each Given/When/Then and the mutations it must catch), are added by the test author in a fresh context before the refactor. They will pass on arrival, because the green code already behaves this way; that is by design (TEAM_WORKING_AGREEMENT.md line 88), and each is proven instead by the mutations it catches, recorded in the boundary-test record. They stay inside the scope window (tests/test_rerank_note_467.py only) and each criterion's Cap. B3, B4 and B5 reach three of the six other-exit rows that the red and green records called untested by choice: the QA review found them reachable with a real git (a damaged index, a removed tree object), so they are tested now; the other three (rev-parse with another nonzero exit, and both merge-base rows) stay untested by choice, as no portable way to reach them was found. The twelve MINOR rows go to the retro's follow-ups.
+
+Next: boundary tests B1 to B6, started by the facilitator seating the test author after the coach's verdict on this amendment (D308, D310, AC-099).
