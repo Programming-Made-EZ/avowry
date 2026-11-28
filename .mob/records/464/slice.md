@@ -18,3 +18,11 @@ D310 (a): the facilitator runs loop_checklists.py on the architect's exact check
 Characterisation tests: none are planned. Any test that passes before the green is declared here before the red is committed (TWA line 88).
 
 Merge and gate (D296): main merged into card-464, the gate on its tip under the heavy lock (the CLI built first, then dotnet test Avowry.sln --filter "Status!=Pending", plus this card's tests, loop_checklists and the full Python suite), then a fast-forward. No push.
+
+## Note 1 (written 2026-11-28T14:24:19Z from date -u): the two output forms the design left open, settled by the facilitator before the red (coach note at AC-142)
+
+- Cannot tell: always one line on stderr, `<file>:<commit>: cannot tell: <reason>`, where `<commit>` is the retro's newest commit when it is known and `-` when it is not (no commit yet, git missing, a path outside the repository). The five reasons are the design's: `git executable not found`, `path outside repository`, `no origin remote`, `no refs/remotes/origin/main`, `retro has no commit yet`.
+- Pushed: always one line on stdout, `<file>:<commit>: pushed to origin/main` (not optional).
+- Not pushed: one line on stderr, `<file>:<commit>: not reachable from origin/main`.
+
+Next: the red, started by the facilitator seating the test author after the coach's verdict on this note (D308, D310, AC-099).
