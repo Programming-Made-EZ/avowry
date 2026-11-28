@@ -25,13 +25,16 @@ def _card(item):
     return int(value) if value is not None else None
 
 
-QUERY = """
+# The project id and the Rank field id are asked for on the first page only.
+_PROJECT_IDS = """id
+      field(name: "Rank") { ... on ProjectV2Field { id } }
+      """
+
+_QUERY_TEMPLATE = """
 query($owner: String!, $project: Int!, $cursor: String) {
   organization(login: $owner) {
     projectV2(number: $project) {
-      id
-      field(name: "Rank") { ... on ProjectV2Field { id } }
-      items(first: 100, after: $cursor) {
+      %sitems(first: 100, after: $cursor) {
         pageInfo { hasNextPage endCursor }
         nodes {
           id
@@ -45,6 +48,8 @@ query($owner: String!, $project: Int!, $cursor: String) {
   }
 }
 """
+QUERY = _QUERY_TEMPLATE % _PROJECT_IDS
+PAGE_QUERY = _QUERY_TEMPLATE % ""
 
 
 def _number(value):
@@ -59,7 +64,7 @@ def read_board(gh, owner=OWNER):
     """Read every board item (no bodies) with a paged graphql query; return (items, project_id, rank_field_id)."""
     items, project_id, rank_field_id, cursor = [], None, None, None
     while True:
-        command = ["api", "graphql", "-f", f"query={QUERY}", "-f", f"owner={owner}", "-F", f"project={PROJECT}"]
+        command = ["api", "graphql", "-f", f"query={PAGE_QUERY if cursor else QUERY}", "-f", f"owner={owner}", "-F", f"project={PROJECT}"]
         if cursor:
             command += ["-f", f"cursor={cursor}"]
         try:
@@ -74,7 +79,8 @@ def read_board(gh, owner=OWNER):
         if project_id is None:
             project_id = project.get("id")
             rank_field_id = (project.get("field") or {}).get("id")
-        for node in (project.get("items") or {}).get("nodes") or []:
+        page_items = project.get("items") or {}
+        for node in page_items.get("nodes") or []:
             content = node.get("content") or {}
             items.append({
                 "id": node["id"],
@@ -84,7 +90,7 @@ def read_board(gh, owner=OWNER):
                 "title": content.get("title"),
                 "status": (node.get("status") or {}).get("name"),
             })
-        page = (project.get("items") or {}).get("pageInfo") or {}
+        page = page_items.get("pageInfo") or {}
         if not page.get("hasNextPage"):
             return items, project_id, rank_field_id
         cursor = page.get("endCursor")
