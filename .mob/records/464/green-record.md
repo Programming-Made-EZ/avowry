@@ -56,3 +56,9 @@ Comparison (original copied to a temp folder before any edit; both run on the sa
 Runs (times from date -u): python -m unittest tests.test_retro_pushed_464 on the refactored file, 2026-11-28T15:09:26Z to 15:10:00Z, 21 tests OK. Fixture comparison finished before the commit at 2026-11-28T15:10:46Z.
 
 Next: the QA re-run of the caught mutations on this refactor commit, started by the facilitator after the coach's verdict (D310 (b)).
+
+### Correction (AC-150)
+
+- The commit 6e38f7f is stamped 2026-11-28T15:10:30Z (git log). The 15:10:46Z in the section above was a `date -u` read taken after the commit, and the words "finished before the commit at 15:10:46Z" were wrong.
+- No finish time of the comparison run was recorded by `date -u`. The only evidence is the file time of its output file in the temp folder (result.txt, last written 07:10:25 -0800, which is 15:10:25Z), so the comparison finished at about 15:10:25Z, five seconds before the commit. It started from the harness written at 15:10:05Z.
+- Byte check: the refactored file the comparison ran (temp copy new/scripts/check-retro-pushed.py) was read as bytes and compared with `git show 6e38f7f:scripts/check-retro-pushed.py`: identical (4300 bytes each). Run at 2026-11-28T15:13:07Z from `date -u`.
