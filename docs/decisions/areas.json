@@ -1995,6 +1995,7 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "After a card's Done, start the next card's cycle-start in the same turn",
-    "order": 297
+    "order": 297,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/519"
   }
 }
