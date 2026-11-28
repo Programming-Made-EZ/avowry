@@ -591,5 +591,13 @@
   "options": "Relying on the finish signal was ruled out, because it can arrive without waking the session.",
   "outcome": "Adopted by three of three counted votes.",
   "owner": "Nothing needed."
+ },
+ "D306": {
+  "decided": "The team took up its next piece of work: a check that every follow-up named in a retrospective is either filed as a piece of work or explicitly set aside with a reason.",
+  "why": "Earlier retrospectives left follow-ups written in prose that nobody filed, so they were lost until someone collected them by hand.",
+  "changes": "The same five roles as the last similar piece of work were chosen before starting: design, tests, the fix, an independent review and acceptance. A list of the existing code and tests that read the files involved was written down first, as the last retrospective asked.",
+  "options": "No alternatives are recorded; this was the top-ranked piece of work.",
+  "outcome": "Adopted by five of five counted votes, one from each chosen role.",
+  "owner": "Nothing needed."
  }
 }
