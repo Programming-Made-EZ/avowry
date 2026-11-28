@@ -92,6 +92,10 @@ class RankedItemWithoutCardNumber(unittest.TestCase):
     """Criterion 1."""
 
     def test_plan_raises_value_error_naming_the_issue(self):
+        # Criterion 1: a ranked item without a Card number is named
+        # Given a board whose ranked items include one with no Card number (issue #422)
+        # When rerank.plan() places a card after an anchor
+        # Then it raises ValueError naming #422, never KeyError
         items = _plan_items(PAGE1 + PAGE2)
         items.append({"id": "I9", "rank": 9, "card number": None, "issue": 422, "title": "no card"})
         try:
@@ -104,6 +108,10 @@ class RankedItemWithoutCardNumber(unittest.TestCase):
             self.fail("plan() placed cards although a ranked item has no Card number")
 
     def test_main_prints_error_naming_the_issue_and_exits_non_zero(self):
+        # Criterion 1: the command reports the item
+        # Given a fake board with a ranked item (issue #422) that has no Card number
+        # When rerank.main runs a dry run
+        # Then it prints an ERROR line naming #422, returns non-zero, never prints ERROR: None, and writes nothing
         nodes = [_node("I1", 101, 1, 1), _node("I2", 102, 2, 2), _node("I9", 422, None, 3), _node("I5", 105, 5, 4)]
         fake = FakeGh(pages=[nodes])
         code, output = run_main(["--after", "1", "--cards", "5"], fake)
@@ -115,11 +123,19 @@ class RankedItemWithoutCardNumber(unittest.TestCase):
         self.assertEqual(fake.edits(), [])
 
     def test_unranked_item_without_card_number_does_not_stop_the_plan(self):
+        # Criterion 1: only ranked items matter
+        # Given a board where the item without a Card number has no Rank
+        # When rerank.plan() places a card after an anchor
+        # Then it still plans the same order
         items = _plan_items(PAGE1 + PAGE2)
         items.append({"id": "I9", "rank": None, "card number": None, "issue": 422, "title": "no card"})
         self.assertEqual([c for c, _, _ in rerank.plan(items, 1, [5])], [5, 2, 3, 4])
 
     def test_board_without_such_item_plans_as_before(self):
+        # Criterion 1: characterisation, the plan is unchanged
+        # Given a board where every ranked item has a Card number
+        # When rerank.plan() places card 5 after card 1
+        # Then it returns the same renumbering as before
         result = rerank.plan(_plan_items(PAGE1 + PAGE2), 1, [5])
         self.assertEqual([(c, r) for c, _, r in result], [(5, 2), (2, 3), (3, 4), (4, 5)])
 
@@ -128,6 +144,10 @@ class LightPagedBoardRead(unittest.TestCase):
     """Criterion 2."""
 
     def test_dry_run_reads_the_board_with_paged_api_graphql_and_no_body(self):
+        # Criterion 2: the board read is light and paged
+        # Given a fake runner serving a two-page board by cursor
+        # When rerank.main runs a dry run
+        # Then the board is read with api graphql over both pages and no call asks for body
         fake = FakeGh()
         code, output = run_main(["--after", "1", "--cards", "5"], fake)
         reads = fake.graphql()
@@ -138,6 +158,10 @@ class LightPagedBoardRead(unittest.TestCase):
         self.assertEqual(code, 0)
 
     def test_no_project_item_list_view_or_field_list_call(self):
+        # Criterion 2: the heavy gh project reads are gone
+        # Given a fake runner recording every call
+        # When rerank.main runs as a dry run and as an applied run
+        # Then the board is read with api graphql and no call is project item-list, view or field-list
         for argv in (["--after", "1", "--cards", "5"], ["--after", "1", "--cards", "5", "--apply"]):
             fake = FakeGh()
             run_main(argv, fake)
@@ -148,12 +172,20 @@ class LightPagedBoardRead(unittest.TestCase):
                 self.assertNotEqual(call[:2], ["project", "field-list"])
 
     def test_printed_changes_match_plan(self):
+        # Criterion 2: the printed changes are the plan
+        # Given the two-page board fixture
+        # When rerank.main runs a dry run
+        # Then the planned lines printed equal what plan() computes on the fixture
         expected = [f"({c:03d}) rank {item['rank']} -> {r}" for c, item, r in rerank.plan(_plan_items(PAGE1 + PAGE2), 1, [5])]
         code, output = run_main(["--after", "1", "--cards", "5"], FakeGh())
         self.assertEqual(code, 0)
         self.assertEqual(planned_lines(output), expected)
 
     def test_apply_writes_each_change_with_ids_from_the_graphql_read(self):
+        # Criterion 2: apply needs no extra project reads
+        # Given the two-page board fixture, with project and field ids only in the graphql read
+        # When rerank.main runs with --apply
+        # Then one item-edit per change is made with those ids and it exits zero
         fake = FakeGh()
         code, _ = run_main(["--after", "1", "--cards", "5", "--apply"], fake)
         self.assertEqual(code, 0)
@@ -167,6 +199,10 @@ class RateLimitAndPartialWrites(unittest.TestCase):
     """Criterion 3."""
 
     def test_rate_limit_on_the_board_read_names_it_and_writes_nothing(self):
+        # Criterion 3: a rate limit is reported, not hidden
+        # Given a fake runner whose graphql board read fails with the API rate limit exceeded message
+        # When rerank.main runs as a dry run and as an applied run
+        # Then it exits non-zero, the output names the rate limit, and no item-edit is made
         for argv in (["--after", "1", "--cards", "5"], ["--after", "1", "--cards", "5", "--apply"]):
             fake = FakeGh(graphql_error=RATE_LIMIT)
             code, output = run_main(argv, fake)
@@ -176,6 +212,10 @@ class RateLimitAndPartialWrites(unittest.TestCase):
             self.assertEqual(fake.edits(), [])
 
     def test_failure_on_second_edit_stops_and_says_how_many_were_written(self):
+        # Criterion 3: a partial apply is accounted for
+        # Given a fake runner whose second item-edit fails
+        # When rerank.main runs with --apply on a board with four changes
+        # Then no further write follows, it exits non-zero, and the output says 1 of 4 changes were written
         fake = FakeGh(fail_edit_on=2)
         code, output = run_main(["--after", "1", "--cards", "5", "--apply"], fake)
         self.assertNotEqual(code, 0)
@@ -183,6 +223,10 @@ class RateLimitAndPartialWrites(unittest.TestCase):
         self.assertRegex(output.lower(), r"writ\w* 1 of 4")
 
     def test_dry_run_and_applied_run_print_the_same_planned_changes(self):
+        # Criterion 3: dry run and applied run agree
+        # Given the same fixture
+        # When rerank.main runs once as a dry run and once with --apply
+        # Then the planned change lines are identical once the would:/applied: prefix is removed
         _, dry = run_main(["--after", "1", "--cards", "5"], FakeGh())
         _, applied = run_main(["--after", "1", "--cards", "5", "--apply"], FakeGh())
         self.assertTrue(planned_lines(dry), "the dry run printed no planned change")
