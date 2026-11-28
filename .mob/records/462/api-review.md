@@ -51,3 +51,9 @@ SIGN-OFF
   1. **Error representation**: `FakeGh` raises `RuntimeError` directly. In reality, `gh` writes to `stderr` and exits non-zero; `set_fields.gh_runner` translates that into a `RuntimeError`.
   2. **Cursor format**: `FakeGh` expects synthetic cursors `c1`, `c2` via regex parsing, whereas real GitHub cursors are opaque base64 tokens (e.g. `Y3Vyc29yOnYy...`).
   3. **Node content**: `FakeGh` nodes always populate `content`, whereas real boards may have Draft Issues or non-Issue items where `content` evaluates to `{}` or `None`. `rerank.py` lines 83–84 handle this defensively in production.
+
+## Dispositions of the three MINOR findings (facilitator, 2026-11-28T02:31:19Z from date -u)
+
+1. The Rank field id asked on every page: fixed in the refactor step if the developer can do it without changing behaviour (the id is read from page 1 only); otherwise a follow-up card at the retro.
+2. set_fields.gh_runner's 2, 4 and 6 s retries are wrong for a secondary limit: a behaviour change outside rerank.py's own logic (gh_runner is shared with new_card.py and set_fields.py), so it is not in this card's scope window; it goes to the retro as a follow-up card.
+3. The test fake differs from real gh at the process boundary: the QA reviewer checks it; any gap that matters goes to the retro as a follow-up card.
