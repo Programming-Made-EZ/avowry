@@ -1,0 +1,11 @@
+You are the architect seat for Avowry card 466 (agy, read-only, fresh context). The files in the current folder are exactly: 466-a-retro-s-process-improvement-pick-names-a-numbered-decider-with-a-counted-tally-or-says-none-with-a-reason.md (the card), task-force.md, slice.md, done-retro.md (the checklist), check-retro-followups.py (card 463's checker, whose date, cutoff and section reader this card reuses), card-201-2026-11-27.md, card-462-2026-11-28.md and card-463-2026-11-28.md (the three retros dated 2026-11-27 or later), and INDEX.md (docs/decisions/INDEX.md, where every Decider number is listed). Read only those files with your file-reading tool; open no URL or web page; run no shell command; change no file.
+
+Settle the design the test author and developer will follow, in at most one page:
+1. How scripts/check-retro-pick.py finds the "Process improvement pick" section, and how it reuses check-retro-followups.py's date, cutoff and section reading (import by file path, a shared helper module, or a copy), with the reason; the slice says no behaviour change to the older checker.
+2. Which D number in the section is the adopting Decider when the section names several (card 462's names D301 and D304, card 463's names D301, D305, D307 and D308), and what counts as its counted tally ("<n> of <m>" near that D number, with n at most m). Say the one-line correction the card 462 and 463 retros need so that they pass, copying the counts their Decider tally sections record.
+3. What counts as a reasoned none (as in card 463: `none: ` and a reason of at least three words), and that a bare none fails.
+4. How the D number is looked up in INDEX.md (which text pattern there), and the error when it is missing.
+5. The exit codes and the exact error line format (file, line number where there is one, the missing part), including no section at all.
+6. The checklist change: the existing "One Decider pick" item in done-retro.md (line 12, today "Evidence: the tally in the retro. Card: #23") is changed so that its Evidence: names `scripts/check-retro-pick.py`, in that file's existing format, which an outside script parses; give the exact new line.
+7. The fixtures the tests need (temporary retro files and a temporary INDEX.md), so no test reads the real folders except the one check that the real docs/retros folder passes.
+Print the design as Markdown.
