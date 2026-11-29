@@ -102,3 +102,33 @@ Extra behaviours the addendum names, pinned: the %cI date form with offsets (git
 Whole file on W: 29 tests, FAILED (failures=4): the call-count test (3 subtest failures, one test) and test_worktree_check_finishes_in_under_30_seconds (194 s for 65 records, the first green's known blocker); the other 25 pass, including the baseline equality. On M the worktree classes were not run (the scratch folder is not a repository); only the 18 new tests were, 17 ok and the call-count test failing.
 
 Next: the second green, started by the facilitator resuming the developer after the coach's verdict (D320, AC-152).
+
+## Boundary test B1 (ctx-536r3)
+
+Claude sonnet, claude-sonnet-5-5, context ctx-536r3, fresh. Worktree ~/projects/wt-536, branch card-536, started at b1a9a69 (the second green). Commit: 1f4bd252606b7abad885abad971fe582ebddb165 (local only, no push, no gh or network call), tests/test_mob_process_536.py only (71 lines added: class AnnotatedTagEvidenceBoundaryTests, one test, test_b1_annotated_tag_cited_as_evidence_keeps_todays_own_commit_and_reuse_results). Written 2026-11-29T05:26:04Z (date -u).
+
+### Today's output as established (D314 (c): the real attempt)
+
+I ran the scenario on a scratch copy of main's scripts/mob_process.py (a temp folder outside the repository, extracted with git archive main, with the test file copied beside it). Note 3 said today's check keeps the message and date from the tag's commit. The real attempt shows otherwise: `git show -s --format=%cI <annotated tag>` prints the tag's header (`tag <name>`, `Tagger: ...`, the tag message) before the commit's date, so `dt.datetime.fromisoformat` raises ValueError on that text. Main's order inside the evidence loop is merge-base, show %B (matches, because the commit message is in the output), rev-parse, own-commit comparison (tag sha, no finding), show %cI (the ValueError), so the reuse comparison is never reached. run_check does not catch ValueError, so the whole check ends with one annotation line and exit code 1 for every one of the three scenarios:
+
+    ::error::mob-process: check could not read its input: ValueError("Invalid isoformat string: 'tag own-tag\\nTagger: Mob <mob@example.com>\\n\\nannotated own-tag\\n2026-01-10T00:00:00+00:00'")
+
+(the tag name and the date change with the scenario: shared-tag, the shared commit's date; the trailing Z is swapped for +00:00 by the check before parsing). No "is the record's own commit" line, no "is reused by" line and no Card line at all is printed. The exit code is 1 (it is 1 anyway in the fixtures, from the MOB.md the fixture lacks). So the premise of Note 3 (own-commit and reuse comparisons use the tag object's sha) is true of the comparisons but they are unobservable today: the date read aborts the check first. Flag for the coach and the facilitator: the green fix "compares the tag object's sha as today" is not enough to reproduce today's output; to match main, an annotated tag cited as evidence must end the check with the ValueError line above (the tag header text from `git show` of the tag must reach the date parser), or the facilitator must change what B1 pins.
+
+### What B1 does
+
+Three scenarios, each in its own temporary repository, each asserting exit code 1, exactly one occurrence of the line above (built from the tag name, the Mob tagger and the commit's %cI, not copied from git's output), no line containing "is the record's own commit" or "is reused by", and no Card 201 or Card 202 line: (a) card 201's red seat cites annotated tag own-tag, which points at the record's own adding commit; (b) card 201 cites annotated tag shared-tag and card 202 cites the same commit by its plain sha; (c) both cards cite shared-tag.
+
+### Runs (times from date -u)
+
+- Main's scratch copy (script from main, only the B1 class): 05:22:34Z to 05:22:45Z, Ran 1 test in 10.4 s, OK. (An earlier version of B1, written before the real attempt on the assumption in Note 3, failed on this copy at 05:20:31Z to 05:20:43Z with the reuse line missing; that failure is what showed the ValueError, and the test was rewritten.)
+- Worktree at b1a9a69 (the test file edited, not yet committed; only the B1 class): 05:22:45Z to 05:22:48Z, Ran 1 test in 2.5 s, FAILED (failures=1): `AssertionError: 1 != 0 : ::error::mob-process: Card 201 evidence own-tag is the record's own commit` (b1a9a69 peels the tag to its commit, so the check does not abort and prints the own-commit finding). Scenarios (b) and (c) did not run on b1a9a69 because the first assertion stops the test; by the code (resolved is the commit's sha) they would print "is reused by Card 201" lines and no ValueError, so they differ too.
+- Whole file on the worktree: `python -m unittest tests.test_mob_process_536`, 05:22:53Z to 05:25:07Z, Ran 30 tests in 133.0 s, FAILED (failures=2): B1, and test_worktree_check_output_and_exit_code_equal_the_baseline. The 28 others pass, including the 30 s test.
+- The baseline test failure is not from B1 and I did not fix it (it needs a change to what is pinned or a MOB.md regeneration, outside my task): the check on the worktree's own history now prints one more line, `::error::mob-process: MOB.md is 4 non-MOB commits stale (maximum 3)`, because MOB.md's as_of is now 4 commits behind HEAD b1a9a69 (it counts commits, so my commit makes it 5, and the baseline file will keep disagreeing until MOB.md is regenerated or the baseline is re-pinned). It passed at 05:08Z only because the second green was not yet committed. So the instruction "every test passes except B1" holds for 28 of 30; the other one fails for the staleness count. Flag for the facilitator.
+
+### Notes on my own conduct
+
+- Every file in the repository was written with the edit tool. One shell heredoc attempt (a debugging script under /tmp) was refused by the permission classifier before it ran, and no file resulted (checked with ls); I redid it with the file tool in the user temp folder, outside the repository. In the repository I once ran `git checkout -- tests/test_mob_process_536.py` to drop my own first draft (not committed), as the rule says, and redid the change with the edit tool. The scratch copy of main's script and the copy of the test beside it were made with git archive and cp (copies of committed or edit-tool-written files), in temp folders outside the repository.
+- No push, no gh or network call; every git call in the test runs inside its temporary directory; no delete outside temp folders; nothing under holdouts-unsealed was opened.
+
+Next: the green fix for B1, started by the facilitator resuming the developer after the coach's verdict (AC-152).
