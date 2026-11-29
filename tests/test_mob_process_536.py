@@ -713,5 +713,76 @@ class EvidenceGitFailureTests(unittest.TestCase):
                 self.assertTrue(all(line.startswith("::error::mob-process: ") for line in output.splitlines()), output)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Boundary test B1 (ctx-536r3, slice Note 3): an annotated tag cited as evidence.
+#
+# Note 3 expected today's check to compare the TAG OBJECT's sha (from rev-parse) in the own-commit and reuse comparisons,
+# while the message and date come from the tag's commit.  The real attempt on main's scripts/mob_process.py (D314 (c))
+# shows more: `git show -s --format=%cI <annotated tag>` prints the tag's header (`tag <name>`, `Tagger: ...`, the tag
+# message) before the commit's date, so `datetime.fromisoformat` raises ValueError after the own-commit comparison and
+# before the reuse comparison.  run_check does not catch it: the whole check ends with one "could not read its input"
+# line carrying that header text, and no own-commit or reuse line is printed for any card.
+# B1 pins that output and exit code.  It passes on main's check and fails on b1a9a69 (the second green peels the tag
+# to its commit, so it prints the own-commit and reuse findings instead); the green fix makes b1a9a69 match main again.
+# ---------------------------------------------------------------------------------------------------------------------
+class AnnotatedTagEvidenceBoundaryTests(unittest.TestCase):
+    def tag(self, repo, name, target):
+        repo.git("tag", "-a", name, "-m", f"annotated {name}", target, date="2026-01-20T00:00:00Z")
+        self.assertEqual("tag", repo.git("cat-file", "-t", name), "the tag is an annotated tag object, not the commit")
+        self.assertNotEqual(repo.git("rev-parse", target), repo.git("rev-parse", name))
+        return repo.git("rev-parse", f"{name}^{{commit}}")
+
+    def todays_lines(self, repo, issues, name, commit_sha):
+        """Run the check; assert today's whole-check abort on the tag's header text, and that no card finding is printed."""
+        code, output = run_check_captured(repo.root, issues, repo.real_git())
+        self.assertNotIn("Traceback", output)
+        committed = repo.git("show", "-s", "--format=%cI", commit_sha)
+        # the check swaps a trailing Z for +00:00 before parsing, so the date inside the error text ends in +00:00
+        header = f"tag {name}\nTagger: Mob <mob@example.com>\n\nannotated {name}\n{committed.replace('Z', '+00:00')}"
+        expected = f"::error::mob-process: check could not read its input: {ValueError(f'Invalid isoformat string: {header!r}')!r}"
+        lines = output.splitlines()
+        self.assertEqual(1, code)
+        self.assertEqual(1, lines.count(expected), output)
+        self.assertEqual([], [line for line in lines if "is the record's own commit" in line or "is reused by" in line])
+        for card in (201, 202):
+            self.assertEqual([], card_lines(output, card))
+
+    def test_b1_annotated_tag_cited_as_evidence_keeps_todays_own_commit_and_reuse_results(self):
+        # Given (B1, Note 3) card 201's record, whose red seat cites an annotated tag that points at the record's own adding commit
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201)
+            adding = repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence="own-tag")
+            self.assertEqual(adding, self.tag(repo, "own-tag", "HEAD"))
+            # When the check runs (the issue closed in 2099)
+            # Then today's check prints exit 1 and one line "could not read its input: ValueError(...)" naming the tag's header
+            # text, and no "is the record's own commit" line (red on b1a9a69, which prints that line for evidence own-tag)
+            self.todays_lines(repo, [issue(201)], "own-tag", adding)
+
+        # And given a second card, card 202, that cites the same tag's commit by its plain sha (the commit names both cards)
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201, 202)
+            repo.add_record(201, "2026-01-02T00:00:00Z", red_evidence="shared-tag")
+            shared = repo.evidence_commit(201, "2026-01-05T00:00:00Z", message="Card 201 and Card 202: shared work")
+            self.assertEqual(shared, self.tag(repo, "shared-tag", shared))
+            repo.add_record(202, "2026-01-06T00:00:00Z", red_evidence=shared)
+            # When the check runs
+            # Then the same exit code and line, and no "is reused by" line (red on b1a9a69, which reports Card 202's reuse of Card 201)
+            self.todays_lines(repo, [issue(201), issue(202)], "shared-tag", shared)
+
+        # And given the tag cited in both cards
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201, 202)
+            repo.add_record(201, "2026-01-02T00:00:00Z", red_evidence="shared-tag")
+            shared = repo.evidence_commit(201, "2026-01-05T00:00:00Z", message="Card 201 and Card 202: shared work")
+            self.assertEqual(shared, self.tag(repo, "shared-tag", shared))
+            repo.add_record(202, "2026-01-06T00:00:00Z", red_evidence="shared-tag")
+            # When the check runs
+            # Then again the same exit code and line (card 201's read of the tag aborts the check before card 202 is reached)
+            self.todays_lines(repo, [issue(201), issue(202)], "shared-tag", shared)
+
+
 if __name__ == "__main__":
     unittest.main()
