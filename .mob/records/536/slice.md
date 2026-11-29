@@ -27,3 +27,22 @@ The first green cycle (ctx-536g, uncommitted in wt-536) replaced the 130 per-rec
 Decision (the facilitator, within criterion 1's Cap of 2 cycles): the criterion stands, since the push time it bounds is the card's point. The scope window widens to every git read inside check_records, so that its evidence reads (`merge-base`, `show`, `rev-parse`) are batched or cached in one pass each (for example `git cat-file --batch` for the `show` reads and one ancestry map for the `merge-base` reads). No change to what the check enforces, and every pinned output stays byte for byte the same. The second green cycle is the developer seat resumed (a new launch, AC-152); its record names each new branch (D312 (a)). If the 30 s bound is still out of reach after that cycle, the Cap is reached and the card goes back to the Decider.
 
 Next: the second green cycle, started by the facilitator resuming the developer after the coach's verdict on this amendment (D308, AC-099, AC-152).
+
+## Correction 1 (written 2026-11-29T04:02:23Z from date -u; coach FAIL AC-251): the caps and the hostile-input list
+
+The Cap lines above sum to six; the agreement allows at most three in all (D175, D199). They are replaced by:
+
+Cap: criterion 1, at most 1 cycle
+Cap: criterion 2, at most 1 cycle
+Cap: criterion 3, at most 1 cycle
+
+Criterion 1 has used its one cycle (the first green). The second cycle on it is a red past its cap; Amendment 1 above is its scope window, committed (9dbd77e) before that red starts, as the agreement requires.
+
+Hostile-input list (D167):
+- Criterion 1 (the list of card records): Inputs: disabled: n/a: the check has no switch to turn the reading off; unknown: a file under .mob/records/ that is not a card record (for example LEGACY.json or a card folder), INSURANCE; repeated: a record deleted and added again, so it has two adding commits, INSURANCE; reordered: records committed out of card-number order, SEEN (the red's fixtures add records in different commits).
+- Criterion 2: no list input.
+- Criterion 3: no list input.
+
+Sequence for the widened scope: the architect gives an outcome table for every new git call (the batched or cached evidence reads), the test author writes their tests first (a second red, with the hostile-input list answered in its commit body), then the second green.
+
+Next: Decider D320 on this correction and the widened scope, its proposal on its own line and verdict first (AC-126).
