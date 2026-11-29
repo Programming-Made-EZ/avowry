@@ -142,3 +142,24 @@ Run: `python -m unittest tests.test_mob_process_536`, 05:39:54Z to 06:03:15Z, Ra
 Two things for the facilitator and the coach: (1) the live comparison runs main's check, which took about 1177 s on this machine before the card, so this one test now takes about 20 minutes and the whole file 23 minutes; the 30 s bound still holds for the new check, but the file is slow to run until the card merges. (2) tests/mob_process_536_baseline.txt and the BASELINE constant are no longer used by any test; I kept the file and the constant (deleting a tracked file was outside my task), so removing them is a follow-up for whoever may delete.
 
 Next: the green fix for B1, started by the facilitator resuming the developer after the coach's verdict (AC-152).
+
+## Boundary tests BT1 to BT3 (ctx-536r3)
+
+Claude sonnet, claude-sonnet-5-5, context ctx-536r3, fresh. Worktree ~/projects/wt-536, branch card-536, started at 59a3d04. Commit: 60f2e19f749f08f683588a4874267182a556e84c (local only, no push, no gh or network call), tests/test_mob_process_536.py only (79 lines added: class ReviewBoundaryTests, three tests), written 2026-11-29T09:16:20Z (date -u). The tests follow QA's review (review.md, "Boundary tests asked for"), each with a Given/When/Then comment naming its id and the review. One departure in BT1: a record cannot hold the sha of its own adding commit, so the draft's adding commit and the 2026-01-03 commit are cited by lightweight tags (draft-add, second-add) and the expected line names the tag as written: "Card 201 evidence draft-add is the record's own commit" (the test asserts that the commit `--follow` gives is the draft's adding commit).
+
+Every git call runs in a temporary repository. Scratch folders (under the system temp folder): one with main's script from `git archive main`, and three copies of 59a3d04's script each carrying one mutant, edited with the edit tool on the scratch copy only: R1 (`renamed.update(...)` replaced by `pass`), R5 (the `in records` condition removed), D3 (regex `^committer` turned into `^author`). The test file was copied beside each script with cp.
+
+| id | main's check | worktree (59a3d04) | mutant (its row) | times (date -u) |
+|----|--------------|--------------------|------------------|-----------------|
+| BT1 | ok | ok | FAIL on R1: expected the draft-add line, got the second-add line (the 2026-01-03 commit) | main 08:51:08Z to 08:51:23Z; R1 08:51:23Z to 08:51:35Z |
+| BT2 | ok | ok | FAIL on R5: expected no line, got "Card 203 evidence <sha> predates Card 201's record" | R5 08:51:35Z to 08:51:45Z |
+| BT3 | ok | ok | FAIL on D3: expected the "dated after issue closure" line, got none | D3 08:51:45Z to 08:51:55Z |
+
+Each mutant fails only its own test; the other two pass on it. Worktree run of the three: 08:51:55Z to 08:52:06Z, 3 tests OK.
+
+Fast set on the worktree (every class except WorktreeCharacterisationTests, which holds the live comparison, the 30 s test and the fixed-log-calls test), 08:52:12Z to 08:54:18Z: Ran 30 tests in 125.8 s, OK.
+Full file, `python -m unittest tests.test_mob_process_536` with PYTHONDONTWRITEBYTECODE=1, 08:54:25Z to 09:15:55Z: Ran 33 tests in 1289.6 s, OK (B1 now passes on 59a3d04, the live comparison and the 30 s test included).
+
+Conduct: every file in the repository and every mutation was written with the edit tool; no file was written through a shell string, heredoc, sed or one-liner (the shell made the scratch folders with mkdir, cp and git archive, and redirected test output into logs in the temp folder). No push, no gh or network call, no delete outside temp folders, nothing under a holdouts-unsealed path opened.
+
+Next: QA's re-check of BT1 to BT3, then the refactor by the developer, started by the facilitator after the coach's verdict (D308, D310).
