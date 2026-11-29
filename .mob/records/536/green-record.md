@@ -62,4 +62,28 @@ No branch is called unreachable, so no D314 (c) attempt is owed.
 
 Branch list: card-536 only (HEAD b1a9a69). Commit sha: b1a9a69716146ff828db38b5803c2842456ffeaa.
 
+(Superseded as the last line by the B1 fix below.)
+
+## Green fix for B1 (ctx-536g)
+
+Commit: 59a3d04e9e958a813de97ee6fb90e2de9858c977 on card-536 (local only, no push), scripts/mob_process.py only. All edits made with the edit tool; no file was written through a shell string.
+
+### Change
+
+In read_evidence_commits, when the bare cat-file entry for a value is an annotated tag (object type `tag`), that value is read with today's per-value calls (merge-base, rev-parse, show %B, show %cI), exactly as before the card. `show -s --format=%cI <tag>` then prints the tag's header before the date, so the loop's `fromisoformat` raises today's ValueError and run_check prints the single "check could not read its input: ValueError(...)" line, byte for byte as B1 pins (card #541 owns the crash itself, Note 4). The fallback code was moved into a local `read_one`, shared with the batch-failure fallback. Only tags pay the extra calls; every commit and branch value still comes from the one cat-file batch.
+
+### Runs (times from date -u)
+
+- `python -m unittest tests.test_mob_process_536` first run, 06:10:26Z to 06:34:13Z: Ran 30 tests in 1427.1 s, 1 failure: test_worktree_check_finishes_in_under_30_seconds, 33.0 s (the machine was busy with several background wait loops of mine). B1 passed. Diagnosis: a quiet profile run at 06:34:25Z gave 19.8 s (log 1: 14.3 s, cat-file 1: 2.1 s, rev-list 2, merge-base 1, show 1, rev-parse 0), and `tests.test_mob_process_536.WorktreeCharacterisationTests.test_worktree_check_finishes_in_under_30_seconds` plus `AnnotatedTagEvidenceBoundaryTests` alone, 06:34:52Z to 06:35:21Z: 2 tests OK. The 30 s bound is therefore load-sensitive on this machine (about 20 s quiet, 33 s under load); worth the coach's eye.
+- `python -m unittest tests.test_mob_process tests.test_mob_process_repeat_evidence`, 06:35:27Z to 06:37:21Z: Ran 90 tests in 113.6 s, OK.
+- `python -m unittest tests.test_mob_process_536` full rerun with the machine otherwise idle, 06:37:22Z to 06:58:30Z: Ran 30 tests in 1267.5 s, OK (30 of 30).
+- run_check on the worktree (06:34:25Z, quiet): 19.8 s, exit 1; calls: log 1, cat-file 1, rev-list 2, merge-base 1, show 1 (the last two from the MOB.md check), rev-parse 0.
+
+### Branch added (D312 (a))
+
+1. Tag-type bare entry goes to the per-value reads: tested (B1, all three of its settings pass). An annotated tag whose commit is not reachable still ends as today (merge-base fails, value absent, "not a reachable matching commit"): untested, by choice (same path as the tested fallback, differing only in the merge-base result).
+No branch is called unreachable, so no D314 (c) attempt is owed. This also resolves flag 8 above: the tag's own-commit and reuse comparisons are again today's.
+
+Branch list: card-536 only (HEAD 59a3d04). Commit sha: 59a3d04e9e958a813de97ee6fb90e2de9858c977.
+
 Next: the QA revert table on this green commit, started by the facilitator seating the QA reviewer after the coach's verdict, before the refactor (D308, D310).
