@@ -4612,3 +4612,11 @@
 {"seat": "cursor", "role": "decider voter", "context": "decider-developer", "card": "decider", "ts": "2026-11-29T15:19:22.190900Z", "event": "outcome", "outcome": "success", "duration_s": 276.51034449995495, "actual_model_by_wrapper_config": "default", "model_reported_by_cli": "default"}
 {"seat": "qwen", "role": "decider voter", "context": "decider-productmanager", "card": "decider", "ts": "2026-11-29T15:19:22.277719Z", "event": "outcome", "outcome": "success", "duration_s": 486.9882022999809, "actual_model_by_wrapper_config": "qwen3.6-35b-a3b", "model_reported_by_cli": "qwen3.6-35b-a3b"}
 {"seat": "agy", "role": "decider voter", "context": "decider-qareviewer", "card": "decider", "ts": "2026-11-29T15:19:22.364399Z", "event": "outcome", "outcome": "success", "duration_s": 293.6074295999715, "actual_model_by_wrapper_config": "gemini-3.8-flash-medium", "model_reported_by_cli": "gemini-3.8-flash-medium"}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-29T15:23:43.938491Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-29T15:23:43.939038Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-29T15:23:43.939558Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: 2816:1D6D87:3E9AF7C:45ABE88:6B0C438F)", "taken_at": "2026-11-29T15:23:43.940555Z"}
+{"event": "probe", "service": "cursor", "result": "ok", "error": "", "taken_at": "2026-11-29T15:23:43.941137Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-29T15:23:43.941558Z"}
+{"event": "probe", "service": "muse", "result": "quota", "error": "…hem agent loop failed: model failed: API error 429 [request_id=0ecccb10-c396-4561-b8a4-02c78b20439e]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)", "taken_at": "2026-11-29T15:23:43.942264Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-29T15:23:45.299581Z"}
