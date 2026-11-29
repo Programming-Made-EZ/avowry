@@ -4494,3 +4494,12 @@
 {"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-29T04:23:54.018133Z"}
 {"seat": "agy", "role": "architect", "context": "ctx-536a2", "card": "536", "ts": "2026-11-29T04:24:15.218251Z", "probe_taken_at": "2026-11-29T04:23:52Z", "service": "agy", "declared_model": "gemini-3.8-flash-medium", "declared_reason": "architect addendum (D320), read-only on the committed bundle; its own probe at 2026-11-29T04:23:52Z after the coach's 04:23Z verdict", "work_type": "design", "outcome": "launched"}
 {"seat": "agy", "role": "architect", "context": "ctx-536a2", "card": "536", "ts": "2026-11-29T04:29:05.209490Z", "event": "outcome", "outcome": "success", "duration_s": 252.0, "actual_model_by_wrapper_config": "gemini-3.8-flash-medium", "model_reported_by_cli": null}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-29T04:31:40.930008Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-29T04:31:40.930682Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-29T04:31:40.931281Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: F5B8:316C7:1322C8D:15BAFF8:6B0BAABC)", "taken_at": "2026-11-29T04:31:40.931883Z"}
+{"event": "probe", "service": "cursor", "result": "error", "error": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable.", "taken_at": "2026-11-29T04:31:40.932559Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-29T04:31:40.932980Z"}
+{"event": "probe", "service": "muse", "result": "quota", "error": "…hem agent loop failed: model failed: API error 429 [request_id=ec3518d5-04b8-4bfd-acce-152a3372aeba]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)", "taken_at": "2026-11-29T04:31:40.933523Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-29T04:31:43.096552Z"}
+{"seat": "claude", "role": "test author (red)", "context": "ctx-536r2", "card": "536", "ts": "2026-11-29T04:32:20.423393Z", "probe_taken_at": "2026-11-29T04:31:40Z", "service": "claude", "declared_model": "claude-sonnet-5-5", "declared_reason": "test author, fresh context, the second red ordered by D320; prompt committed in c66c471; its own probe at 2026-11-29T04:31:40Z after the coach's 04:30Z verdict", "work_type": "red", "outcome": "launched"}
