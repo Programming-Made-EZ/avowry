@@ -1,0 +1,225 @@
+{
+  "result": "passed",
+  "prompt_sha": "2ff9c3c759971bee59a3534c2ab20699a003cc4d7520797523328ecfe164c560",
+  "probe": {
+    "taken_at": "2026-11-29T01:36:19.549464Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: BCEC:032D:203B766:239D145:6B0B8179)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=2418924f-b49e-48d8-810c-e21852868dee]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: after the card is Done, a push through the hook takes under a minute",
+      "reply": "Yes\n\nCITE: after the card is Done, a push through the hook takes under a minute\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: after the card is Done, a push through the hook takes under a minute"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 299.79776899999706,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T01:36:19.549464Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4401
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: card #445 (the slow pre-push check) refined into the card template and taken before #465",
+      "reply": "Yes\n\nCITE: card #445 (the slow pre-push check) refined into the card template and taken before #465\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: card #445 (the slow pre-push check) refined into the card template and taken before #465"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 291.87246280000545,
+      "role": "testauthor",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T01:36:19.549464Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4402
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: The pre-push process check reads every card record's first commit in one git pass and runs in under 30 seconds",
+      "reply": "Yes\n\nCITE: The pre-push process check reads every card record's first commit in one git pass and runs in under 30 seconds\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: The pre-push process check reads every card record's first commit in one git pass and runs in under 30 seconds"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 316.42699820001144,
+      "role": "developer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T01:36:19.549464Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4403
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: Place the new card first among the Ready cards",
+      "reply": "Yes\n\nCITE: Place the new card first among the Ready cards\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Place the new card first among the Ready cards"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 300.30228720000014,
+      "role": "productmanager",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T01:36:19.549464Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4404
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: the pre-push process check reads every card record's first commit in one git pass",
+      "reply": "Yes\nCITE: the pre-push process check reads every card record's first commit in one git pass\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: the pre-push process check reads every card record's first commit in one git pass"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 432.3595195999951,
+      "role": "qareviewer",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": false,
+      "counted": false,
+      "probe_taken_at": "2026-11-29T01:36:19.549464Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 4405
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "159515875704194601b8600895ae46dd3e8515a6",
+  "head_end": "159515875704194601b8600895ae46dd3e8515a6",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 4
+    }
+  },
+  "absent": []
+}

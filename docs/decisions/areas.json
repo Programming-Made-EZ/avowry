@@ -2067,5 +2067,11 @@
     "title": "The process backlog audited against the retro-hypothesis frame, and standalone process lists retired (owner request and proposal, 2026-11-28)",
     "order": 307,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/535"
+  },
+  "D318": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Card #445 (the slow pre-push check) refined into the card template as #536 and taken before #465",
+    "order": 308
   }
 }

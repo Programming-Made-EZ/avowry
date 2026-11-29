@@ -2153,3 +2153,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/owner-2026-11-28/d317-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/process/owner-2026-11-28/d317-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D318: Card #445 (the slow pre-push check) refined into the card template as #536 and taken before #465 (ADOPTED)
+
+- Date: 2026-11-28 (votes 2026-11-29 UTC). A process call for the mob, put to the Decider by the facilitator as Dispatch asked (15:52 PT). Proposal .mob/records/process/owner-2026-11-28/proposal-d318.md, committed with its own line and coach verdict before the voters.
+- Why: under the push-on-commit rule (D315) every push runs the pre-push check, which took 1115 to 1629 s on today's pushes and once refused a push after 25 minutes (.mob/records/push/push-log.jsonl); card #445 held the cause and a fix direction but was neither in the card template nor on the Phrase Board.
+- Filed card #536 (the pre-push process check reads every card record's first commit in one git pass and runs in under 30 seconds) with new_card.py --apply; closed #445 as not planned with a comment naming #536 and D318; placed #536 first among the Ready cards, directly before #465, with scripts/board/rerank.py --after 467 --cards 536 (164 Rank changes).
+- Tally: 4 of 4 counted Yes; the QA role's Yes (qwen) was not counted because its CITE phrase did not match the proposal exactly. The rule passes on the counted votes.
+- Expected outcome (D301): after #536 is Done, a push through the hook takes under a minute and push on commit keeps origin within one commit of main; observed in the push log.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T01:35:22Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=714310 winpid=54904
+  - 2026-11-29T01:35:22Z heavy-avowry.lock taken: PID=714310 WINPID=54904 UTC=2026-11-29T01:35:22Z OWNER=avowry D318 vote (qwen qa role)
+  - 2026-11-29T01:46:42Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d318-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d318-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager; counted votes 4 Yes; not counted: qareviewer (unread: no exact CITE).
+- Result: **adopted**.

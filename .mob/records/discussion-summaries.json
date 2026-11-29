@@ -687,5 +687,13 @@
   "options": "Keeping the lists alongside the new form was possible; the team chose to retire them, as the owner suggested.",
   "outcome": "Adopted by five of five counted votes.",
   "owner": "Nothing needed."
+ },
+ "D318": {
+  "decided": "The slow safety check that runs before every send to the shared copy becomes the team's next piece of work.",
+  "why": "Since every change is now sent straight away, each send waits about twenty minutes for that check, and one was refused after twenty-five.",
+  "changes": "The old finding was rewritten as a proper piece of work with tests, the old note was closed with a pointer to it, and it was placed at the top of the ready list.",
+  "options": "Keeping the next planned piece of work first was possible; the team chose to fix the check first.",
+  "outcome": "Adopted by four of four counted votes; one more vote said yes but was not counted, because its quoted phrase did not match the proposal exactly.",
+  "owner": "Nothing needed."
  }
 }
