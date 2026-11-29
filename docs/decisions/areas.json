@@ -2065,6 +2065,7 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "The process backlog audited against the retro-hypothesis frame, and standalone process lists retired (owner request and proposal, 2026-11-28)",
-    "order": 307
+    "order": 307,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/535"
   }
 }
