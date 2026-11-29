@@ -1,4 +1,4 @@
-CHANGES
+SIGN-OFF
 
 # Card 536 QA revert table on the green (claude opus, claude-opus-5-5, ctx-536q, fresh; written 2026-11-29T08:27:57Z from date -u)
 
@@ -80,4 +80,41 @@ The bound is sound as the criterion: it is the card's point (push time), and the
 
 This seat was launched on its own probe after the coach's verdict. Every file was written or edited with the file-writing or edit tool: this review, the probe and runner scripts in the temp folder, and every mutation and revert on the scratch copy. No file was written through a shell string, heredoc, sed or one-liner. The shell made the scratch with `git clone` (a copy, in the temp folder), ran tests and the probe (their logs are shell redirections of test output into the temp folder), and ran read-only git. No push, no gh or network call, no commit, no delete outside the temp folder, nothing opened under a holdouts-unsealed path. `git -C ~/projects/wt-536 status --short` was empty at the start and is empty at the end. The scratch clone has the worktree as its origin remote and was never pushed.
 
-Next: the boundary tests BT1, BT2 and BT3 by the test author, started by the facilitator after the coach's verdict (D308, D310).
+(Superseded as the last line by the re-check below: the first verdict was CHANGES; the first line is now SIGN-OFF.)
+
+## Re-check of BT1 to BT3 (ctx-536q)
+
+Written 2026-11-29T09:36:09Z from date -u. Commit checked: 60f2e19 on card-536 (`git -C ~/projects/wt-536 diff 59a3d04 60f2e19`: tests/test_mob_process_536.py only, 79 lines added, class ReviewBoundaryTests; scripts/mob_process.py unchanged since 59a3d04). The scratch clone was updated to 60f2e19 with a local `git fetch` from the worktree and `git checkout`, and checked to be identical to it; the runner script (temp folder) was edited with the edit tool to add ReviewBoundaryTests to the fast set, which is now 30 tests.
+
+### Each test against the Given/When/Then asked for
+
+- BT1, test_bt1_a_record_renamed_over_a_deleted_one_keeps_the_follow_walks_first_commit: the Given matches: draft-201.json committed 2026-01-02, a different 201.json committed 2026-01-03 and deleted 2026-01-04, the draft renamed with git mv on 2026-01-05, both messages name Card 201, red evidence is the draft's adding commit and green evidence the 2026-01-03 commit. The test also asserts that `--follow` gives the draft's commit. When: the check, issue closed 2099. Then: the card's lines equal exactly the one own-commit line for the draft's commit, so a line for the 2026-01-03 commit is excluded too. One departure: the evidence is cited by tag (judged below).
+- BT2, test_bt2_a_deleted_record_is_not_the_previous_record: Given, When and Then are as asked: 202 on 01-02, the Card 203 commit on 01-03, 201 added on 01-05 and deleted on 01-06, and 203 on 01-10 citing that commit; issues 202 and 203 closed in 2099; no line about card 203.
+- BT3, test_bt3_evidence_is_dated_by_the_committer_not_the_author: Given, When and Then are as asked: author date 2026-01-05, committer date 2026-03-01 (both asserted with %aI and %cI), record on 01-10, issue closed 02-01; exactly the one "is dated after issue closure" line.
+- All three also assert exit 1 and no traceback.
+
+### Mutant runs (scratch at 60f2e19; each made and reverted with the edit tool; times from date -u)
+
+| id | mutation | result | time (UTC) |
+|---|---|---|---|
+| control | none | Ran 30 tests, OK | 09:27:03Z |
+| R1 | `renamed.update(...)` replaced by `pass` | FAIL test_bt1_... only: the line names `second-add` (the 2026-01-03 commit) instead of `draft-add` | 09:29:21Z |
+| R5 | the `in records` condition removed | FAIL test_bt2_... only: one "Card 203 evidence ... predates Card 201's record" line where none is expected | 09:31:40Z |
+| D3 | `^committer` turned into `^author` | FAIL test_bt3_... only: no line where the "dated after issue closure" line is expected | 09:33:54Z |
+
+After the last revert, `git status --short` in the scratch was empty, and `git -C ~/projects/wt-536 status --short` was empty (HEAD 60f2e19).
+
+### The stated departure: BT1 cites the two commits by lightweight tag
+
+The departure is sound, and the rule is still pinned. A record cannot hold the sha of the commit that adds it. My probe got round that with a later commit that rewrote the record to cite both shas, which the tags avoid. A lightweight tag is a plain ref: cat-file answers its bare name as `commit`, so it takes the same batch path as a sha, and `resolved` is the commit's sha. That sha is exactly what the own-commit comparison checks against record_commits. The R1 run proves the test bites: with the rename set dropped, the record's commit becomes the deleted 201.json's add, and the line names `second-add`. An annotated tag would have been wrong here, because it goes to today's per-value path and ends in the ValueError line. Lightweight tags were the right choice. Citing by sha and citing by ref take the same path, and test_valid_evidence_is_accepted_whatever_form_it_is_cited_in already pins that, so nothing is lost.
+
+### Updated count and totals (all 25 rows of the table above)
+
+covered by new tests: R1 (BT1), R3, R4, R5 (BT2), R6, B1, B2, B3, B5, B6, A1, D2, D3 (BT3), S1, S2, T1, C1; guarded elsewhere: B4 (by `sha not in commit_order`: an equivalent mutation), F1 (by tests.test_mob_process, whose git callable cannot feed stdin, so the fallback carries 8 of its tests), T2 (by tests.test_mob_process.test_commit_hash_evidence_not_reachable_from_head_is_reported_exactly, through the shared read_one); MINOR: R2, R7, R8, D1, S3
+Totals: R 8 (covered 5, MINOR 3), B 6 (covered 5, guarded 1), A 1 (covered 1), D 3 (covered 2, MINOR 1), S 3 (covered 2, MINOR 1), F 1 (guarded 1), T 2 (covered 1, guarded 1), C 1 (covered 1); 25 rows = 17 covered + 3 guarded + 5 MINOR, checked against every row of the table.
+
+Verdict: SIGN-OFF on 60f2e19. No boundary test is outstanding. The MINOR findings M1 to M8 stand; none blocks. For the refactor: M4 (keep read_one shared by the tag path and the fallback, or add an unreachable-annotated-tag test) and M7 (the 30 s test's load sensitivity) are the two to carry.
+
+Conduct: every file was written or edited with the file tool: this section, the runner script and each mutation and revert. No file was written through a shell string. No push, no gh or network call (the fetch was from the local worktree path), no commit, nothing deleted, nothing opened under a holdouts-unsealed path.
+
+Next: the refactor by the developer, then your re-run on the refactor commit, started by the facilitator after the coach's verdict (D308, D310).
