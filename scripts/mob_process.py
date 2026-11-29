@@ -154,18 +154,23 @@ def read_evidence_commits(git, values, commit_order):
     (a key of commit_order); a missing, ambiguous, non-commit or unreachable value is absent."""
     if not values:
         return {}
+
+    def read_one(found, value):
+        # today's per-value reads (slice Note 4: for an annotated tag `show %cI` prints the tag's header, so the caller's date parse raises as today)
+        try:
+            git_call(git, "merge-base", "--is-ancestor", value, "HEAD")
+            found[value] = (git_call(git, "rev-parse", value), git_call(git, "show", "-s", "--format=%B", value),
+                            git_call(git, "show", "-s", "--format=%cI", value))
+        except (RuntimeError, subprocess.CalledProcessError):
+            pass
+
     try:
         output = git_call(git, "cat-file", "--batch", Stdin("".join(f"{v}\n{v}^{{commit}}\n" for v in values)))
     except (RuntimeError, subprocess.CalledProcessError):
         # a git callable that cannot feed standard input (or a failing batch): read each value with today's per-value calls
         found = {}
         for value in values:
-            try:
-                git_call(git, "merge-base", "--is-ancestor", value, "HEAD")
-                found[value] = (git_call(git, "rev-parse", value), git_call(git, "show", "-s", "--format=%B", value),
-                                git_call(git, "show", "-s", "--format=%cI", value))
-            except (RuntimeError, subprocess.CalledProcessError):
-                pass
+            read_one(found, value)
         return found
     data, pos, found = output.encode("latin-1"), 0, {}
     entries = []
@@ -182,6 +187,9 @@ def read_evidence_commits(git, values, commit_order):
     # each value was asked bare first (git says "ambiguous" for a short sha that is not unique, as merge-base fails today), then as its commit
     for value, (bare, peeled) in zip(values, zip(entries[0::2], entries[1::2])):
         kind, sha, payload = peeled
+        if bare[0] == "tag":
+            read_one(found, value)
+            continue
         head, _, body = payload.decode("utf-8", "replace").partition("\n\n")
         stamp = re.search(r"^committer .* (\d+) ([+-])(\d\d)(\d\d)$", head, re.M)
         if bare[0] == "ambiguous" or kind != "commit" or sha not in commit_order or not stamp:
