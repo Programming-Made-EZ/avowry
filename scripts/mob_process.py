@@ -152,29 +152,48 @@ def read_evidence_commits(git, values, commit_order):
 
     Returns {value: (commit sha, message, committer instant as ISO 8601)} for the values that are commits reachable from HEAD
     (a key of commit_order); a missing, ambiguous, non-commit or unreachable value is absent."""
+    found = {}
     if not values:
-        return {}
-
-    def read_one(found, value):
-        # today's per-value reads (slice Note 4: for an annotated tag `show %cI` prints the tag's header, so the caller's date parse raises as today)
-        try:
-            git_call(git, "merge-base", "--is-ancestor", value, "HEAD")
-            found[value] = (git_call(git, "rev-parse", value), git_call(git, "show", "-s", "--format=%B", value),
-                            git_call(git, "show", "-s", "--format=%cI", value))
-        except (RuntimeError, subprocess.CalledProcessError):
-            pass
-
+        return found
     try:
         output = git_call(git, "cat-file", "--batch", Stdin("".join(f"{v}\n{v}^{{commit}}\n" for v in values)))
     except (RuntimeError, subprocess.CalledProcessError):
         # a git callable that cannot feed standard input (or a failing batch): read each value with today's per-value calls
-        found = {}
         for value in values:
-            read_one(found, value)
+            read_evidence_one(git, found, value)
         return found
-    data, pos, found = output.encode("latin-1"), 0, {}
-    entries = []
-    for _ in range(2 * len(values)):
+    entries = parse_cat_file_batch(output, 2 * len(values))
+    # each value was asked bare first (git says "ambiguous" for a short sha that is not unique, as merge-base fails today), then as its commit
+    for value, bare, (kind, sha, payload) in zip(values, entries[0::2], entries[1::2]):
+        if bare[0] == "tag":
+            read_evidence_one(git, found, value)
+            continue
+        head, _, body = payload.decode("utf-8", "replace").partition("\n\n")
+        stamp = re.search(r"^committer .* (\d+) [+-]\d{4}$", head, re.M)
+        if bare[0] == "ambiguous" or kind != "commit" or sha not in commit_order or not stamp:
+            continue
+        # the same instant git's %cI gives (the printed offset is not kept: every comparison is of instants)
+        when = dt.datetime.fromtimestamp(int(stamp.group(1)), dt.timezone.utc)
+        found[value] = (sha, body, when.isoformat())
+    return found
+
+
+def read_evidence_one(git, found, value):
+    """Today's per-value reads, shared by the annotated-tag path and the batch-failure fallback (slice Note 4: for an annotated tag
+    `show %cI` prints the tag's header, so the caller's date parse raises as today)."""
+    try:
+        git_call(git, "merge-base", "--is-ancestor", value, "HEAD")
+        found[value] = (git_call(git, "rev-parse", value), git_call(git, "show", "-s", "--format=%B", value),
+                        git_call(git, "show", "-s", "--format=%cI", value))
+    except (RuntimeError, subprocess.CalledProcessError):
+        pass
+
+
+def parse_cat_file_batch(output, count):
+    """The first `count` entries of `git cat-file --batch` output (one latin-1 character per byte) as (kind, sha, payload);
+    `missing` and `ambiguous` entries are (that word, None, b"")."""
+    data, pos, entries = output.encode("latin-1"), 0, []
+    for _ in range(count):
         end = data.find(b"\n", pos)
         header = data[pos:end if end >= 0 else len(data)].decode("utf-8", "replace")
         pos = len(data) if end < 0 else end + 1
@@ -184,41 +203,13 @@ def read_evidence_commits(git, values, commit_order):
         sha, kind, size = header.split(" ")
         entries.append((kind, sha, data[pos:pos + int(size)]))
         pos += int(size) + 1
-    # each value was asked bare first (git says "ambiguous" for a short sha that is not unique, as merge-base fails today), then as its commit
-    for value, (bare, peeled) in zip(values, zip(entries[0::2], entries[1::2])):
-        kind, sha, payload = peeled
-        if bare[0] == "tag":
-            read_one(found, value)
-            continue
-        head, _, body = payload.decode("utf-8", "replace").partition("\n\n")
-        stamp = re.search(r"^committer .* (\d+) ([+-])(\d\d)(\d\d)$", head, re.M)
-        if bare[0] == "ambiguous" or kind != "commit" or sha not in commit_order or not stamp:
-            continue
-        offset = dt.timedelta(hours=int(stamp.group(3)), minutes=int(stamp.group(4)))
-        zone = dt.timezone(-offset if stamp.group(2) == "-" else offset)
-        when = (dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(seconds=int(stamp.group(1)))).astimezone(zone)
-        found[value] = (sha, body, when.isoformat())
-    return found
+    return entries
 
 
-def check_records(root, issues, git):
-    errors, records = [], load_records(root)
-    closed = {card_number(i): i for i in issues if "card" in labels(i) and "not-card" not in labels(i) and card_number(i)}
-    legacy = set(json.loads((root / ".mob/records/LEGACY.json").read_text(encoding="utf-8"))["cards"])
-    drivers = driver_names(root)
-    decision_text = "\n".join(p.read_text(encoding="utf-8") for p in sorted((root / "docs/decisions").glob("*.md")))
-    for card in sorted(set(closed) - legacy):
-        if card not in records:
-            errors.append(f"Card {card:03} has no trail record")
-    commit_evidence = {}
-    commit_order = {sha: i for i, sha in enumerate(git_call(git, "rev-list", "--topo-order", "--reverse", "HEAD").split())}
-    record_dates = {}
-    record_commits = {}
-    cited = {str(s["evidence"]) for r in records.values() if isinstance(r.get("seats"), list)
-             for s in r["seats"] if isinstance(s, dict) and "evidence" in s}
-    evidence_values = sorted(v for v in cited if not re.fullmatch(r"D\d+", v, re.I) and v.strip() and "\n" not in v)
-    evidence_info = read_evidence_commits(git, evidence_values, commit_order)
-    renamed = set()
+def read_record_commits(root, records, git, commit_order):
+    """Each record's first commit and its committer date: one `git log` pass over .mob/records, then a `--follow` walk only for the
+    renamed records and the records the pass did not find. Returns ({card: sha}, {card: ISO date}); a card no walk finds is absent."""
+    record_commits, record_dates, renamed = {}, {}, set()
     try:
         current = date = None
         for line in git_call(git, "log", "--name-status", "-M", "--diff-filter=AR", "--format=COMMIT:%H%x09%cI", "--", ".mob/records").splitlines():
@@ -242,9 +233,28 @@ def check_records(root, issues, git):
         record_dates.pop(card, None)
         path = root / f".mob/records/{card:03}.json"
         try:
-            record_commits[card],record_dates[card] = git_call(git, "log", "--diff-filter=A", "--follow", "--format=%H%x09%cI", "--", str(path.relative_to(root))).splitlines()[-1].split("\t", 1)
+            record_commits[card], record_dates[card] = git_call(git, "log", "--diff-filter=A", "--follow", "--format=%H%x09%cI", "--", str(path.relative_to(root))).splitlines()[-1].split("\t", 1)
         except (RuntimeError, IndexError, subprocess.CalledProcessError):
             pass
+    return record_commits, record_dates
+
+
+def check_records(root, issues, git):
+    errors, records = [], load_records(root)
+    closed = {card_number(i): i for i in issues if "card" in labels(i) and "not-card" not in labels(i) and card_number(i)}
+    legacy = set(json.loads((root / ".mob/records/LEGACY.json").read_text(encoding="utf-8"))["cards"])
+    drivers = driver_names(root)
+    decision_text = "\n".join(p.read_text(encoding="utf-8") for p in sorted((root / "docs/decisions").glob("*.md")))
+    for card in sorted(set(closed) - legacy):
+        if card not in records:
+            errors.append(f"Card {card:03} has no trail record")
+    commit_evidence = {}
+    commit_order = {sha: i for i, sha in enumerate(git_call(git, "rev-list", "--topo-order", "--reverse", "HEAD").split())}
+    cited = {str(s["evidence"]) for r in records.values() if isinstance(r.get("seats"), list)
+             for s in r["seats"] if isinstance(s, dict) and "evidence" in s}
+    evidence_values = sorted(v for v in cited if not re.fullmatch(r"D\d+", v, re.I) and v.strip() and "\n" not in v)
+    evidence_info = read_evidence_commits(git, evidence_values, commit_order)
+    record_commits, record_dates = read_record_commits(root, records, git, commit_order)
     for card, record in sorted(records.items()):
         path = root / f".mob/records/{card:03}.json"
         required = {"schema", "card", "title", "process", "seats", "retro", "notes"}
