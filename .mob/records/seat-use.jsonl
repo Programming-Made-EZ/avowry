@@ -4640,3 +4640,11 @@
 {"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-29T15:54:55.091020Z"}
 {"seat": "agy", "role": "product manager (acceptance sign-off)", "context": "ctx-536pm", "card": "536", "ts": "2026-11-29T15:57:40.684008Z", "probe_taken_at": "2026-11-29T15:54:53Z", "service": "agy", "declared_model": "gemini-3.8-flash-medium", "declared_reason": "PICK agy (D322 picker on the 15:54:53Z probe, .mob/records/process/seat-picker/2026-11-29-536-pm.txt); product manager, fresh context, read-only on the committed bundle (ef73e26); its own probe at 2026-11-29T15:54:53Z after the coach's 15:57Z verdict", "work_type": "review", "outcome": "launched"}
 {"seat": "agy", "role": "product manager (acceptance sign-off)", "context": "ctx-536pm", "card": "536", "ts": "2026-11-29T15:58:14.376296Z", "event": "outcome", "outcome": "refused", "duration_s": 15.0, "actual_model_by_wrapper_config": "gemini-3.8-flash-medium", "model_reported_by_cli": null}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-29T16:00:31.794314Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-29T16:00:31.794920Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-29T16:00:31.795496Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: A15B:1CB33F:3EDAF84:46335DF:6B0C4C2E)", "taken_at": "2026-11-29T16:00:31.796071Z"}
+{"event": "probe", "service": "cursor", "result": "ok", "error": "", "taken_at": "2026-11-29T16:00:31.796683Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-29T16:00:31.797306Z"}
+{"event": "probe", "service": "muse", "result": "quota", "error": "…hem agent loop failed: model failed: API error 429 [request_id=385e1cfe-0bfe-47af-b3a6-5995c1314851]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)", "taken_at": "2026-11-29T16:00:31.797725Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-29T16:00:33.137656Z"}
