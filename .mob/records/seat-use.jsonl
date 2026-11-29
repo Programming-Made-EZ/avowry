@@ -4630,3 +4630,11 @@
 {"seat": "cursor", "role": "decider voter", "context": "decider-productmanager", "card": "decider", "ts": "2026-11-29T15:37:49.152301Z", "event": "outcome", "outcome": "success", "duration_s": 274.68911539996043, "actual_model_by_wrapper_config": "default", "model_reported_by_cli": "default"}
 {"seat": "qwen", "role": "decider voter", "context": "decider-qareviewer", "card": "decider", "ts": "2026-11-29T15:37:49.254725Z", "event": "outcome", "outcome": "success", "duration_s": 418.80199119995814, "actual_model_by_wrapper_config": "qwen3.6-35b-a3b", "model_reported_by_cli": "qwen3.6-35b-a3b"}
 {"seat": "claude", "role": "decider voter", "context": "decider-architect", "card": "decider", "ts": "2026-11-29T15:37:49.349989Z", "event": "outcome", "outcome": "success", "duration_s": 240.44163590000244, "actual_model_by_wrapper_config": "haiku", "model_reported_by_cli": "haiku"}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-29T15:54:53.747426Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-29T15:54:53.748085Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-29T15:54:53.748630Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: E2DA:33812:285FEE7:30915DD:6B0C4ADC)", "taken_at": "2026-11-29T15:54:53.749192Z"}
+{"event": "probe", "service": "cursor", "result": "ok", "error": "", "taken_at": "2026-11-29T15:54:53.749762Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-29T15:54:53.750219Z"}
+{"event": "probe", "service": "muse", "result": "quota", "error": "…hem agent loop failed: model failed: API error 429 [request_id=3674cc3a-2e33-4408-8662-38a27723beb0]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)", "taken_at": "2026-11-29T15:54:53.750717Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-29T15:54:55.091020Z"}
