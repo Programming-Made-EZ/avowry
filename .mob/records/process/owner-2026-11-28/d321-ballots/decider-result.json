@@ -1,0 +1,227 @@
+{
+  "result": "failed",
+  "prompt_sha": "fed8317d8527a7a7959cbefc74284311986b099f6d04b077db1a646a79923cd9",
+  "probe": {
+    "taken_at": "2026-11-29T15:07:58.265411Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 8A1B:5011F:C41E89:D74843:6B0C3FA7)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=646550ff-7cdf-4c8c-af0a-10836332c892]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: every seat goes to the least-recently-used model whose fresh probe is OK",
+      "reply": "Yes\n\nCITE: every seat goes to the least-recently-used model whose fresh probe is OK\n\nReading additional input from stdin...\nOpenAI Codex v0.149.1\n--------\nworkdir: C:\\Users\\<user>\nmodel: gpt-5.6-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: low\nreasoning summaries: none\nsession id: 01a227dc-d396-7ca2-9f71-71c1d8128f2c\n--------\nuser\nDECIDER vote. You are a voting seat on the task force. You are in a scratch copy of the repository (committed files only) that is thrown away afterwards: do NOT create, edit or delete any file and run nothing that changes anything. You may read files and run git log, git show and git diff.  PROPOSAL: # D321: every seat goes to the least-recently-used model whose fresh probe is OK, checked before launch, with overrides recorded  Proposer: the facilitator, on the product owner's 02:45 PT inbox entry of 2026-11-29 (relayed by the owner's assistant): \"rotation exists only to spread token usage evenly, so seat selection should give each seat to the least-recently-used model that has quota. Fix the root cause in how seats are selected, not case by case.\" Classed under D299 as an owner direction (the rule) with asks for the Decider (how it is applied).  ## Ask 1: why selection drifts (the facilitator's finding)  The owner's guess is right, with one correction. A rule exists: D164's least-recently-used check, `claude_wait_problem` in mob_process.py (mob-crosscli), which refuses a Claude seat while an available model has waited longer. But:  - it runs only inside the facilitator.py runner and decider.py; every seat the facilitator launches by hand (seat_log.py launch, then the agent tool) never calls it (seat_log.py has no reference to it), so the model is chosen by the facilitator's own judgment and only written down in declared_model and declared_reason; - it guards Claude seats only, so a non-Claude model can be over-used with no check: since 2026-11-28, agy 101 launches, claude 60, qwen 19, and no other model; card 536 has had 12 Claude seats and 2 agy; last launches: copilot 2026-11-07, codex 2026-11-14, muse 2026-11-16, grok and cursor 2026-11-27 (.mob/records/seat-use.jsonl); - the Decider's vote scripts fix the voters as agy for four roles and qwen for one.  ## The proposal  1. The rule (TEAM_WORKING_AGREEMENT.md, in the seat-selection section): every seat, of any role and including Decider voters, goes to the service least recently launched in .mob/records/seat-use.jsonl among the services whose probe, taken for that seat after the coach's verdict, is OK and which can do the seat's work (a write seat needs a service the safety rules let write; codex stays out of write seats until card 305 is done). Ties go to the service with the fewest launches. Any other choice is an override: the launch row's declared_reason starts with \"override:\" and one line saying why. The coach checks each launch against the probe and the history. 2. Until the enforcing card is Done, the facilitator runs a picker script before every launch (it reads the seat's probe and seat-use.jsonl, prints the least-recently-used eligible service and the ordering) and quotes its line in the launch row; the picker script and its output are committed with the launch. 3. File a card, ranked directly after #536 and before #465: seat_log.py launch refuses a seat whose service is not the least-recently-used eligible one unless the reason starts with \"override:\", using the same ordering as the picker (D164's check made general), with tests. The Decider vote scripts pick voters by the same ordering. 4. Codex: it takes review and voting seats now (read-only); card 305 (the delete scan for codex commands, now Draft) is refined into the card template and ranked after the card in part 3, so codex can take build seats. 5. Copilot (out of quota), cursor (needs a login on the owner's machine) and muse (out of quota until 2026-11-30 00:00Z) rejoin automatically when a probe passes; nothing is changed for them. 6. Report the change and the new seat distribution in the entry's MOVED line, and again in card 536's retro.  Expected outcome (D301): over the next 20 seat launches after this decision, every service with an OK probe at launch time is seated before any service is seated twice, except recorded overrides; the coach's audit of each launch finds the seated service equals the picker's; measured in seat-use.jsonl and the probe files.  ## Vote  Yes adopts the six parts as described. A No names the one change it needs.  After the vote and any sentence, end with one line: `CITE: ` followed by a phrase of six or more words copied exactly from this proposal.  Vote exactly one of: Yes, Support-it, No, or ABSOLUTELY NO. Your reply must start with that vote as its first words. Only if you vote No or ABSOLUTELY NO, add ONE sentence saying what would bring you to yes. Nothing else.\ncodex\nYes\n\nCITE: every seat goes to the least-recently-used model whose fresh probe is OK\ntokens used\n17,972\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "codex",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every seat goes to the least-recently-used model whose fresh probe is OK"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 250.17291500000283,
+      "role": "architect",
+      "seat": "codex",
+      "model_reported": "gpt-5.6-sol",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T15:07:58.265411Z",
+      "probe_ok": true,
+      "probe_evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access",
+      "line_index": 4604
+    },
+    "testauthor": {
+      "vote": "No",
+      "reason": "I would vote yes if the expected outcome used part 1's per-seat eligibility, so a write seat may reuse a writer before a read-only service is seated and a window with more seats than eligible services may seat some twice. CITE: every servic",
+      "reply": "I'll read the working agreement, seat-selection code, and related cards so the vote is based on the actual rule and launch path.I'll check the seat-selection rule, D164/D299, and the cards this proposal would rank around.The expected outcome and a few ranking/eligibility details still need a check against the current rules.No I would vote yes if the expected outcome used part 1's per-seat eligibility, so a write seat may reuse a writer before a read-only service is seated and a window with more seats than eligible services may seat some twice.\nCITE: every service with an OK probe at launch time is seated before any service is seated twice\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "I would vote yes if the expected outcome used part 1's per-seat eligibility, so a write seat may reuse a writer before a read-only service is seated and a window with more seats than eligible services may seat some twice. CITE: every servic"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 371.73997809999855,
+      "role": "testauthor",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T15:07:58.265411Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4605
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "The facilitator's diagnosis matches `seat-use.jsonl` (fixed Decider voters, agy-heavy launches) and D164's Claude-only gate in the cross-cli path; generalizing LRU to every hand launch via a picker now and `seat_log.py` enforcement next is ",
+      "reply": "Yes. The facilitator\u2019s diagnosis matches `seat-use.jsonl` (fixed Decider voters, agy-heavy launches) and D164\u2019s Claude-only gate in the cross-cli path; generalizing LRU to every hand launch via a picker now and `seat_log.py` enforcement next is the right fix under D300/D301, with overrides and probe eligibility preserved.\n\nCITE: Fix the root cause in how seats are selected, not case by case.\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "cursor",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "The facilitator's diagnosis matches `seat-use.jsonl` (fixed Decider voters, agy-heavy launches) and D164's Claude-only gate in the cross-cli path; generalizing LRU to every hand launch via a picker now and `seat_log.py` enforcement next is "
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 276.51034449995495,
+      "role": "developer",
+      "seat": "cursor",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T15:07:58.265411Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4606
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: every seat goes to the least-recently-used model whose fresh probe is OK",
+      "reply": "Yes\n\nCITE: every seat goes to the least-recently-used model whose fresh probe is OK\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every seat goes to the least-recently-used model whose fresh probe is OK"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 486.9882022999809,
+      "role": "productmanager",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T15:07:58.265411Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 4607
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: every seat goes to the least-recently-used model whose fresh probe is OK",
+      "reply": "Yes\n\nCITE: every seat goes to the least-recently-used model whose fresh probe is OK\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every seat goes to the least-recently-used model whose fresh probe is OK"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 293.6074295999715,
+      "role": "qareviewer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T15:07:58.265411Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4608
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "7433ea4bd018e798b9a3f57f3f4747b52b591252",
+  "head_end": "7433ea4bd018e798b9a3f57f3f4747b52b591252",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "No",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 4,
+      "No": 1
+    }
+  },
+  "absent": []
+}

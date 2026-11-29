@@ -711,5 +711,13 @@
   "options": "Relaxing the thirty-second target was possible; the team kept the target.",
   "outcome": "Adopted by five of five counted votes.",
   "owner": "Nothing needed."
+ },
+ "D321": {
+  "decided": "Nothing yet: the rule for spreading work evenly across the AI models got four yes votes and one no.",
+  "why": "The owner asked that each piece of work go to the model used least recently, so usage spreads evenly; the team found its own check was never run on most launches.",
+  "changes": "None from this vote; the one objection was taken into a corrected proposal that is voted again.",
+  "options": "The objection asked that the promised result allow for models that may only read, not write.",
+  "outcome": "Not adopted: four yes, one no; the corrected proposal is voted as D322.",
+  "owner": "Nothing needed."
  }
 }

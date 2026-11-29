@@ -2203,3 +2203,19 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/536/d320-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/536/d320-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D321: Every seat goes to the least-recently-used model whose fresh probe is OK (one unresolved No on the expected outcome; the amended proposal follows as D322) (NOT ADOPTED)
+
+- Date: 2026-11-29. Proposer: the facilitator, on the product owner's 02:45 PT inbox entry (relayed by the owner's assistant): give each seat to the least-recently-used model that has quota, and fix the root cause in how seats are selected. Proposal .mob/records/process/owner-2026-11-28/proposal-d321.md, committed with its own line and coach verdict before the voters.
+- Ask 1 answered in the proposal: D164's least-recently-used check runs only in the facilitator.py runner and decider.py, never on the facilitator's hand launches, and it guards Claude seats only; since 2026-11-28 agy had 101 launches, claude 60, qwen 19, and no other model.
+- Voters picked by the proposal's own picker (.mob/records/process/seat-picker/2026-11-29-d321-voters.txt, on the 15:03:49Z probe): architect codex, test author grok, developer cursor, product manager qwen (under the heavy lock), QA agy.
+- The test author's No (grok) names one change: the expected outcome must use part 1's per-seat eligibility, since a write seat may reuse a writer before a read-only service is seated, and a window with more seats than eligible services seats some twice. The change is taken into the amended proposal D322, voted with fresh seats.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T15:06:48Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=745486 winpid=41048
+  - 2026-11-29T15:06:49Z heavy-avowry.lock taken: PID=745486 WINPID=41048 UTC=2026-11-29T15:06:49Z OWNER=avowry D321 vote (qwen product manager role)
+  - 2026-11-29T15:19:22Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d321-ballots/): architect Yes, testauthor No, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d321-ballots/decider-result.json): result failed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 4 Yes, 1 No.
+- Result: **not adopted**: one unresolved No; the amended proposal is re-voted with fresh seats.
