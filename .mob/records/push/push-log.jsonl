@@ -8,3 +8,46 @@
 {"event": "end", "sha": "70ffbd8", "start": "2026-11-29T02:03:10Z", "end": "2026-11-29T02:22:53Z", "duration_s": "1183", "rc": "1", "range": "1595158..70ffbd8", "error": "::error::mob-p"}
 {"event": "note", "sha": "70ffbd8", "at": "2026-11-29T02:33:28Z", "note": "the push above was refused by the hook: '::error::mob-process: Closed card issue #445 title has no (N) prefix' (the script's error field was cut short by its capture; fixed in this commit). #445 was closed by D318 without the '(445)' title prefix closed cards carry; the title was corrected with gh issue edit before commit d11b895 (its exact time was not recorded). The next push runs from the fixed committed script."}
 {"event": "start", "sha": "d11b895", "start": "2026-11-29T02:34:56Z", "from": "1595158", "pid": "716038"}
+{"event": "end", "sha": "d11b895", "start": "2026-11-29T02:34:56Z", "end": "2026-11-29T02:54:55Z", "duration_s": "1199", "rc": "1", "range": "1595158..d11b895", "error": "::error::mob-process: Card 445 has no retro Cards entry"}
+{"event": "note", "sha": "d11b895", "at": "2026-11-29T02:55:39Z", "note": "the push above was refused by the hook: '::error::mob-process: Card 445 has no retro Cards entry'. A card issue closed as not planned carries the not-card label (scripts/mob_process.py line 522); D318 closed #445 without it. The label was added with gh issue edit at 2026-11-29T02:55:39Z; the next push runs from the committed script."}
+{"event": "start", "sha": "c6b7596", "start": "2026-11-29T02:56:40Z", "from": "1595158", "pid": "716930"}
+{"event": "end", "sha": "c6b7596", "start": "2026-11-29T02:56:40Z", "end": "2026-11-29T03:16:45Z", "duration_s": "1205", "rc": "0", "range": "1595158..c6b7596", "error": ""}
+{"event": "start", "sha": "dd4881d", "start": "2026-11-29T03:44:24Z", "from": "c6b7596", "pid": "718687"}
+{"event": "end", "sha": "dd4881d", "start": "2026-11-29T03:44:24Z", "end": "2026-11-29T04:04:56Z", "duration_s": "1232", "rc": "0", "range": "c6b7596..dd4881d", "error": ""}
+{"event": "start", "sha": "1ffc886", "start": "2026-11-29T04:04:57Z", "from": "dd4881d", "pid": "718687"}
+{"event": "end", "sha": "1ffc886", "start": "2026-11-29T04:04:57Z", "end": "2026-11-29T04:29:33Z", "duration_s": "1476", "rc": "0", "range": "dd4881d..1ffc886", "error": ""}
+{"event": "start", "sha": "d315934", "start": "2026-11-29T04:29:34Z", "from": "1ffc886", "pid": "718687"}
+{"event": "end", "sha": "d315934", "start": "2026-11-29T04:29:34Z", "end": "2026-11-29T04:50:42Z", "duration_s": "1268", "rc": "141", "range": "1ffc886..d315934", "error": "::error::mob-process: Card 445 has no retro Cards entry"}
+{"event": "start", "sha": "906b9c9", "start": "2026-11-29T04:52:53Z", "from": "1ffc886", "pid": "721163"}
+{"event": "note", "sha": "d315934", "at": "2026-11-29T04:54:39Z", "note": "the true cause of the d315934 push's exit 141: the pre-push hook passed ('mob-process: OK (156 closed cards, 65 records, 91 legacy)'), but GitHub reset the SSH connection during the 21-minute hook ('Read from remote host github.com: Connection reset by peer'), so nothing reached origin. The end row's error field is wrong: the script took the last ::error:: line anywhere in its log (the old #445 one); it will read only the current push's output, fixed once the running push of 906b9c9 ends (editing a running bash script is unsafe). The push of 906b9c9 carries d315934's commits."}
+{"event": "note", "sha": "906b9c9", "at": "2026-11-29T05:14:13Z", "note": "the facilitator stopped the push loop (bash pid 721163) by its PID at 05:13Z so that its in-memory copy of the old script starts no further push; its git push of 906b9c9 (pid 721170) is left to finish. The script now writes each push's output to its own file and takes the error only from it (coach FAIL AC-261); the next push runs from the fixed committed script."}
+{"event": "note", "sha": "906b9c9", "at": "2026-11-29T05:16:39Z", "note": "the 906b9c9 push (started 04:52:53Z by the stopped loop) landed: its git push process ended between the facilitator's polls of 05:16:10Z and 05:16:25Z, and git ls-remote then showed refs/heads/main at 906b9c9 (about 1412 s). The stopped loop could not write its end row."}
+{"event": "start", "sha": "0761e22", "start": "2026-11-29T05:16:41Z", "from": "906b9c9", "pid": "721980"}
+{"event": "end", "sha": "0761e22", "start": "2026-11-29T05:16:41Z", "end": "2026-11-29T05:36:25Z", "duration_s": "1184", "rc": "0", "range": "906b9c9..0761e22", "error": ""}
+{"event": "start", "sha": "7a204c2", "start": "2026-11-29T05:36:26Z", "from": "0761e22", "pid": "721980"}
+{"event": "end", "sha": "7a204c2", "start": "2026-11-29T05:36:26Z", "end": "2026-11-29T05:56:21Z", "duration_s": "1195", "rc": "0", "range": "0761e22..7a204c2", "error": ""}
+{"event": "start", "sha": "9c9890a", "start": "2026-11-29T05:56:21Z", "from": "7a204c2", "pid": "721980"}
+{"event": "end", "sha": "9c9890a", "start": "2026-11-29T05:56:21Z", "end": "2026-11-29T06:19:24Z", "duration_s": "1383", "rc": "0", "range": "7a204c2..9c9890a", "error": ""}
+{"event": "start", "sha": "5c36425", "start": "2026-11-29T06:19:25Z", "from": "9c9890a", "pid": "721980"}
+{"event": "end", "sha": "5c36425", "start": "2026-11-29T06:19:25Z", "end": "2026-11-29T06:40:19Z", "duration_s": "1254", "rc": "0", "range": "9c9890a..5c36425", "error": ""}
+{"event": "start", "sha": "3a06091", "start": "2026-11-29T07:02:11Z", "from": "5c36425", "pid": "727747"}
+{"event": "end", "sha": "3a06091", "start": "2026-11-29T07:02:11Z", "end": "2026-11-29T07:22:51Z", "duration_s": "1240", "rc": "0", "range": "5c36425..3a06091", "error": ""}
+{"event": "start", "sha": "23d8967", "start": "2026-11-29T07:22:52Z", "from": "3a06091", "pid": "727747"}
+{"event": "end", "sha": "23d8967", "start": "2026-11-29T07:22:52Z", "end": "2026-11-29T07:44:20Z", "duration_s": "1288", "rc": "0", "range": "3a06091..23d8967", "error": ""}
+{"event": "start", "sha": "607d5eb", "start": "2026-11-29T08:47:35Z", "from": "23d8967", "pid": "732417"}
+{"event": "end", "sha": "607d5eb", "start": "2026-11-29T08:47:35Z", "end": "2026-11-29T09:07:34Z", "duration_s": "1200", "rc": "0", "range": "23d8967..607d5eb", "error": ""}
+{"event": "start", "sha": "87ed2db", "start": "2026-11-29T09:07:35Z", "from": "607d5eb", "pid": "732417"}
+{"event": "end", "sha": "87ed2db", "start": "2026-11-29T09:07:35Z", "end": "2026-11-29T09:27:17Z", "duration_s": "1183", "rc": "0", "range": "607d5eb..87ed2db", "error": ""}
+{"event": "start", "sha": "4964576", "start": "2026-11-29T09:27:18Z", "from": "87ed2db", "pid": "732417"}
+{"event": "end", "sha": "4964576", "start": "2026-11-29T09:27:18Z", "end": "2026-11-29T09:48:22Z", "duration_s": "1264", "rc": "0", "range": "87ed2db..4964576", "error": ""}
+{"event": "start", "sha": "e3fb0b9", "start": "2026-11-29T09:48:24Z", "from": "4964576", "pid": "732417"}
+{"event": "end", "sha": "e3fb0b9", "start": "2026-11-29T09:48:24Z", "end": "2026-11-29T10:08:38Z", "duration_s": "1215", "rc": "0", "range": "4964576..e3fb0b9", "error": ""}
+{"event": "start", "sha": "0fd74ac", "start": "2026-11-29T10:16:23Z", "from": "e3fb0b9", "pid": "735719"}
+{"event": "end", "sha": "0fd74ac", "start": "2026-11-29T10:16:23Z", "end": "2026-11-29T10:39:54Z", "duration_s": "1411", "rc": "141", "range": "e3fb0b9..0fd74ac", "error": "Read from remote host github.com: Connection reset by peer client_loop: send disconnect: Connection reset by peer"}
+{"event": "start", "sha": "f9a545f", "start": "2026-11-29T10:40:20Z", "from": "e3fb0b9", "pid": "736439"}
+{"event": "end", "sha": "f9a545f", "start": "2026-11-29T10:40:20Z", "end": "2026-11-29T11:05:19Z", "duration_s": "1499", "rc": "0", "range": "e3fb0b9..f9a545f", "error": ""}
+{"event": "start", "sha": "a9a7294", "start": "2026-11-29T14:57:38Z", "from": "f9a545f", "pid": "744972"}
+{"event": "end", "sha": "a9a7294", "start": "2026-11-29T14:57:38Z", "end": "2026-11-29T15:22:33Z", "duration_s": "1495", "rc": "0", "range": "f9a545f..a9a7294", "error": ""}
+{"event": "start", "sha": "ddc2fe2", "start": "2026-11-29T15:22:34Z", "from": "a9a7294", "pid": "744972"}
+{"event": "end", "sha": "ddc2fe2", "start": "2026-11-29T15:22:34Z", "end": "2026-11-29T15:47:14Z", "duration_s": "1480", "rc": "0", "range": "a9a7294..ddc2fe2", "error": ""}
+{"event": "start", "sha": "4c821f0", "start": "2026-11-29T15:47:15Z", "from": "ddc2fe2", "pid": "744972"}

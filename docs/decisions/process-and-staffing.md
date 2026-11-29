@@ -2186,3 +2186,53 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/536/d319-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/536/d319-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D320: Card 536's widened scope, its corrected caps and hostile-input list, and the order of the second cycle (ADOPTED)
+
+- Date: 2026-11-29. Proposer: the facilitator (.mob/records/536/kickoff-proposal-d320.md, committed with its own line and coach verdict before the voters), after the coach's FAIL AC-251 on slice Amendment 1.
+- Why: the first green cycle reached one git log call and 186.7 s, not the 30 s bound; the remaining time is about 1,600 per-seat evidence reads (merge-base, show, rev-parse) in check_records.
+- Slice Amendment 1 stands as the scope window: every git read inside check_records may be batched or cached, with no change to what the check enforces and every pinned output byte for byte the same. Correction 1 sets the caps to one cycle per criterion (three in all, D175, D199) and adds the hostile-input list labelled SEEN or INSURANCE.
+- Order of the second cycle: an architect addendum with the outcome table for every new git call (D312 (a)); a second red with those tests first and the hostile-input list answered in its commit body; the second green; then QA's revert table and the rest of the loop. If the 30 s bound is still out of reach after the second green, the card returns to a Decider and is not widened again without one.
+- Expected outcome (D301): the check runs in under 30 s with every pinned output the same, so a push through the hook takes under a minute.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T04:05:36Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=719521 winpid=41460
+  - 2026-11-29T04:05:37Z heavy-avowry.lock taken: PID=719521 WINPID=41460 UTC=2026-11-29T04:05:36Z OWNER=avowry D320 vote (qwen qa role)
+  - 2026-11-29T04:17:04Z heavy-avowry.lock released
+- Ballots (.mob/records/536/d320-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/536/d320-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.
+
+#### Decider D321: Every seat goes to the least-recently-used model whose fresh probe is OK (one unresolved No on the expected outcome; the amended proposal follows as D322) (NOT ADOPTED)
+
+- Date: 2026-11-29. Proposer: the facilitator, on the product owner's 02:45 PT inbox entry (relayed by the owner's assistant): give each seat to the least-recently-used model that has quota, and fix the root cause in how seats are selected. Proposal .mob/records/process/owner-2026-11-28/proposal-d321.md, committed with its own line and coach verdict before the voters.
+- Ask 1 answered in the proposal: D164's least-recently-used check runs only in the facilitator.py runner and decider.py, never on the facilitator's hand launches, and it guards Claude seats only; since 2026-11-28 agy had 101 launches, claude 60, qwen 19, and no other model.
+- Voters picked by the proposal's own picker (.mob/records/process/seat-picker/2026-11-29-d321-voters.txt, on the 15:03:49Z probe): architect codex, test author grok, developer cursor, product manager qwen (under the heavy lock), QA agy.
+- The test author's No (grok) names one change: the expected outcome must use part 1's per-seat eligibility, since a write seat may reuse a writer before a read-only service is seated, and a window with more seats than eligible services seats some twice. The change is taken into the amended proposal D322, voted with fresh seats.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T15:06:48Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=745486 winpid=41048
+  - 2026-11-29T15:06:49Z heavy-avowry.lock taken: PID=745486 WINPID=41048 UTC=2026-11-29T15:06:49Z OWNER=avowry D321 vote (qwen product manager role)
+  - 2026-11-29T15:19:22Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d321-ballots/): architect Yes, testauthor No, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d321-ballots/decider-result.json): result failed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 4 Yes, 1 No.
+- Result: **not adopted**: one unresolved No; the amended proposal is re-voted with fresh seats.
+
+#### Decider D322: Every seat goes to the least-recently-used service eligible for it, with a picker before each launch, recorded overrides and an enforcing card (amended D321) (ADOPTED)
+
+- Date: 2026-11-29. Proposer: the facilitator, on the product owner's 02:45 PT inbox entry (relayed by the owner's assistant). Proposal .mob/records/process/owner-2026-11-28/proposal-d322.md: D321 with the one change its test author's No asked for (per-seat eligibility in the expected outcome) and the coach's counting note; committed with its own line and coach verdict before the voters.
+- Voters picked by the picker on the 15:23:43Z probe (.mob/records/process/seat-picker/2026-11-29-d322-voters.txt): architect claude, test author codex, developer grok, product manager cursor, QA qwen (under the heavy lock).
+- Applied: TEAM_WORKING_AGREEMENT.md, Staffing: roles over models, the new bullet 'Least-recently-used seat selection'; the picker lru_pick.py committed and run before every launch from now on; card #542 filed (the pre-push process check refuses an off-picker launch without an override) and placed directly after #536 (166 Rank changes); card #305 placed after #542 (108 Rank changes); codex takes review and voting seats now.
+- One change from the proposal's wording: part 3 named seat_log.py as the place that refuses; seat_log.py belongs to mob-defaults, which the mob does not change without Dispatch's OK, so card #542 enforces the rule at avowry's pre-push check and the launcher-side refusal is asked of Dispatch in the inbox entry's MOVED line.
+- Expected outcome (D301): over the next 20 seat launches each goes to the service the picker names for that seat (least recently launched among the services eligible for it), except recorded overrides; the coach's audit of each launch finds the seated service equals the picker's line; measured in seat-use.jsonl and the probe files.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T15:26:33Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=746085 winpid=55084
+  - 2026-11-29T15:26:33Z heavy-avowry.lock taken: PID=746085 WINPID=55084 UTC=2026-11-29T15:26:33Z OWNER=avowry D322 vote (qwen qa role)
+  - 2026-11-29T15:37:49Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d322-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d322-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

@@ -1,0 +1,226 @@
+{
+  "result": "passed",
+  "prompt_sha": "5de5eaf2f0f4005b0080e5e64d981ef4e6ede30bd7db1fd770057497a8d0d6a7",
+  "probe": {
+    "taken_at": "2026-11-29T04:06:31.985624Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: E530:2D4F31:11A2EF7:140BD5D:6B0BA4B0)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026hem agent loop failed: model failed: API error 429 [request_id=f95e005d-de9f-4247-a1e5-11d2e51a15d2]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": false,
+        "evidence": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable."
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: every git read inside check_records may be batched or cached",
+      "reply": "Yes.\n\nCITE: every git read inside check_records may be batched or cached\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every git read inside check_records may be batched or cached"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 277.0529771000147,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T04:06:31.985624Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4476
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: every git read inside check_records may be batched or cached",
+      "reply": "Yes\n\nCITE: every git read inside check_records may be batched or cached\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every git read inside check_records may be batched or cached"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 331.7769559000153,
+      "role": "testauthor",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T04:06:31.985624Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4477
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: every git read inside check_records may be batched or cached",
+      "reply": "Yes\n\nCITE: every git read inside check_records may be batched or cached\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every git read inside check_records may be batched or cached"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 313.4594245000044,
+      "role": "developer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T04:06:31.985624Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4478
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: every git read inside check_records may be batched or cached",
+      "reply": "Yes\n\nCITE: every git read inside check_records may be batched or cached\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every git read inside check_records may be batched or cached"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 292.9317462000181,
+      "role": "productmanager",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T04:06:31.985624Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4479
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: the check runs in under 30 s with every pinned output the same",
+      "reply": "Yes\nCITE: the check runs in under 30 s with every pinned output the same\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: the check runs in under 30 s with every pinned output the same"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 436.1005542000057,
+      "role": "qareviewer",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-29T04:06:31.985624Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 4480
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "1ffc886c46978aab8be19602d8765f4088a57f6c",
+  "head_end": "1ffc886c46978aab8be19602d8765f4088a57f6c",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 5
+    }
+  },
+  "absent": []
+}

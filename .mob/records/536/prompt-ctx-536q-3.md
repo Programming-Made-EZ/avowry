@@ -1,0 +1,9 @@
+# Card 536: the message resuming the QA reviewer seat ctx-536q for the re-run on the refactor commit (D310), committed before it is sent
+
+```
+The developer refactored card 536 (efbf462 on card-536; the "Refactor (ctx-536g)" section of ~/projects/phrase-lang/.mob/records/536/green-record.md and its correction: the git call order did not change). Under D310 re-run your revert table on the refactor commit: update your scratch clone to efbf462 from the local worktree, read `git -C ~/projects/wt-536 diff 60f2e19 efbf462`, and re-apply each of your 25 mutations at its new place (the code moved into read_record_commits, parse_cat_file_batch and the module-level read_evidence_one; the zone offset D1 is gone, so say what that row becomes). Run the fast set per mutation and the full file once unmutated (times from `date -u`). Check M4: read_evidence_one is still shared by the tag path and the fallback.
+
+SAFETY: never push any repository; no gh or network calls; never change the worktree; no commits. FILE WRITING (the AC-139 rule): write and edit files only with your file-writing or edit tool. Never write or change a file through a shell string, a heredoc, sed, a python one-liner or any other shell command; if you catch yourself doing so, stop, restore the file with git checkout, redo the change with the edit tool, and say so in your record.
+
+Append a "## Re-run on the refactor commit efbf462 (ctx-536q)" section to ~/projects/phrase-lang/.mob/records/536/review.md with your file tool (do not commit), and set its FIRST line to SIGN-OFF or CHANGES; the section has the table, exactly one count line and one totals line (D310 (b), D314 (b)), any boundary tests asked for, and as its LAST line "Next: <the PM bundle and sign-off, or the changes asked for>, started by the facilitator after the coach's verdict." Same rules as before. Reply with SIGN-OFF or CHANGES and the count and totals lines.
+```

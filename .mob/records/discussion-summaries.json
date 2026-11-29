@@ -703,5 +703,29 @@
   "options": "None recorded; this was the top-ranked piece of work.",
   "outcome": "Adopted by five of five counted votes.",
   "owner": "Nothing needed."
+ },
+ "D320": {
+  "decided": "The work on the slow safety check may also speed up its smaller reads, under corrected limits and a set order of steps.",
+  "why": "The first attempt cut the check from about twenty minutes to about three, but the remaining time is in about 1,600 small reads the work was not yet allowed to touch.",
+  "changes": "The allowed scope now covers those reads; the cycle limits were corrected to the team's rule; the designer first lists every outcome of the new reads, the tests are written next, and only then the code.",
+  "options": "Relaxing the thirty-second target was possible; the team kept the target.",
+  "outcome": "Adopted by five of five counted votes.",
+  "owner": "Nothing needed."
+ },
+ "D321": {
+  "decided": "Nothing yet: the rule for spreading work evenly across the AI models got four yes votes and one no.",
+  "why": "The owner asked that each piece of work go to the model used least recently, so usage spreads evenly; the team found its own check was never run on most launches.",
+  "changes": "None from this vote; the one objection was taken into a corrected proposal that is voted again.",
+  "options": "The objection asked that the promised result allow for models that may only read, not write.",
+  "outcome": "Not adopted: four yes, one no; the corrected proposal is voted as D322.",
+  "owner": "Nothing needed."
+ },
+ "D322": {
+  "decided": "Each piece of AI work now goes to the model that has gone longest without work, among those with quota left and able to do it.",
+  "why": "The owner wants token usage spread evenly; the team's own check was never run on most launches, so two models did most of the work.",
+  "changes": "A small picker runs before every launch and its choice is recorded; any exception needs a written reason; a new piece of work will make the pre-send check refuse unexplained exceptions.",
+  "options": "The first version promised every model a turn before any repeat, which a write-only seat cannot keep; the adopted version counts only the models able to do each seat.",
+  "outcome": "Adopted, five of five, with the voters themselves chosen by the new picker.",
+  "owner": "Dispatch's OK is needed to add the same refusal to the shared launcher in mob-defaults."
  }
 }

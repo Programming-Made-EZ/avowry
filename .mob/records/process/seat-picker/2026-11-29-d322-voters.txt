@@ -1,0 +1,9 @@
+copilot  last=2026-11-07T17:54 launches= 581 probe=2026-11-29T15:23:43 not eligible: probe quota-reached
+muse     last=2026-11-16T17:20 launches= 103 probe=2026-11-29T15:23:43 not eligible: probe quota-reached
+claude   last=2026-11-29T10:19 launches= 901 probe=2026-11-29T15:23:43 ELIGIBLE
+codex    last=2026-11-29T15:07 launches= 222 probe=2026-11-29T15:23:43 ELIGIBLE
+grok     last=2026-11-29T15:07 launches= 452 probe=2026-11-29T15:23:43 ELIGIBLE
+cursor   last=2026-11-29T15:07 launches= 244 probe=2026-11-29T15:23:43 ELIGIBLE
+qwen     last=2026-11-29T15:07 launches= 137 probe=2026-11-29T15:23:45 ELIGIBLE
+agy      last=2026-11-29T15:07 launches= 491 probe=2026-11-29T15:23:43 ELIGIBLE
+PICK claude,codex,grok,cursor,qwen
