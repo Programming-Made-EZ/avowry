@@ -19,3 +19,11 @@ Characterisation tests: the old-versus-new comparison of criterion 1 is a charac
 Merge and gate (D296): main merged into card-536, the gate on its tip under the heavy lock (the CLI built first, then dotnet test Avowry.sln --filter "Status!=Pending", plus this card's tests, loop_checklists and the full Python suite; retro-pushed's lines compared with the expected list), then a fast-forward and a push through the hook (D315), whose duration is the card's live measure.
 
 Next: the kickoff Decider D319, its proposal on its own line and verdict first, started by the facilitator after the coach's verdict on these records (AC-126).
+
+## Amendment 1 (written 2026-11-29T03:58:11Z from date -u): the scope widens to the evidence reads in check_records, after the first green cycle
+
+The first green cycle (ctx-536g, uncommitted in wt-536) replaced the 130 per-record `git log --follow` walks with one pass: git log calls fell from 130 to 1 and run_check from 1177 s to 186.7 s, with 10 of the 11 tests passing, every pinned output byte for byte the same and the 90 older tests OK (green-record.md). The 30 s test still fails: the remaining time is the per-seat evidence checks in the same function, about 397 `merge-base`, 793 `show` and 396 `rev-parse` calls (about 169 s).
+
+Decision (the facilitator, within criterion 1's Cap of 2 cycles): the criterion stands, since the push time it bounds is the card's point. The scope window widens to every git read inside check_records, so that its evidence reads (`merge-base`, `show`, `rev-parse`) are batched or cached in one pass each (for example `git cat-file --batch` for the `show` reads and one ancestry map for the `merge-base` reads). No change to what the check enforces, and every pinned output stays byte for byte the same. The second green cycle is the developer seat resumed (a new launch, AC-152); its record names each new branch (D312 (a)). If the 30 s bound is still out of reach after that cycle, the Cap is reached and the card goes back to the Decider.
+
+Next: the second green cycle, started by the facilitator resuming the developer after the coach's verdict on this amendment (D308, AC-099, AC-152).
