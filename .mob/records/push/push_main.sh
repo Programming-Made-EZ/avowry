@@ -14,7 +14,7 @@ while :; do
   GIT_SSH_COMMAND="ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=60" git push git@github.com:Programming-Made-EZ/avowry.git "$HEADSHA:refs/heads/main" >> "$LOG" 2>&1
   rc=$?; ET=$(date -u +%FT%TZ); D=$(( $(date +%s)-S ))
   echo "$ET push rc=$rc dur=${D}s sha=$HEADSHA" >> "$LOG"
-  ERR=$(grep -o '::error::[^\r]*' "$LOG" | tail -1); [ $rc -eq 0 ] && ERR=""
+  ERR=$(grep '::error::' "$LOG" | tail -1 | tr -d '\r'); [ $rc -eq 0 ] && ERR=""
   row event end sha "${HEADSHA:0:7}" start "$ST" end "$ET" duration_s "$D" rc "$rc" range "$BASE..${HEADSHA:0:7}" error "$ERR"
   [ $rc -ne 0 ] && break
   git update-ref refs/remotes/origin/main "$HEADSHA"

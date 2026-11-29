@@ -2170,3 +2170,19 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/owner-2026-11-28/d318-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/process/owner-2026-11-28/d318-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager; counted votes 4 Yes; not counted: qareviewer (unread: no exact CITE).
 - Result: **adopted**.
+
+#### Decider D319: Card 536 adopted with its task force and slice (ADOPTED)
+
+- Date: 2026-11-29. Proposer: the facilitator (.mob/records/536/kickoff-proposal-d319.md, committed with its own line and coach verdict before the voters), at the kickoff of card 536, the top-ranked Ready card on the live board (read 2026-11-29T02:07:46Z), placed there by D318. kickoff_check.py passed, and scripts/check-rerank-note.py exited 0 after the re-rank note for D317 and D318 was committed.
+- Card 536: the pre-push process check reads every card record's first commit in one git pass and runs in under 30 seconds, with the same output and exit code as today's check, the rename behaviour kept, and the missing-commit cases reported as today.
+- Task force (D302; .mob/records/536/task-force.md, committed in ea4a884 before any work commit): architect, test author (red), developer (green, refactor), QA reviewer and product manager, card 467's roles kept per D314. Slice: one Cap per criterion; scope check_records in scripts/mob_process.py and a new test file only; the D304 callers (the pre-push hook, both CI workflows, the acceptance test and eight Python test files); the old-versus-new comparison declared as a characterisation; the D310, D312 and D314 rules.
+- Expected outcome (D301): after the card is Done, a push through the pre-push hook takes under a minute, and push on commit keeps origin within one commit of main; observed in the push log.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T02:22:39Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=715741 winpid=38584
+  - 2026-11-29T02:22:39Z heavy-avowry.lock taken: PID=715741 WINPID=38584 UTC=2026-11-29T02:22:39Z OWNER=avowry D319 vote (qwen qa role)
+  - 2026-11-29T02:32:50Z heavy-avowry.lock released
+- Ballots (.mob/records/536/d319-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/536/d319-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

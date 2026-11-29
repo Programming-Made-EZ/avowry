@@ -695,5 +695,13 @@
   "options": "Keeping the next planned piece of work first was possible; the team chose to fix the check first.",
   "outcome": "Adopted by four of four counted votes; one more vote said yes but was not counted, because its quoted phrase did not match the proposal exactly.",
   "owner": "Nothing needed."
+ },
+ "D319": {
+  "decided": "The team took up its next piece of work: making the safety check that runs before every send to the shared copy fast.",
+  "why": "Each send now waits about twenty minutes for that check, which makes sending every change straight away impractical.",
+  "changes": "The same five roles as before were chosen. The check must give exactly the same answers as today, only much faster.",
+  "options": "None recorded; this was the top-ranked piece of work.",
+  "outcome": "Adopted by five of five counted votes.",
+  "owner": "Nothing needed."
  }
 }
