@@ -2072,6 +2072,7 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Card #445 (the slow pre-push check) refined into the card template as #536 and taken before #465",
-    "order": 308
+    "order": 308,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/537"
   }
 }
