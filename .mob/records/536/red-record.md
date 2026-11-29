@@ -45,3 +45,60 @@ Criterion 1's measures: duration -> test_worktree_check_finishes_in_under_30_sec
 Notes for the green: the worktree tests take about 19 minutes until the batch pass exists. Tests 4 and 5 assert at most 2 log calls (one batch pass plus one --follow walk for a renamed record). Test 1 builds synthetic issues, so no gh is used.
 
 Next: the green, started by the facilitator seating the developer after the coach's verdict (D308, AC-099).
+
+## Second red (ctx-536r2)
+
+Test author: claude sonnet, claude-sonnet-5-5, ctx-536r2, fresh (D320). Worktree ~/projects/wt-536, branch card-536. Commit: 7b2a786 (local only, no push), tests/test_mob_process_536.py only (18 tests added: 1 failing for the predicted reasons, 17 pinning today's output). scripts/mob_process.py (the first green's uncommitted change) stayed unstaged and untouched.
+File-writing rule (AC-139): the test file and this section were written with the edit tool only. Shell use: read-only git and python runs, temp-folder repositories, and two `cp` commands that copied main's scripts/mob_process.py (from the main checkout, clean and identical to card-536's committed copy) and the test file and baseline into the scratch folder ~/AppData/Local/Temp/s536main (a temp folder). No file in the repository was written through a shell.
+Times from date -u: scratch run of the new classes 04:37:06Z to 04:38:46Z (first run, two fixture mistakes of mine then fixed) and 04:39:03Z to 04:40:55Z (final file); whole file on the worktree 04:39:03Z to 04:44:37Z, Ran 29 tests in 333.6 s.
+
+### Contract map (D312 (a)): every row of the addendum's table to a test
+
+1. Ancestry map, exit 0, non-empty -> every fixture; EvidenceCallCountTests (rev-list at most 1).
+2. Ancestry map, failure -> EvidenceGitFailureTests.test_failing_ancestry_map_is_reported_as_unreadable_input (RuntimeError and OSError: exit 1, no traceback, `check could not read its input: <repr>`).
+3. Batch, commit entry -> test_valid_evidence_is_accepted_whatever_form_it_is_cited_in (full sha, 10-character abbreviation, HEAD~1), the date tests, the message test, test_commit_cited_by_two_cards_is_reported_as_reused_..., test_a_record_citing_its_own_commit_is_reported.
+4. Batch, `<value> missing` -> test_missing_object_or_ref_is_not_a_reachable_matching_commit (a 40-hex sha that does not exist; a ref name that does not exist).
+5. Batch, non-commit type -> test_blob_or_tree_cited_as_evidence_is_not_a_reachable_matching_commit (blob and tree subtests). Tag objects are not tested: the addendum treats a tag as "not a commit", but today an annotated tag or lightweight tag name is read through merge-base and show, so what today prints for a tag was not pinned (the coach may want it decided).
+6. Batch, exit 0, empty stdout -> EvidenceCallCountTests.test_only_decision_evidence_makes_no_evidence_reads (all seats cite D anchors: no merge-base, rev-parse or show, at most one cat-file).
+7. Batch, exit != 0 / any exception -> EvidenceGitFailureTests.test_failing_evidence_batch_is_contained (RuntimeError, CalledProcessError, OSError raised by cat-file: exit 1, no traceback, every line a check annotation). Vacuous on main and on the worktree (no cat-file call is made there); it binds the green.
+8. "Any call, anything else" -> the OSError cases of rows 2 and 7.
+Extra behaviours the addendum names, pinned: the %cI date form with offsets (git 2.56 prints a UTC date as `...Z` and others as `+02:00`), ambiguous short sha, the unreachable commit (a real commit on an unmerged branch), message without the card number (no number, and Card 2011 against card 201).
+
+### D314 (c): attempts on the rows the design calls unreachable or leaves open
+
+- Row 7 (cat-file exit != 0): a real attempt in a temp folder, `git cat-file --batch` outside a repository: `fatal: not a git repository`, exit 128 (reachable; the real `command` turns it into RuntimeError). With empty stdin inside a repository: exit 0, empty output (row 6 reachable). Output header forms seen: `nosuch missing`, `<40hex> missing`, `<sha> tree 29`, `<sha> blob 2`, `<sha> commit 128`. The ambiguity header form (`<prefix> ambiguous`) was not captured; the test builds a real ambiguity (a blob whose sha shares the commit's 4 first characters, found by hashing, written with hash-object in a temp repository) and git rev-parse confirmed it ambiguous, so the row is reachable.
+- Raw committer line: `committer n <a@b.c> 1769898600 +0200` while `%cI` printed `2026-02-01T00:30:00+02:00`; the green must convert timestamp plus offset itself and keep UTC dates equal to the instant (git prints `Z` for them; fromisoformat handling in the check accepts both).
+- Discrepancy with the addendum: a rev-list failing with a CalledProcessError is NOT caught by run_check today (its except tuple is OSError, ValueError, RuntimeError, TypeError, AttributeError, KeyError), unlike the table's "exits 1, no traceback"; read from the code, not run; I pinned only RuntimeError and OSError for that row. The same applies to a CalledProcessError out of cat-file, which the green must catch itself (test row 7 pins exit 1 and no traceback for it).
+- Today's behaviours that differ from the design's prose, pinned as they are: a ref such as HEAD~1 is accepted as evidence and a blob, tree, missing object, ambiguous abbreviation and a message without the card number all give the same single line `... evidence <value> is not a reachable matching commit`.
+
+### Hostile-input list answers (also in the commit body, D167)
+
+- Criterion 1, disabled: n/a: the check has no switch to turn the reading off.
+- Criterion 1, unknown file: EvidenceHostileInputTests.test_unknown_files_under_the_records_folder_are_ignored.
+- Criterion 1, repeated: EvidenceHostileInputTests.test_repeated_record_keeps_the_earliest_adding_commit_and_date.
+- Criterion 1, reordered: EvidenceHostileInputTests.test_records_committed_out_of_card_order_are_compared_in_history_order.
+- Criteria 2 and 3: no list input.
+
+### The 18 tests and their results (W = worktree with the first green's change; M = scratch copy of main's scripts/mob_process.py)
+
+1. EvidenceCallCountTests.test_evidence_reads_are_one_cat_file_and_no_merge_base_rev_parse_or_show: W FAIL, M FAIL (predicted: W counts for 2 records {rev-list 1, log 1, merge-base 6, show 12, rev-parse 6}, for 6 records merge-base 18, show 36, rev-parse 18; M the same but log 4 and 12).
+2. EvidenceCallCountTests.test_only_decision_evidence_makes_no_evidence_reads: W ok, M ok (characterisation).
+3. EvidenceFixtureTests.test_valid_evidence_is_accepted_whatever_form_it_is_cited_in: W ok, M ok.
+4. test_unreachable_commit_is_not_a_reachable_matching_commit: W ok, M ok.
+5. test_missing_object_or_ref_is_not_a_reachable_matching_commit: W ok, M ok.
+6. test_blob_or_tree_cited_as_evidence_is_not_a_reachable_matching_commit: W ok, M ok.
+7. test_ambiguous_short_sha_is_not_a_reachable_matching_commit: W ok, M ok.
+8. test_message_without_the_card_number_is_not_a_reachable_matching_commit: W ok, M ok.
+9. test_committer_date_after_issue_closure_is_reported: W ok, M ok.
+10. test_committer_date_is_compared_as_an_instant_in_gits_cI_form: W ok, M ok.
+11. test_committer_date_before_the_previous_record_is_reported: W ok, M ok.
+12. test_commit_cited_by_two_cards_is_reported_as_reused_whatever_form_each_cites_it_in: W ok, M ok.
+13. test_a_record_citing_its_own_commit_is_reported: W ok, M ok.
+14. EvidenceHostileInputTests.test_unknown_files_under_the_records_folder_are_ignored: W ok, M ok.
+15. test_repeated_record_keeps_the_earliest_adding_commit_and_date: W ok, M ok.
+16. test_records_committed_out_of_card_order_are_compared_in_history_order: W ok, M ok.
+17. EvidenceGitFailureTests.test_failing_ancestry_map_is_reported_as_unreadable_input: W ok, M ok.
+18. test_failing_evidence_batch_is_contained: W ok, M ok (vacuous today, binds the green).
+Whole file on W: 29 tests, FAILED (failures=4): the call-count test (3 subtest failures, one test) and test_worktree_check_finishes_in_under_30_seconds (194 s for 65 records, the first green's known blocker); the other 25 pass, including the baseline equality. On M the worktree classes were not run (the scratch folder is not a repository); only the 18 new tests were, 17 ok and the call-count test failing.
+
+Next: the second green, started by the facilitator resuming the developer after the coach's verdict (D320, AC-152).

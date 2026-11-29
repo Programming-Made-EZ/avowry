@@ -46,3 +46,10 @@ Hostile-input list (D167):
 Sequence for the widened scope: the architect gives an outcome table for every new git call (the batched or cached evidence reads), the test author writes their tests first (a second red, with the hostile-input list answered in its commit body), then the second green.
 
 Next: Decider D320 on this correction and the widened scope, its proposal on its own line and verdict first (AC-126).
+
+## Note 2 (written 2026-11-29T04:46:20Z from date -u): two points the second red left open, settled by the facilitator before the second green
+
+- A tag cited as evidence: today's merge-base and show calls peel an annotated tag to its commit, so the second green keeps that: each evidence value is read as its commit (for example by asking the batch for `<value>^{commit}`), and a tag that points at a commit is treated exactly as that commit. A test for it is added in the second green's red-green pair if the green needs one; otherwise the QA revert table covers it.
+- A rev-list that fails with CalledProcessError: today run_check does not catch it, so it ends in a traceback. The card keeps today's behaviour (the slice's rule: no change to what the check enforces or prints); the retro raises it as a follow-up.
+
+Next: the second green, started by the facilitator resuming the developer after the coach's verdict (D320, AC-152).
