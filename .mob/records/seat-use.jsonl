@@ -4409,3 +4409,11 @@
 {"seat": "agy", "role": "decider voter", "context": "decider-developer", "card": "decider", "ts": "2026-11-29T01:46:42.296344Z", "event": "outcome", "outcome": "success", "duration_s": 316.42699820001144, "actual_model_by_wrapper_config": "gemini-3.8-flash-medium", "model_reported_by_cli": "gemini-3.8-flash-medium"}
 {"seat": "agy", "role": "decider voter", "context": "decider-productmanager", "card": "decider", "ts": "2026-11-29T01:46:42.375414Z", "event": "outcome", "outcome": "success", "duration_s": 300.30228720000014, "actual_model_by_wrapper_config": "gemini-3.8-flash-medium", "model_reported_by_cli": "gemini-3.8-flash-medium"}
 {"seat": "qwen", "role": "decider voter", "context": "decider-qareviewer", "card": "decider", "ts": "2026-11-29T01:46:42.456455Z", "event": "outcome", "outcome": "no_vote", "duration_s": 432.3595195999951, "actual_model_by_wrapper_config": "qwen3.6-35b-a3b", "model_reported_by_cli": "qwen3.6-35b-a3b"}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-29T02:07:16.749548Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-29T02:07:16.750205Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-29T02:07:16.750751Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: CA2C:14A95E:226B2B2:260372E:6B0B88E2)", "taken_at": "2026-11-29T02:07:16.751221Z"}
+{"event": "probe", "service": "cursor", "result": "error", "error": "Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable.", "taken_at": "2026-11-29T02:07:16.751899Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-29T02:07:16.752338Z"}
+{"event": "probe", "service": "muse", "result": "quota", "error": "…hem agent loop failed: model failed: API error 429 [request_id=8da3e38a-4d45-403d-ba54-2dbbf0ddff05]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)", "taken_at": "2026-11-29T02:07:16.753035Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-29T02:07:18.120776Z"}
