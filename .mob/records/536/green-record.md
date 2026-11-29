@@ -86,4 +86,25 @@ No branch is called unreachable, so no D314 (c) attempt is owed. This also resol
 
 Branch list: card-536 only (HEAD 59a3d04). Commit sha: 59a3d04e9e958a813de97ee6fb90e2de9858c977.
 
-Next: the QA revert table on this green commit, started by the facilitator seating the QA reviewer after the coach's verdict, before the refactor (D308, D310).
+## Refactor (ctx-536g)
+
+Commit: efbf4621c3c34db881441320ee86e4f60cc617a6 on card-536 (local only, no push), scripts/mob_process.py only, from 60f2e19. All edits made with the edit tool; no file was written through a shell string. No test changed.
+
+### What changed and why
+
+1. read_record_commits (new): the first-commit pass and its `--follow` walks moved out of check_records, so check_records no longer carries a 30-line git reader; it returns ({card: sha}, {card: date}) as before. Also fixes the stray `record_commits[card],record_dates[card]` spacing.
+2. parse_cat_file_batch (new): the cat-file output parser, separated from read_evidence_commits, which now only decides what each entry means.
+3. read_evidence_one (was the nested read_one): now a module-level function, still ONE function called by both the annotated-tag path and the batch-failure fallback (M4 kept: not split, so no new test was needed).
+4. M2: the offset-to-zone code is gone; `when` is `datetime.fromtimestamp(ts, utc).isoformat()`, the same instant (the regex still requires the `[+-]hhmm` tail, so the "no parsable committer line" branch is unchanged). The printed form changes from `+hh:mm` to `+00:00`, which nothing prints or pins.
+5. M1, M3, M5 and M6 were left as they are, as asked.
+Order note: the git log pass now runs before the cat-file batch (it did the other way round before); the two are independent.
+
+### Runs (times from date -u)
+
+- `python -m unittest tests.test_mob_process tests.test_mob_process_repeat_evidence`, 09:44:30Z to 09:46:35Z: Ran 90 tests in 124.2 s, OK.
+- `python -m unittest tests.test_mob_process_536`, 09:46:36Z to 10:09:27Z: Ran 33 tests in 1370.7 s, OK.
+- run_check on the worktree, quiet machine, 10:09:33Z to 10:09:57Z: 19.0 s, exit 1; calls: log 1 (14.1 s), cat-file 1 (1.9 s), rev-list 2, merge-base 1, show 1 (the last two from the MOB.md check), rev-parse 0.
+
+Branch list: card-536 only (HEAD efbf462). Commit sha: efbf4621c3c34db881441320ee86e4f60cc617a6.
+
+Next: QA's re-run of the revert table on the refactor commit, started by the facilitator after the coach's verdict (D310).
