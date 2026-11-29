@@ -1,0 +1,9 @@
+# Card 536: the message resuming the QA reviewer seat ctx-536q for the re-check of BT1 to BT3, committed before it is sent
+
+```
+The test author wrote your boundary tests BT1, BT2 and BT3 (60f2e19 on card-536; the "Boundary tests BT1 to BT3 (ctx-536r3)" section of ~/projects/phrase-lang/.mob/records/536/red-record.md). Re-check them: read the diff `git -C ~/projects/wt-536 diff 59a3d04 60f2e19`, confirm each test states your Given/When/Then, and re-run your own R1, R5 and D3 mutants (on your scratch clone, after updating it to 60f2e19) against the fast set: each must now fail. Judge the one stated departure: BT1 cites the two commits by lightweight tags because a record cannot hold its own adding commit's sha; is the rule still pinned? Then update your count and totals lines (D310 (b), D314 (b)) for the rows now covered.
+
+SAFETY: never push any repository; no gh or network calls; never change the worktree; no commits. FILE WRITING (the AC-139 rule): write and edit files only with your file-writing or edit tool. Never write or change a file through a shell string, a heredoc, sed, a python one-liner or any other shell command; if you catch yourself doing so, stop, restore the file with git checkout, redo the change with the edit tool, and say so in your record.
+
+Append a "## Re-check of BT1 to BT3 (ctx-536q)" section to ~/projects/phrase-lang/.mob/records/536/review.md with your file tool (do not commit), and change its FIRST line to SIGN-OFF or keep CHANGES; the section has the three mutant runs with times from `date -u`, the judgement on the tags, the new count and totals lines, and as its LAST line "Next: the refactor by the developer, then your re-run on the refactor commit, started by the facilitator after the coach's verdict (D308, D310)." (or the further changes asked for). Same rules as before. Reply with SIGN-OFF or CHANGES and the new count and totals lines.
+```
