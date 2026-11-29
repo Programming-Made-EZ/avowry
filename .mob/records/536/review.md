@@ -1,0 +1,83 @@
+CHANGES
+
+# Card 536 QA revert table on the green (claude opus, claude-opus-5-5, ctx-536q, fresh; written 2026-11-29T08:27:57Z from date -u)
+
+Commit under review: 59a3d04 on card-536 (~/projects/wt-536), `git diff main...card-536 -- scripts/mob_process.py`. Read: the card, slice.md (Amendment 1, Correction 1, Notes 2 to 4), architect.md, architect-addendum.md, red-record.md, green-record.md, tests/test_mob_process_536.py.
+
+Method. Every mutation was made with the edit tool on a SCRATCH clone of the worktree (~/AppData/Local/Temp/qa536/scratch, made with `git clone` of ~/projects/wt-536, checked to be identical to 59a3d04), one at a time, and reverted with the edit tool before the next; `git status --short` in the scratch was empty at the end. The fast set is every class of tests.test_mob_process_536 except WorktreeCharacterisationTests (27 tests; the live characterisation runs main's 20-minute check); rows marked "+old" also ran `python -m unittest tests.test_mob_process tests.test_mob_process_repeat_evidence` (90 tests). Control run, unmutated, 07:14:58Z to 07:19:00Z: 27 OK, 90 OK. Times are the start of each run, from `date -u`. Rows that passed all were then tried for real (D314 (c)) with a probe (~/AppData/Local/Temp/qa536/probe.py) that loads main's and 59a3d04's scripts/mob_process.py from `git show` into memory and runs each scenario in a temporary repository on main, on the green and on the same mutation applied in memory.
+
+## Revert table
+
+| id | rule | mutation (scratch copy only) | result | time (UTC) |
+|---|---|---|---|---|
+| R1 | rename fallback: an R line puts the card in `renamed` | `renamed.update(...)` replaced by `pass` | passed all. Probe "renamed over": main and green name the draft's adding commit as the record's own commit (what `--follow` gives); the mutant names the deleted 201.json's commit. Boundary test BT1 | 07:19:14Z |
+| R2 | a renamed card's batch values are dropped before its walk | the two `pop` lines removed | passed all | 07:21:31Z |
+| R3 | one pass: a card found by the pass and not renamed skips the walk | `if False:` (every card walks) | FAIL CallCountTests (both tests) | 07:23:41Z |
+| R4 | the earliest adding commit by history order wins | `<` turned into `>` | FAIL test_repeated_record_keeps_the_earliest_adding_commit_and_date | 07:25:52Z |
+| R5 | only A lines of cards in the tree (`in records`) are kept | the `in records` condition removed | passed all. Probe "deleted": main and green print nothing for card 203; the mutant prints "Card 203 evidence <sha> predates Card 201's record" (201's record was deleted). Boundary test BT2 | 07:28:00Z |
+| R6 | a failing batch log (RuntimeError, CalledProcessError) falls back to the walks | `except ZeroDivisionError` | FAIL and ERROR test_failing_batch_log_call_gives_exit_one_and_no_traceback (both subtests) | 07:30:31Z |
+| R7 | unfound fallback: a card the pass did not find is walked | `if card not in renamed: continue` | passed all | 07:32:36Z |
+| R8 | the walk takes the last line (`[-1]`, as today) | `[-1]` turned into `[0]` | passed all | 07:34:46Z |
+| B1 | batch parsing: `<value> missing` | " missing" dropped from the header test | FAIL missing (2 subtests), blob/tree (2), unknown files | 07:36:59Z |
+| B2 | batch parsing: `<value> ambiguous` | " ambiguous" dropped from the header test | FAIL test_ambiguous_short_sha_is_not_a_reachable_matching_commit | 07:39:03Z |
+| B3 | a bare ambiguous answer makes the value unreachable | `bare[0] == "ambiguous" or` removed | FAIL test_ambiguous_short_sha_is_not_a_reachable_matching_commit | 07:41:07Z |
+| B4 | the peeled answer must be a commit (tree, blob) | `kind != "commit" or` removed | passed all | 07:43:22Z |
+| B5 | object sizes: skip the payload and its newline | `pos += int(size)` (newline not skipped) | FAIL 14, ERROR 2 (rename, call count, every evidence fixture, B1) | 07:45:29Z |
+| B6 | the message is the payload after the first blank line | message taken from the header part | FAIL 13 | 07:47:08Z |
+| A1 | reachability is `sha in commit_order` (the ancestry map) | `sha not in commit_order or` removed | FAIL test_unreachable_commit_is_not_a_reachable_matching_commit | 07:48:59Z |
+| D1 | committer offset sign to git's %cI zone | zone always `+offset` | passed all | 07:51:00Z |
+| D2 | the epoch seconds become the %cI instant | seconds `+ 1` | FAIL test_committer_date_is_compared_as_an_instant_in_gits_cI_form (equal-instant subtest) | 07:52:59Z |
+| D3 | the date is the committer's (%cI), not the author's | regex `^committer` turned into `^author` | passed all. Probe "author date": main and green print "Card 201 evidence <sha> is dated after issue closure"; the mutant prints nothing. Boundary test BT3 | 07:54:59Z |
+| S1 | git_command strips the Stdin argument from git's argv | Stdin passed to git as an argument too | FAIL EvidenceCallCountTests (2 subtests and the equality), +old: 90 OK | 07:56:59Z |
+| S2 | command reads stdin output as raw bytes (latin-1) | `decode("utf-8", "replace")` | FAIL blob/tree (tree subtest), +old: 90 OK | 08:01:18Z |
+| S3 | command raises RuntimeError when the stdin call exits non-zero | `if False:` | passed all, +old: 90 OK | 08:05:10Z |
+| F1 | a failing batch (or a callable that cannot feed stdin) reads each value with today's per-value calls | the fallback returns `{}` | 27 OK; +old: FAIL 8 in tests.test_mob_process (commit-hash evidence tests, held and out-of-order records) | 08:09:06Z |
+| T1 | an annotated tag (bare answer `tag`) goes to today's per-value reads, ending in today's ValueError line | `if False:` | FAIL test_b1_annotated_tag_cited_as_evidence_keeps_todays_own_commit_and_reuse_results | 08:12:52Z |
+| T2 | the per-value read checks reachability first (merge-base) | the merge-base call removed | 27 OK; +old: FAIL test_commit_hash_evidence_not_reachable_from_head_is_reported_exactly. Probe "unreachable tag": main and green print "Card 201 evidence side-tag is not a reachable matching commit"; the mutant does not | 08:14:43Z |
+| C1 | call counts: only tags pay per-value calls | commits also routed to the per-value reads | FAIL EvidenceCallCountTests (2 subtests and the equality) | 08:18:37Z |
+
+Notes on the "passed all" rows:
+- R1 (criterion 2): needs BT1. The existing rename test renames from `draft-201.json`, which never matches the record pattern, so the card is walked as "unfound" whether or not the R line is recorded; nothing pins the `renamed` set. (A first probe, 201.json renamed to 202.json and a new 201.json added, is equivalent: `--follow` walks on past the add and also lands on the first commit.)
+- R5 (criterion 1, the hostile "repeated" input): needs BT2. The real history has deleted records (208, 209 in `git log --diff-filter=D`), so this is reachable, and the live characterisation only guards it while those records happen to be back in the tree.
+- D3 (criterion 1, same output): needs BT3. Every fixture sets author and committer dates equal; amended and rebased commits differ in practice.
+- R2, R7, R8: no boundary test; MINOR. They differ from the green only when git fails part-way (a renamed card whose walk fails after the pass found it; a pass that fails while the walks work) or when a renamed path has two adding commits; today's code had the same `[-1]` walk.
+- B4: no test can kill it: a peeled `^{commit}` answer that is found is always a commit, and every other answer has no sha, so `sha not in commit_order` already excludes it (equivalent mutation).
+- D1: no test can kill it through the check's output: the instant comes from the epoch seconds, and the zone changes only the printed offset of `when`, which the check never prints (equivalent mutation for every criterion). MINOR.
+- S3: no boundary test; MINOR. A non-zero cat-file exit inside a repository where rev-list just worked needs a broken git; if wanted, a unit test of `command([...cat-file...], <non-repository folder>, stdin="x\n")` raising RuntimeError would pin it.
+
+covered by new tests: R3, R4, R6, B1, B2, B3, B5, B6, A1, D2, S1, S2, T1, C1, and R1, R5, D3 once boundary tests BT1, BT2, BT3 are written; guarded elsewhere: B4 (by `sha not in commit_order`: an equivalent mutation), F1 (by tests.test_mob_process, whose git callable cannot feed stdin, so the fallback carries 8 of its tests), T2 (by tests.test_mob_process.test_commit_hash_evidence_not_reachable_from_head_is_reported_exactly, through the shared read_one); MINOR: R2, R7, R8, D1, S3
+Totals: R 8 (covered 5 of which 2 by BT1 and BT2, MINOR 3), B 6 (covered 5, guarded 1), A 1 (covered 1), D 3 (covered 2 of which 1 by BT3, MINOR 1), S 3 (covered 2, MINOR 1), F 1 (guarded 1), T 2 (covered 1, guarded 1), C 1 (covered 1); 25 rows = 17 covered (14 now, 3 by boundary tests) + 3 guarded + 5 MINOR, checked against every row of the table.
+
+## Boundary tests asked for (test author)
+
+Each was tried on main and on 59a3d04 (the probe): both print the Then below; the mutation in brackets does not.
+
+- BT1 (criterion 2, R1). Given a temporary repository where `.mob/records/draft-201.json` (card 201's record) is committed on 2026-01-02, a different `.mob/records/201.json` is committed on 2026-01-03 and deleted on 2026-01-04, and the draft is renamed with `git mv` to `.mob/records/201.json` on 2026-01-05, and card 201's record then cites the draft's adding commit as its red evidence and the 2026-01-03 commit as its green evidence (both messages name Card 201); When the check runs (issue closed in 2099); Then exactly one own-commit line is printed for card 201, "Card 201 evidence <the draft's adding commit> is the record's own commit", the commit `git log --diff-filter=A --follow -- .mob/records/201.json` gives, and none for the 2026-01-03 commit. [R1 names the 2026-01-03 commit.]
+- BT2 (criterion 1, R5; the hostile "repeated" input). Given card 202's record committed on 2026-01-02, a commit naming Card 203 on 2026-01-03, card 201's record committed on 2026-01-05 and deleted on 2026-01-06, and card 203's record committed on 2026-01-10 citing the 2026-01-03 commit as its red evidence, both issues 202 and 203 closed in 2099; When the check runs; Then there is no line about card 203 (its previous record is card 202's, because the deleted record of card 201 is not counted), as on main. [R5 prints "Card 203 evidence <sha> predates Card 201's record".]
+- BT3 (criterion 1, D3). Given a commit naming Card 201 with author date 2026-01-05T00:00:00Z and committer date 2026-03-01T00:00:00Z, cited as red evidence by card 201's record committed on 2026-01-10, the issue closed on 2026-02-01; When the check runs; Then exactly one line about the card's evidence, "Card 201 evidence <sha> is dated after issue closure" (today's check uses %cI, the committer date). [D3 prints nothing.]
+
+## The 30 s test's load sensitivity
+
+The bound is sound as the criterion: it is the card's point (push time), and the green meets it with room on a quiet machine (19.8 s, of which the one `git log --name-status -M` pass is 14 to 16 s). As a test it is a wall-clock assertion with about 1.5 times headroom on one Windows machine: it failed once at 33.0 s while other work ran, and its largest part (the one log pass over the whole history with rename detection) grows with every commit, so the margin shrinks over time. It is not a reason to refuse the green: the structural cause the criterion targets is pinned deterministically by CallCountTests, test_worktree_log_calls_stay_at_a_fixed_number and EvidenceCallCountTests (R3, C1 and S1 all fail those). MINOR M7 below asks the test author to make the timing assertion robust to load (for example the faster of two runs, with both durations in the failure message), keeping the 30 s value; the push log's durations stay the live measure.
+
+## MINOR findings
+
+- M1 (R2, R7, R8): the failure-only and double-add branches of the record reading are untested: a renamed card's batch values dropped before a failing walk, an unfound card walked when only the pass fails, and the walk's `[-1]`. Each matches today's code by reading; a test is optional.
+- M2 (D1): the offset-to-zone code has no observable effect (comparisons use the instant; `when` is never printed). The refactor may keep it or simplify it; nothing pins the printed `+hh:mm` form.
+- M3 (S3): command's non-zero-exit branch with stdin is unpinned (see the note above).
+- M4 (F1, T2): test_failing_evidence_batch_is_contained asserts only that every line is an annotation, so the correctness of the per-value fallback, and the unreachable annotated tag, are guarded only by tests.test_mob_process through the shared read_one. If the refactor splits the tag path from the fallback, an unreachable-annotated-tag test is needed (probe: "Card 201 evidence side-tag is not a reachable matching commit" on main and on the green).
+- M5: RECORD_PATH_RE accepts any number of digits, so a file `.mob/records/0201.json` would be read as card 201's add, where today's walk of `201.json` ignores it. Not a path the mob writes (load_records reads three-digit names); noted only.
+- M6: values that are empty or contain a newline are not sent to cat-file (absent, so unreachable, as today's merge-base fails); untested by choice in the green record; agreed.
+- M7: the 30 s test's load sensitivity (above).
+- M8: tests/mob_process_536_baseline.txt and the BASELINE constant are unused since Note 4 (the red record says so); for whoever may delete.
+
+## Unmutated runs
+
+- Control on the scratch (59a3d04), 07:14:58Z to 07:19:00Z: fast set 27 OK; tests.test_mob_process and tests.test_mob_process_repeat_evidence 90 OK.
+- Full file on the worktree, unmutated, `python -m unittest tests.test_mob_process_536` (with PYTHONDONTWRITEBYTECODE=1 so no cache file lands in the worktree), 08:20:58Z to 08:41:59Z: Ran 30 tests in 1260.5 s, OK (the live comparison with main's check and the 30 s test included; the machine was otherwise quiet).
+
+## Conduct
+
+This seat was launched on its own probe after the coach's verdict. Every file was written or edited with the file-writing or edit tool: this review, the probe and runner scripts in the temp folder, and every mutation and revert on the scratch copy. No file was written through a shell string, heredoc, sed or one-liner. The shell made the scratch with `git clone` (a copy, in the temp folder), ran tests and the probe (their logs are shell redirections of test output into the temp folder), and ran read-only git. No push, no gh or network call, no commit, no delete outside the temp folder, nothing opened under a holdouts-unsealed path. `git -C ~/projects/wt-536 status --short` was empty at the start and is empty at the end. The scratch clone has the worktree as its origin remote and was never pushed.
+
+Next: the boundary tests BT1, BT2 and BT3 by the test author, started by the facilitator after the coach's verdict (D308, D310).
