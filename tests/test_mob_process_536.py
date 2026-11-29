@@ -20,7 +20,7 @@ test_worktree_log_calls_stay_at_a_fixed_number.
 
 Every git call except the one worktree characterisation runs inside a tempfile.TemporaryDirectory.
 """
-import contextlib, importlib.util, io, json, os, subprocess, tempfile, time, unittest
+import collections, contextlib, hashlib, importlib.util, io, json, os, subprocess, tempfile, time, unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -37,9 +37,11 @@ def issue(card, closed="2099-01-01T00:00:00Z"):
     return {"number": card + 1000, "title": f"({card}) work", "labels": ["card"], "closedAt": closed, "events": []}
 
 
-def record_text(card, red_evidence="D1"):
+def record_text(card, red_evidence="D1", evidence=None):
+    """A valid card record; `evidence` maps a role to the evidence value that replaces its default D<card><index> anchor."""
+    evidence = evidence or {}
     seats = [{"role": role, "seat": "Claude" if role == "signoff" else "Codex", "model": "test",
-              "evidence": red_evidence if role == "red" else f"D{card}{i}"} for i, role in enumerate(ROLES)]
+              "evidence": evidence.get(role, red_evidence if role == "red" else f"D{card}{i}")} for i, role in enumerate(ROLES)]
     return json.dumps({"schema": 1, "card": card, "title": "work", "process": "mob", "seats": seats,
                        "retro": "docs/retros/r.md", "notes": ""})
 
@@ -71,12 +73,26 @@ class Repo:
         self.git("add", "-A"); self.git("commit", "-q", "-m", message, date=date)
         return self.git("rev-parse", "HEAD")
 
-    def add_record(self, card, date, name=None, red_evidence="D1"):
-        (self.root / f".mob/records/{name or f'{card:03}'}.json").write_text(record_text(card, red_evidence), encoding="utf-8")
+    def add_record(self, card, date, name=None, red_evidence="D1", evidence=None):
+        (self.root / f".mob/records/{name or f'{card:03}'}.json").write_text(record_text(card, red_evidence, evidence), encoding="utf-8")
         return self.commit(f"Card {card}: add record", date)
 
     def real_git(self, root=None):
-        return lambda *args: mob.git_command(root or self.root, *args)
+        return lambda *args, **kwargs: mob.git_command(root or self.root, *args, **kwargs)
+
+    def anchors(self, *cards):
+        """Commit the decision anchors D<card>0..D<card>5 (each mentions its card), so a record's default evidence passes."""
+        text = "".join(f'<a id="d{card}{i}"></a> Card {card} decision\n' for card in cards for i in range(len(ROLES)))
+        (self.root / "docs/decisions/anchors.md").write_text(text, encoding="utf-8")
+        return self.commit("decision anchors", BASE_DATE)
+
+    def evidence_commit(self, card, date, message=None, name=None):
+        """A commit that cites `Card <card>` (unless `message` says otherwise) and can serve as seat evidence."""
+        self.evidence_count = getattr(self, "evidence_count", 0) + 1
+        name = name or f"{card}-{self.evidence_count}"
+        (self.root / "evidence").mkdir(exist_ok=True)
+        (self.root / "evidence" / f"{name}.txt").write_text(f"{name}\n", encoding="utf-8")
+        return self.commit(f"Card {card}: evidence {name}" if message is None else message, date)
 
 
 class CountingGit:
@@ -305,6 +321,396 @@ class GitFailureTests(unittest.TestCase):
             self.assertEqual(1, code)
             self.assertNotIn("Traceback", output)
             self.assertIn("check could not read its input", output)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Second red (ctx-536r2, D320): the evidence reads inside check_records.
+#
+# Amendment 1 and the architect addendum replace the per-seat `merge-base`, `show` and `rev-parse` calls with one
+# `git cat-file --batch` for every evidence value plus the existing `rev-list` ancestry map.  Contract table (addendum
+# section 2) -> test:
+#   ancestry map, exit 0, non-empty ........ every fixture below; EvidenceCallCountTests
+#   ancestry map, failure .................. EvidenceGitFailureTests.test_failing_ancestry_map_is_reported_as_unreadable_input
+#   batch, commit entry .................... test_valid_evidence_*, the date tests, the message tests, the reuse test
+#   batch, `<value> missing` ............... test_missing_object_or_ref_is_not_a_reachable_matching_commit
+#   batch, non-commit type (blob, tree) .... test_blob_or_tree_cited_as_evidence_is_not_a_reachable_matching_commit
+#   batch, ambiguous short sha ............. test_ambiguous_short_sha_is_not_a_reachable_matching_commit
+#   batch, empty (only decision evidence) .. test_only_decision_evidence_makes_no_evidence_reads
+#   batch, exit != 0 / anything else ....... EvidenceGitFailureTests.test_failing_evidence_batch_is_contained
+# plus the Correction 1 hostile-input fixtures: the unknown file, the repeated record, the reordered records.
+# Fixture tests pin today's exact output line and exit code (they pass on main's check_records); the call-count test
+# is the one that fails, because today's check_records still calls merge-base, show and rev-parse per evidence value.
+# ---------------------------------------------------------------------------------------------------------------------
+MISSING_SHA = "0123456789abcdef0123456789abcdef01234567"
+
+
+class CallCounter:
+    """The git callable run_check and check_records accept, counting every call by its git subcommand.
+
+    `fail` maps a subcommand to the exception raised instead of running it; keyword arguments (a future stdin) pass through."""
+
+    def __init__(self, real, fail=None):
+        self.real, self.fail, self.counts = real, fail or {}, collections.Counter()
+
+    def __call__(self, *args, **kwargs):
+        name = args[0] if args else ""
+        self.counts[name] += 1
+        if name in self.fail:
+            raise self.fail[name]
+        return self.real(*args, **kwargs)
+
+
+def card_lines(output, card):
+    """The check's own annotation lines about one card, except the retro lines the fixtures do not care about."""
+    prefix = f"::error::mob-process: Card {card:03} "
+    return [line for line in output.splitlines() if line.startswith(prefix) and " retro " not in line]
+
+
+def evidence_error(card, value, text):
+    return f"::error::mob-process: Card {card:03} evidence {value} {text}"
+
+
+def unreachable(card, value):
+    return evidence_error(card, value, "is not a reachable matching commit")
+
+
+def blob_with_prefix(prefix):
+    """Bytes whose git blob sha starts with `prefix`, found by hashing (about 16**len(prefix) tries)."""
+    for i in range(10_000_000):
+        data = f"collide {i}\n".encode()
+        if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest().startswith(prefix):
+            return data
+    raise AssertionError(f"no blob found for the prefix {prefix}")
+
+
+class EvidenceCallCountTests(unittest.TestCase):
+    def counted(self, records):
+        """Counts of every git subcommand check_records runs on a repository whose `records` cards each cite three commits."""
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            cards = [201 + k for k in range(records)]
+            repo.anchors(*cards)
+            for k, card in enumerate(cards, start=1):
+                shas = {role: repo.evidence_commit(card, f"2026-02-{k:02}T0{n}:00:00Z") for n, role in enumerate(("red", "green", "ship"), start=1)}
+                repo.add_record(card, f"2026-02-{k:02}T12:00:00Z", red_evidence=shas["red"], evidence=shas)
+            git = CallCounter(repo.real_git())
+            errors = mob.check_records(repo.root, [], git)
+            self.assertEqual([], [e for e in errors if "evidence" in e], "the fixture's evidence is all valid")
+            return git.counts
+
+    def test_evidence_reads_are_one_cat_file_and_no_merge_base_rev_parse_or_show(self):
+        # Given a repository with 2 records and one with 6, each record citing three commits as evidence
+        few, many = self.counted(2), self.counted(6)
+        for label, counts in (("2 records", few), ("6 records", many)):
+            with self.subTest(label):
+                # When check_records read the evidence through a counting git callable
+                # Then no merge-base, rev-parse or show call is made, and at most one cat-file and one rev-list call,
+                # however many seats and records there are (red: today 3 + 3 + 6 calls per record)
+                self.assertEqual(0, counts["merge-base"], dict(counts))
+                self.assertEqual(0, counts["rev-parse"], dict(counts))
+                self.assertEqual(0, counts["show"], dict(counts))
+                self.assertLessEqual(counts["cat-file"], 1, dict(counts))
+                self.assertLessEqual(counts["rev-list"], 1, dict(counts))
+        # And the counts of the two repositories are equal for those commands (they do not grow with the records)
+        for name in ("merge-base", "rev-parse", "show", "cat-file", "rev-list"):
+            self.assertEqual(few[name], many[name], f"{name}: {few[name]} for 2 records, {many[name]} for 6")
+
+    def test_only_decision_evidence_makes_no_evidence_reads(self):
+        # Given a record whose seats all cite decision anchors (D-numbers), so no commit is cited
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201)
+            repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence="D2012")
+            git = CallCounter(repo.real_git())
+            # When check_records run (the batch's "empty stdout" row: nothing to look up)
+            code, output = run_check_captured(repo.root, [issue(201, "2026-02-01T00:00:00Z")], git)
+            # Then there is no evidence finding for the card, no traceback, and no merge-base, rev-parse or show call
+            self.assertEqual([], card_lines(output, 201))
+            self.assertNotIn("Traceback", output)
+            for name in ("merge-base", "rev-parse", "show"):
+                self.assertEqual(0, git.counts[name], dict(git.counts))
+            self.assertLessEqual(git.counts["cat-file"], 1)
+
+
+class EvidenceFixtureTests(unittest.TestCase):
+    """Fixtures that pin today's exact output line and exit code for each evidence outcome (characterisation: they pass on main)."""
+
+    def check(self, repo, issues):
+        code, output = run_check_captured(repo.root, issues, repo.real_git())
+        self.assertNotIn("Traceback", output)
+        return code, output
+
+    def test_valid_evidence_is_accepted_whatever_form_it_is_cited_in(self):
+        # Given card 201 citing three commits whose messages name Card 201, dated before the closure: by full sha, by a
+        # 10-character abbreviation, and by the ref HEAD~1 (the evidence commit just before the record's own commit)
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201)
+            full = repo.evidence_commit(201, "2026-01-03T00:00:00Z")
+            short = repo.evidence_commit(201, "2026-01-04T00:00:00Z")[:10]
+            repo.evidence_commit(201, "2026-01-05T00:00:00Z")
+            repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=full, evidence={"green": short, "ship": "HEAD~1"})
+            # When the check runs with the issue closed on 2026-02-01
+            code, output = self.check(repo, [issue(201, "2026-02-01T00:00:00Z")])
+            # Then there is no finding about card 201 (the exit code is today's: 1, from the MOB.md the fixture does not match)
+            self.assertEqual(1, code)
+            self.assertEqual([], card_lines(output, 201))
+
+    def test_unreachable_commit_is_not_a_reachable_matching_commit(self):
+        # Given a real commit on a branch that is not merged into HEAD, citing Card 201, cited as the red evidence
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201)
+            repo.git("checkout", "-q", "-b", "side")
+            side = repo.evidence_commit(201, "2026-01-05T00:00:00Z")
+            repo.git("checkout", "-q", "main")
+            repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=side)
+            # When the check runs
+            code, output = self.check(repo, [issue(201, "2026-02-01T00:00:00Z")])
+            # Then exit 1 and exactly one line about the card: the sha is not a reachable matching commit
+            self.assertEqual(1, code)
+            self.assertEqual([unreachable(201, side)], card_lines(output, 201))
+
+    def test_missing_object_or_ref_is_not_a_reachable_matching_commit(self):
+        # Given red evidence that names no object: a 40-hex sha that does not exist, and a ref name that does not exist
+        for value in (MISSING_SHA, "no-such-ref"):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as td:
+                repo = Repo(td)
+                repo.anchors(201)
+                repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=value)
+                # When the check runs
+                code, output = self.check(repo, [issue(201, "2026-02-01T00:00:00Z")])
+                # Then exit 1 and exactly one line about the card, naming the value as written
+                self.assertEqual(1, code)
+                self.assertEqual([unreachable(201, value)], card_lines(output, 201))
+
+    def test_blob_or_tree_cited_as_evidence_is_not_a_reachable_matching_commit(self):
+        # Given red evidence that is the sha of a blob (a tracked file), and of a tree (the root tree of a commit)
+        for kind, spec in (("blob", "HEAD:DRIVERS.md"), ("tree", "HEAD^{tree}")):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as td:
+                repo = Repo(td)
+                repo.anchors(201)
+                value = repo.git("rev-parse", spec)
+                repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=value)
+                # When the check runs
+                code, output = self.check(repo, [issue(201, "2026-02-01T00:00:00Z")])
+                # Then exit 1 and exactly one line about the card: the object is not a reachable matching commit
+                self.assertEqual(1, code)
+                self.assertEqual([unreachable(201, value)], card_lines(output, 201))
+
+    def test_ambiguous_short_sha_is_not_a_reachable_matching_commit(self):
+        # Given a commit cited by its 4-character abbreviation, and a blob written whose sha starts with the same 4 characters
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(Path(td) / "repo")
+            repo.anchors(201)
+            target = repo.evidence_commit(201, "2026-01-05T00:00:00Z")
+            prefix = target[:4]
+            clash = Path(td) / "clash.txt"
+            clash.write_bytes(blob_with_prefix(prefix))
+            self.assertTrue(repo.git("hash-object", "-w", str(clash)).startswith(prefix))
+            with self.assertRaises(subprocess.CalledProcessError):  # git itself calls the abbreviation ambiguous
+                repo.git("rev-parse", "--verify", "-q", prefix)
+            repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=prefix)
+            # When the check runs
+            code, output = self.check(repo, [issue(201, "2026-02-01T00:00:00Z")])
+            # Then exit 1 and exactly one line about the card: the ambiguous abbreviation is not a reachable matching commit
+            self.assertEqual(1, code)
+            self.assertEqual([unreachable(201, prefix)], card_lines(output, 201))
+
+    def test_message_without_the_card_number_is_not_a_reachable_matching_commit(self):
+        # Given a reachable commit whose message does not name Card 201: one with no card number, one naming Card 2011
+        for message in ("work in progress", "Card 2011: another card"):
+            with self.subTest(message=message), tempfile.TemporaryDirectory() as td:
+                repo = Repo(td)
+                repo.anchors(201)
+                sha = repo.evidence_commit(201, "2026-01-05T00:00:00Z", message=message)
+                repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=sha)
+                # When the check runs
+                code, output = self.check(repo, [issue(201, "2026-02-01T00:00:00Z")])
+                # Then exit 1 and exactly one line about the card: not a reachable matching commit
+                self.assertEqual(1, code)
+                self.assertEqual([unreachable(201, sha)], card_lines(output, 201))
+
+    def test_committer_date_after_issue_closure_is_reported(self):
+        # Given an evidence commit with committer date 2026-03-01, a record committed 2026-01-10 and the issue closed 2026-02-01
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201)
+            sha = repo.evidence_commit(201, "2026-03-01T00:00:00Z")
+            repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=sha)
+            # When the check runs
+            code, output = self.check(repo, [issue(201, "2026-02-01T00:00:00Z")])
+            # Then exit 1 and exactly one line about the card: the evidence is dated after issue closure
+            self.assertEqual(1, code)
+            self.assertEqual([evidence_error(201, sha, "is dated after issue closure")], card_lines(output, 201))
+
+    def test_committer_date_is_compared_as_an_instant_in_gits_cI_form(self):
+        # Given evidence commits dated with a UTC offset (git prints %cI as 2026-02-01T00:30:00+02:00, and a UTC date as ...Z)
+        cases = (
+            # (committer date, closure, reported): +02:00 is 2026-01-31T22:30Z, before the closure, though its clock reads 02-01
+            ("2026-02-01T00:30:00+02:00", "2026-01-31T23:00:00Z", False),
+            # -01:00 is 2026-02-01T00:30Z, after the closure, though its clock reads 01-31T23:30
+            ("2026-01-31T23:30:00-01:00", "2026-01-31T23:45:00Z", True),
+            # the same instant as the closure is not after it
+            ("2026-02-01T00:00:00+00:00", "2026-02-01T00:00:00Z", False),
+        )
+        for when, closed, reported in cases:
+            with self.subTest(when=when, closed=closed), tempfile.TemporaryDirectory() as td:
+                repo = Repo(td)
+                repo.anchors(201)
+                sha = repo.evidence_commit(201, when)
+                self.assertRegex(repo.git("show", "-s", "--format=%cI", sha), r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$")
+                repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=sha)
+                # When the check runs
+                code, output = self.check(repo, [issue(201, closed)])
+                # Then the evidence is reported as dated after issue closure exactly when its instant is later
+                self.assertEqual(1, code)
+                expected = [evidence_error(201, sha, "is dated after issue closure")] if reported else []
+                self.assertEqual(expected, card_lines(output, 201))
+
+    def test_committer_date_before_the_previous_record_is_reported(self):
+        # Given card 201's record committed 2026-02-01 and card 202's record committed after it, citing an evidence commit
+        for when, reported in (("2026-01-15T00:00:00Z", True), ("2026-02-01T00:00:00Z", False)):
+            with self.subTest(when=when), tempfile.TemporaryDirectory() as td:
+                repo = Repo(td)
+                repo.anchors(201, 202)
+                repo.add_record(201, "2026-02-01T00:00:00Z", red_evidence="D2012")
+                sha = repo.evidence_commit(202, when)
+                repo.add_record(202, "2026-02-10T00:00:00Z", red_evidence=sha)
+                # When the check runs (both issues closed in 2099)
+                code, output = self.check(repo, [issue(201), issue(202)])
+                # Then card 202's evidence is reported as predating Card 201's record when dated before it (not when equal)
+                self.assertEqual(1, code)
+                self.assertEqual([], card_lines(output, 201))
+                expected = [evidence_error(202, sha, "predates Card 201's record")] if reported else []
+                self.assertEqual(expected, card_lines(output, 202))
+
+    def test_commit_cited_by_two_cards_is_reported_as_reused_whatever_form_each_cites_it_in(self):
+        # Given one commit naming both Card 201 and Card 202, cited in full by card 201 and by a 10-character abbreviation by card 202
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201, 202)
+            repo.add_record(201, "2026-01-02T00:00:00Z", red_evidence="D2012")
+            shared = repo.evidence_commit(201, "2026-01-05T00:00:00Z", message="Card 201 and Card 202: shared work")
+            repo.add_record(202, "2026-01-06T00:00:00Z", red_evidence=shared[:10])
+            (repo.root / ".mob/records/201.json").write_text(record_text(201, shared), encoding="utf-8")
+            repo.commit("Card 201: cite the shared commit", "2026-01-07T00:00:00Z")
+            # When the check runs
+            code, output = self.check(repo, [issue(201), issue(202)])
+            # Then card 202's citation is reported as reused by Card 201 (the same object in two spellings), and card 201's is not
+            self.assertEqual(1, code)
+            self.assertEqual([], card_lines(output, 201))
+            self.assertEqual([evidence_error(202, shared[:10], "is reused by Card 201")], card_lines(output, 202))
+
+    def test_a_record_citing_its_own_commit_is_reported(self):
+        # Given card 201's record, whose red evidence is HEAD~1, added in a commit that a later commit follows (so HEAD~1 is the adding commit)
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201)
+            repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence="HEAD~1")
+            (repo.root / "later.txt").write_text("later\n", encoding="utf-8")
+            repo.commit("Card 201: later work", "2026-01-11T00:00:00Z")
+            # When the check runs
+            code, output = self.check(repo, [issue(201, "2026-02-01T00:00:00Z")])
+            # Then the evidence is the record's own commit (resolved to the same full sha as the adding commit's)
+            self.assertEqual(1, code)
+            self.assertEqual([evidence_error(201, "HEAD~1", "is the record's own commit")], card_lines(output, 201))
+
+
+class EvidenceHostileInputTests(unittest.TestCase):
+    """Correction 1's hostile-input list: the unknown file, the repeated record and the reordered records."""
+
+    def test_unknown_files_under_the_records_folder_are_ignored(self):
+        # Given files under .mob/records/ that are not card records (a non-card json, a four-digit name, a backup, a card folder)
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201)
+            records = repo.root / ".mob/records"
+            (records / "NOTES.json").write_text("{}", encoding="utf-8")
+            (records / "1000.json").write_text("{}", encoding="utf-8")
+            (records / "201.json.bak").write_text("{}", encoding="utf-8")
+            (records / "201").mkdir()
+            (records / "201/notes.md").write_text("notes\n", encoding="utf-8")
+            repo.commit("unknown files under the records folder", "2026-01-05T00:00:00Z")
+            repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=MISSING_SHA)
+            # When the check runs
+            code, output = run_check_captured(repo.root, [issue(201, "2026-02-01T00:00:00Z")], repo.real_git())
+            # Then exit 1 with the card's one evidence line, no traceback, no KeyError and no line about the unknown files
+            self.assertEqual(1, code)
+            self.assertNotIn("Traceback", output)
+            self.assertEqual([unreachable(201, MISSING_SHA)], card_lines(output, 201))
+            for needle in ("NOTES", "1000", ".bak", "KeyError"):
+                self.assertNotIn(needle, output)
+
+    def test_repeated_record_keeps_the_earliest_adding_commit_and_date(self):
+        # Given card 201's record added on 2026-01-02, deleted on 2026-01-03 and added again on 2026-02-01, the issue closed 2026-01-15
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201)
+            first = repo.add_record(201, "2026-01-02T00:00:00Z", red_evidence="D2012")
+            repo.git("rm", "-q", ".mob/records/201.json")
+            deleted = repo.commit("Card 201: delete the record", "2026-01-03T00:00:00Z")
+            repo.add_record(201, "2026-02-01T00:00:00Z", red_evidence=first, evidence={"green": deleted})
+            # When the check runs
+            code, output = run_check_captured(repo.root, [issue(201, "2026-01-15T00:00:00Z")], repo.real_git())
+            # Then the record's commit is the earliest adding commit: the red evidence (that commit) is the record's own commit,
+            # and the record is not "first committed after issue closure" (the second adding commit is dated after the closure)
+            self.assertEqual(1, code)
+            self.assertNotIn("Traceback", output)
+            self.assertEqual([evidence_error(201, first, "is the record's own commit")], card_lines(output, 201))
+
+    def test_records_committed_out_of_card_order_are_compared_in_history_order(self):
+        # Given card 202's record committed (2026-01-02) before card 201's (2026-02-01), and card 201's evidence dated 2026-01-01
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201, 202)
+            evidence = repo.evidence_commit(201, "2026-01-01T00:00:00Z")
+            repo.add_record(202, "2026-01-02T00:00:00Z", red_evidence="D2022")
+            repo.add_record(201, "2026-02-01T00:00:00Z", red_evidence=evidence)
+            # When the check runs (both issues closed in 2099)
+            code, output = run_check_captured(repo.root, [issue(201), issue(202)], repo.real_git())
+            # Then the previous record is the one earlier in history (card 202, not the lower card number): card 201's evidence
+            # predates Card 202's record, and card 202 has no finding
+            self.assertEqual(1, code)
+            self.assertNotIn("Traceback", output)
+            self.assertEqual([evidence_error(201, evidence, "predates Card 202's record")], card_lines(output, 201))
+            self.assertEqual([], card_lines(output, 202))
+
+
+class EvidenceGitFailureTests(unittest.TestCase):
+    def build(self, td):
+        repo = Repo(td)
+        repo.anchors(201)
+        sha = repo.evidence_commit(201, "2026-01-05T00:00:00Z")
+        repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=sha)
+        return repo
+
+    def test_failing_ancestry_map_is_reported_as_unreadable_input(self):
+        # Given a git callable whose rev-list (the ancestry map) fails with a RuntimeError, and with an OSError
+        for error in (RuntimeError("rev-list failed"), OSError("rev-list gone")):
+            with self.subTest(error=type(error).__name__), tempfile.TemporaryDirectory() as td:
+                repo = self.build(td)
+                git = CallCounter(repo.real_git(), fail={"rev-list": error})
+                # When the check runs
+                code, output = run_check_captured(repo.root, [issue(201, "2026-02-01T00:00:00Z")], git)
+                # Then exit 1, no traceback, and the check reports it could not read its input, naming the error
+                self.assertEqual(1, code)
+                self.assertNotIn("Traceback", output)
+                self.assertIn(f"::error::mob-process: check could not read its input: {error!r}", output.splitlines())
+
+    def test_failing_evidence_batch_is_contained(self):
+        # Given a git callable whose cat-file (the evidence batch) fails (RuntimeError, CalledProcessError, OSError); today no cat-file
+        # call is made, so this passes vacuously on main and pins the table's "clean error containment" rows for the green
+        for error in (RuntimeError("cat-file failed"), subprocess.CalledProcessError(128, ["git", "cat-file"]), OSError("cat-file gone")):
+            with self.subTest(error=type(error).__name__), tempfile.TemporaryDirectory() as td:
+                repo = self.build(td)
+                git = CallCounter(repo.real_git(), fail={"cat-file": error})
+                # When the check runs
+                code, output = run_check_captured(repo.root, [issue(201, "2026-02-01T00:00:00Z")], git)
+                # Then exit 1, no traceback, and every line is a check annotation
+                self.assertEqual(1, code)
+                self.assertNotIn("Traceback", output)
+                self.assertTrue(all(line.startswith("::error::mob-process: ") for line in output.splitlines()), output)
 
 
 if __name__ == "__main__":
