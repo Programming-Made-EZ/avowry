@@ -2119,3 +2119,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/owner-2026-11-28/d315-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/process/owner-2026-11-28/d315-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D316: Corrective checklists from the coach, with evidence-based proof, codified (owner direction, 2026-11-28) (ADOPTED)
+
+- Date: 2026-11-28. The product owner directed it on 2026-11-28 (call about 12:10 PT, addendum about 12:20 PT, relayed by the owner's assistant through Dispatch). Classed under D299 as an owner direction: this vote adopted its wording and place. Proposal .mob/records/process/owner-2026-11-28/proposal-d316.md, committed with its own line and coach verdict before the voters.
+- When the mob is not following its own guidelines or the working agreement (a CI/CD violation, a breach of the agreement, another process failure), the coach opens a corrective checklist (CC-001, ...) naming the violation, the evidence, the items to check at each loop, the owner and what clears it.
+- The facilitator works every open checklist at every feedback loop (card kickoff, each red, green and refactor step and driver rotation, review and sign-off, CI result, pre-push, retro) before the loop's own step, and records the result in that step's commit.
+- Every check has an evidence-based test that proves it was done: an output the coach or an automated check can inspect (a log line, CI output, a file, a commit record, a committed row); a statement is not evidence. Only the coach clears a checklist, after its re-check finds the evidence; the owner may waive one in writing.
+- Written as a subsection of section 3 of TEAM_WORKING_AGREEMENT.md after the independent coach section. Expected outcome (D301): every process violation the coach finds is cleared through committed evidence, none by a statement alone.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T00:29:39Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=712472 winpid=37592
+  - 2026-11-29T00:29:40Z heavy-avowry.lock taken: PID=712472 WINPID=37592 UTC=2026-11-29T00:29:40Z OWNER=avowry D316 vote (qwen qa role)
+  - 2026-11-29T00:42:48Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d316-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d316-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

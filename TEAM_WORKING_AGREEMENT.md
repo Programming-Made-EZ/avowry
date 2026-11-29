@@ -493,6 +493,16 @@ These rules come from five owner rulings of 2026-11-26 (19:26, 19:26, 19:27, 19:
 - **Timers replaced.** For Avowry the work-cycle trigger replaces timer-based checks: where older text names a schedule (the auditor's 30-minute schedule, or "Dispatch runs mob_process.py every 30 minutes" in docs/PROCESS-CHECKS.md), the coach's work-cycle trigger applies instead.
 - **Alignment.** mob-defaults (origin at 544bdfc on 2026-11-27) has no coach section yet; this text cites core/roles/agile-coach.md, core/roles/auditor.md and templates/TEAM_WORKING_AGREEMENT.default.md, and is re-aligned with the mob-defaults coach section when it lands. The facilitator's cycle-start checklist is docs/process-wiki/rules/cycle-start.md.
 
+### Corrective checklists from the coach, with evidence-based proof (owner direction, the product owner, 2026-11-28; D316)
+
+The product owner directed this on 2026-11-28 (call about 12:10 PT, addendum about 12:20 PT, relayed by the owner's assistant through Dispatch): when the mob is not following its own guidelines or this agreement, the coach opens a corrective checklist, and the mob works through it at every feedback loop until the coach clears it.
+
+- **What opens one.** Any CI/CD violation (for example commits left unpushed under the push rule), any breach of this agreement, or any other process failure the coach finds. The coach opens it in its report and in the inbox as a COACH FINDING, with an id (CC-001, CC-002, ...).
+- **What each checklist names.** The violation; the evidence; the items to check at each loop; the owner (the role that works it); and what clears it.
+- **Where it is worked.** At every feedback loop of the dev cycle: card kickoff, each red, green and refactor step and driver rotation, review and sign-off, CI result, pre-push, and the retro. At each loop the facilitator works every open checklist before starting the loop's own step, and records the result in that step's commit.
+- **Evidence, not statements.** Every check on a corrective checklist has an evidence-based test that proves it was done: an output the coach or an automated check can inspect (a log line, CI output, a file that exists, a commit record, a committed row). A sentence saying the check was done is not evidence.
+- **Clearing.** Only the coach clears a checklist, after its re-check finds the evidence for every item; the owner may waive one in writing. A checklist that is still open at the retro is raised there.
+
 ### Experimental values, principles and practices (on trial; not yet permanent)
 
 Each experiment states its hypothesis, the metric, a trial length with its unit, and the date it started. When its data is in, the team decides through Decider to adopt it into the permanent text, to revise and extend it, or to drop it; the decision is recorded with its evidence. An experiment past its trial length does not linger: it is decided at the next retro. The first review of every experiment that had been scattered through this agreement was made at the card 299 retro (Decider D199): some were adopted into the permanent text, some dropped, and the rest are here with a metric and a unit (extended for the length stated). Running experiments are also logged in `docs/experiments/` and MOB.md.

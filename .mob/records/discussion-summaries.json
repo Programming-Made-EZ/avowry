@@ -671,5 +671,13 @@
   "options": "None; the rule was the owner's, and the vote settled only its wording and place.",
   "outcome": "Adopted by five of five counted votes.",
   "owner": "Nothing needed."
+ },
+ "D316": {
+  "decided": "How the coach's corrective checklists work: when the team strays from its own rules, the coach lists what must be checked, and the team works through it at every step until the coach clears it.",
+  "why": "The product owner directed it, and asked that every check be proved by evidence that can be inspected.",
+  "changes": "Each checklist names the problem, its evidence, what to check at each step, who owns it and what clears it; the team works it before every step and records the evidence; only the coach clears it.",
+  "options": "None; the direction was the owner's, and the vote settled only its wording and place.",
+  "outcome": "Adopted by five of five counted votes.",
+  "owner": "Nothing needed."
  }
 }
