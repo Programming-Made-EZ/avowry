@@ -1,0 +1,5 @@
+# Coach WARN AC-295: a commit left unpushed through a facilitator stop (2026-11-29T15:01:05Z from date -u)
+
+- What happened: QA's review commit a4ddaac was written at 12:00Z; the facilitator's turn then stopped at 04:10 PT (12:10Z) on the Claude 5-hour usage limit and resumed at 06:55 PT (14:55Z) on a wake; the push of a4ddaac started at about 14:58Z (2 h 57 min after the commit). The coach's own wake for that line ended without an audit for the same reason.
+- How a stop is caught: the facilitator cannot run while stopped, so the catch is outside it: Dispatch's wake (as at 06:55 PT) and the coach's next audit, which compares the newest commit time with the last push start (this WARN). On resuming, the facilitator's first actions are the coach's latest.md in full, then the push of any unpushed commit, then the open WARNs; done this time in that order except the push, which started after the outcome commit at about 14:58Z.
+- Change: the push now starts in the same command as each commit's wake whenever origin/main is behind, so a stop after a commit leaves a push already running.
