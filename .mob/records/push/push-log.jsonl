@@ -23,3 +23,5 @@
 {"event": "note", "sha": "906b9c9", "at": "2026-11-29T05:14:13Z", "note": "the facilitator stopped the push loop (bash pid 721163) by its PID at 05:13Z so that its in-memory copy of the old script starts no further push; its git push of 906b9c9 (pid 721170) is left to finish. The script now writes each push's output to its own file and takes the error only from it (coach FAIL AC-261); the next push runs from the fixed committed script."}
 {"event": "note", "sha": "906b9c9", "at": "2026-11-29T05:16:39Z", "note": "the 906b9c9 push (started 04:52:53Z by the stopped loop) landed: its git push process ended between the facilitator's polls of 05:16:10Z and 05:16:25Z, and git ls-remote then showed refs/heads/main at 906b9c9 (about 1412 s). The stopped loop could not write its end row."}
 {"event": "start", "sha": "0761e22", "start": "2026-11-29T05:16:41Z", "from": "906b9c9", "pid": "721980"}
+{"event": "end", "sha": "0761e22", "start": "2026-11-29T05:16:41Z", "end": "2026-11-29T05:36:25Z", "duration_s": "1184", "rc": "0", "range": "906b9c9..0761e22", "error": ""}
+{"event": "start", "sha": "7a204c2", "start": "2026-11-29T05:36:26Z", "from": "0761e22", "pid": "721980"}
