@@ -10,3 +10,5 @@
 {"event": "start", "sha": "d11b895", "start": "2026-11-29T02:34:56Z", "from": "1595158", "pid": "716038"}
 {"event": "end", "sha": "d11b895", "start": "2026-11-29T02:34:56Z", "end": "2026-11-29T02:54:55Z", "duration_s": "1199", "rc": "1", "range": "1595158..d11b895", "error": "::error::mob-process: Card 445 has no retro Cards entry"}
 {"event": "note", "sha": "d11b895", "at": "2026-11-29T02:55:39Z", "note": "the push above was refused by the hook: '::error::mob-process: Card 445 has no retro Cards entry'. A card issue closed as not planned carries the not-card label (scripts/mob_process.py line 522); D318 closed #445 without it. The label was added with gh issue edit at 2026-11-29T02:55:39Z; the next push runs from the committed script."}
+{"event": "start", "sha": "c6b7596", "start": "2026-11-29T02:56:40Z", "from": "1595158", "pid": "716930"}
+{"event": "end", "sha": "c6b7596", "start": "2026-11-29T02:56:40Z", "end": "2026-11-29T03:16:45Z", "duration_s": "1205", "rc": "0", "range": "1595158..c6b7596", "error": ""}
