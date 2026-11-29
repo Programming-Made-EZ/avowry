@@ -350,6 +350,15 @@ A green local gate is not a green main: the remote CI runs on a different operat
 - Closing an issue changes the generated MOB.md. After a card's issue is closed, MOB.md is regenerated and pushed; the mob-process run that the close triggers is red until that push lands (seen at card 299's close, 2026-11-07), and a manual run of it confirms green.
 - A red commit that a CI test wraps (for example a dotnet test that runs a python test) turns main's CI red by construction (card 266, 2026-11-07: the CI run on the red-2 commit failed); it is pushed together with its green, not alone.
 
+### Push on commit, default-off feature flags and topic routing (standing rule, the product owner, 2026-11-28; D315)
+
+The product owner stated this as a rule on 2026-11-28 (call about 12:20 PT, relayed by the owner's assistant through Dispatch) and confirmed the push in their own words at 13:15 PT: "Yes, the Avowry mob should push every commit to GitHub right after writing it, from now on, with no further check-in from me."
+
+- **Push on commit.** Every local commit is pushed to origin right after it is written, through the normal pre-push hook. Never `--no-verify`, never a force-push, never a rewrite of pushed history. One push runs at a time; commits written while a push runs go out with the next push. After each push, the CI rule above applies (`python scripts/check-ci-main.py --wait 1500`).
+- **Default-off flags before the push.** Any commit that affects users in any way sits behind a feature flag that defaults to OFF before it is pushed, registered as the feature-flag policy (D136, `docs/FLAGS.md`) says. A commit that changes only the mob's own records, process documents or tests needs no flag.
+- **Topic routing.** Requests are classified by topic and routed to the owning bot: trip itinerary, bookings and logistics to Travel Planner; expenses, receipts and LGS chargeability to Accountant; code, CI/CD, checklists and mob working agreements to the relevant mob; scheduling and research to the owner's assistant. A request that spans topics is split across its owners. A request that reaches the mob outside its topics is passed back to Dispatch with its owner named, not worked.
+- **Known cost.** Until card #445 speeds up `scripts/mob_process.py check`, the pre-push hook takes about 19 minutes (1115 s on 2026-11-28), so pushes run in the background over SSH with keepalives and the loop does not wait on them.
+
 ### Driver availability (standing rule, product owner, 2026-10-28)
 
 Never assume a driver is permanently out. A driver that is out of quota or otherwise unavailable is re-probed, not forgotten:

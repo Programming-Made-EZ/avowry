@@ -663,5 +663,13 @@
   "options": "Joining the new check into the existing start-up tool was considered and left until changes to the shared tooling are cleared.",
   "outcome": "Adopted by five of five counted votes, one from each role.",
   "owner": "Nothing needed."
+ },
+ "D315": {
+  "decided": "How the team's rule to send every change to the shared copy right away, behind switches that start off, and to route requests by topic, is written down.",
+  "why": "The product owner set the rule and confirmed it in their own words.",
+  "changes": "Every saved change now goes to the shared copy straight away through the normal safety check; anything that affects users sits behind a switch that is off by default; requests are sent to the assistant that owns their topic.",
+  "options": "None; the rule was the owner's, and the vote settled only its wording and place.",
+  "outcome": "Adopted by five of five counted votes.",
+  "owner": "Nothing needed."
  }
 }

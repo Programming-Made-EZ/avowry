@@ -2102,3 +2102,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/467/d314-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/467/d314-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D315: Push on commit, default-off feature flags and topic routing, codified (owner rule, 2026-11-28) (ADOPTED)
+
+- Date: 2026-11-28. The product owner stated the rule on 2026-11-28 (call about 12:20 PT, relayed by the owner's assistant through Dispatch) and confirmed the push in their own words at 13:15 PT. Classed under D299 as a rule: this vote adopted its wording and place, not whether it holds. Proposal .mob/records/process/owner-2026-11-28/proposal-d315.md (445386d), committed with its own line and coach verdict before the voters.
+- Push on commit: every local commit is pushed to origin right after it is written, through the normal pre-push hook; never --no-verify, never a force-push, never a rewrite of pushed history; one push at a time, and commits written meanwhile go with the next push; the CI check runs after each push.
+- Default-off flags: any commit that affects users in any way sits behind a feature flag that defaults to OFF before it is pushed (D136, docs/FLAGS.md); a commit that changes only the mob's records, process documents or tests needs none.
+- Topic routing: trip itinerary, bookings and logistics to Travel Planner; expenses, receipts and LGS chargeability to Accountant; code, CI/CD, checklists and mob working agreements to the relevant mob; scheduling and research to the owner's assistant; a request across topics is split; one outside the mob's topics is passed back to Dispatch with its owner named.
+- Written as a subsection of section 3 of TEAM_WORKING_AGREEMENT.md after "CI on main is part of the line". Expected outcome (D301): every commit reaches origin within one push cycle; no user-facing change reaches origin without a default-off flag.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T00:07:41Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=711868 winpid=37500
+  - 2026-11-29T00:07:41Z heavy-avowry.lock taken: PID=711868 WINPID=37500 UTC=2026-11-29T00:07:41Z OWNER=avowry D315 vote (qwen qa role)
+  - 2026-11-29T00:19:29Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d315-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d315-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

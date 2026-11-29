@@ -2046,5 +2046,11 @@
     "title": "Card 467's retro: the task force stays, one follow-up card is filed and placed, and a three-part process pick",
     "order": 304,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/531"
+  },
+  "D315": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Push on commit, default-off feature flags and topic routing, codified (owner rule, 2026-11-28)",
+    "order": 305
   }
 }
