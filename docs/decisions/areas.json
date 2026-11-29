@@ -2051,6 +2051,7 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Push on commit, default-off feature flags and topic routing, codified (owner rule, 2026-11-28)",
-    "order": 305
+    "order": 305,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/532"
   }
 }
