@@ -22,15 +22,26 @@ CARD_RE = re.compile(r"^\((\d+)\)\s")
 GH_LIMIT = 5000
 
 
-def command(args, cwd=None):
+def command(args, cwd=None, stdin=None):
+    if stdin is not None:
+        # raw bytes in and out (one latin-1 character per byte), so object sizes can be read exactly and a tree or blob cannot break the decoding
+        result = subprocess.run(args, cwd=cwd, capture_output=True, input=stdin.encode("utf-8"))
+        if result.returncode:
+            raise RuntimeError(result.stderr.decode("utf-8", "replace").strip() or f"command failed: {args[0]}")
+        return result.stdout.decode("latin-1")
     result = subprocess.run(args, cwd=cwd, capture_output=True, text=True, encoding="utf-8")
     if result.returncode:
         raise RuntimeError(result.stderr.strip() or f"command failed: {args[0]}")
     return result.stdout.strip()
 
 
+class Stdin(str):
+    """An argument that is not passed to git but fed to its standard input (it travels through any git callable as an argument)."""
+
+
 def git_command(root, *args):
-    return command(["git", *args], root)
+    given = [a for a in args if isinstance(a, Stdin)]
+    return command(["git", *(a for a in args if not isinstance(a, Stdin))], root, str(given[0]) if given else None)
 
 
 def gh_json(args):
@@ -133,6 +144,55 @@ def previous_record(card, record_commits, commit_order):
     return max(earlier)[1] if earlier else None
 
 
+RECORD_PATH_RE = re.compile(r"^\.mob/records/(\d+)\.json$")
+
+
+def read_evidence_commits(git, values, commit_order):
+    """One `git cat-file --batch` for every evidence value, each asked as its commit (an annotated tag peels to it).
+
+    Returns {value: (commit sha, message, committer instant as ISO 8601)} for the values that are commits reachable from HEAD
+    (a key of commit_order); a missing, ambiguous, non-commit or unreachable value is absent."""
+    if not values:
+        return {}
+    try:
+        output = git_call(git, "cat-file", "--batch", Stdin("".join(f"{v}\n{v}^{{commit}}\n" for v in values)))
+    except (RuntimeError, subprocess.CalledProcessError):
+        # a git callable that cannot feed standard input (or a failing batch): read each value with today's per-value calls
+        found = {}
+        for value in values:
+            try:
+                git_call(git, "merge-base", "--is-ancestor", value, "HEAD")
+                found[value] = (git_call(git, "rev-parse", value), git_call(git, "show", "-s", "--format=%B", value),
+                                git_call(git, "show", "-s", "--format=%cI", value))
+            except (RuntimeError, subprocess.CalledProcessError):
+                pass
+        return found
+    data, pos, found = output.encode("latin-1"), 0, {}
+    entries = []
+    for _ in range(2 * len(values)):
+        end = data.find(b"\n", pos)
+        header = data[pos:end if end >= 0 else len(data)].decode("utf-8", "replace")
+        pos = len(data) if end < 0 else end + 1
+        if header.endswith((" missing", " ambiguous")):
+            entries.append((header.rsplit(" ", 1)[1], None, b""))
+            continue
+        sha, kind, size = header.split(" ")
+        entries.append((kind, sha, data[pos:pos + int(size)]))
+        pos += int(size) + 1
+    # each value was asked bare first (git says "ambiguous" for a short sha that is not unique, as merge-base fails today), then as its commit
+    for value, (bare, peeled) in zip(values, zip(entries[0::2], entries[1::2])):
+        kind, sha, payload = peeled
+        head, _, body = payload.decode("utf-8", "replace").partition("\n\n")
+        stamp = re.search(r"^committer .* (\d+) ([+-])(\d\d)(\d\d)$", head, re.M)
+        if bare[0] == "ambiguous" or kind != "commit" or sha not in commit_order or not stamp:
+            continue
+        offset = dt.timedelta(hours=int(stamp.group(3)), minutes=int(stamp.group(4)))
+        zone = dt.timezone(-offset if stamp.group(2) == "-" else offset)
+        when = (dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(seconds=int(stamp.group(1)))).astimezone(zone)
+        found[value] = (sha, body, when.isoformat())
+    return found
+
+
 def check_records(root, issues, git):
     errors, records = [], load_records(root)
     closed = {card_number(i): i for i in issues if "card" in labels(i) and "not-card" not in labels(i) and card_number(i)}
@@ -146,11 +206,35 @@ def check_records(root, issues, git):
     commit_order = {sha: i for i, sha in enumerate(git_call(git, "rev-list", "--topo-order", "--reverse", "HEAD").split())}
     record_dates = {}
     record_commits = {}
+    cited = {str(s["evidence"]) for r in records.values() if isinstance(r.get("seats"), list)
+             for s in r["seats"] if isinstance(s, dict) and "evidence" in s}
+    evidence_values = sorted(v for v in cited if not re.fullmatch(r"D\d+", v, re.I) and v.strip() and "\n" not in v)
+    evidence_info = read_evidence_commits(git, evidence_values, commit_order)
+    renamed = set()
+    try:
+        current = date = None
+        for line in git_call(git, "log", "--name-status", "-M", "--diff-filter=AR", "--format=COMMIT:%H%x09%cI", "--", ".mob/records").splitlines():
+            if line.startswith("COMMIT:"):
+                current, date = line[7:].split("\t", 1)
+                continue
+            parts = line.split("\t")
+            found = [RECORD_PATH_RE.search(p) for p in parts[1:]]
+            if parts[0].startswith("R"):
+                renamed.update(int(m.group(1)) for m in found if m)
+            elif parts[0] == "A" and found and found[0] and int(found[0].group(1)) in records:
+                card = int(found[0].group(1))
+                if card not in record_commits or commit_order.get(current, 10**9) < commit_order.get(record_commits[card], 10**9):
+                    record_commits[card], record_dates[card] = current, date
+    except (RuntimeError, subprocess.CalledProcessError):
+        pass
     for card in sorted(records):
+        if card in record_commits and card not in renamed:
+            continue
+        record_commits.pop(card, None)
+        record_dates.pop(card, None)
         path = root / f".mob/records/{card:03}.json"
         try:
-            record_dates[card] = git_call(git, "log", "--diff-filter=A", "--follow", "--format=%cI", "--", str(path.relative_to(root))).splitlines()[-1]
-            record_commits[card] = git_call(git, "log", "--diff-filter=A", "--follow", "--format=%H", "--", str(path.relative_to(root))).splitlines()[-1]
+            record_commits[card],record_dates[card] = git_call(git, "log", "--diff-filter=A", "--follow", "--format=%H%x09%cI", "--", str(path.relative_to(root))).splitlines()[-1].split("\t", 1)
         except (RuntimeError, IndexError, subprocess.CalledProcessError):
             pass
     for card, record in sorted(records.items()):
@@ -192,14 +276,12 @@ def check_records(root, issues, git):
                     errors.append(f"Card {card:03} evidence {value} decision does not mention Card {card}")
             else:
                 try:
-                    git_call(git, "merge-base", "--is-ancestor", value, "HEAD")
-                    message = git_call(git, "show", "-s", "--format=%B", value)
-                    if not re.search(rf"\bCard 0*{card}\b", message):
+                    found = evidence_info.get(value)
+                    if found is None or not re.search(rf"\bCard 0*{card}\b", found[1]):
                         raise RuntimeError("wrong message")
-                    resolved = git_call(git, "rev-parse", value)
+                    resolved, when = found[0], found[2]
                     if resolved == record_commits.get(card):
                         errors.append(f"Card {card:03} evidence {value} is the record's own commit")
-                    when = git_call(git, "show", "-s", "--format=%cI", value)
                     if card in closed and dt.datetime.fromisoformat(when.replace("Z", "+00:00")) > dt.datetime.fromisoformat(closed[card]["closedAt"].replace("Z", "+00:00")):
                         errors.append(f"Card {card:03} evidence {value} is dated after issue closure")
                     previous = previous_record(card, record_commits, commit_order)
