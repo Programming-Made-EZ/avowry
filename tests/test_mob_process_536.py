@@ -1,15 +1,16 @@
 """Card 536 red: the pre-push process check reads every card record's first commit in one git pass.
 
 Criteria (board/536-*.md, .mob/records/536/slice.md):
-  1. On the repository's history the check gives the same output and exit code as today's (the baseline in
-     mob_process_536_baseline.txt), finishes in under 30 s, and reads the records' first commits with a fixed
+  1. On the repository's history the check gives the same output and exit code as today's (main's check, run live on
+     the same checkout; Note 4 replaced the frozen baseline file), finishes in under 30 s, and reads the records' first commits with a fixed
      number of git log calls that does not grow with the number of records.
   2. A record added and later renamed keeps the first commit and date `git log --diff-filter=A --follow` gives.
   3. A staged-but-uncommitted record and a shallow clone are reported as today's check reports them, with the
      same exit code and no traceback.
 
 Characterisation tests (declared in the slice; they pass on today's code and pin what the green must keep):
-  test_worktree_check_output_and_exit_code_equal_the_baseline, test_renamed_record_keeps_first_commit_and_date,
+  test_worktree_check_output_and_exit_code_equal_main_checks_run_live (slice Note 4: it replaced the comparison with the
+  baseline frozen at the red), test_renamed_record_keeps_first_commit_and_date,
   test_staged_only_record_is_reported_as_unreadable_input, test_shallow_clone_is_reported_as_today,
   test_failing_batch_log_call_gives_exit_one_and_no_traceback, test_failing_follow_walk_for_a_renamed_record,
   test_unexpected_os_error_from_git_is_reported_as_unreadable_input.
@@ -153,14 +154,30 @@ def worktree_run():
 
 
 class WorktreeCharacterisationTests(unittest.TestCase):
-    def test_worktree_check_output_and_exit_code_equal_the_baseline(self):
-        # Given the output and exit code today's check gave on this worktree's history are committed in the baseline file
-        # When the check runs on the worktree (issues built from the records, no network)
-        run = worktree_run()
-        # Then its output and exit code equal the baseline byte for byte (characterisation: passes today, the green keeps it)
-        first, _, expected_output = BASELINE.read_text(encoding="utf-8").replace("\r\n", "\n").partition("\n")
-        self.assertEqual(first, f"exit code: {run['code']}")
-        self.assertEqual(expected_output, run["output"])
+    def test_worktree_check_output_and_exit_code_equal_main_checks_run_live(self):
+        # Given (slice Note 4) main's scripts/mob_process.py, read from the branch main and written to a temporary folder,
+        # and this worktree's own check, both to run on this same checkout at the same moment with the same issues
+        # (built from the records, no network) and the same kind of git callable
+        with tempfile.TemporaryDirectory() as td:
+            source = subprocess.run(["git", "show", "main:scripts/mob_process.py"], cwd=WORKTREE, check=True,
+                                    capture_output=True).stdout
+            (Path(td) / "mob_process_main.py").write_bytes(source)
+            spec = importlib.util.spec_from_file_location("mob_process_main", Path(td) / "mob_process_main.py")
+            main_mob = importlib.util.module_from_spec(spec); spec.loader.exec_module(main_mob)
+            issues = [issue(card) for card in sorted(mob.load_records(WORKTREE))]
+            # When main's check runs, then immediately the worktree's check (a fresh run, not the cached one)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                main_code = main_mob.run_check(WORKTREE, issues, git=lambda *args: main_mob.git_command(WORKTREE, *args))
+            main_lines = out.getvalue().splitlines()
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = mob.run_check(WORKTREE, issues, git=lambda *args: mob.git_command(WORKTREE, *args))
+            lines = out.getvalue().splitlines()
+        # Then the output lines and the exit codes are identical (characterisation: the new check keeps what main's prints,
+        # whatever the branch's own commits do to lines such as the MOB.md staleness one)
+        self.assertEqual(main_code, code)
+        self.assertEqual(main_lines, lines)
 
     def test_worktree_check_finishes_in_under_30_seconds(self):
         # Given the worktree's history with one record per closed card
