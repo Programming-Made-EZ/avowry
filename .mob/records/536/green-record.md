@@ -30,4 +30,36 @@ No branch is called unreachable, so no D314 (c) attempt is owed.
 
 Branch list: card-536 only (HEAD 3883008, unchanged). Commit sha: none.
 
+(The first cycle's final line is superseded by the second green below.)
+
+## Second green (ctx-536g)
+
+Commit: b1a9a69 on card-536 (local only, no push), scripts/mob_process.py only. All edits made with the edit tool; no file was written through a shell string (the only extra file is the read-only profiling script in the user temp directory from the first cycle).
+
+### Change
+
+- read_evidence_commits (new module-level helper beside check_records): one `git cat-file --batch` for every non-D evidence value; each value is asked twice in the one batch, bare (git says `ambiguous` for a non-unique short sha, as merge-base failed today; a bare tree or blob is read and then ignored) and as `value^{commit}` (an annotated tag peels to its commit, Note 2). Reachability is `sha in commit_order` (the existing rev-list map); the message is the payload after the first blank line; the committer timestamp and offset become the same instant as %cI via `isoformat()` of a datetime in that offset.
+- To carry standard input through any git callable (the existing tests' callables take only positional arguments and pass them on), a `Stdin(str)` argument is stripped by git_command and fed to git's standard input; command gained a `stdin` parameter that reads and writes raw bytes (latin-1, one character per byte) so object sizes are exact and a tree cannot break the decoding. This touches git_command, command and git_call is unchanged: outside check_records, by necessity (the callable interface had no stdin).
+- The per-seat loop now reads `evidence_info[value]` instead of merge-base, show and rev-parse; the try/except flow and every message are as before.
+
+### Runs (times from date -u)
+
+- `python -m unittest tests.test_mob_process_536`: 05:06:36Z to 05:08:49Z, Ran 29 tests in 132.6 s, OK (including the 30 s test). An earlier run 05:00:11Z to 05:02:22Z also 29 OK before the fallback below.
+- `python -m unittest tests.test_mob_process tests.test_mob_process_repeat_evidence`: 05:04:35Z to 05:06:32Z, Ran 90 tests in 115.9 s, OK (after the fallback; the run before it, 05:02:26Z, had 12 errors because those tests' git callable cannot feed stdin).
+- run_check on the worktree (same synthetic issues as before; 05:08:52Z to 05:09:16Z): 21.1 s total, exit 1. Calls by subcommand: log 1 (15.6 s), cat-file 1 (2.3 s), rev-list 2 (0.3 s), merge-base 1, show 1 (those two come from the MOB.md check, not check_records). Before: 186.7 s with merge-base 397, show 793, rev-parse 396. rev-parse: 0.
+
+### Branches added beyond the contract table (D312 (a))
+
+1. Batch failure (RuntimeError or CalledProcessError, also a callable that cannot take stdin, so git rejects the extra argument) falls back to today's per-value merge-base, rev-parse and show calls: tested for the existing 90 (their callable cannot feed stdin; they pass) and by EvidenceGitFailureTests.test_failing_evidence_batch_is_contained (passes; it asserts only exit 1 and annotation lines, not that the fallback result is right: untested, by choice, beyond that).
+2. Bare entry `ambiguous` makes the value unreachable: tested (test_ambiguous_short_sha_is_not_a_reachable_matching_commit).
+3. Bare entry a tree or blob, or `missing`: tested (blob/tree and missing tests).
+4. Values that are empty or contain a newline are not sent to git (absent, so reported unreachable): untested, by choice (a newline in an evidence value needs a hand-made record).
+5. Commit with no parsable committer line is treated as unreachable: untested, by choice (git always writes one).
+6. Timestamp with a negative offset (`-hhmm`): untested, by choice (only the sign handling differs from the tested positive path).
+7. A malformed batch header (not three fields) raises ValueError, reported as the unreadable-input annotation: untested, by choice.
+8. Evidence of an annotated tag peels to its commit and `resolved` is the commit sha (today rev-parse gave the tag object's sha, so the own-commit and reuse comparisons differ for tags only): untested, by choice; Note 2 asks for the peel. Flag for the coach.
+No branch is called unreachable, so no D314 (c) attempt is owed.
+
+Branch list: card-536 only (HEAD b1a9a69). Commit sha: b1a9a69716146ff828db38b5803c2842456ffeaa.
+
 Next: the QA revert table on this green commit, started by the facilitator seating the QA reviewer after the coach's verdict, before the refactor (D308, D310).
