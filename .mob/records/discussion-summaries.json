@@ -703,5 +703,13 @@
   "options": "None recorded; this was the top-ranked piece of work.",
   "outcome": "Adopted by five of five counted votes.",
   "owner": "Nothing needed."
+ },
+ "D320": {
+  "decided": "The work on the slow safety check may also speed up its smaller reads, under corrected limits and a set order of steps.",
+  "why": "The first attempt cut the check from about twenty minutes to about three, but the remaining time is in about 1,600 small reads the work was not yet allowed to touch.",
+  "changes": "The allowed scope now covers those reads; the cycle limits were corrected to the team's rule; the designer first lists every outcome of the new reads, the tests are written next, and only then the code.",
+  "options": "Relaxing the thirty-second target was possible; the team kept the target.",
+  "outcome": "Adopted by five of five counted votes.",
+  "owner": "Nothing needed."
  }
 }

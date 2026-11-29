@@ -2186,3 +2186,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/536/d319-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/536/d319-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D320: Card 536's widened scope, its corrected caps and hostile-input list, and the order of the second cycle (ADOPTED)
+
+- Date: 2026-11-29. Proposer: the facilitator (.mob/records/536/kickoff-proposal-d320.md, committed with its own line and coach verdict before the voters), after the coach's FAIL AC-251 on slice Amendment 1.
+- Why: the first green cycle reached one git log call and 186.7 s, not the 30 s bound; the remaining time is about 1,600 per-seat evidence reads (merge-base, show, rev-parse) in check_records.
+- Slice Amendment 1 stands as the scope window: every git read inside check_records may be batched or cached, with no change to what the check enforces and every pinned output byte for byte the same. Correction 1 sets the caps to one cycle per criterion (three in all, D175, D199) and adds the hostile-input list labelled SEEN or INSURANCE.
+- Order of the second cycle: an architect addendum with the outcome table for every new git call (D312 (a)); a second red with those tests first and the hostile-input list answered in its commit body; the second green; then QA's revert table and the rest of the loop. If the 30 s bound is still out of reach after the second green, the card returns to a Decider and is not widened again without one.
+- Expected outcome (D301): the check runs in under 30 s with every pinned output the same, so a push through the hook takes under a minute.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T04:05:36Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=719521 winpid=41460
+  - 2026-11-29T04:05:37Z heavy-avowry.lock taken: PID=719521 WINPID=41460 UTC=2026-11-29T04:05:36Z OWNER=avowry D320 vote (qwen qa role)
+  - 2026-11-29T04:17:04Z heavy-avowry.lock released
+- Ballots (.mob/records/536/d320-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/536/d320-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.
