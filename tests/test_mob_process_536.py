@@ -801,5 +801,84 @@ class AnnotatedTagEvidenceBoundaryTests(unittest.TestCase):
             self.todays_lines(repo, [issue(201), issue(202)], "shared-tag", shared)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Boundary tests BT1, BT2 and BT3 (ctx-536r3), asked for by QA's review (.mob/records/536/review.md, "Boundary tests asked
+# for").  Each pins today's output, so each passes on main's check and on 59a3d04, and fails on the review's mutant for its
+# row (R1, R5 and D3).
+# ---------------------------------------------------------------------------------------------------------------------
+class ReviewBoundaryTests(unittest.TestCase):
+    def check(self, repo, issues):
+        code, output = run_check_captured(repo.root, issues, repo.real_git())
+        self.assertNotIn("Traceback", output)
+        self.assertEqual(1, code)  # today's exit code on these fixtures (the MOB.md they lack)
+        return output
+
+    def test_bt1_a_record_renamed_over_a_deleted_one_keeps_the_follow_walks_first_commit(self):
+        # Given (BT1, QA's review, criterion 2, mutant R1) a temporary repository where .mob/records/draft-201.json (card 201's
+        # record) is committed on 2026-01-02, a different .mob/records/201.json on 2026-01-03 and deleted on 2026-01-04, and the
+        # draft is renamed with git mv to .mob/records/201.json on 2026-01-05; the record cites the draft's adding commit as its red
+        # evidence and the 2026-01-03 commit as its green evidence (both messages name Card 201; cited by lightweight tag, since a
+        # record cannot hold the sha of its own adding commit)
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201)
+            draft = repo.add_record(201, "2026-01-02T00:00:00Z", name="draft-201", red_evidence="draft-add", evidence={"green": "second-add"})
+            (repo.root / ".mob/records/201.json").write_text(record_text(201, "D1"), encoding="utf-8")
+            second = repo.commit("Card 201: an earlier 201.json", "2026-01-03T00:00:00Z")
+            repo.git("rm", "-q", ".mob/records/201.json")
+            repo.commit("Card 201: remove the earlier 201.json", "2026-01-04T00:00:00Z")
+            repo.git("mv", ".mob/records/draft-201.json", ".mob/records/201.json")
+            repo.commit("Card 201: rename the draft into place", "2026-01-05T00:00:00Z")
+            repo.git("tag", "draft-add", draft); repo.git("tag", "second-add", second)
+            self.assertEqual(draft, repo.git("log", "--diff-filter=A", "--follow", "--format=%H", "--", ".mob/records/201.json").splitlines()[-1])
+            # When the check runs (the issue closed in 2099)
+            output = self.check(repo, [issue(201)])
+            # Then exactly one own-commit line for card 201, naming the draft's adding commit (the one --follow gives), and none for
+            # the 2026-01-03 commit (red on R1, which names that commit as the record's own)
+            self.assertEqual([evidence_error(201, "draft-add", "is the record's own commit")], card_lines(output, 201))
+
+    def test_bt2_a_deleted_record_is_not_the_previous_record(self):
+        # Given (BT2, QA's review, criterion 1, mutant R5; the hostile "repeated" input) card 202's record committed on 2026-01-02, a
+        # commit naming Card 203 on 2026-01-03, card 201's record committed on 2026-01-05 and deleted on 2026-01-06, and card 203's
+        # record committed on 2026-01-10 citing the 2026-01-03 commit as its red evidence; issues 202 and 203 closed in 2099
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201, 202, 203)
+            repo.add_record(202, "2026-01-02T00:00:00Z", red_evidence="D2022")
+            cited = repo.evidence_commit(203, "2026-01-03T00:00:00Z")
+            repo.add_record(201, "2026-01-05T00:00:00Z", red_evidence="D2012")
+            repo.git("rm", "-q", ".mob/records/201.json")
+            repo.commit("Card 201: delete the record", "2026-01-06T00:00:00Z")
+            repo.add_record(203, "2026-01-10T00:00:00Z", red_evidence=cited)
+            # When the check runs
+            output = self.check(repo, [issue(202), issue(203)])
+            # Then there is no line about card 203: its previous record is card 202's, since the deleted record of card 201 is not
+            # counted, as on main (red on R5, which prints "Card 203 evidence <sha> predates Card 201's record")
+            self.assertEqual([], card_lines(output, 203))
+
+    def test_bt3_evidence_is_dated_by_the_committer_not_the_author(self):
+        # Given (BT3, QA's review, criterion 1, mutant D3) a commit naming Card 201 with author date 2026-01-05T00:00:00Z and
+        # committer date 2026-03-01T00:00:00Z, cited as red evidence by card 201's record committed on 2026-01-10, the issue closed
+        # on 2026-02-01
+        with tempfile.TemporaryDirectory() as td:
+            repo = Repo(td)
+            repo.anchors(201)
+            (repo.root / "evidence").mkdir()
+            (repo.root / "evidence/201-dates.txt").write_text("dates\n", encoding="utf-8")
+            repo.git("add", "-A")
+            env = dict(os.environ, GIT_AUTHOR_DATE="2026-01-05T00:00:00Z", GIT_COMMITTER_DATE="2026-03-01T00:00:00Z")
+            subprocess.run(["git", "commit", "-q", "-m", "Card 201: evidence with two dates"], cwd=repo.root, env=env, check=True,
+                           capture_output=True, text=True)
+            sha = repo.git("rev-parse", "HEAD")
+            self.assertEqual("2026-01-05", repo.git("show", "-s", "--format=%aI", sha)[:10])
+            self.assertEqual("2026-03-01", repo.git("show", "-s", "--format=%cI", sha)[:10])
+            repo.add_record(201, "2026-01-10T00:00:00Z", red_evidence=sha)
+            # When the check runs
+            output = self.check(repo, [issue(201, "2026-02-01T00:00:00Z")])
+            # Then exactly one line about the card's evidence: dated after issue closure, the committer's date (red on D3, which
+            # reads the author's date and prints nothing)
+            self.assertEqual([evidence_error(201, sha, "is dated after issue closure")], card_lines(output, 201))
+
+
 if __name__ == "__main__":
     unittest.main()
