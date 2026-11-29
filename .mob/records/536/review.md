@@ -117,4 +117,70 @@ Verdict: SIGN-OFF on 60f2e19. No boundary test is outstanding. The MINOR finding
 
 Conduct: every file was written or edited with the file tool: this section, the runner script and each mutation and revert. No file was written through a shell string. No push, no gh or network call (the fetch was from the local worktree path), no commit, nothing deleted, nothing opened under a holdouts-unsealed path.
 
-Next: the refactor by the developer, then your re-run on the refactor commit, started by the facilitator after the coach's verdict (D308, D310).
+(Superseded as the last line by the re-run on the refactor commit below.)
+
+## Re-run on the refactor commit efbf462 (ctx-536q)
+
+Written 2026-11-29T11:58:41Z from date -u.
+- **Commit:** efbf462 on card-536. `git -C ~/projects/wt-536 diff 60f2e19 efbf462` changes scripts/mob_process.py only.
+  - The first-commit pass moved into read_record_commits.
+  - The cat-file parser moved into parse_cat_file_batch.
+  - The nested read_one became the module-level read_evidence_one.
+  - The offset-to-zone code is gone: `when` is now `datetime.fromtimestamp(ts, timezone.utc)`.
+  - No test changed. As the facilitator's correction says, the git call order did not change: cat-file first, then the log pass.
+- **Scratch clone:** updated to efbf462 with a local `git fetch` from the worktree and `git checkout`, and checked to be identical to it.
+- **Mutations:** each of the 25 was re-applied at its new place with the edit tool and reverted before the next.
+- **Fast set:** 30 tests. Rows marked +old also ran the 90 older tests. Times are the start of each run, from date -u.
+
+| id | where now | mutation | result | time (UTC) |
+|---|---|---|---|---|
+| R1 | read_record_commits | `renamed.update(...)` replaced by `pass` | FAIL test_bt1 | 10:19:49Z |
+| R2 | read_record_commits | the two `pop` lines removed | passed all | 10:22:21Z |
+| R3 | read_record_commits | `if False:` (every card walks) | FAIL CallCountTests (both) | 10:24:47Z |
+| R4 | read_record_commits | `<` turned into `>` | FAIL test_repeated_record_keeps_the_earliest_adding_commit_and_date | 10:27:19Z |
+| R5 | read_record_commits | the `in records` condition removed | FAIL test_bt2 | 10:29:43Z |
+| R6 | read_record_commits | `except ZeroDivisionError` | FAIL and ERROR test_failing_batch_log_call_gives_exit_one_and_no_traceback | 10:32:10Z |
+| R7 | read_record_commits | `if card not in renamed: continue` | passed all | 10:34:41Z |
+| R8 | read_record_commits | walk `[-1]` turned into `[0]` | passed all | 10:37:47Z |
+| B1 | parse_cat_file_batch | " missing" dropped | FAIL missing (2), blob/tree (2), unknown files | 10:40:26Z |
+| B2 | parse_cat_file_batch | " ambiguous" dropped | FAIL test_ambiguous_short_sha_... | 10:43:21Z |
+| B3 | read_evidence_commits | `bare[0] == "ambiguous" or` removed | FAIL test_ambiguous_short_sha_... | 10:45:56Z |
+| B4 | read_evidence_commits | `kind != "commit" or` removed | passed all | 10:48:31Z |
+| B5 | parse_cat_file_batch | `pos += int(size)` | FAILED (failures=16, errors=2) | 10:51:06Z |
+| B6 | read_evidence_commits | message taken from the header part | FAILED (failures=16) | 10:53:17Z |
+| A1 | read_evidence_commits | `sha not in commit_order or` removed | FAIL test_unreachable_commit_... | 10:55:38Z |
+| D1 | read_evidence_commits | (new form, see below) `fromtimestamp(ts)` with no time zone | FAILED (failures=10, errors=2): TypeError "can't compare offset-naive and offset-aware datetimes" in every date comparison (own-commit, reuse, closure, previous-record, BT1, BT3) | 10:58:10Z |
+| D2 | read_evidence_commits | `fromtimestamp(ts + 1, utc)` | FAIL test_committer_date_is_compared_as_an_instant_in_gits_cI_form (equal-instant subtest) | 11:00:29Z |
+| D3 | read_evidence_commits | `^committer` turned into `^author` | FAIL test_bt3 | 11:03:05Z |
+| S1 | git_command | Stdin also passed as an argument | FAIL EvidenceCallCountTests (3); +old 90 OK | 11:05:44Z |
+| S2 | command | `decode("utf-8", "replace")` | FAIL blob/tree (tree); +old 90 OK | 11:10:55Z |
+| S3 | command | `if False:` on the stdin exit code | passed all; +old 90 OK | 11:15:34Z |
+| F1 | read_evidence_commits | the fallback returns `found` without reading | 30 OK; +old FAIL 8 in tests.test_mob_process (the same 8 as on the green) | 11:20:15Z |
+| T1 | read_evidence_commits | `if False:` on the tag path | FAIL test_b1_annotated_tag_... | 11:24:37Z |
+| T2 | read_evidence_one | the merge-base call removed | 30 OK; +old FAIL test_commit_hash_evidence_not_reachable_from_head_is_reported_exactly | 11:26:48Z |
+| C1 | read_evidence_commits | commits also routed to read_evidence_one | FAIL EvidenceCallCountTests (3) | 11:31:03Z |
+
+**What D1 becomes.** The old D1 mutated the offset sign, and that code is gone, so its mutant no longer exists. MINOR M2 is resolved. The rule left at that place is that `when` is an instant with a time zone. The new D1 removes the zone, giving a naive local time, and the fast set kills it: twelve tests fail on the naive-versus-aware TypeError. Giving `when` any fixed zone other than UTC would be an equivalent mutation, since the instant is unchanged and `when` is never printed, so no test is owed for it. D1 therefore moves from MINOR to covered.
+
+**M4 is kept.** read_evidence_one is one module-level function, called by both the batch-failure fallback (line 163) and the annotated-tag path (line 169). The F1 and T2 runs show the older tests still guard it.
+
+**Every result matches the run on the green.** Each row has the same result as on 59a3d04, or on 60f2e19 for R1, R5 and D3, apart from D1's new form. No new "passed all" row appeared, so no boundary test is asked for.
+
+**Unmutated full file on the worktree at efbf462.** `python -m unittest tests.test_mob_process_536` (PYTHONDONTWRITEBYTECODE=1), 11:33:49Z to 11:58:30Z: Ran 33 tests in 1480.5 s, OK. This includes the live comparison with main's check and the 30 s test, with the machine otherwise quiet.
+
+After the last revert, the scratch's `git status --short` was empty, and `git -C ~/projects/wt-536 status --short` was empty (HEAD efbf462).
+
+covered by new tests: R1, R3, R4, R5, R6, B1, B2, B3, B5, B6, A1, D1, D2, D3, S1, S2, T1, C1; guarded elsewhere: B4 (by `sha not in commit_order`: an equivalent mutation), F1 (by tests.test_mob_process: 8 of its tests run through the fallback), T2 (by tests.test_mob_process.test_commit_hash_evidence_not_reachable_from_head_is_reported_exactly, through the shared read_evidence_one); MINOR: R2, R7, R8, S3
+Totals: R 8 (covered 5, MINOR 3), B 6 (covered 5, guarded 1), A 1 (covered 1), D 3 (covered 3), S 3 (covered 2, MINOR 1), F 1 (guarded 1), T 2 (covered 1, guarded 1), C 1 (covered 1); 25 rows = 18 covered + 3 guarded + 4 MINOR, checked against every row of the table above.
+
+Verdict: SIGN-OFF on efbf462. No boundary test is asked for.
+- MINOR findings still open: M1 (R2, R7, R8), M3 (S3), M5, M6, M7 (the 30 s test's load sensitivity; it passed again on a quiet machine) and M8.
+- M2 is resolved by the refactor.
+- M4 is kept.
+
+Conduct:
+- Every file was written or edited with the file tool: this section, and each mutation and revert on the scratch.
+- No file was written through a shell string. The test logs and the run outputs in the temp folder are shell redirections of test output.
+- No push, no gh or network call (the fetch was from the local worktree path), no commit, nothing deleted, and nothing opened under a holdouts-unsealed path.
+
+Next: the PM bundle and sign-off, started by the facilitator after the coach's verdict.
