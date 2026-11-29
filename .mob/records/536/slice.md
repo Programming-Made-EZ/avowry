@@ -53,3 +53,10 @@ Next: Decider D320 on this correction and the widened scope, its proposal on its
 - A rev-list that fails with CalledProcessError: today run_check does not catch it, so it ends in a traceback. The card keeps today's behaviour (the slice's rule: no change to what the check enforces or prints); the retro raises it as a follow-up.
 
 Next: the second green, started by the facilitator resuming the developer after the coach's verdict (D320, AC-152).
+
+## Note 3 (written 2026-11-29T05:14:13Z from date -u; coach WARN AC-262): the second green's two departures, settled by the facilitator
+
+- The stdin plumbing outside check_records (`command`, `git_command` and the helper `read_evidence_commits` gain a way to feed git's standard input): accepted under D320. It is the least change that lets check_records make its one `git cat-file --batch` call; no other caller's behaviour changes, and the 90 older tests pass unchanged. QA's revert table on the green covers it.
+- An annotated tag cited as evidence: today rev-parse gives the tag object's sha, so the own-commit and reuse comparisons use the tag's sha, while the message and date come from its commit. The second green compares the commit's sha instead. Today's behaviour is kept, as the slice requires: boundary test B1 (declared here, before it is written) cites an annotated tag as evidence and pins today's own-commit and reuse results; it fails on b1a9a69, so it is a red, written by the test author, and the developer makes it pass in a green fix that compares the tag object's sha as today.
+
+Next: boundary test B1, started by the facilitator seating the test author after the coach's verdict on this note (D320, AC-099).
