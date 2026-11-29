@@ -51,3 +51,6 @@
 {"event": "start", "sha": "ddc2fe2", "start": "2026-11-29T15:22:34Z", "from": "a9a7294", "pid": "744972"}
 {"event": "end", "sha": "ddc2fe2", "start": "2026-11-29T15:22:34Z", "end": "2026-11-29T15:47:14Z", "duration_s": "1480", "rc": "0", "range": "a9a7294..ddc2fe2", "error": ""}
 {"event": "start", "sha": "4c821f0", "start": "2026-11-29T15:47:15Z", "from": "ddc2fe2", "pid": "744972"}
+{"event": "end", "sha": "4c821f0", "start": "2026-11-29T15:47:15Z", "end": "2026-11-29T16:09:07Z", "duration_s": "1312", "rc": "0", "range": "ddc2fe2..4c821f0", "error": ""}
+{"event": "start", "sha": "5aa0940", "start": "2026-11-29T16:09:08Z", "from": "4c821f0", "pid": "744972"}
+{"event": "end", "sha": "5aa0940", "start": "2026-11-29T16:09:08Z", "end": "2026-11-29T16:27:54Z", "duration_s": "1126", "rc": "0", "range": "4c821f0..5aa0940", "error": ""}

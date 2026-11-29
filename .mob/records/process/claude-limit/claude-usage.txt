@@ -1,0 +1,10 @@
+W1 09:10Z-12:10Z (stop 04:10 PT)
+  coach              messages    79  output     57115 (48.1%)  input+cache-write     696583 (40.5%)  cache-read    26133948
+  seats (subagents)  messages    85  output     43149 (36.3%)  input+cache-write     870511 (50.7%)  cache-read    19480670
+  facilitator        messages    26  output     18510 (15.6%)  input+cache-write      31964 ( 1.9%)  cache-read     4415473
+  other sessions     messages     3  output        79 ( 0.1%)  input+cache-write     119003 ( 6.9%)  cache-read       59448
+W2 14:10Z-16:07Z (stop 08:07 PT)
+  coach              messages    81  output     71678 (56.2%)  input+cache-write     722336 (55.0%)  cache-read    49348425
+  facilitator        messages    93  output     54583 (42.8%)  input+cache-write     319767 (24.4%)  cache-read    24323637
+  decider voters     messages     1  output       990 ( 0.8%)  input+cache-write      42908 ( 3.3%)  cache-read       17151
+  other sessions     messages     6  output       179 ( 0.1%)  input+cache-write     227851 (17.4%)  cache-read      110901
