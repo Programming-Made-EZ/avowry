@@ -4594,3 +4594,11 @@
 {"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-29T10:18:34.903164Z"}
 {"seat": "claude", "role": "QA reviewer", "context": "ctx-536q", "card": "536", "ts": "2026-11-29T10:19:01.880423Z", "probe_taken_at": "2026-11-29T10:18:33Z", "service": "claude", "declared_model": "claude-opus-5-5", "declared_reason": "QA reviewer resumed (a new launch, AC-152) for the re-run on the refactor commit (D310); message committed before it is sent; its own probe at 2026-11-29T10:18:33Z after the coach's verdict", "work_type": "review", "outcome": "launched"}
 {"seat": "claude", "role": "QA reviewer", "context": "ctx-536q", "card": "536", "ts": "2026-11-29T14:55:54.729297Z", "event": "outcome", "outcome": "success", "duration_s": 6010.1, "actual_model_by_wrapper_config": "claude-opus-5-5", "model_reported_by_cli": null}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-29T15:03:49.564528Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-29T15:03:49.565107Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-29T15:03:49.565619Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: 3870:316C7:378A82A:3E8502D:6B0C3EEC)", "taken_at": "2026-11-29T15:03:49.566073Z"}
+{"event": "probe", "service": "cursor", "result": "ok", "error": "", "taken_at": "2026-11-29T15:03:49.566634Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-29T15:03:49.567125Z"}
+{"event": "probe", "service": "muse", "result": "quota", "error": "…hem agent loop failed: model failed: API error 429 [request_id=a0f8b99a-4504-46e9-ab00-3b29d074fd92]: Subscription quota exhausted. Your usage window resets at 2026-11-30T00:00:00Z. (rate_limit_error)", "taken_at": "2026-11-29T15:03:49.567708Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-29T15:03:50.715265Z"}
