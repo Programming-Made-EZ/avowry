@@ -1,5 +1,7 @@
 # Experiment E2: live mob dashboard (raw input from product owner, 2026-10-25)
 
+> **Retired by D317 (2026-11-28): no new items.** Every surviving item is in `.mob/records/process/owner-2026-11-28/audit-d317.md`, and new process items enter only as a retro hypothesis (the behaviour, its hypothesized impact, a metric and a check), recorded in the TWA's experimental section when adopted.
+
 A process/tooling experiment. The retro decides via Decider whether to keep it; only then does 'every mob publishes to
 the dashboard' enter the default TWA template and the README.
 

@@ -267,7 +267,7 @@ Any process change idea, from product owner, a model or a retro, enters as an **
 
 The retro then decides **keep, revise or drop** through the Decider (on judgment, not metrics, during the bootstrap phase). **Only kept experiments are written into this
 agreement as rules.** Explicit standing rules from product owner still apply directly, without a trial. Running experiments
-are logged in `docs/experiments/` (one file each) and in MOB.md, not in this agreement.
+are logged in `docs/experiments/` (one file each) and in MOB.md, not in this agreement. Since D317 (2026-11-28) there is no standalone process list: `docs/experiments/` and `docs/retros/experiments.md` are retired, and a process item exists only inside a retro hypothesis (the behaviour, its hypothesized impact, a metric and a check that proves it), recorded in the experimental section below when a Decider adopts it.
 
 ### Bootstrap phase: no metric-based rejections until a baseline is established (standing rule, product owner, 2026-10-26)
 

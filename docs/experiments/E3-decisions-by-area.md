@@ -1,5 +1,7 @@
 # Experiment E3: decisions by area
 
+> **Retired by D317 (2026-11-28): no new items.** Every surviving item is in `.mob/records/process/owner-2026-11-28/audit-d317.md`, and new process items enter only as a retro hypothesis (the behaviour, its hypothesized impact, a metric and a check), recorded in the TWA's experimental section when adopted.
+
 A documentation and tooling experiment. The retro decides through the Decider whether to keep, revise, or drop it.
 
 ## Problem

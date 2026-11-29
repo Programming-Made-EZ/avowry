@@ -1,5 +1,7 @@
 # Experiment E5: a Linux check before push
 
+> **Retired by D317 (2026-11-28): no new items.** Every surviving item is in `.mob/records/process/owner-2026-11-28/audit-d317.md`, and new process items enter only as a retro hypothesis (the behaviour, its hypothesized impact, a metric and a check), recorded in the TWA's experimental section when adopted.
+
 A process experiment proposed at the Usable v1 retro. The retro decides through the Decider whether to keep it.
 
 ## Problem

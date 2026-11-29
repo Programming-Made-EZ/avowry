@@ -2060,5 +2060,11 @@
     "title": "Corrective checklists from the coach, with evidence-based proof, codified (owner direction, 2026-11-28)",
     "order": 306,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/533"
+  },
+  "D317": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "The process backlog audited against the retro-hypothesis frame, and standalone process lists retired (owner request and proposal, 2026-11-28)",
+    "order": 307
   }
 }

@@ -1,5 +1,7 @@
 # Experiment E1: true mobbing (approved by product owner, 2026-10-25)
 
+> **Retired by D317 (2026-11-28): no new items.** Every surviving item is in `.mob/records/process/owner-2026-11-28/audit-d317.md`, and new process items enter only as a retro hypothesis (the behaviour, its hypothesized impact, a metric and a check), recorded in the TWA's experimental section when adopted.
+
 A process experiment, not a card. The retro decides via Decider whether to keep it. The TWA, the default template and
 the mob-defaults README change only if it is kept.
 

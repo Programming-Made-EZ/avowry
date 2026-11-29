@@ -1,5 +1,7 @@
 # Retro experiments (D183 retro log)
 
+> **Retired by D317 (2026-11-28): no new items.** Every surviving item is in `.mob/records/process/owner-2026-11-28/audit-d317.md`, and new process items enter only as a retro hypothesis (the behaviour, its hypothesized impact, a metric and a check), recorded in the TWA's experimental section when adopted.
+
 Process improvements are not board cards (D183, working agreement line 36). They serve the story being worked. Each entry below was a board card until re-rank 21 (Decider D185) moved it here under the D183 sort (.mob/records/reranks/rerank-21-sort.md).
 
 When a story's ready step matches an entry's trigger key, the story may take the experiment into its own diff and proves it by the story's outcome. The entry's Status then names the card. A retro may drop an entry with a reason. No new card is filed for an experiment.

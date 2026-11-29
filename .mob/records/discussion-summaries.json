@@ -679,5 +679,13 @@
   "options": "None; the direction was the owner's, and the vote settled only its wording and place.",
   "outcome": "Adopted by five of five counted votes.",
   "owner": "Nothing needed."
+ },
+ "D317": {
+  "decided": "Every process improvement idea the team kept was checked against one form: what to do, what it should change, how to measure it, and a check that proves it worked; the separate lists of ideas were closed.",
+  "why": "The product owner asked for the audit and suggested that ideas should live inside retrospective findings, not in separate lists.",
+  "changes": "Of 185 ideas, 40 already fit, 61 were rewritten into the form and 84 were dropped. The old lists are frozen with a note, new ideas enter only from a retrospective, and a follow-up piece of work closes the old idea cards on the boards.",
+  "options": "Keeping the lists alongside the new form was possible; the team chose to retire them, as the owner suggested.",
+  "outcome": "Adopted by five of five counted votes.",
+  "owner": "Nothing needed."
  }
 }

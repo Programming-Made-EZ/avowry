@@ -2136,3 +2136,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/owner-2026-11-28/d316-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/process/owner-2026-11-28/d316-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D317: The process backlog audited against the retro-hypothesis frame, and standalone process lists retired (owner request and proposal, 2026-11-28) (ADOPTED)
+
+- Date: 2026-11-28. The product owner asked for the audit on 2026-11-28 (call about 12:29 PT, relayed by the owner's assistant through Dispatch) and proposed, as an ideal, that no standalone process backlog exist. Classed under D299: the audit was a request (done, and adopted here); the retirement was a proposal, decided here. Proposal .mob/records/process/owner-2026-11-28/proposal-d317.md, committed with its own line and coach verdict before the voters.
+- The audit record .mob/records/process/owner-2026-11-28/audit-d317.md (225 rows, 185 unique items, made by a read-only seat whose prompt is committed in inventory-seat.md) is adopted: 40 items fit the frame and are kept; 61 are kept in the rewritten form the record gives (hypothesis, metric and check each); 84 are dropped from the process lists (tooling defects stay bug cards; items already adopted or enforced are recorded as done; twins and superseded items are removed).
+- Standalone process lists are retired: docs/retros/experiments.md and docs/experiments/ (E1 to E5) are frozen with a header line naming D317 and the audit record; nothing is deleted. The TWA's experimental section stays as the destination form.
+- From now on a process item exists only inside a retro hypothesis (the behaviour, its hypothesized impact, a metric and a check), recorded in the TWA's experimental section when a Decider adopts it; the TWA's "Process ideas are hypotheses, not doctrine" section says so.
+- Follow-up card filed and placed after card 530: close the board's process cards the audit dropped or folded, each after its body is read, with a comment naming D317 and its audit row. Expected outcome (D301): every kept process item states all four parts, and no new item appears in a retired list.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T00:57:08Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=713298 winpid=28500
+  - 2026-11-29T00:57:08Z heavy-avowry.lock taken: PID=713298 WINPID=28500 UTC=2026-11-29T00:57:08Z OWNER=avowry D317 vote (qwen qa role)
+  - 2026-11-29T01:13:54Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d317-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d317-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.
