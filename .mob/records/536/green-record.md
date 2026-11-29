@@ -107,4 +107,6 @@ Order note: the git log pass now runs before the cat-file batch (it did the othe
 
 Branch list: card-536 only (HEAD efbf462). Commit sha: efbf4621c3c34db881441320ee86e4f60cc617a6.
 
+Correction (written 2026-11-29T10:14:04Z from date -u by the facilitator; coach WARN AC-289): the note above that the git log pass now runs before the cat-file batch is wrong. In both 60f2e19 (check_records lines 220 and 224) and efbf462 (lines 256 and 257) the cat-file batch runs first and the log pass second; the order did not change.
+
 Next: QA's re-run of the revert table on the refactor commit, started by the facilitator after the coach's verdict (D310).
