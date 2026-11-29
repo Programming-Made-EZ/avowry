@@ -2094,5 +2094,12 @@
     "status": "not adopted",
     "title": "Every seat goes to the least-recently-used model whose fresh probe is OK (one unresolved No on the expected outcome; the amended proposal follows as D322)",
     "order": 311
+  },
+  "D322": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Every seat goes to the least-recently-used service eligible for it, with a picker before each launch, recorded overrides and an enforcing card (amended D321)",
+    "order": 312,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/543"
   }
 }

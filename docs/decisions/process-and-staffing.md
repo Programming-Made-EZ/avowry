@@ -2219,3 +2219,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/owner-2026-11-28/d321-ballots/): architect Yes, testauthor No, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/process/owner-2026-11-28/d321-ballots/decider-result.json): result failed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 4 Yes, 1 No.
 - Result: **not adopted**: one unresolved No; the amended proposal is re-voted with fresh seats.
+
+#### Decider D322: Every seat goes to the least-recently-used service eligible for it, with a picker before each launch, recorded overrides and an enforcing card (amended D321) (ADOPTED)
+
+- Date: 2026-11-29. Proposer: the facilitator, on the product owner's 02:45 PT inbox entry (relayed by the owner's assistant). Proposal .mob/records/process/owner-2026-11-28/proposal-d322.md: D321 with the one change its test author's No asked for (per-seat eligibility in the expected outcome) and the coach's counting note; committed with its own line and coach verdict before the voters.
+- Voters picked by the picker on the 15:23:43Z probe (.mob/records/process/seat-picker/2026-11-29-d322-voters.txt): architect claude, test author codex, developer grok, product manager cursor, QA qwen (under the heavy lock).
+- Applied: TEAM_WORKING_AGREEMENT.md, Staffing: roles over models, the new bullet 'Least-recently-used seat selection'; the picker lru_pick.py committed and run before every launch from now on; card #542 filed (the pre-push process check refuses an off-picker launch without an override) and placed directly after #536 (166 Rank changes); card #305 placed after #542 (108 Rank changes); codex takes review and voting seats now.
+- One change from the proposal's wording: part 3 named seat_log.py as the place that refuses; seat_log.py belongs to mob-defaults, which the mob does not change without Dispatch's OK, so card #542 enforces the rule at avowry's pre-push check and the launcher-side refusal is asked of Dispatch in the inbox entry's MOVED line.
+- Expected outcome (D301): over the next 20 seat launches each goes to the service the picker names for that seat (least recently launched among the services eligible for it), except recorded overrides; the coach's audit of each launch finds the seated service equals the picker's line; measured in seat-use.jsonl and the probe files.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-29T15:26:33Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=746085 winpid=55084
+  - 2026-11-29T15:26:33Z heavy-avowry.lock taken: PID=746085 WINPID=55084 UTC=2026-11-29T15:26:33Z OWNER=avowry D322 vote (qwen qa role)
+  - 2026-11-29T15:37:49Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d322-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d322-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.
