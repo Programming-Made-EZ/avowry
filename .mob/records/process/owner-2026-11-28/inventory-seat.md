@@ -1,0 +1,15 @@
+# D317's audit inventory: the seat that produced it (coach WARN AC-228)
+
+The inventory (audit-d317.md) was produced by a read-only claude sonnet seat (claude-sonnet-5-5) in a fresh subagent context, launched by the facilitator at about 23:50Z on 2026-11-28 and finished at its completion notice (676.7 s, the harness's duration). No probe was taken for it and no seat-use rows were written when it ran: the facilitator's error. Its launch and outcome rows are written after the fact with this record, and say so. The seat changed no repository file; its only output was the inventory file outside the repository, copied in unchanged as audit-d317.md.
+
+The prompt, exactly as sent:
+
+```
+Read-only inventory for the Avowry mob (repository ~/projects/phrase-lang). The product owner asked for an audit of every existing process and behavioural improvement item, wherever the mob keeps them, against the "retro-hypothesis frame": the team does product work, raises a behavioural suggestion in a retro, states the hypothesized impact, names a metric, and adds a check or test that proves the behaviour did what was expected. Your job is ONLY the inventory and a first-pass fit; you decide nothing.
+
+Find every such item in: (1) the "Experimental values, principles and practices (on trial; not yet permanent)" section of TEAM_WORKING_AGREEMENT.md (from its heading to "## 4. Project specifics"); (2) docs/retros/experiments.md and any other file under docs/ or .mob/ that holds a process backlog, parked retro items or a list of process ideas (search for "parked", "backlog", "process idea", "experiment"); (3) open proposals in ~/.mob-inbox/avowry.md (only entries under "## OPEN" or labelled PROPOSAL and not resolved); (4) process or tooling cards on the GitHub board that are still Ready or in progress: list them with `gh issue list --repo Programming-Made-EZ/avowry --state open --limit 200 --json number,title,labels` (read only) and keep those about the mob's process, not the product language.
+
+Write ONE file with your file-writing tool: ~/AppData/Local/Temp/avowry-fac/process-inventory.md (outside the repository). For each item give: an id (I01, I02, ...), where it lives (file and line, or #card), a one-line summary, whether it already states (a) the behaviour, (b) a hypothesized impact, (c) a metric and (d) a check or test that proves it; and a first-pass call: fits / rewrite (with a one-line hypothesis, metric and check you would propose) / drop-candidate (with the reason, for example superseded by a numbered Decider or already enforced by a script). Also list every standalone list or file whose only job is to hold process items (these are what the owner's proposal would retire). End with totals per call and per source.
+
+Rules: change NO repository file; no git writes; no gh writes; never open anything on a path containing holdouts-unsealed; never write a real home path or account name in the file (write ~). FILE WRITING: write the one file only with your file-writing tool, never through a shell string or heredoc. Reply with the totals and the path.
+```
