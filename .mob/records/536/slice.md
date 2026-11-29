@@ -1,0 +1,21 @@
+# Card 536 slice (written 2026-11-29T02:16:54Z from date -u)
+
+Criteria: the card's three (board/536-*.md): (1) on the repository's history the new `python scripts/mob_process.py check` gives the same output and exit code as today's, finishes in under 30 s, and reads the records' first commits with a fixed number of git log calls that does not grow with the number of records (counted with GIT_TRACE in a test); (2) a record added and later renamed keeps the first commit and date that `git log --diff-filter=A --follow` gives; (3) a staged-but-uncommitted record and a shallow clone missing a record's first commit are reported as today's check reports them, with the same exit code and no traceback.
+
+Cap: criterion 1, at most 2 cycles
+Cap: criterion 2, at most 2 cycles
+Cap: criterion 3, at most 2 cycles
+
+Scope window: scripts/mob_process.py (check_records only: how the records' first commits and dates are read), tests/test_mob_process_536.py (new). No change to what the check enforces, to the pre-push hook (.githooks/pre-push), to the CI workflows (.github/workflows/ci.yml and mob-process.yml run the same command) or to mob-defaults.
+
+Existing tests and callers of what changes (D304; searched at 2026-11-29T02:16:54Z with grep over scripts/, tests/, .githooks/, .github/ and the mob-defaults folder):
+- scripts/mob_process.py check is run by .githooks/pre-push (D134), by .github/workflows/ci.yml (the mob-process job) and .github/workflows/mob-process.yml, and by tests/Avowry.Acceptance.Tests/MobProcessAccountability.cs; tests/test_mob_process.py, tests/test_mob_process_repeat_evidence.py, tests/test_check_ci_main.py, tests/test_retro_pick_466.py, tests/test_retro_pushed_464.py, tests/test_run_pairs_217.py, tests/test_wiki_trial.py and tests/test_repeat_evidence.py import or run it. The red runs tests.test_mob_process and tests.test_mob_process_repeat_evidence before and after, and the gate runs the acceptance suite (MobProcessAccountability).
+- The baseline for criterion 1: the check's output, exit code and duration on today's history, captured before the green by the test author and committed with the red.
+
+D312 (a): the architect's design gives a contract table for every git call the new reading makes (each exit code and "anything else", the stream and the result), and the test author maps each row to a test before the red. D314 (c): a branch called unreachable needs one real attempt recorded. D310 (b): the QA revert table runs on the green with its count line (per id prefix, D314 (b)) and is re-run on the refactor commit.
+
+Characterisation tests: the old-versus-new comparison of criterion 1 is a characterisation by design: it passes on today's code by construction for the output part and fails only on the duration and call-count parts; it is declared here before the red (TWA line 88).
+
+Merge and gate (D296): main merged into card-536, the gate on its tip under the heavy lock (the CLI built first, then dotnet test Avowry.sln --filter "Status!=Pending", plus this card's tests, loop_checklists and the full Python suite; retro-pushed's lines compared with the expected list), then a fast-forward and a push through the hook (D315), whose duration is the card's live measure.
+
+Next: the kickoff Decider D319, its proposal on its own line and verdict first, started by the facilitator after the coach's verdict on these records (AC-126).
