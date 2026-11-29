@@ -2058,6 +2058,7 @@
     "area": "process-and-staffing",
     "status": "adopted",
     "title": "Corrective checklists from the coach, with evidence-based proof, codified (owner direction, 2026-11-28)",
-    "order": 306
+    "order": 306,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/533"
   }
 }
