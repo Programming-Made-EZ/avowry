@@ -63,17 +63,17 @@ def launch_argv(service, coach_dir, brief_file, mob_crosscli=None):
         return ["muse", "exec", "--workspace", coach_dir, "--trust-workspace", "--approval-mode", "never",
                 "--disable-request-user-input", "--json", "--max-model-steps", "120", "--prompt-file", brief_file]
     if service == "codex":
-        return ["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--prompt-file", brief_file]
+        return ["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "-"]
     if service == "cursor":
         base = mob_crosscli or str(Path.home() / "mob-crosscli")
         return [sys.executable, str(Path(base) / "cursor_reply.py"), "--mode", "ask", "--prompt-file", brief_file]
     return None
 
 
-def run_hard_timeout(argv, timeout_s):
-    proc = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+def run_hard_timeout(argv, timeout_s, stdin_text=None):
+    proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     try:
-        out, _ = proc.communicate(timeout=timeout_s)
+        out, _ = proc.communicate(input=stdin_text, timeout=timeout_s)
         return proc.returncode, out or "", False
     except subprocess.TimeoutExpired:
         if os.name == "nt":
@@ -149,7 +149,11 @@ def run_fallback(probes, launches, facilitator_service, coach_dir, brief_file, r
         if seat_use_path:
             append_coach_launch_row(seat_use_path, service, MODELS.get(service, "default"), ts,
                                     f"LRU fallback pick; tried so far: {', '.join(tried) or 'none'}")
-        rc, out, timed_out = runner(argv, timeout_s)
+        brief_text = Path(brief_file).read_text(encoding="utf-8") if Path(brief_file).exists() else ""
+        try:
+            rc, out, timed_out = runner(argv, timeout_s, brief_text)
+        except TypeError:
+            rc, out, timed_out = runner(argv, timeout_s)
         if timed_out:
             tried.append(f"{service} timed out at {timeout_s}s and was stopped by PID")
             continue
