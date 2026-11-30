@@ -202,8 +202,13 @@ function Invoke-CoachFallback {
     exit 3
   }
   Write-Output 'coach fallback: Claude coach unavailable; trying the least-recently-used non-Claude coach under a hard timeout...'
-  & python $fb --repo $repo --coach-dir $CoachDir --timeout 900 --claude-output $ClaudeOutput
-  $rc = $LASTEXITCODE
+  Push-Location $repo
+  try {
+    & python $fb --repo $repo --coach-dir $CoachDir --timeout 900 --claude-output $ClaudeOutput
+    $rc = $LASTEXITCODE
+  } finally {
+    Pop-Location
+  }
   if ($rc -ne 0) { Write-Output "coach fallback: no fallback coach ran (exit $rc, not a FAIL)" }
   exit $rc
 }
@@ -332,6 +337,11 @@ if ($liveNow.Count -gt 0) {
   $stat = [string]$liveNow[0].status
   if ($st -eq 'blocked' -or $stat -eq 'blocked') {
     Write-Output ("coach fallback: live Claude coach is blocked (state={0} status={1}); going to the non-Claude fallback" -f $st, $stat)
+    $blockedId = [string]$liveNow[0].id
+    if ($blockedId) {
+      Write-Output ("coach fallback: stopping blocked Claude copy {0} by id" -f $blockedId)
+      claude stop $blockedId 2>&1 | Out-String | ForEach-Object { Write-Output $_.TrimEnd() }
+    }
     Invoke-CoachFallback -ClaudeOutput (($launchOut + "`nblocked"))
   }
 }

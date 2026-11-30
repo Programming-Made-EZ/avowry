@@ -50,6 +50,27 @@ class CoachFallbackTests(unittest.TestCase):
         self.assertIn("ask", cursor)
         self.assertIsNone(fb.launch_argv("qwen", coach_dir, brief))
 
+    def test_codex_adapter_uses_repo_dir_not_cwd(self):
+        # Given wake-coach.ps1 has Set-Location'd to the coach folder, so cwd is not the repo
+        repo = Path(tempfile.mkdtemp()) / "phrase-lang"
+        # When the Codex argv is built with an explicit repo_dir
+        argv = fb.launch_argv("codex", "COACHDIR", "BRIEF.md", repo_dir=str(repo))
+        # Then the adapter path is under the repo, never under the coach folder
+        self.assertEqual(str(repo / ".mob" / "records" / "162" / "codex_stdin_adapter.py"), argv[1])
+        self.assertNotIn(".mob-coach", argv[1])
+
+    def test_nonzero_rc_without_verdict_tries_next_candidate(self):
+        # Given Codex starts but the adapter path is wrong, so python exits 2 with no COACH VERDICT
+        probes = {"codex": {"ok": True}}
+        def runner(argv, timeout, stdin_text=None):
+            return 2, "can't open file 'C:\\x\\.mob-coach\\avowry\\.mob\\records\\162\\codex_stdin_adapter.py'", False
+        # When the fallback runs
+        result = fb.run_fallback(probes, [], facilitator_service="grok", coach_dir=".", brief_file="b",
+                                 runner=runner, repo_dir=".")
+        # Then it is not reported as a successful coach run
+        self.assertEqual(3, result["exit"])
+        self.assertIn("without a coach verdict", result["reason"])
+
     def test_coach_launch_row_written(self):
         # Given a temp seat-use file
         with tempfile.TemporaryDirectory() as td:

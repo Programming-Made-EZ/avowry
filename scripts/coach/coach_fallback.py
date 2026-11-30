@@ -370,15 +370,28 @@ def seat_launches(repo):
     return rows
 
 
+def coach_reply_usable(rc, out):
+    """True when the candidate actually produced a coach audit, not a launcher miss."""
+    text = out or ""
+    if "COACH VERDICT" in text:
+        return True
+    if rc not in (0, None) or not text.strip():
+        return False
+    low = text.lower()
+    if "can't open file" in low or "no such file" in low:
+        return False
+    return True
+
+
 def run_fallback(probes, launches, facilitator_service, coach_dir, brief_file, runner=run_hard_timeout,
-                 timeout_s=900, seat_use_path=None, ts=None):
+                 timeout_s=900, seat_use_path=None, ts=None, repo_dir="."):
     order = pick_order(probes, launches, facilitator_service)
     if not order:
         return {"exit": 3, "service": None, "reason": "no eligible non-Claude coach service (not a FAIL)"}
     ts = ts or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     tried = []
     for service in order:
-        argv = launch_argv(service, coach_dir, brief_file)
+        argv = launch_argv(service, coach_dir, brief_file, repo_dir=repo_dir)
         if seat_use_path:
             append_coach_launch_row(seat_use_path, service, MODELS.get(service, "default"), ts,
                                     f"LRU fallback pick; tried so far: {', '.join(tried) or 'none'}")
@@ -393,6 +406,9 @@ def run_fallback(probes, launches, facilitator_service, coach_dir, brief_file, r
             continue
         if timed_out:
             tried.append(f"{service} timed out at {timeout_s}s and was stopped by PID")
+            continue
+        if not coach_reply_usable(rc, out):
+            tried.append(f"{service} exited {rc} without a coach verdict")
             continue
         return {"exit": 0, "service": service, "model": MODELS.get(service, "default"), "rc": rc, "output": out,
                 "reason": f"fallback coach ran on {service} ({MODELS.get(service, 'default')})"}
@@ -420,9 +436,10 @@ def main(argv=None):
     brief = a.brief_file or str(Path(a.coach_dir) / "wake-message.txt")
     result = run_fallback(latest_probes(a.repo), seat_launches(a.repo), a.facilitator_service or None,
                           a.coach_dir, brief, timeout_s=a.timeout,
-                          seat_use_path=Path(a.repo) / ".mob/records/seat-use.jsonl")
+                          seat_use_path=Path(a.repo) / ".mob/records/seat-use.jsonl",
+                          repo_dir=a.repo)
     flush_inbox_pending(a.coach_dir, Path.home() / ".mob-inbox" / "avowry.md")
-    if result.get("output"):
+    if result.get("exit") == 0 and result.get("output"):
         Path(a.coach_dir, "fallback-last.txt").write_text(result["output"], encoding="utf-8")
         apply_fallback_outputs(a.coach_dir, result["output"])
     print(f"coach fallback: exit={result['exit']} service={result.get('service')} reason={result['reason']}")

@@ -10,4 +10,8 @@ Repair (this commit):
 
 After re-apply: `latest.md` names OpenAI Codex / gpt-5.6-sol; `state.json` is `last_audited_line` 365 at 2026-11-30T20:18:04Z; open FAILs AC-334, AC-335, AC-339, AC-340; AC-336/337/338 resolved by the coach. Existing `findings.json` is still structurally invalid and was not rewritten.
 
-Tests: `python -m unittest tests.test_coach_fallback` 14 passed, including `test_apply_skips_git_diff_fixture_and_reads_backtick_headings` and `test_blocked_session_without_limit_text_falls_back`.
+Tests: `python -m unittest tests.test_coach_fallback` 16 passed, including `test_apply_skips_git_diff_fixture_and_reads_backtick_headings`, `test_blocked_session_without_limit_text_falls_back`, `test_codex_adapter_uses_repo_dir_not_cwd`, and `test_nonzero_rc_without_verdict_tries_next_candidate`.
+
+## Adapter path (live 12:31 PT)
+
+`wake-coach.ps1` `Set-Location`s to the coach folder before the fallback, so `launch_argv(..., repo_dir=".")` resolved the Codex adapter under the coach folder and python exited 2 (`can't open file`). The wrapper still printed exit=0. Repair: pass `--repo` into `launch_argv`; treat a non-verdict exit as a failed candidate; `Push-Location` the repo before the fallback python; stop a blocked Claude copy by id before fallback. `latest.md` from the 12:18 apply was left intact (apply refused the error text).
