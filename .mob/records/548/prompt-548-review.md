@@ -1,4 +1,4 @@
-You are the non-author reviewer of Avowry card 548 (SERVICE, context ctx-548q, fresh, read-only). The author of the red/green/fixes was the muse facilitator; this grok session is the current facilitator and must not review its own apply commit. Work read-only in ~/projects/phrase-lang.
+You are the non-author reviewer of Avowry card 548 (agy gemini-3.8-flash-medium, context ctx-548q, fresh, read-only plan mode). The author of the red/green/fixes was the muse facilitator; this grok session is the current facilitator and must not review its own apply commit. Work read-only in ~/projects/phrase-lang.
 
 Read:
 - the card body (issue 548 / board/548-*.md)
