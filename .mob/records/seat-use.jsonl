@@ -4835,3 +4835,11 @@
 {"seat": "muse", "role": "QA reviewer (retro voice)", "context": "ctx-536rv-muse", "card": "536", "ts": "2026-11-30T06:18:11.514952Z", "event": "outcome", "outcome": "success", "duration_s": 44.0, "actual_model_by_wrapper_config": "default", "model_reported_by_cli": null}
 {"seat": "claude", "role": "architect (retro voice)", "context": "ctx-536rv-claude", "card": "536", "ts": "2026-11-30T06:18:23.767453Z", "probe_taken_at": "2026-11-30T06:09:14Z", "service": "claude", "declared_model": "claude-sonnet-5-5", "declared_reason": "override: the picker's architect seat (cursor) failed at launch with 'setup error: missing ['1']' although its 06:09:14Z probe passed; claude is the only eligible service left that can read the records (qwen excluded, no read tools; the other four already voted), so the architect voice goes to claude (ranked last by D327) as a recorded override; fresh context, read-only on the bundle retro536; probe 2026-11-30T06:09:14Z", "work_type": "retro", "outcome": "launched"}
 {"seat": "claude", "role": "architect (retro voice)", "context": "ctx-536rv-claude", "card": "536", "ts": "2026-11-30T06:21:37.530110Z", "event": "outcome", "outcome": "success", "duration_s": 29.2, "actual_model_by_wrapper_config": "claude-sonnet-5-5", "model_reported_by_cli": null}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-30T06:40:28.664699Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-30T06:40:28.665148Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-30T06:40:28.665535Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: 6749:F4C3A:4D534C1:5BEEAF8:6B0D1A69)", "taken_at": "2026-11-30T06:40:28.665931Z"}
+{"event": "probe", "service": "cursor", "result": "ok", "error": "", "taken_at": "2026-11-30T06:40:28.666332Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-30T06:40:28.667026Z"}
+{"event": "probe", "service": "muse", "result": "ok", "error": "", "taken_at": "2026-11-30T06:40:28.667472Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-30T06:40:29.909879Z"}
