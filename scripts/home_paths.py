@@ -6,8 +6,9 @@ except the account segment, which becomes PLACEHOLDER (``<`` cannot occur in a W
 account is ever named PLACEHOLDER). Escaping (one, two or four backslashes), CRLF and a missing final newline
 are kept as they are.
 
-Users: the in-gate scan (tests/test_home_paths_370.py), the commit guard (scripts/check-no-secrets.py) and the
-board generator. Import with ``sys.path.insert(0, <scripts dir>)`` then ``import home_paths``.
+Users: the in-gate scan (tests/test_home_paths_370.py), the commit guard (scripts/check-no-secrets.py), the
+card-record scanner (scripts/check-card-record-home-paths.py), the capture-boundary rewrite (``scrub_capture``)
+and the board generator. Import with ``sys.path.insert(0, <scripts dir>)`` then ``import home_paths``.
 
 This file holds no home path: its patterns cannot match their own text, and its tests build every sample from
 parts.
@@ -261,6 +262,19 @@ def scrub_account_bytes(data, accounts):
         return bytes(data)
     text = bytes(data).decode("utf-8", "surrogateescape")
     return pattern.sub(PLACEHOLDER, text).encode("utf-8", "surrogateescape")
+
+
+def scrub_capture(data, accounts=None, path=None):
+    """Rewrite home paths and standing-alone account names in a CLI capture before it is written.
+
+    Applies ``scrub_bytes`` then ``scrub_account_bytes``. ``accounts`` defaults to
+    ``local_accounts()``. Used at the capture boundary so an untracked .err/.out
+    file is never visible with an unredacted account-folder path (AC-342).
+    """
+    if accounts is None:
+        accounts = local_accounts()
+    payload = bytes(data)
+    return scrub_account_bytes(scrub_bytes(payload, path), accounts)
 
 
 def tracked_paths(root):
