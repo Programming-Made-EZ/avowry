@@ -4722,3 +4722,21 @@
 {"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-30T01:18:54.395220Z"}
 {"event": "probe", "service": "muse", "result": "ok", "error": "", "taken_at": "2026-11-30T01:18:54.395954Z"}
 {"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-30T01:18:55.756894Z"}
+{"seat": "qwen", "role": "decider voter", "context": "decider-architect", "card": "decider", "ts": "2026-11-30T01:22:23.302596Z", "probe_taken_at": "2026-11-30T01:22:23.025057Z", "service": "qwen", "declared_model": "default", "declared_reason": "decider voter", "work_type": "vote", "outcome": "launched"}
+{"seat": "codex", "role": "decider voter", "context": "decider-testauthor", "card": "decider", "ts": "2026-11-30T01:22:23.385479Z", "probe_taken_at": "2026-11-30T01:22:23.025057Z", "service": "codex", "declared_model": "default", "declared_reason": "decider voter", "work_type": "vote", "outcome": "launched"}
+{"seat": "grok", "role": "decider voter", "context": "decider-developer", "card": "decider", "ts": "2026-11-30T01:22:23.457980Z", "probe_taken_at": "2026-11-30T01:22:23.025057Z", "service": "grok", "declared_model": "default", "declared_reason": "decider voter", "work_type": "vote", "outcome": "launched"}
+{"seat": "agy", "role": "decider voter", "context": "decider-productmanager", "card": "decider", "ts": "2026-11-30T01:22:23.525770Z", "probe_taken_at": "2026-11-30T01:22:23.025057Z", "service": "agy", "declared_model": "default", "declared_reason": "decider voter", "work_type": "vote", "outcome": "launched"}
+{"seat": "cursor", "role": "decider voter", "context": "decider-qareviewer", "card": "decider", "ts": "2026-11-30T01:22:23.595994Z", "probe_taken_at": "2026-11-30T01:22:23.025057Z", "service": "cursor", "declared_model": "default", "declared_reason": "decider voter", "work_type": "vote", "outcome": "launched"}
+{"seat": "qwen", "role": "decider voter", "context": "decider-architect", "card": "decider", "ts": "2026-11-30T01:30:11.541554Z", "event": "outcome", "outcome": "success", "duration_s": 293.4455077999737, "actual_model_by_wrapper_config": "qwen3.6-35b-a3b", "model_reported_by_cli": "qwen3.6-35b-a3b"}
+{"seat": "codex", "role": "decider voter", "context": "decider-testauthor", "card": "decider", "ts": "2026-11-30T01:30:11.622911Z", "event": "outcome", "outcome": "success", "duration_s": 169.09207389998483, "actual_model_by_wrapper_config": "gpt-5.6-sol", "model_reported_by_cli": "gpt-5.6-sol"}
+{"seat": "grok", "role": "decider voter", "context": "decider-developer", "card": "decider", "ts": "2026-11-30T01:30:11.706616Z", "event": "outcome", "outcome": "success", "duration_s": 245.63136120000854, "actual_model_by_wrapper_config": "grok-4.6", "model_reported_by_cli": "grok-4.6"}
+{"seat": "agy", "role": "decider voter", "context": "decider-productmanager", "card": "decider", "ts": "2026-11-30T01:30:11.793412Z", "event": "outcome", "outcome": "success", "duration_s": 217.80412260000594, "actual_model_by_wrapper_config": "gemini-3.8-flash-medium", "model_reported_by_cli": "gemini-3.8-flash-medium"}
+{"seat": "cursor", "role": "decider voter", "context": "decider-qareviewer", "card": "decider", "ts": "2026-11-30T01:30:11.878935Z", "event": "outcome", "outcome": "success", "duration_s": 195.75251060002483, "actual_model_by_wrapper_config": "default", "model_reported_by_cli": "default"}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-30T01:30:13.582957Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-30T01:30:13.583640Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-30T01:30:13.584208Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: C0D2:110000:399466A:3F15C72:6B0CD1B8)", "taken_at": "2026-11-30T01:30:13.584687Z"}
+{"event": "probe", "service": "cursor", "result": "ok", "error": "", "taken_at": "2026-11-30T01:30:13.585366Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-30T01:30:13.585824Z"}
+{"event": "probe", "service": "muse", "result": "ok", "error": "", "taken_at": "2026-11-30T01:30:13.587414Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-30T01:30:14.813013Z"}
