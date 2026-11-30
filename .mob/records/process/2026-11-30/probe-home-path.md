@@ -1,0 +1,3 @@
+# Probe rows with a home path (2026-11-30)
+
+Since mob-defaults 7098e32 the Muse probe passes an explicit workspace, and its evidence text includes "workspace root: <the absolute repository path>", which holds the account name; the pre-commit hook refused the 15:08:37Z probe row (home path, F2). The facilitator rewrote that one uncommitted row's evidence with ~ for the home folder and recomputed its row_sha256 with probe_all.row_sha256 (the same function the probe uses), so the row stays self-consistent; the original evidence differed only in the home path. The lasting fix is for probe_all.py to write ~ before hashing (a mob-defaults change, filed as a card); until it lands the facilitator checks each probe file before committing.
