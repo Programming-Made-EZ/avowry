@@ -108,5 +108,89 @@ class CoachFallbackTests(unittest.TestCase):
             self.assertIn("COACH FINDING: test entry", inbox.read_text(encoding="utf-8"))
             self.assertEqual("", (coach_dir / "inbox-pending.md").read_text(encoding="utf-8"))
 
+    def test_apply_fallback_outputs_writes_latest_md_with_service_and_model(self):
+        # Given a read-only fallback coach reply that cannot write the coach folder
+        sample = """
+## latest.md text that would have been written
+
+```markdown
+# avowry-coach latest: FAIL
+- Fallback service/model: OpenAI Codex, gpt-5.6-sol.
+- Open FAILs: AC-334.
+```
+
+## findings.json additions that would have been written
+
+```json
+[{"id": "AC-334", "verdict": "FAIL", "status": "open"}]
+```
+
+## state.json text that would have been written
+
+```json
+{"last_audited_line": 358, "last_audit_utc": "2026-11-30T19:15:14Z", "coach_session": "fallback-openai-codex-gpt-5.6-sol"}
+```
+
+COACH VERDICT FAIL 556-red-1 open-FAILs=AC-334
+"""
+        with tempfile.TemporaryDirectory() as td:
+            coach_dir = Path(td)
+            (coach_dir / "findings.json").write_text("[]\n", encoding="utf-8")
+            (coach_dir / "2026-11-30.md").write_text("# report\n", encoding="utf-8")
+            (coach_dir / "audits.jsonl").write_text("", encoding="utf-8")
+            # When the unsandboxed wrapper applies the reply
+            applied = fb.apply_fallback_outputs(coach_dir, sample)
+            # Then latest.md names the service and model, findings and state are written, and the verdict is FAIL
+            latest = (coach_dir / "latest.md").read_text(encoding="utf-8")
+            self.assertTrue(applied)
+            self.assertIn("OpenAI Codex", latest)
+            self.assertIn("gpt-5.6-sol", latest)
+            findings = json.loads((coach_dir / "findings.json").read_text(encoding="utf-8"))
+            self.assertEqual("AC-334", findings[-1]["id"])
+            state = json.loads((coach_dir / "state.json").read_text(encoding="utf-8"))
+            self.assertEqual(358, state["last_audited_line"])
+
+    def test_apply_fallback_outputs_skips_broken_findings_json(self):
+        # Given a coach folder whose findings.json is structurally invalid (extra closing brace)
+        sample = """
+## latest.md text that would have been written
+
+```markdown
+# avowry-coach latest: FAIL
+- Fallback service/model: OpenAI Codex, gpt-5.6-sol.
+- Open FAILs: AC-334.
+```
+
+## findings.json additions that would have been written
+
+```json
+[{"id": "AC-334", "verdict": "FAIL", "status": "open", "rule": "seats-rulings", "cycle_id": "556-red-1", "card": "556", "evidence": "launch rows after seats", "ts": "2026-11-30T19:15:14Z"}]
+```
+
+## state.json text that would have been written
+
+```json
+{"last_audited_line": 358, "last_audit_utc": "2026-11-30T19:15:14Z", "coach_session": "fallback-openai-codex-gpt-5.6-sol"}
+```
+"""
+        with tempfile.TemporaryDirectory() as td:
+            coach_dir = Path(td)
+            broken = '[\n  {"id": "AC-049"}\n  },\n  {"id": "AC-050"}\n]\n'
+            (coach_dir / "findings.json").write_text(broken, encoding="utf-8")
+            # When the unsandboxed wrapper applies the reply
+            applied = fb.apply_fallback_outputs(coach_dir, sample)
+            # Then latest.md and state.json are written, findings.json is left untouched,
+            # and the new FAIL lands in findings-pending.json plus inbox-pending.md
+            self.assertTrue(applied)
+            self.assertIn("OpenAI Codex", (coach_dir / "latest.md").read_text(encoding="utf-8"))
+            self.assertEqual(broken, (coach_dir / "findings.json").read_text(encoding="utf-8"))
+            pending = json.loads((coach_dir / "findings-pending.json").read_text(encoding="utf-8"))
+            self.assertEqual("AC-334", pending[-1]["id"])
+            state = json.loads((coach_dir / "state.json").read_text(encoding="utf-8"))
+            self.assertEqual(358, state["last_audited_line"])
+            inbox = (coach_dir / "inbox-pending.md").read_text(encoding="utf-8")
+            self.assertIn("AC-334", inbox)
+            self.assertIn("COACH FINDING", inbox)
+
 
 if __name__ == "__main__": unittest.main()

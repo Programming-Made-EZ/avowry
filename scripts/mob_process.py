@@ -44,11 +44,17 @@ def git_command(root, *args):
     return command(["git", *(a for a in args if not isinstance(a, Stdin))], root, str(given[0]) if given else None)
 
 
+ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+
+
 def gh_json(args):
     last = None
     for attempt in range(3):
         try:
-            return json.loads(command(["gh", *args]))
+            # Git Bash login shells often set CLICOLOR_FORCE, which colourises gh JSON
+            # (Expecting value: line 1 column 1). This gh (2.94) has no --color flag;
+            # strip ANSI and rely on NO_COLOR from push_main.sh.
+            return json.loads(ANSI_RE.sub("", command(["gh", *args])))
         except (RuntimeError, ValueError) as exc:
             last = exc
             if attempt < 2:

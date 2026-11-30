@@ -5,6 +5,9 @@
 # (coach WARN AC-328: a refused push's error held the absolute repo path with the account name).
 T="$TEMP/avowry-fac"; LOCK="$T/push.lock"; LOG="$T/push-log.txt"
 REPO=~/projects/phrase-lang; JL="$REPO/.mob/records/push/push-log.jsonl"
+# Agent shells set CLICOLOR_FORCE=1, which colourises `gh --json` in the pre-push hook.
+unset CLICOLOR_FORCE FORCE_COLOR CLICOLOR
+export NO_COLOR=1 GH_FORCE_TTY=0 GH_PAGER=cat
 row() { python -c "import json,sys; print(json.dumps(dict(zip(sys.argv[1::2], sys.argv[2::2]))))" "$@" >> "$JL"; }
 if [ -f "$LOCK" ] && kill -0 "$(cat "$LOCK")" 2>/dev/null; then echo "$(date -u +%FT%TZ) push running (pid $(cat "$LOCK")); this commit goes with the next push" >> "$LOG"; exit 0; fi
 echo $$ > "$LOCK"

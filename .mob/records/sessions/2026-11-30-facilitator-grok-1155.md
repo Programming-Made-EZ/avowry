@@ -5,4 +5,5 @@
 - Inbox at start: `open entries: 16; unparsed lines: 0` (`inbox_open.py`).
 - Locks: none checked by name; no stale lock acted on.
 - Duplicate sessions: none stopped. One facilitator (this grok run). Claude weekly-limited copies are left; they are not stopped by name.
-- Next: apply the fallback audit, non-author review of card 548, owed 556 audits, continue 556.
+- Applied fallback-last.txt at 20:10Z: latest.md names OpenAI Codex / gpt-5.6-sol; state last_audited_line 358; findings-pending.json AC-334 to AC-338 (existing findings.json left untouched: extra `},` after AC-049); inbox COACH FINDING entries flushed.
+- Next: commit the apply + gh colour fix, non-author review of card 548, 556 BLUE-1 / criterion-3 green, 551 trail.

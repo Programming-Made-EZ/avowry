@@ -326,6 +326,17 @@ jobs:
         with mock.patch.object(mob,"command",side_effect=RuntimeError("offline")) as run, mock.patch.object(mob.time,"sleep"):
             with self.assertRaisesRegex(RuntimeError,"after 3 attempts"): mob.gh_json(["repo","view"])
         self.assertEqual(3,run.call_count)
+        self.assertEqual(["gh","repo","view"], run.call_args.args[0])
+
+    def test_gh_json_reads_colourised_output(self):
+        # Given gh JSON wrapped in ANSI colour (Git Bash CLICOLOR_FORCE)
+        coloured = "\x1b[1;37m{\"nameWithOwner\":\"Programming-Made-EZ/avowry\"}\x1b[m\n"
+        # When gh_json parses it
+        with mock.patch.object(mob, "command", return_value=coloured) as run:
+            data = mob.gh_json(["repo", "view"])
+        # Then the object is read (this gh has no --color flag; ANSI is stripped)
+        self.assertEqual("Programming-Made-EZ/avowry", data["nameWithOwner"])
+        self.assertEqual(["gh", "repo", "view"], run.call_args.args[0])
 
     def test_record_first_commit_after_issue_closure_is_reported_exactly(self):
         # Given Morgan audits a record whose issue closed one hour before the record's own commit

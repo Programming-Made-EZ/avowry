@@ -11,7 +11,7 @@ CLI (run by the unsandboxed wake-coach.ps1 wrapper):
       [--brief-file <path>] [--timeout 900] [--claude-output <text>]
 Exit codes: 0 a fallback coach ran; 3 no coach could run (reason printed, not a FAIL).
 """
-import argparse, glob, json, os, subprocess, sys, time
+import argparse, glob, json, os, re, subprocess, sys, time
 from pathlib import Path
 
 ACCOUNT_WIDE = ("5-hour limit", "5 hour limit", "weekly limit")
@@ -100,6 +100,126 @@ def append_coach_launch_row(seat_use_path, service, model, ts, reason):
     return row
 
 
+def extract_fenced(text, heading):
+    """The fenced block after `heading` in a fallback-coach reply (last match wins if the reply repeats)."""
+    matches = list(re.finditer(re.escape(heading), text, flags=re.I))
+    if not matches:
+        return None
+    rest = text[matches[-1].end():]
+    fence = re.search(r"```(?:markdown|json|jsonl)?\n(.*?)```", rest, flags=re.S)
+    return fence.group(1).strip() + "\n" if fence else None
+
+
+def load_json_list(path):
+    """A JSON array from path, or None when the file exists but is not valid JSON.
+
+    A broken findings.json is never rewritten: the wrapper writes findings-pending.json
+    instead so the coach reply still lands.
+    """
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    if not text.strip():
+        return []
+    try:
+        data = json.loads(text, strict=False)
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, list) else [data]
+
+
+def merge_finding_rows(existing, incoming):
+    seen = {row.get("id") for row in existing if isinstance(row, dict)}
+    merged = list(existing)
+    for row in incoming:
+        if isinstance(row, dict) and row.get("id") not in seen:
+            merged.append(row)
+            seen.add(row.get("id"))
+    return merged
+
+
+def findings_to_inbox_pending(rows):
+    """COACH FINDING inbox entries for FAIL rows (COACH-BRIEF format)."""
+    chunks = []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("verdict") != "FAIL":
+            continue
+        fid = row.get("id") or "AC-???"
+        rule = row.get("rule") or "rule"
+        cycle = row.get("cycle_id") or ""
+        card = row.get("card") or ""
+        evidence = row.get("evidence") or ""
+        ts = row.get("ts") or ""
+        heading_time = ts.replace("T", " ").replace("Z", " UTC") if ts else "undated"
+        chunks.append(
+            f"### {heading_time} COACH FINDING: {rule}: {fid}\n"
+            f"Finding: {fid} (cycle {cycle}, card {card})\n"
+            f"Rule: {rule}\n"
+            f"Evidence: {evidence}\n"
+            "To resolve: the evidence named in the finding; only the coach resolves this, "
+            "after re-checking, or the owner waives it.\n\n"
+        )
+    return "".join(chunks)
+
+
+def apply_fallback_outputs(coach_dir, output_text):
+    """Write latest.md, findings, state, audits and the dated report from a read-only coach's reply.
+
+    Criterion 1: latest.md names the service and model. The read-only sandbox cannot write the
+    coach folder; the unsandboxed wrapper applies the reply after saving fallback-last.txt.
+    A structurally invalid findings.json is left untouched; new rows go to findings-pending.json.
+    """
+    coach_dir = Path(coach_dir)
+    coach_dir.mkdir(parents=True, exist_ok=True)
+    latest = extract_fenced(output_text, "latest.md text that would have been written")
+    if not latest:
+        return False
+    (coach_dir / "latest.md").write_text(latest, encoding="utf-8")
+    incoming = []
+    findings_text = extract_fenced(output_text, "findings.json additions that would have been written")
+    if findings_text:
+        try:
+            incoming = json.loads(findings_text)
+        except json.JSONDecodeError:
+            incoming = []
+        if not isinstance(incoming, list):
+            incoming = [incoming]
+        path = coach_dir / "findings.json"
+        existing = load_json_list(path)
+        if existing is None:
+            pending_path = coach_dir / "findings-pending.json"
+            prior = load_json_list(pending_path) or []
+            pending_path.write_text(json.dumps(merge_finding_rows(prior, incoming), indent=2) + "\n", encoding="utf-8")
+        else:
+            path.write_text(json.dumps(merge_finding_rows(existing, incoming), indent=2) + "\n", encoding="utf-8")
+    inbox_text = extract_fenced(output_text, "inbox-pending.md text that would have been written")
+    synthesized = findings_to_inbox_pending(incoming)
+    if inbox_text or synthesized:
+        pending = coach_dir / "inbox-pending.md"
+        prior = pending.read_text(encoding="utf-8") if pending.exists() else ""
+        addition = inbox_text or synthesized
+        if addition.strip() not in prior:
+            pending.write_text(prior + ("" if not prior or prior.endswith("\n") else "\n") + addition, encoding="utf-8")
+    state_text = extract_fenced(output_text, "state.json text that would have been written")
+    if state_text:
+        (coach_dir / "state.json").write_text(state_text if state_text.endswith("\n") else state_text + "\n", encoding="utf-8")
+    audits_text = extract_fenced(output_text, "audits.jsonl lines that would have been appended")
+    if audits_text:
+        with (coach_dir / "audits.jsonl").open("a", encoding="utf-8") as fh:
+            for line in audits_text.splitlines():
+                if line.strip():
+                    fh.write(line.strip() + "\n")
+    report = extract_fenced(output_text, "Dated report text that would have been appended")
+    if report:
+        from datetime import datetime, timezone
+        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        path = coach_dir / f"{stamp}.md"
+        prior = path.read_text(encoding="utf-8") if path.exists() else ""
+        if report.strip() not in prior:
+            path.write_text(prior + ("\n" if prior and not prior.endswith("\n") else "") + report, encoding="utf-8")
+    return True
+
+
 def flush_inbox_pending(coach_dir, inbox_path):
     pending = Path(coach_dir) / "inbox-pending.md"
     if not pending.exists() or not pending.read_text(encoding="utf-8").strip():
@@ -174,7 +294,14 @@ def main(argv=None):
     ap.add_argument("--repo", default="."); ap.add_argument("--coach-dir", required=True)
     ap.add_argument("--facilitator-service", default=""); ap.add_argument("--brief-file", default="")
     ap.add_argument("--timeout", type=int, default=900); ap.add_argument("--claude-output", default="")
+    ap.add_argument("--apply-file", default="", help="apply an existing fallback-last.txt without launching a coach")
     a = ap.parse_args(argv)
+    if a.apply_file:
+        text = Path(a.apply_file).read_text(encoding="utf-8")
+        ok = apply_fallback_outputs(a.coach_dir, text)
+        flush_inbox_pending(a.coach_dir, Path.home() / ".mob-inbox" / "avowry.md")
+        print(f"coach fallback: applied existing reply to {a.coach_dir} latest.md={'yes' if ok else 'no'}")
+        return 0 if ok else 3
     step = next_step_after_claude(a.claude_output) if a.claude_output else "fallback"
     if step == "none":
         print("coach fallback: no limit in the Claude output; no fallback step (not a FAIL)"); return 3
@@ -187,6 +314,7 @@ def main(argv=None):
     flush_inbox_pending(a.coach_dir, Path.home() / ".mob-inbox" / "avowry.md")
     if result.get("output"):
         Path(a.coach_dir, "fallback-last.txt").write_text(result["output"], encoding="utf-8")
+        apply_fallback_outputs(a.coach_dir, result["output"])
     print(f"coach fallback: exit={result['exit']} service={result.get('service')} reason={result['reason']}")
     if result.get("output"):
         print(result["output"][-4000:])
