@@ -1,0 +1,5 @@
+navigator rc=0 dur=179 attempt=worktree-isolated (earlier same-cwd attempts returned thinking-only)
+driver rc=0 dur=204
+ 1 file changed, 16 insertions(+)
+observer1 rc=0 dur=200
+observer2 rc=0 dur=40

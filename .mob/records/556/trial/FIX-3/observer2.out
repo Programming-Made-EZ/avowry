@@ -1,0 +1,3 @@
+ACCEPT
+The staged change is narrowly scoped to criterion 3, correctly rejects both false-interrupt cases, and preserves existing behavior otherwise.
+codex, ctx-556-FIX-3-codex, product manager

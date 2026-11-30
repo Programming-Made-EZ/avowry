@@ -270,6 +270,22 @@ def check_records(root, issues, git):
                 or ("interrupts" in record and not isinstance(record["interrupts"], int))):
             errors.append(f"Card {card:03} record does not match schema 1 or its filename")
             continue
+        interrupted = record.get("interrupts")
+        if interrupted is not None:
+            false_interrupt = interrupted not in records
+            if not false_interrupt:
+                created = (closed.get(card) or {}).get("createdAt")
+                try:
+                    kickoff_when = git_call(git, "log", "--diff-filter=A", "--follow", "--format=%cI", "--", f".mob/records/{interrupted}/task-force.md").splitlines()[-1]
+                except (RuntimeError, IndexError, subprocess.CalledProcessError):
+                    kickoff_when = None
+                try:
+                    if created and kickoff_when and dt.datetime.fromisoformat(kickoff_when.replace("Z", "+00:00")) > dt.datetime.fromisoformat(created.replace("Z", "+00:00")):
+                        false_interrupt = True
+                except (ValueError, TypeError):
+                    pass
+            if false_interrupt:
+                errors.append(f"Card {card:03} interrupts Card {interrupted:03}, which has no record or was not open")
         seats = record.get("seats", [])
         if (not isinstance(seats, list) or any(not isinstance(s, dict) for s in seats)
                 or any(not isinstance(s.get(key), str) or not s[key].strip()

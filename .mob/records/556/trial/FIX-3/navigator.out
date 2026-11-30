@@ -1,0 +1,29 @@
+I'll start as navigator for the D329 FIX step on card 556 by reading the card, task-force notes, and the criterion-3 records you listed.I'll read the card, the current check and tests, and the earlier trial notes so the FIX instructions stay inside criterion 3.Previous navigator replies were thinking notes, not driver instructions. Next I’ll pin the criterion-3 tests and the smallest `check_records` change.# grok, ctx-556-FIX-3-grok
+FIX-3 (criterion 3 only). Change only `scripts/mob_process.py`. Add no tests. Do not edit `previous_record`, the key check (`allowed_keys` / non-int `"interrupts"`), the predates line, or the evidence-loop `interrupted = record.get("interrupts")` (criteria 1 and 2 stay as they are).
+
+In `check_records`, after the schema-check `continue` (`Card {card:03} record does not match schema 1 or its filename`) and before `seats = record.get("seats", [])`, refuse a false `"interrupts"` once per record:
+
+```
+interrupted = record.get("interrupts")
+if interrupted is not None:
+    false_interrupt = interrupted not in records
+    if not false_interrupt:
+        created = (closed.get(card) or {}).get("createdAt")
+        try:
+            kickoff_when = git_call(git, "log", "--diff-filter=A", "--follow", "--format=%cI", "--", f".mob/records/{interrupted}/task-force.md").splitlines()[-1]
+        except (RuntimeError, IndexError, subprocess.CalledProcessError):
+            kickoff_when = None
+        try:
+            if created and kickoff_when and dt.datetime.fromisoformat(kickoff_when.replace("Z", "+00:00")) > dt.datetime.fromisoformat(created.replace("Z", "+00:00")):
+                false_interrupt = True
+        except (ValueError, TypeError):
+            pass
+    if false_interrupt:
+        errors.append(f"Card {card:03} interrupts Card {interrupted:03}, which has no record or was not open")
+```
+
+Do not `continue` after that append. Kickoff path is unpadded `.mob/records/{interrupted}/task-force.md` (RED-3 fixture). `closed.get(card)` is the interrupting card's issue. Missing kickoff, empty log, or missing `createdAt` is not a refusal (criterion 1 has neither). Do not add self-interrupt or later-card branches. Do not change `read_issues`.
+
+Stage only: `git add scripts/mob_process.py` (no commit).
+Run: `python -m unittest tests.test_mob_process tests.test_mob_process_551_behaviour tests.test_mob_process_556`
+Show: `test_interrupts_naming_card_with_no_record_is_refused` and `test_interrupts_naming_card_not_open_then_is_refused` pass; the three modules OK. End with those OK lines and `date -u`.

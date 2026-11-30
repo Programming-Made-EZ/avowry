@@ -1,0 +1,17 @@
+<!-- muse, ctx-556-FIX-3-muse -->
+Staged only [scripts/mob_process.py](/~/projects/wt-556-fix3/scripts/mob_process.py:273) with the criterion-3 false-`interrupts` refusal in `check_records`; no commit made.
+
+```
+test_interrupts_naming_card_with_no_record_is_refused (tests.test_mob_process_556.MobProcess556Tests.test_interrupts_naming_card_with_no_record_is_refused) ... ok
+test_interrupts_naming_card_not_open_then_is_refused (tests.test_mob_process_556.MobProcess556Tests.test_interrupts_naming_card_not_open_then_is_refused) ... ok
+Ran 94 tests in 133.858s
+OK
+Mon Nov 30 23:10:18 UTC 2026
+```
+
+--- worktree after the seat ---
+M  scripts/mob_process.py
+
+lf-normalised: 0
+muse: workspace root: ~\projects\wt-556-fix3 (explicit)
+muse: workspace trust: trusted source=run-flag

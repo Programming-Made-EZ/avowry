@@ -1,0 +1,4 @@
+I have launched the test run to verify the driver's test suite execution and will wait for it to complete.
+ACCEPT
+The staged diff is the minimal change that enforces criterion 3 by refusing missing records and cards kicked off after the interrupting issue was opened, without changing any other behaviour.
+agy, ctx-556-FIX-3-agy, QA reviewer
