@@ -4879,3 +4879,19 @@
 {"seat": "grok", "role": "test author (behavioural red)", "context": "ctx-551r2", "card": "551", "ts": "2026-11-30T15:19:42.049636Z", "event": "outcome", "outcome": "success", "duration_s": 389.0, "actual_model_by_wrapper_config": "grok-4.6", "model_reported_by_cli": null}
 {"seat": "codex", "role": "QA reviewer (non-author review)", "context": "ctx-551q", "card": "551", "ts": "2026-11-30T15:19:42.665866Z", "probe_taken_at": "2026-11-30T15:08:37Z", "service": "codex", "declared_model": "gpt-5.6-sol", "declared_reason": "PICK codex,grok (D322 picker, cursor and qwen excluded, .mob/records/process/seat-picker/2026-11-30-551-review.txt): codex, a non-author of 2af2153 and 3307ae1, read-only sandbox; probe 2026-11-30T15:08:37Z", "work_type": "review", "outcome": "launched"}
 {"seat": "codex", "role": "QA reviewer (non-author review)", "context": "ctx-551q", "card": "551", "ts": "2026-11-30T15:23:59.517165Z", "event": "outcome", "outcome": "success", "duration_s": 33.0, "actual_model_by_wrapper_config": "gpt-5.6-sol", "model_reported_by_cli": null}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-30T15:27:26.383138Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-30T15:27:26.383540Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-30T15:27:26.383843Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: F425:2E5275:BFB555:CF2425:6B0D95EB)", "taken_at": "2026-11-30T15:27:26.384519Z"}
+{"event": "probe", "service": "cursor", "result": "ok", "error": "", "taken_at": "2026-11-30T15:27:26.384879Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-30T15:27:26.385149Z"}
+{"event": "probe", "service": "muse", "result": "ok", "error": "", "taken_at": "2026-11-30T15:27:26.385906Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-30T15:27:27.484942Z"}
+{"event": "probe", "service": "agy", "result": "ok", "error": "", "taken_at": "2026-11-30T15:28:51.577584Z"}
+{"event": "probe", "service": "claude", "result": "ok", "error": "", "taken_at": "2026-11-30T15:28:51.577921Z"}
+{"event": "probe", "service": "codex", "result": "ok", "error": "", "taken_at": "2026-11-30T15:28:51.578218Z"}
+{"event": "probe", "service": "copilot", "result": "quota", "error": "You have no quota (Request ID: A8BB:9DCAD:17CDB27:18D1697:6B0D9640)", "taken_at": "2026-11-30T15:28:51.578467Z"}
+{"event": "probe", "service": "cursor", "result": "ok", "error": "", "taken_at": "2026-11-30T15:28:51.578922Z"}
+{"event": "probe", "service": "grok", "result": "ok", "error": "", "taken_at": "2026-11-30T15:28:51.579243Z"}
+{"event": "probe", "service": "muse", "result": "ok", "error": "", "taken_at": "2026-11-30T15:28:51.580252Z"}
+{"event": "probe", "service": "qwen", "result": "ok", "error": "", "taken_at": "2026-11-30T15:28:52.774166Z"}
