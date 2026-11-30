@@ -2133,5 +2133,11 @@
     "status": "not adopted",
     "title": "The owner proposal's part 3 (amended 15:21 PT), driver-navigator and two observers per TDD step as a trial (one unresolved No; the amended proposal follows as D329)",
     "order": 317
+  },
+  "D330": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Product owner rulings on D327 part 4: facilitator rotates to least-recently-used eligible service when Claude is out; coach may use a smaller Claude model or another service while Claude is out",
+    "order": 318
   }
 }
