@@ -76,6 +76,14 @@ class CoachFallbackTests(unittest.TestCase):
         # Then no fallback step is taken
         self.assertEqual("none", step)
 
+    def test_blocked_session_without_limit_text_falls_back(self):
+        # Given a Claude copy that started already blocked, with no 'limit' in the launch stdout
+        # When the wrapper looks at launch text plus the live session state
+        # Then it still goes to the non-Claude fallback, and a healthy idle session does not
+        self.assertTrue(fb.should_run_fallback("backgrounded copy started as 6b0c0af9", "blocked"))
+        self.assertFalse(fb.should_run_fallback("session started ok", "idle"))
+        self.assertFalse(fb.should_run_fallback("claude-opus-5-5 model limit reached", "blocked"))
+
     # Criterion 3: a hang or no candidate ends with a reason, never a block
     def test_hung_process_stopped_at_timeout(self):
         # Given a process that never returns
@@ -191,6 +199,93 @@ COACH VERDICT FAIL 556-red-1 open-FAILs=AC-334
             inbox = (coach_dir / "inbox-pending.md").read_text(encoding="utf-8")
             self.assertIn("AC-334", inbox)
             self.assertIn("COACH FINDING", inbox)
+
+    def test_apply_skips_git_diff_fixture_and_reads_backtick_headings(self):
+        # Given a live fallback reply that uses ## `latest.md` headings, then later
+        # echoes our own tests as a git diff whose +## fixture headings would otherwise
+        # win last-match and overwrite the real audit (card 548, live 12:18 PT apply)
+        sample = """The audit remains FAIL.
+
+## `latest.md`
+
+```markdown
+# avowry-coach latest: FAIL
+- Fallback service/model: OpenAI Codex, gpt-5.6-sol.
+- Open FAILs: AC-334, AC-335, AC-339, AC-340.
+```
+
+## `findings.json` additions
+
+```json
+[{"id": "AC-339", "verdict": "FAIL", "status": "open", "rule": "task-force", "cycle_id": "548-red", "card": "548", "evidence": "same-commit task-force", "ts": "2026-11-30T20:18:04Z"}]
+```
+
+## `state.json`
+
+```json
+{"last_audited_line":365,"last_audit_utc":"2026-11-30T20:18:04Z","coach_session":"fallback-openai-codex-gpt-5.6-sol"}
+```
+
+## `audits.jsonl` additions
+
+```jsonl
+{"card":"548","audited_utc":"2026-11-30T20:18:04Z","verdict":"FAIL","coach":"avowry-coach"}
+```
+
+## `2026-11-30.md` addition
+
+```markdown
+## 12:18 PT audit of cycle 548-apply: FAIL
+```
+
+## `inbox-pending.md`
+
+```markdown
+### 2026-11-30 12:18 PT COACH FINDING: task-force: AC-339
+```
+
+diff --git a/tests/test_coach_fallback.py b/tests/test_coach_fallback.py
++## latest.md text that would have been written
++
++```markdown
++# avowry-coach latest: FAIL
++- Fallback service/model: OpenAI Codex, gpt-5.6-sol.
++- Open FAILs: AC-334.
++```
++
++## state.json text that would have been written
++
++```json
++{"last_audited_line": 358, "last_audit_utc": "2026-11-30T19:15:14Z", "coach_session": "fallback-openai-codex-gpt-5.6-sol"}
++```
+"""
+        with tempfile.TemporaryDirectory() as td:
+            coach_dir = Path(td)
+            (coach_dir / "findings.json").write_text(
+                '[\n  {"id": "AC-049"}\n  },\n  {"id": "AC-050"}\n]\n', encoding="utf-8"
+            )
+            (coach_dir / "audits.jsonl").write_text("", encoding="utf-8")
+            # When the unsandboxed wrapper applies the reply
+            applied = fb.apply_fallback_outputs(coach_dir, sample)
+            # Then the real 12:18 audit lands, not the +prefixed fixture, and state is line 365
+            self.assertTrue(applied)
+            latest = (coach_dir / "latest.md").read_text(encoding="utf-8")
+            self.assertFalse(latest.lstrip().startswith("+"))
+            self.assertIn("OpenAI Codex", latest)
+            self.assertIn("gpt-5.6-sol", latest)
+            self.assertIn("AC-339", latest)
+            self.assertIn("AC-340", latest)
+            state = json.loads((coach_dir / "state.json").read_text(encoding="utf-8"))
+            self.assertEqual(365, state["last_audited_line"])
+            self.assertEqual("2026-11-30T20:18:04Z", state["last_audit_utc"])
+            pending = json.loads((coach_dir / "findings-pending.json").read_text(encoding="utf-8"))
+            self.assertEqual("AC-339", pending[-1]["id"])
+            inbox = (coach_dir / "inbox-pending.md").read_text(encoding="utf-8")
+            self.assertIn("AC-339", inbox)
+            audits = (coach_dir / "audits.jsonl").read_text(encoding="utf-8")
+            self.assertIn("2026-11-30T20:18:04Z", audits)
+            report = (coach_dir / "2026-11-30.md").read_text(encoding="utf-8")
+            self.assertIn("12:18 PT audit", report)
 
 
 if __name__ == "__main__": unittest.main()

@@ -43,6 +43,20 @@ def next_step_after_claude(text):
     return "none"
 
 
+def should_run_fallback(launch_out, session_state=None):
+    """True when the wrapper must leave Claude and run the LRU non-Claude coach.
+
+    A copy can start already blocked on the weekly window with no 'limit' text in
+    the launch stdout; session state 'blocked' is enough (card 548, live 11:55 PT).
+    """
+    step = next_step_after_claude(launch_out)
+    if step == "fallback":
+        return True
+    if step == "sonnet":
+        return False
+    return (session_state or "").lower() in ("blocked", "limit")
+
+
 def pick_order(probes, launches, facilitator_service=None, excluded=()):
     excluded = set(excluded) | ALWAYS_EXCLUDED | ({facilitator_service} if facilitator_service else set())
     last, count = {}, {}
@@ -100,14 +114,55 @@ def append_coach_launch_row(seat_use_path, service, model, ts, reason):
     return row
 
 
+def _line_is_git_diff(text, match_start):
+    """True when the heading sits on a unified-diff line (`+## ...` or `-## ...`)."""
+    line_start = text.rfind("\n", 0, match_start) + 1
+    prefix = text[line_start:match_start]
+    stripped = prefix.lstrip()
+    return stripped.startswith(("+", "-"))
+
+
+def _fence_is_unified_diff(block):
+    lines = [ln for ln in block.splitlines() if ln.strip()]
+    return bool(lines) and all(ln.startswith(("+", "-")) for ln in lines)
+
+
+def _is_markdown_heading_line(text, match_start):
+    line_start = text.rfind("\n", 0, match_start) + 1
+    line_end = text.find("\n", match_start)
+    if line_end < 0:
+        line_end = len(text)
+    return text[line_start:line_end].lstrip().startswith("#")
+
+
 def extract_fenced(text, heading):
-    """The fenced block after `heading` in a fallback-coach reply (last match wins if the reply repeats)."""
-    matches = list(re.finditer(re.escape(heading), text, flags=re.I))
-    if not matches:
+    """The fenced block after `heading` in a fallback-coach reply.
+
+    Last usable match wins if the reply repeats. Git-diff heading lines (`+## ...`
+    or `-## ...`) and fence bodies that are themselves a unified diff are skipped
+    so a coach that echoes our tests cannot overwrite the real audit (card 548,
+    live 12:18 PT apply). Markdown heading lines (`## ...`) beat inline mentions.
+    """
+    headings = heading if isinstance(heading, (tuple, list)) else (heading,)
+    usable = []
+    for h in headings:
+        for m in re.finditer(re.escape(h), text, flags=re.I):
+            if _line_is_git_diff(text, m.start()):
+                continue
+            rest = text[m.end():]
+            fence = re.search(r"```(?:markdown|json|jsonl)?\n(.*?)```", rest, flags=re.S)
+            if not fence:
+                continue
+            block = fence.group(1).strip() + "\n"
+            if _fence_is_unified_diff(block):
+                continue
+            usable.append((m.start(), block, _is_markdown_heading_line(text, m.start())))
+    if not usable:
         return None
-    rest = text[matches[-1].end():]
-    fence = re.search(r"```(?:markdown|json|jsonl)?\n(.*?)```", rest, flags=re.S)
-    return fence.group(1).strip() + "\n" if fence else None
+    headed = [item for item in usable if item[2]]
+    chosen = headed or usable
+    chosen.sort(key=lambda item: item[0])
+    return chosen[-1][1]
 
 
 def load_json_list(path):
@@ -129,13 +184,24 @@ def load_json_list(path):
 
 
 def merge_finding_rows(existing, incoming):
-    seen = {row.get("id") for row in existing if isinstance(row, dict)}
-    merged = list(existing)
+    """Keep existing order; an incoming row with the same id replaces the prior (coach recheck)."""
+    by_id = {}
+    order = []
+    for row in existing:
+        if not isinstance(row, dict):
+            continue
+        fid = row.get("id")
+        if fid not in by_id:
+            order.append(fid)
+        by_id[fid] = row
     for row in incoming:
-        if isinstance(row, dict) and row.get("id") not in seen:
-            merged.append(row)
-            seen.add(row.get("id"))
-    return merged
+        if not isinstance(row, dict):
+            continue
+        fid = row.get("id")
+        if fid not in by_id:
+            order.append(fid)
+        by_id[fid] = row
+    return [by_id[fid] for fid in order]
 
 
 def findings_to_inbox_pending(rows):
@@ -143,6 +209,8 @@ def findings_to_inbox_pending(rows):
     chunks = []
     for row in rows:
         if not isinstance(row, dict) or row.get("verdict") != "FAIL":
+            continue
+        if (row.get("status") or "").lower() == "resolved":
             continue
         fid = row.get("id") or "AC-???"
         rule = row.get("rule") or "rule"
@@ -171,12 +239,18 @@ def apply_fallback_outputs(coach_dir, output_text):
     """
     coach_dir = Path(coach_dir)
     coach_dir.mkdir(parents=True, exist_ok=True)
-    latest = extract_fenced(output_text, "latest.md text that would have been written")
+    latest = extract_fenced(output_text, (
+        "latest.md text that would have been written",
+        "`latest.md`",
+    ))
     if not latest:
         return False
     (coach_dir / "latest.md").write_text(latest, encoding="utf-8")
     incoming = []
-    findings_text = extract_fenced(output_text, "findings.json additions that would have been written")
+    findings_text = extract_fenced(output_text, (
+        "findings.json additions that would have been written",
+        "`findings.json` additions",
+    ))
     if findings_text:
         try:
             incoming = json.loads(findings_text)
@@ -192,29 +266,65 @@ def apply_fallback_outputs(coach_dir, output_text):
             pending_path.write_text(json.dumps(merge_finding_rows(prior, incoming), indent=2) + "\n", encoding="utf-8")
         else:
             path.write_text(json.dumps(merge_finding_rows(existing, incoming), indent=2) + "\n", encoding="utf-8")
-    inbox_text = extract_fenced(output_text, "inbox-pending.md text that would have been written")
+    inbox_text = extract_fenced(output_text, (
+        "inbox-pending.md text that would have been written",
+        "`inbox-pending.md`",
+    ))
     synthesized = findings_to_inbox_pending(incoming)
     if inbox_text or synthesized:
         pending = coach_dir / "inbox-pending.md"
         prior = pending.read_text(encoding="utf-8") if pending.exists() else ""
         addition = inbox_text or synthesized
-        if addition.strip() not in prior:
-            pending.write_text(prior + ("" if not prior or prior.endswith("\n") else "\n") + addition, encoding="utf-8")
-    state_text = extract_fenced(output_text, "state.json text that would have been written")
+        if _fence_is_unified_diff(prior) or not prior.strip():
+            pending.write_text(addition if addition.endswith("\n") else addition + "\n", encoding="utf-8")
+        elif addition.strip() not in prior:
+            pending.write_text(prior + ("" if prior.endswith("\n") else "\n") + addition, encoding="utf-8")
+    state_text = extract_fenced(output_text, (
+        "state.json text that would have been written",
+        "`state.json`",
+    ))
     if state_text:
         (coach_dir / "state.json").write_text(state_text if state_text.endswith("\n") else state_text + "\n", encoding="utf-8")
-    audits_text = extract_fenced(output_text, "audits.jsonl lines that would have been appended")
+    audits_text = extract_fenced(output_text, (
+        "audits.jsonl lines that would have been appended",
+        "`audits.jsonl` additions",
+    ))
     if audits_text:
-        with (coach_dir / "audits.jsonl").open("a", encoding="utf-8") as fh:
-            for line in audits_text.splitlines():
-                if line.strip():
-                    fh.write(line.strip() + "\n")
-    report = extract_fenced(output_text, "Dated report text that would have been appended")
+        audits_path = coach_dir / "audits.jsonl"
+        existing_lines = audits_path.read_text(encoding="utf-8").splitlines() if audits_path.exists() else []
+        while existing_lines and existing_lines[-1].startswith("+"):
+            existing_lines.pop()
+        new_rows = []
+        seen = set(existing_lines)
+        for line in audits_text.splitlines():
+            raw = line.strip()
+            if not raw or raw.startswith(("+", "-")):
+                continue
+            try:
+                json.loads(raw)
+            except json.JSONDecodeError:
+                continue
+            if raw not in seen:
+                new_rows.append(raw)
+                seen.add(raw)
+        audits_path.write_text("\n".join(existing_lines + new_rows) + ("\n" if existing_lines or new_rows else ""), encoding="utf-8")
+    from datetime import datetime, timezone
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    report = extract_fenced(output_text, (
+        "Dated report text that would have been appended",
+        f"`{stamp}.md` addition",
+        "`2026-11-30.md` addition",
+    ))
     if report:
-        from datetime import datetime, timezone
-        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         path = coach_dir / f"{stamp}.md"
         prior = path.read_text(encoding="utf-8") if path.exists() else ""
+        lines = prior.splitlines()
+        while lines and lines[-1].startswith("+"):
+            lines.pop()
+        cleaned = "\n".join(lines)
+        if cleaned != prior.rstrip("\n"):
+            prior = cleaned + ("\n" if cleaned else "")
+            path.write_text(prior, encoding="utf-8")
         if report.strip() not in prior:
             path.write_text(prior + ("\n" if prior and not prior.endswith("\n") else "") + report, encoding="utf-8")
     return True

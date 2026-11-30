@@ -36,6 +36,7 @@ param(
 )
 
 $ErrorActionPreference = 'Continue'
+$launchOut = ''
 $CoachDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not $CoachDir) { $CoachDir = Join-Path $env:USERPROFILE '.mob-coach\avowry' }
 
@@ -320,6 +321,18 @@ if ($busy.Count -gt 0) {
       }
     }
     Write-Output ("woke avowry-coach {0} (pid {1})" -f $short, $pidKeep)
+  }
+}
+
+# Card 548: a live Claude copy can start already blocked on the weekly window with no
+# 'limit' text in the launch stdout. Do not wait out the 20-minute -Wait; go to fallback.
+$liveNow = @(Get-AvowryCoaches)
+if ($liveNow.Count -gt 0) {
+  $st = [string]$liveNow[0].state
+  $stat = [string]$liveNow[0].status
+  if ($st -eq 'blocked' -or $stat -eq 'blocked') {
+    Write-Output ("coach fallback: live Claude coach is blocked (state={0} status={1}); going to the non-Claude fallback" -f $st, $stat)
+    Invoke-CoachFallback -ClaudeOutput (($launchOut + "`nblocked"))
   }
 }
 
