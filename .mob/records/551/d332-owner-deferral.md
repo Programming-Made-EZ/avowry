@@ -1,0 +1,3 @@
+# D332 not re-run; card 551 proceeds under product owner 01:15 PT
+
+The voided D332 vote (087fdc8) asked the owner to OK a qwen-free re-run. The 01:15 PT inbox entry supersedes that wait: find root cause, fix, never sit blocked. Card 551 is the repair that unblocks every push; it is executed now with the simplified flow D332 described (one red, one green, non-author review before close). D329's full trial still starts at card 548 kickoff.
