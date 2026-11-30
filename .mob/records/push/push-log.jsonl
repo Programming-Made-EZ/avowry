@@ -56,3 +56,6 @@
 {"event": "end", "sha": "5aa0940", "start": "2026-11-29T16:09:08Z", "end": "2026-11-29T16:27:54Z", "duration_s": "1126", "rc": "0", "range": "4c821f0..5aa0940", "error": ""}
 {"event": "start", "sha": "17ce264", "start": "2026-11-29T19:37:18Z", "from": "5aa0940", "pid": "757263"}
 {"event": "end", "sha": "17ce264", "start": "2026-11-29T19:37:18Z", "end": "2026-11-29T19:56:23Z", "duration_s": "1145", "rc": "0", "range": "5aa0940..17ce264", "error": ""}
+{"event": "start", "sha": "2028144", "start": "2026-11-29T20:48:43Z", "from": "17ce264", "pid": "758850"}
+{"event": "end", "sha": "2028144", "start": "2026-11-29T20:48:43Z", "end": "2026-11-29T20:49:42Z", "duration_s": "59", "rc": "0", "range": "17ce264..2028144", "error": ""}
+{"event": "note", "sha": "2028144", "at": "2026-11-30T00:17:05Z", "note": "D320's expected outcome measured: the first push after card 536's fix reached main (2028144) took 59 s end to end through the hook (the script's row), against 1115 to 1629 s before; under a minute, by one second. The facilitator then stopped on the third Claude 5-hour limit of the day (20:49Z to 00:10Z), so this note and its coach line are written late."}
