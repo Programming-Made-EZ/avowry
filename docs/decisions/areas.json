@@ -2152,5 +2152,12 @@
     "status": "adopted",
     "title": "The owner proposal's part 3 (amended D326), driver-navigator and two observers per TDD step as a trial",
     "order": 320
+  },
+  "D331": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Card 536 retro pick: a timed card's contract table is built from a committed profile of the whole function and the value types each call receives (an experiment)",
+    "order": 321,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/552"
   }
 }

@@ -1,0 +1,3 @@
+2026-11-30T15:27:48Z d331 PICK agy,muse,cursor,grok,codex roles architect=agy,testauthor=muse,developer=cursor,productmanager=grok,qareviewer=codex
+2026-11-30T15:29:12Z d331 PICK agy,muse,cursor,grok,codex roles architect=agy,testauthor=muse,developer=cursor,productmanager=grok,qareviewer=codex
+probe rows rewritten 2

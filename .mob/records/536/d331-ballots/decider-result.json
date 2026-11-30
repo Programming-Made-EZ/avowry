@@ -1,0 +1,226 @@
+{
+  "result": "passed",
+  "prompt_sha": "c93c6549b78895ad50fc2e7891ef3801ffca9708aa2ecd7e7352b66d26cf3f06",
+  "probe": {
+    "taken_at": "2026-11-30T15:31:18.936872Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 75A5:360E71:17AE9D9:1893962:6B0D96A4)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": true,
+        "evidence": "OK muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: a contract table built from a committed profile leaves no scope amendment",
+      "reply": "Yes\n\nCITE: a contract table built from a committed profile leaves no scope amendment\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: a contract table built from a committed profile leaves no scope amendment"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 289.8916096999892,
+      "role": "architect",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T15:31:18.936872Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4897
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: a contract table built from a committed profile leaves no scope amendment muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag",
+      "reply": "Yes\nCITE: a contract table built from a committed profile leaves no scope amendment\n\nmuse: workspace root: C:/home/<user> (explicit)\nmuse: workspace trust: trusted source=run-flag\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "muse",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: a contract table built from a committed profile leaves no scope amendment muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag"
+        }
+      ],
+      "command_scan": {
+        "status": "clean",
+        "commands": 2,
+        "findings": []
+      },
+      "duration_s": 227.55949919996783,
+      "role": "testauthor",
+      "seat": "muse",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T15:31:18.936872Z",
+      "probe_ok": true,
+      "probe_evidence": "OK muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag",
+      "line_index": 4898
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "Card 536 shows D312's contract table was not enough when the slice window left merge-base, show, and rev-parse outside it and value types like annotated tags off the table; profiling the whole bounded function before caps are fixed is the r",
+      "reply": "Yes. Card 536 shows D312\u2019s contract table was not enough when the slice window left merge-base, show, and rev-parse outside it and value types like annotated tags off the table; profiling the whole bounded function before caps are fixed is the right timed-card extension, and it does not block D308 or D310 boundary work.\n\nCITE: a contract table built from a committed profile leaves no scope amendment and no late behaviour departure on a timed card\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "cursor",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "Card 536 shows D312's contract table was not enough when the slice window left merge-base, show, and rev-parse outside it and value types like annotated tags off the table; profiling the whole bounded function before caps are fixed is the r"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 215.63710029999493,
+      "role": "developer",
+      "seat": "cursor",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T15:31:18.936872Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4899
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: a contract table built from a committed profile leaves no scope amendment",
+      "reply": "I'll read the Decider protocol and the card 536 retro material so the vote is grounded in the agreement and the proposal.I'll pull the agreement, Decider records, and card 536 retro so the vote matches how this team actually decides.I'll check which seat this is, then read D312, the experimental section, and the 536 retro voices.I'll check the experimental-section format, Goodhart rules, and how this seat is assigned so the vote stays consistent with the agreement.Yes\nCITE: a contract table built from a committed profile leaves no scope amendment\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: a contract table built from a committed profile leaves no scope amendment"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 322.21282299997984,
+      "role": "productmanager",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T15:31:18.936872Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4900
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: a contract table built from a committed profile",
+      "reply": "Yes\n\nCITE: a contract table built from a committed profile\n\nReading additional input from stdin...\nOpenAI Codex v0.149.1\n--------\nworkdir: C:\\Users\\<user>\nmodel: gpt-5.6-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: low\nreasoning summaries: none\nsession id: 01a22d17-bd19-78d0-b522-9c2528cd1738\n--------\nuser\nDECIDER vote. You are a voting seat on the task force. You are in a scratch copy of the repository (committed files only) that is thrown away afterwards: do NOT create, edit or delete any file and run nothing that changes anything. You may read files and run git log, git show and git diff.  PROPOSAL: # D331: card 536 retro pick: a timed card's contract table is built from a committed profile of the whole function and the value types each call receives  Proposer: the facilitator, from card 536's five retro voices (.mob/records/536/retro-voices/; the retro docs/retros/card-536-2026-11-29.md). Three voices pick this (the architect, the developer and the product manager); two pick finishing QA's boundary tests before the refactor, which D308 and D310 already require.  Why: on card 536 the slice scoped only the record reads, so the first green still took 186.7 s and criterion 1 needed Amendment 1 and a second cycle; the merge-base, show and rev-parse calls had been in the function all along. The annotated-tag behaviour was not a row of the contract table, so its departure surfaced only as a coach WARN after the green (AC-262) and B1 found today's crash (card 541).  ## The proposal  1. For a card whose criterion bounds time (a \"make X faster\" card), before the red the architect or the developer profiles the whole function the criterion bounds and commits the profile with the slice: every external call (git, a subprocess, a network call) by name and count, and its time. 2. The slice's contract table (D312) then lists every call in the profile and, for each, every value type it can receive (for example an annotated tag, a missing object, an author date different from the committer date), before the scope window and the caps are fixed. 3. Written as a process hypothesis in the agreement's Experimental section (D317): hypothesis, a contract table built from a committed profile leaves no scope amendment and no late behaviour departure on a timed card; metric, scope-widening amendments and post-green coach WARNs about behaviour departures per timed card; check, the slice record and the coach's findings on the next two timed cards; the next retro keeps, revises or drops it.  Expected outcome (D301): on the next two timed cards, no slice amendment widens the scope window, no coach WARN after the green names a departure from today's behaviour, and the profile is committed with the slice.  ## Vote  Yes adopts the three parts as described. A No names the one change it needs.  After the vote and any sentence, end with one line: `CITE: ` followed by a phrase of six or more words copied exactly from this proposal.  Vote exactly one of: Yes, Support-it, No, or ABSOLUTELY NO. Your reply must start with that vote as its first words. Only if you vote No or ABSOLUTELY NO, add ONE sentence saying what would bring you to yes. Nothing else.\ncodex\nYes\n\nCITE: a contract table built from a committed profile\ntokens used\n4,682\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "codex",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: a contract table built from a committed profile"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 188.87847749999491,
+      "role": "qareviewer",
+      "seat": "codex",
+      "model_reported": "gpt-5.6-sol",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T15:31:18.936872Z",
+      "probe_ok": true,
+      "probe_evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access",
+      "line_index": 4901
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "417f7128ad1278e06f2662476cd7324097efd232",
+  "head_end": "417f7128ad1278e06f2662476cd7324097efd232",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 5
+    }
+  },
+  "absent": []
+}

@@ -2351,3 +2351,17 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/owner-2026-11-28/d329-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/process/owner-2026-11-28/d329-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D331: Card 536 retro pick: a timed card's contract table is built from a committed profile of the whole function and the value types each call receives (an experiment) (ADOPTED)
+
+- Date: 2026-11-30. Proposer: the facilitator, from card 536's five retro voices (.mob/records/536/retro-voices/); three voices (the architect, the developer and the product manager) picked it. Proposal .mob/records/536/retro-proposal-d331.md, committed before its voters with the retro (docs/retros/card-536-2026-11-29.md).
+- Voters from the D322 picker on a fresh probe, claude last (D327), qwen excluded as a recorded override (its local model was the memory peak that voided the D332 run): architect agy, test author muse, developer cursor, product manager grok, QA codex. Nothing was committed during the vote (integrity ok); a first attempt did not start because its picker commit was refused for a home path in a probe row.
+- Applied: TEAM_WORKING_AGREEMENT.md, the Experimental section's new entry 'A timed card's contract table is built from a committed profile', with its hypothesis, metric, check and a trial of the next two timed cards.
+- Expected outcome (D301): on the next two timed cards, no slice amendment widens the scope window, no coach WARN after the green names a departure from today's behaviour, and the profile is committed with the slice.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-30T15:27:48Z d331 PICK agy,muse,cursor,grok,codex roles architect=agy,testauthor=muse,developer=cursor,productmanager=grok,qareviewer=codex
+  - 2026-11-30T15:29:12Z d331 PICK agy,muse,cursor,grok,codex roles architect=agy,testauthor=muse,developer=cursor,productmanager=grok,qareviewer=codex
+  - probe rows rewritten 2
+- Ballots (.mob/records/536/d331-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/536/d331-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

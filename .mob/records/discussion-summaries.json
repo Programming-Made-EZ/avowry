@@ -783,5 +783,13 @@
   "options": "Amended D326 after one No on measuring cost per step.",
   "outcome": "Adopted, five of five.",
   "owner": "Nothing needed."
+ },
+ "D331": {
+  "decided": "Before work starts on making something faster, the team first measures where all the time goes and lists every kind of input each step can receive.",
+  "why": "On the last such piece of work the first plan covered only part of the slow path, so the plan had to be widened midway and an unusual input was found late.",
+  "changes": "A short measurement is saved with the plan for any work that promises a speed limit, and the plan lists every step it found.",
+  "options": "Two team members preferred tightening the order of reviews instead; that is already the team's rule.",
+  "outcome": "Adopted, five of five, as a trial for the next two such pieces of work.",
+  "owner": "Nothing needed."
  }
 }
