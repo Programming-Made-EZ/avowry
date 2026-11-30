@@ -1,0 +1,226 @@
+{
+  "result": "passed",
+  "prompt_sha": "c973dc40fdbb5933615a3d3e8d49f81d841e456265ad10391e9573a853d32bbe",
+  "probe": {
+    "taken_at": "2026-11-30T01:22:23.025057Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 40D4:253466:BB9EB2:CEB42B:6B0CCFAB)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": true,
+        "evidence": "\u2026ion: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: there is one red bar at the top",
+      "reply": "Yes\nCITE: there is one red bar at the top\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: there is one red bar at the top"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 293.4455077999737,
+      "role": "architect",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T01:22:23.025057Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 4724
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: one red bar at the top",
+      "reply": "Yes\n\nCITE: one red bar at the top\n\nReading additional input from stdin...\nOpenAI Codex v0.149.1\n--------\nworkdir: C:\\Users\\<user>\nmodel: gpt-5.6-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: low\nreasoning summaries: none\nsession id: 01a22a0e-398e-7ab2-9f9a-99310c13bb13\n--------\nuser\nDECIDER vote. You are a voting seat on the task force. You are in a scratch copy of the repository (committed files only) that is thrown away afterwards: do NOT create, edit or delete any file and run nothing that changes anything. You may read files and run git log, git show and git diff.  PROPOSAL: # D325: the owner proposal's part 2, outside-in from one red bar at the top  Proposer: the facilitator, on the product owner's 15:14 PT inbox entry of 2026-11-29 (part 3 amended 15:21 PT), relayed by the owner's assistant; full text in mob-defaults' TEAM_WORKING_AGREEMENT.md, section \"Outside-in structure and mob involvement\", on main at 34e0d5f. Classed under D299 as a proposal, voted by part as the entry allows, because the three parts fit Avowry's agreement differently.  ## Fit with the agreement  The agreement already holds most of part 2: D137 (Outside-in TDD with ZOMBIES) starts from a failing acceptance test for one criterion, builds each layer with unit-level TDD and test doubles, and keeps the acceptance test failing until the last unit is built. Two things are missing: the nesting of the driver-navigator loop inside TDD and of acceptance criteria inside feature and epic, each reporting up; and the rule that there is one red bar at the top that is not green until every layer underneath is solid.  ## The proposal  1. The D137 bullet gains one sentence: the loops nest (driver-navigator inside unit TDD, inside the acceptance criterion, inside the feature, inside the epic), each reporting up, and there is one red bar at the top: a feature or epic is not green until every story and criterion under it is green. 2. Nothing else changes in how a card's red and green steps run.  Expected outcome (D301): the next card's retro feedback-loop lens (D165) reports each nested loop by name, and no feature is marked done while a story under it is open; checked at the next two retros.  ## Vote  Yes adopts this part as described. A No names the one change it needs.  After the vote and any sentence, end with one line: `CITE: ` followed by a phrase of six or more words copied exactly from this proposal.  Vote exactly one of: Yes, Support-it, No, or ABSOLUTELY NO. Your reply must start with that vote as its first words. Only if you vote No or ABSOLUTELY NO, add ONE sentence saying what would bring you to yes. Nothing else.\ncodex\nYes\n\nCITE: one red bar at the top\ntokens used\n4,622\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "codex",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: one red bar at the top"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 169.09207389998483,
+      "role": "testauthor",
+      "seat": "codex",
+      "model_reported": "gpt-5.6-sol",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T01:22:23.025057Z",
+      "probe_ok": true,
+      "probe_evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access",
+      "line_index": 4725
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: a feature or epic is not green until every story and criterion under it is green",
+      "reply": "I'll read the working agreement and related Decider history so I can vote from the repo, without changing anything.I'll check D137, D165, and how features and epics sit on the board so the vote matches the agreement.Yes\nCITE: a feature or epic is not green until every story and criterion under it is green\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: a feature or epic is not green until every story and criterion under it is green"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 245.63136120000854,
+      "role": "developer",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T01:22:23.025057Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4726
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: Nothing else changes in how a card's red and green steps run.",
+      "reply": "Yes\n\nCITE: Nothing else changes in how a card's red and green steps run.\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Nothing else changes in how a card's red and green steps run."
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 217.80412260000594,
+      "role": "productmanager",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T01:22:23.025057Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4727
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "The proposal only documents nesting and rollup that D137 already implies in practice, aligns with the seven loops in D165, and explicitly leaves card-level red, green, and pending-test mechanics unchanged'so the change is low-risk and retro",
+      "reply": "Yes\n\nThe proposal only documents nesting and rollup that D137 already implies in practice, aligns with the seven loops in D165, and explicitly leaves card-level red, green, and pending-test mechanics unchanged\u2014so the change is low-risk and retro-checkable.\n\nCITE: Nothing else changes in how a card's red and green steps run.\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "cursor",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "The proposal only documents nesting and rollup that D137 already implies in practice, aligns with the seven loops in D165, and explicitly leaves card-level red, green, and pending-test mechanics unchanged'so the change is low-risk and retro"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 195.75251060002483,
+      "role": "qareviewer",
+      "seat": "cursor",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T01:22:23.025057Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4728
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "294e69dc45f011d7ef6ea4589abc158e5b02d958",
+  "head_end": "294e69dc45f011d7ef6ea4589abc158e5b02d958",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 5
+    }
+  },
+  "absent": []
+}

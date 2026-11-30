@@ -2114,5 +2114,24 @@
     "title": "Keep the mob moving through a Claude limit: coach wakes per feedback loop, claude last in the picker, a handoff note at each boundary, and the facilitator and coach seats put to Dispatch and the owner (amended D323)",
     "order": 314,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/544"
+  },
+  "D324": {
+    "area": "process-and-staffing",
+    "status": "not adopted",
+    "title": "The owner proposal's part 1, an epic, feature and story hierarchy (two unresolved Nos; the amended proposal follows as D328)",
+    "order": 315
+  },
+  "D325": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "The owner proposal's part 2: outside-in from one red bar at the top, the loops nested and reporting up",
+    "order": 316,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/545"
+  },
+  "D326": {
+    "area": "process-and-staffing",
+    "status": "not adopted",
+    "title": "The owner proposal's part 3 (amended 15:21 PT), driver-navigator and two observers per TDD step as a trial (one unresolved No; the amended proposal follows as D329)",
+    "order": 317
   }
 }

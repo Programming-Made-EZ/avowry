@@ -2269,3 +2269,47 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/owner-2026-11-28/d327-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/process/owner-2026-11-28/d327-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D324: The owner proposal's part 1, an epic, feature and story hierarchy (two unresolved Nos; the amended proposal follows as D328) (NOT ADOPTED)
+
+- Date: 2026-11-30 UTC. Proposer: the facilitator, on the owner's 15:14 PT proposal of 2026-11-29 (part 3 amended 15:21 PT), relayed by the owner's assistant. Proposal .mob/records/process/owner-2026-11-28/proposal-d324.md.
+- Voters picked by the picker with claude last (D327; .mob/records/process/seat-picker/2026-11-30-d324-voters.txt): architect codex, test author grok, developer agy, product manager cursor, QA muse. Integrity ok.
+- The test author's No (grok): epic and feature tracking issues are a third card shape that lists its children, takes no Rank and is never pulled as work in progress. The QA's No (muse): clause 2 covers Story cards only, and Contract and bug cards inherit the Feature and Epic of the Story they enable. Both changes are compatible and are taken into the amended proposal D328.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-30T01:07:43Z d324 PICK codex,grok,agy,cursor,muse roles architect=codex,testauthor=grok,developer=agy,productmanager=cursor,qareviewer=muse
+- Ballots (.mob/records/process/owner-2026-11-28/d324-ballots/): architect Yes, testauthor No, developer Yes, productmanager Yes, qareviewer No.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d324-ballots/decider-result.json): result failed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 3 Yes, 2 No.
+- Result: **not adopted**: one unresolved No; the amended proposal is re-voted with fresh seats.
+
+#### Decider D325: The owner proposal's part 2: outside-in from one red bar at the top, the loops nested and reporting up (ADOPTED)
+
+- Date: 2026-11-30 UTC. Proposer: the facilitator, on the owner's 15:14 PT proposal of 2026-11-29 (part 3 amended 15:21 PT), relayed by the owner's assistant. Proposal .mob/records/process/owner-2026-11-28/proposal-d325.md; checked against the agreement first (D137 already held the rest of part 2).
+- Voters picked with claude last (.mob/records/process/seat-picker/2026-11-30-d325-voters.txt): architect qwen (under the heavy lock), test author codex, developer grok, product manager agy, QA cursor. Integrity ok.
+- Applied: TEAM_WORKING_AGREEMENT.md, the D137 bullet (Outside-in TDD with ZOMBIES) gains the sentence on nested loops and one red bar at the top; nothing else changes in how a card's red and green steps run.
+- Expected outcome (D301): the next card's retro feedback-loop lens (D165) reports each nested loop by name, and no feature is marked done while a story under it is open; checked at the next two retros.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-30T01:19:15Z d325 PICK qwen,codex,grok,agy,cursor roles architect=qwen,testauthor=codex,developer=grok,productmanager=agy,qareviewer=cursor
+  - 2026-11-30T01:21:15Z lock check: seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=764766 winpid=45972
+  - 2026-11-30T01:21:15Z heavy-avowry.lock taken
+  - 2026-11-30T01:30:12Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d325-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d325-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.
+
+#### Decider D326: The owner proposal's part 3 (amended 15:21 PT), driver-navigator and two observers per TDD step as a trial (one unresolved No; the amended proposal follows as D329) (NOT ADOPTED)
+
+- Date: 2026-11-30 UTC. Proposer: the facilitator, on the owner's 15:14 PT proposal of 2026-11-29 (part 3 amended 15:21 PT), relayed by the owner's assistant. Proposal .mob/records/process/owner-2026-11-28/proposal-d326.md.
+- Voters picked with claude last (.mob/records/process/seat-picker/2026-11-30-d326-voters.txt): architect muse, test author qwen (under the heavy lock), developer codex, product manager grok, QA agy. Integrity ok.
+- The product manager's No (grok): register seats or wall-clock per TDD step against today's one-seat baseline as the Goodhart counter-metric in the experiment and the expected outcome. Taken into the amended proposal D329.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-30T01:30:45Z d326 PICK muse,qwen,codex,grok,agy roles architect=muse,testauthor=qwen,developer=codex,productmanager=grok,qareviewer=agy
+  - 2026-11-30T01:33:16Z lock check: seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=764766 winpid=45972
+  - 2026-11-30T01:33:16Z heavy-avowry.lock taken
+  - 2026-11-30T01:43:42Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d326-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager No, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d326-ballots/decider-result.json): result failed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 4 Yes, 1 No.
+- Result: **not adopted**: one unresolved No; the amended proposal is re-voted with fresh seats.

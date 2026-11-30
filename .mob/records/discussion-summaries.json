@@ -743,5 +743,29 @@
   "options": "An earlier version saved a seat's launch record with its result; the adopted version saves it before the seat starts.",
   "outcome": "Adopted, five of five, by voters on services other than Claude.",
   "owner": "Two questions for the owner and Dispatch: may the facilitator be started on another service when Claude runs out, and may the checker run on a smaller or different model."
+ },
+ "D324": {
+  "decided": "Nothing yet: grouping work into big goals and user journeys got three yes votes and two no.",
+  "why": "The owner proposed naming, for each piece of work, the user journey and the big goal it belongs to.",
+  "changes": "None from this vote; the two objections are taken into a corrected proposal.",
+  "options": "The objections asked that the big goals and journeys never be ranked or worked on directly, and that only user stories name them.",
+  "outcome": "Not adopted: three yes, two no; the corrected proposal is voted as D328.",
+  "owner": "Nothing needed yet."
+ },
+ "D325": {
+  "decided": "Work is built from the outside in, with one failing check at the very top that stays failing until everything beneath it works.",
+  "why": "The owner proposed it; the team's existing rule already did most of it, so only one sentence was missing.",
+  "changes": "One sentence is added to the team's rule on building from the outside in.",
+  "options": "Nothing else was changed in how each step runs.",
+  "outcome": "Adopted, five of five.",
+  "owner": "Nothing needed."
+ },
+ "D326": {
+  "decided": "Nothing yet: watching each small step live with two extra reviewers got four yes votes and one no.",
+  "why": "The owner proposed that every small coding step be watched by two other team members before it is saved.",
+  "changes": "None from this vote; the objection is taken into a corrected proposal.",
+  "options": "The objection asked that the trial also measure its cost, the number of seats and the time per step, against today.",
+  "outcome": "Not adopted: four yes, one no; the corrected proposal is voted as D329.",
+  "owner": "Nothing needed yet."
  }
 }
