@@ -2365,3 +2365,15 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/536/d331-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/536/d331-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D333: A stop-the-line card names the card it interrupts in its trail, and the order rule compares its evidence with the record before that card (card 551) (ADOPTED)
+
+- Date: 2026-11-30. Proposer: the facilitator, on the refused push of 47aa2ae (.mob/records/551/trail-order-conflict.md): Card 551, a stop-the-line repair that ran while card 536 was open, cannot pass the order rule with an honest trail. Proposal .mob/records/551/proposal-d333.md, committed with its own line and coach verdict before the voters.
+- Voters from the D322 picker on a fresh probe, claude last, qwen excluded as a recorded override (memory): architect muse, test author cursor, developer grok, product manager codex, QA agy; nothing committed during the vote (integrity ok); 4 counted Yes; the test author's Yes (cursor) not counted, because its reply carried no exact CITE phrase.
+- Applied: card #556 filed (Discussion #555 took the number 555) (a trail's optional 'interrupts' field and the order rule's comparison with the record before the interrupted card), ranked first among the Ready cards and the first D329 trial card, ahead of card 548; card 551 stays open until #555 is Done.
+- Expected outcome (D301): card 551 closes with an honest trail that the check accepts; no other card's order check changes; the next stop-the-line card names the card it interrupts at kickoff.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - no qwen seat: no heavy lock
+- Ballots (.mob/records/551/d333-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/551/d333-ballots/decider-result.json): result passed; counted seats architect, developer, productmanager, qareviewer; counted votes 4 Yes; not counted: testauthor (unread: no exact CITE).
+- Result: **adopted**.

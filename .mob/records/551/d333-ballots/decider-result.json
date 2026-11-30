@@ -1,0 +1,225 @@
+{
+  "result": "passed",
+  "prompt_sha": "3ec1e9975b3981e7945f4ff2ee5e0e2d9fdcac2812af7e973c7924f85a6b8bea",
+  "probe": {
+    "taken_at": "2026-11-30T16:46:50.070054Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: A6AD:DF7CF:23EB523:254D68E:6B0DA854)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": true,
+        "evidence": "OK muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: a stop-the-line card that interrupts an open card names it in its trail muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag",
+      "reply": "Yes\nCITE: a stop-the-line card that interrupts an open card names it in its trail\n\nmuse: workspace root: C:/home/<user> (explicit)\nmuse: workspace trust: trusted source=run-flag\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "muse",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: a stop-the-line card that interrupts an open card names it in its trail muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag"
+        }
+      ],
+      "command_scan": {
+        "status": "clean",
+        "commands": 3,
+        "findings": []
+      },
+      "duration_s": 248.72132220002823,
+      "role": "architect",
+      "seat": "muse",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T16:46:50.070054Z",
+      "probe_ok": true,
+      "probe_evidence": "OK muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag",
+      "line_index": 4940
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "The failure in `trail-order-conflict.md` matches `previous_record` in `mob_process.py`: evidence is checked against the nearest earlier record in history, which wrongly blocks honest stop-the-line work while another card stays open. An opti",
+      "reply": "Yes. The failure in `trail-order-conflict.md` matches `previous_record` in `mob_process.py`: evidence is checked against the nearest earlier record in history, which wrongly blocks honest stop-the-line work while another card stays open. An optional `interrupts` field with guards and a 551-specific acceptance test is a narrow fix that keeps the serial-order rule for every other card and avoids a LEGACY exception.\n\nCITE: the order rule compares its evidence with the record committed before the interrupted card's record\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "cursor",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "The failure in `trail-order-conflict.md` matches `previous_record` in `mob_process.py`: evidence is checked against the nearest earlier record in history, which wrongly blocks honest stop-the-line work while another card stays open. An opti"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 195.3309480000171,
+      "role": "testauthor",
+      "seat": "cursor",
+      "model_reported": "default",
+      "cite_ok": false,
+      "counted": false,
+      "probe_taken_at": "2026-11-30T16:46:50.070054Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4941
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: the order rule compares the evidence with the record committed before the interrupted card's record",
+      "reply": "I'll read the proposal's source files and the Decider rules first, then vote.I\u2019ll check the conflict record, the order rule, and the related cards so the vote rests on the actual trail.The conflict write-up and the D333 proposal next, plus cards 548 and 551 so ranking and trail details are clear.The schema, WIP-of-one, and how closed issues feed the record check still need a look.Yes\nCITE: the order rule compares the evidence with the record committed before the interrupted card's record\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: the order rule compares the evidence with the record committed before the interrupted card's record"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 343.1002225999837,
+      "role": "developer",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T16:46:50.070054Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4942
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: a stop-the-line card that ran while that card was open",
+      "reply": "Yes\nCITE: a stop-the-line card that ran while that card was open\n\nReading additional input from stdin...\nOpenAI Codex v0.149.1\n--------\nworkdir: C:\\Users\\<user>\nmodel: gpt-5.6-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: low\nreasoning summaries: none\nsession id: 01a22d5c-ad24-7f22-aaff-c164c2ee5b30\n--------\nuser\nDECIDER vote. You are a voting seat on the task force. You are in a scratch copy of the repository (committed files only) that is thrown away afterwards: do NOT create, edit or delete any file and run nothing that changes anything. You may read files and run git log, git show and git diff.  PROPOSAL: # D333: a stop-the-line card that interrupts an open card names it in its trail, and the order rule compares its evidence with the record before the interrupted card  Proposer: the facilitator, on the refused push of 47aa2ae (2026-11-30, .mob/records/551/trail-order-conflict.md) and the coach's 16:40Z verdict.  Why: the record check (scripts/mob_process.py, previous_record) requires each card's evidence to be later than the trail record committed just before its own, which assumes one card at a time. Card 551 was a stop-the-line repair that ran while card 536 was open (536's retro push was what it unblocked), so 551's evidence predates 536's trail record whichever order the two records are committed in; no honest trail for 551 passes. LEGACY.json cannot take it (a frozen, pinned list of cards closed before its cutoff). The rule's purpose, one card at a time, still holds for every other card.  ## The proposal  1. A card is filed, ranked first among the Ready cards: a trail record may carry an optional field \"interrupts\": <card number> for a stop-the-line card that ran while that card was open; for such a record the order rule compares the evidence with the record committed before the interrupted card's record (not with the interrupted card's own), and the field is refused unless the interrupted card's record exists and the stop-the-line card's issue was opened after the interrupted card's kickoff. Test-first, with a test that card 551's draft trail with \"interrupts\": 536 passes and the same trail without it is refused. 2. That card is the first D329 trial card (driver, navigator and two observers per step with Live-review trailers, D328 Feature and Epic), ahead of card 548; card 548 follows it. 3. Card 551 stays open (In Progress) until that card is Done; then its draft trail moves to .mob/records/551.json with \"interrupts\": 536, the check passes, the Done push passes, and only then is its issue closed.  Expected outcome (D301): card 551 closes with an honest trail that the check accepts; no other card's order check changes (the existing tests of the order rule pass unchanged); the next stop-the-line card names the card it interrupts at kickoff.  ## Vote  Yes adopts the three parts as described. A No names the one change it needs.  After the vote and any sentence, end with one line: `CITE: ` followed by a phrase of six or more words copied exactly from this proposal.  Vote exactly one of: Yes, Support-it, No, or ABSOLUTELY NO. Your reply must start with that vote as its first words. Only if you vote No or ABSOLUTELY NO, add ONE sentence saying what would bring you to yes. Nothing else.\ncodex\nYes\nCITE: a stop-the-line card that ran while that card was open\ntokens used\n2,023\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "codex",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: a stop-the-line card that ran while that card was open"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 176.52108400000725,
+      "role": "productmanager",
+      "seat": "codex",
+      "model_reported": "gpt-5.6-sol",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T16:46:50.070054Z",
+      "probe_ok": true,
+      "probe_evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access",
+      "line_index": 4943
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: card 551 closes with an honest trail that the check accepts",
+      "reply": "Yes\n\nCITE: card 551 closes with an honest trail that the check accepts\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: card 551 closes with an honest trail that the check accepts"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 260.98533190001035,
+      "role": "qareviewer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T16:46:50.070054Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4944
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "developer",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "b3bfb8a9a4a4751c4b2e478a8ac3bbc13850f14f",
+  "head_end": "b3bfb8a9a4a4751c4b2e478a8ac3bbc13850f14f",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 4
+    }
+  },
+  "absent": []
+}

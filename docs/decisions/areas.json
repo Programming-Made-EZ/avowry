@@ -2159,5 +2159,12 @@
     "title": "Card 536 retro pick: a timed card's contract table is built from a committed profile of the whole function and the value types each call receives (an experiment)",
     "order": 321,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/552"
+  },
+  "D333": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "A stop-the-line card names the card it interrupts in its trail, and the order rule compares its evidence with the record before that card (card 551)",
+    "order": 322,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/555"
   }
 }

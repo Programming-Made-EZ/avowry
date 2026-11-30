@@ -791,5 +791,13 @@
   "options": "Two team members preferred tightening the order of reviews instead; that is already the team's rule.",
   "outcome": "Adopted, five of five, as a trial for the next two such pieces of work.",
   "owner": "Nothing needed."
+ },
+ "D333": {
+  "decided": "An urgent repair made while another piece of work is still open may say which one it interrupted, so its true record is accepted.",
+  "why": "The repair that unblocked every send could not be closed honestly, because the record check assumes one piece of work at a time.",
+  "changes": "A small change to the check, built test-first as the next piece of work, lets a repair name the work it interrupted; every other piece of work keeps the old rule.",
+  "options": "A frozen exemption list could not take it, and changing dates would have been dishonest.",
+  "outcome": "Adopted, four counted yes.",
+  "owner": "Nothing needed."
  }
 }
