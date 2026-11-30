@@ -1,0 +1,10 @@
+You are the ROLE of Avowry card 536's task force, giving your own retro voice: SERVICE MODEL, context CTX, fresh. Repository ~/projects/phrase-lang (main). Read the card board/536-the-pre-push-process-check-reads-every-card-record-s-first-commit-in-one-git-pass-and-runs-in-under-30-seconds.md and these records in .mob/records/536/: task-force.md, slice.md, architect.md, architect-addendum.md, red-record.md, green-record.md, review.md, pm-signoff.md, gate.md; and scripts/mob_process.py and tests/test_mob_process_536.py as needed. Do not read .mob/records/536/retro-voices/.
+
+Reply ONLY with the voice text (the facilitator saves it as your voice file), at most one page of Markdown:
+1. What held and what failed, with the record that shows it.
+2. One process improvement you would pick for the next similar card, the outcome it should improve and how that would be observed afterwards (not a number to hit).
+3. Follow-ups your role sees, each one line, each ending with what should carry it (a new card, or "none: <a reason of at least three words>").
+4. Should your role stay on the task force for the next similar card? Keep or drop, with a reason.
+Start with a comment line naming you (SERVICE MODEL, CTX) and a time read from `date -u`, labelled as when it was read.
+
+Rules: write no file; no gh or network calls; no git commit, push, stash or checkout; no deletes; never open anything on a path containing holdouts-unsealed; never write a real home path or account name (write ~).

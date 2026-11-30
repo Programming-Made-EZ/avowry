@@ -1,0 +1,30 @@
+{
+ "read_at": "2026-11-30T06:28:30Z",
+ "top5": [
+  {
+   "rank": 134,
+   "card": 536,
+   "title": "(536) The pre-push process check reads every card record's first commit in one git pass and runs in under 30 seconds"
+  },
+  {
+   "rank": 135,
+   "card": 548,
+   "title": "(548) The coach wake falls back to a least-recently-used non-Claude service under a hard timeout and never blocks"
+  },
+  {
+   "rank": 136,
+   "card": 542,
+   "title": "(542) The pre-push process check refuses a seat launch that skipped the least-recently-used eligible service without a recorded override"
+  },
+  {
+   "rank": 138,
+   "card": 465,
+   "title": "(465) A new card is given a Rank when it is created, so it never sits on the board outside the Ready order"
+  },
+  {
+   "rank": 139,
+   "card": 468,
+   "title": "(468) The kickoff declaration records the picker output (card, rank, top 5 Ready) and a check compares it with the live board"
+  }
+ ]
+}
