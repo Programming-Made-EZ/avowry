@@ -1,0 +1,16 @@
+pre-commit checks on main at 828c577, run 2026-11-30T05:47:01Z from date -u
+== check-no-secrets rc=0
+
+== check-unsafe-deletes rc=0
+
+== check-board-archive rc=0
+
+== check-no-holdout-in-tracked-files rc=0
+
+== check-no-personal-names rc=0
+  board/313-a-decision-run-that-starts-as-another-run-ends-can-be-left-without-a-vote-lock.md:11: - **Consumer value:** [owner]: so that decisions cannot be disturbed by a commit mid-vote: the checkout is refused for the whole of every run's vote.
+  board/315-a-decision-run-that-cannot-register-its-vote-lock-starts-without-any-warning.md:13: - **Consumer value:** [owner]: so that a vote is never silently run on an unprotected checkout: a run that cannot register refuses or warns loudly and notes it in the record.
+  board/327-a-short-commit-hash-that-reads-as-d-plus-digits-is-refused-by-the-closure-check-as-a-missing-decision-anchor.md:12: - **Consumer value:** [owner]: so that a card closes without a false refusal: a commit hash is never mistaken for a decision id, and an evidence value that really is a Decider id still must have its anchor.
+  board/338-a-guard-test-names-line-156-of-the-agreement-by-number-so-a-line-added-above-it-breaks-the-guard-unseen.md:12: - **Consumer value:** [owner]: so that the guard that keeps the old product name out of the live agreement text is not silently broken every time a line is added above line 156 (a ruling inserted at line 118 shifted it), and the failure is seen by the gate.
+== check-decisions-index rc=0
+decision index: 321 records across 5 areas, passed
