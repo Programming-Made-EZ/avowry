@@ -326,7 +326,7 @@ def check_records(root, issues, git):
         if not retro.is_file() or not under_retros:
             errors.append(f"Card {card:03} record retro does not name an existing file under docs/retros")
         else:
-            covered, retro_errors = retro_cards(root, [retro], max((item["number"] for item in issues), default=0) + 50)
+            covered, retro_errors = retro_cards(root, [retro], retro_cards_audit_maximum(root, issues))
             if retro_errors or card not in covered:
                 errors.append(f"Card {card:03} record retro does not cover the card")
             text = retro.read_text(encoding="utf-8")
@@ -334,6 +334,22 @@ def check_records(root, issues, git):
             if any(not re.search(rf"(?mi)^#+\s+{heading}\s*$", text) for heading in headings) or "Process improvement pick" not in text:
                 errors.append(f"Card {card:03} record retro is missing required sections or Process improvement pick")
     return errors
+
+
+def board_card_maximum(root):
+    numbers = []
+    board = root / "board"
+    if board.is_dir():
+        for path in board.glob("*.md"):
+            match = re.match(r"^(\d+)-", path.name)
+            if match:
+                numbers.append(int(match.group(1)))
+    return max(numbers) if numbers else 0
+
+
+def retro_cards_audit_maximum(root, issues):
+    closed_max = max((item["number"] for item in issues), default=0)
+    return max(closed_max, board_card_maximum(root)) + 50
 
 
 def retro_cards(root, paths=None, maximum=None):
@@ -628,7 +644,7 @@ def run_check(root, issues, git=None, skip_regeneration=False):
     legacy = json.loads((root / ".mob/records/LEGACY.json").read_text(encoding="utf-8"))["cards"]
     closed_cards = closed_card_numbers(issues)
     errors = []
-    maximum = max((item["number"] for item in issues), default=0) + 50
+    maximum = retro_cards_audit_maximum(root, issues)
     for check in (lambda: check_records(root, issues, git), lambda: check_retros(root, closed_cards | set(legacy), maximum),
                   lambda: check_legacy(root, issues), lambda: check_mob(root, issues, git, skip_regeneration),
                   lambda: check_events(root, issues), lambda: check_workflows(root), lambda: check_issue_labels(issues), lambda: check_windows(root),
