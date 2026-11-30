@@ -97,3 +97,6 @@
 {"event": "end", "sha": "b1b379a", "start": "2026-11-30T05:35:51Z", "end": "2026-11-30T05:36:51Z", "duration_s": "60", "rc": "0", "range": "4592980..b1b379a", "error": ""}
 {"event": "start", "sha": "828c577", "start": "2026-11-30T05:38:03Z", "from": "b1b379a", "pid": "771054"}
 {"event": "end", "sha": "828c577", "start": "2026-11-30T05:38:03Z", "end": "2026-11-30T05:39:03Z", "duration_s": "60", "rc": "0", "range": "b1b379a..828c577", "error": ""}
+{"event": "start", "sha": "609385b", "start": "2026-11-30T05:51:23Z", "from": "828c577", "pid": "771582"}
+{"event": "end", "sha": "609385b", "start": "2026-11-30T05:51:23Z", "end": "2026-11-30T05:52:21Z", "duration_s": "58", "rc": "0", "range": "828c577..609385b", "error": ""}
+{"event": "note", "sha": "7c63586", "at": "2026-11-30T05:54:42Z", "late": true, "note": "coach WARN AC-325 backfill: after the 23b04a8 push failed at 02:56:55Z (rc 1, MOB.md stale), a push that wrote no row landed 58323c2..7c63586 (23b04a8, 5646f9f, 7c63586) between 02:56:55Z and 03:22:16Z: the next row (03:22:16Z) starts from 7c63586, so origin had it then. Pushes go through .mob/records/push/push_main.sh, which writes both rows."}
