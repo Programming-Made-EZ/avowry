@@ -1,0 +1,135 @@
+test_scrub_capture_rewrites_home_path_and_standalone_account (tests.test_card_record_home_paths.CaptureScrubRewrites.test_scrub_capture_rewrites_home_path_and_standalone_account) ... ERROR
+test_pre_push_invokes_the_card_record_scanner (tests.test_card_record_home_paths.PrePushCallsTheScanner.test_pre_push_invokes_the_card_record_scanner) ... FAIL
+test_gitignored_untracked_file_is_not_scanned (tests.test_card_record_home_paths.RecordScanRefusesAHomePath.test_gitignored_untracked_file_is_not_scanned) ... FAIL
+test_scrubbed_untracked_record_exits_0 (tests.test_card_record_home_paths.RecordScanRefusesAHomePath.test_scrubbed_untracked_record_exits_0) ... ERROR
+test_tracked_record_with_home_path_exits_1 (tests.test_card_record_home_paths.RecordScanRefusesAHomePath.test_tracked_record_with_home_path_exits_1) ... FAIL
+test_untracked_record_with_home_path_exits_1 (tests.test_card_record_home_paths.RecordScanRefusesAHomePath.test_untracked_record_with_home_path_exits_1) ... FAIL
+test_require_verdict_fails_when_line_unaudited (tests.test_cycle_line_guard.CoachVerdictRequired.test_require_verdict_fails_when_line_unaudited) ... FAIL
+test_require_verdict_passes_when_audited (tests.test_cycle_line_guard.CoachVerdictRequired.test_require_verdict_passes_when_audited) ... FAIL
+test_head_sha_missing_from_cycles_exits_1 (tests.test_cycle_line_guard.CycleLineRequired.test_head_sha_missing_from_cycles_exits_1) ... FAIL
+test_head_sha_present_exits_0 (tests.test_cycle_line_guard.CycleLineRequired.test_head_sha_present_exits_0) ... FAIL
+test_short_sha_prefix_matches_full_head (tests.test_cycle_line_guard.CycleLineRequired.test_short_sha_prefix_matches_full_head) ... FAIL
+test_save_writes_guard_result (tests.test_cycle_line_guard.GuardResultSaved.test_save_writes_guard_result) ... FAIL
+test_pre_push_invokes_the_cycle_line_guard (tests.test_cycle_line_guard.PrePushCallsTheGuard.test_pre_push_invokes_the_cycle_line_guard) ... FAIL
+
+======================================================================
+ERROR: test_scrub_capture_rewrites_home_path_and_standalone_account (tests.test_card_record_home_paths.CaptureScrubRewrites.test_scrub_capture_rewrites_home_path_and_standalone_account)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_card_record_home_paths.py", line 165, in test_scrub_capture_rewrites_home_path_and_standalone_account
+    got = home_paths.scrub_capture(payload, accounts=(ACCT,))
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'home_paths' has no attribute 'scrub_capture'
+
+======================================================================
+ERROR: test_scrubbed_untracked_record_exits_0 (tests.test_card_record_home_paths.RecordScanRefusesAHomePath.test_scrubbed_untracked_record_exits_0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_card_record_home_paths.py", line 114, in test_scrubbed_untracked_record_exits_0
+    path.write_bytes(home_paths.scrub_capture(raw, accounts=(ACCT,)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'home_paths' has no attribute 'scrub_capture'
+
+======================================================================
+FAIL: test_pre_push_invokes_the_card_record_scanner (tests.test_card_record_home_paths.PrePushCallsTheScanner.test_pre_push_invokes_the_card_record_scanner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_card_record_home_paths.py", line 177, in test_pre_push_invokes_the_card_record_scanner
+    self.assertIn("scripts/check-card-record-home-paths.py", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'scripts/check-card-record-home-paths.py' not found in '#!/bin/sh\n# D134: unlike optional convenience checks, process accountability blocks pushes.\ntop="$(git rev-parse --show-toplevel)"\nif ! gh auth status >/dev/null 2>&1; then\n  echo "pre-push: mob-process skipped because gh is not authenticated; push blocked. Run \'gh auth login\'." >&2\n  exit 1\nfi\nif command -v python3 >/dev/null 2>&1; then\n  python3 "$top/scripts/mob_process.py" check\nelse\n  python "$top/scripts/mob_process.py" check\nfi\n'
+
+======================================================================
+FAIL: test_gitignored_untracked_file_is_not_scanned (tests.test_card_record_home_paths.RecordScanRefusesAHomePath.test_gitignored_untracked_file_is_not_scanned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_card_record_home_paths.py", line 154, in test_gitignored_untracked_file_is_not_scanned
+    self.assertEqual(0, done.returncode, "stdout=%r stderr=%r" % (done.stdout, done.stderr))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : stdout='' stderr="C:\\Users\\<user>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe: can't open file 'C:\\\\Users\\\\<user>\\\\projects\\\\phrase-lang\\\\scripts\\\\check-card-record-home-paths.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_tracked_record_with_home_path_exits_1 (tests.test_card_record_home_paths.RecordScanRefusesAHomePath.test_tracked_record_with_home_path_exits_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_card_record_home_paths.py", line 137, in test_tracked_record_with_home_path_exits_1
+    self.assertEqual(1, done.returncode, "stdout=%r stderr=%r" % (done.stdout, done.stderr))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : stdout='' stderr="C:\\Users\\<user>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe: can't open file 'C:\\\\Users\\\\<user>\\\\projects\\\\phrase-lang\\\\scripts\\\\check-card-record-home-paths.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_untracked_record_with_home_path_exits_1 (tests.test_card_record_home_paths.RecordScanRefusesAHomePath.test_untracked_record_with_home_path_exits_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_card_record_home_paths.py", line 103, in test_untracked_record_with_home_path_exits_1
+    self.assertEqual(1, done.returncode, "stdout=%r stderr=%r" % (done.stdout, done.stderr))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : stdout='' stderr="C:\\Users\\<user>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe: can't open file 'C:\\\\Users\\\\<user>\\\\projects\\\\phrase-lang\\\\scripts\\\\check-card-record-home-paths.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_require_verdict_fails_when_line_unaudited (tests.test_cycle_line_guard.CoachVerdictRequired.test_require_verdict_fails_when_line_unaudited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_cycle_line_guard.py", line 161, in test_require_verdict_fails_when_line_unaudited
+    self.assertEqual(1, done.returncode, "stdout=%r stderr=%r" % (done.stdout, done.stderr))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : stdout='' stderr="C:\\Users\\<user>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe: can't open file 'C:\\\\Users\\\\<user>\\\\projects\\\\phrase-lang\\\\scripts\\\\check-cycle-line.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_require_verdict_passes_when_audited (tests.test_cycle_line_guard.CoachVerdictRequired.test_require_verdict_passes_when_audited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_cycle_line_guard.py", line 182, in test_require_verdict_passes_when_audited
+    self.assertEqual(0, done.returncode, "stdout=%r stderr=%r" % (done.stdout, done.stderr))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : stdout='' stderr="C:\\Users\\<user>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe: can't open file 'C:\\\\Users\\\\<user>\\\\projects\\\\phrase-lang\\\\scripts\\\\check-cycle-line.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_head_sha_missing_from_cycles_exits_1 (tests.test_cycle_line_guard.CycleLineRequired.test_head_sha_missing_from_cycles_exits_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_cycle_line_guard.py", line 98, in test_head_sha_missing_from_cycles_exits_1
+    self.assertEqual(1, done.returncode, "stdout=%r stderr=%r" % (done.stdout, done.stderr))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : stdout='' stderr="C:\\Users\\<user>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe: can't open file 'C:\\\\Users\\\\<user>\\\\projects\\\\phrase-lang\\\\scripts\\\\check-cycle-line.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_head_sha_present_exits_0 (tests.test_cycle_line_guard.CycleLineRequired.test_head_sha_present_exits_0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_cycle_line_guard.py", line 119, in test_head_sha_present_exits_0
+    self.assertEqual(0, done.returncode, "stdout=%r stderr=%r" % (done.stdout, done.stderr))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : stdout='' stderr="C:\\Users\\<user>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe: can't open file 'C:\\\\Users\\\\<user>\\\\projects\\\\phrase-lang\\\\scripts\\\\check-cycle-line.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_short_sha_prefix_matches_full_head (tests.test_cycle_line_guard.CycleLineRequired.test_short_sha_prefix_matches_full_head)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_cycle_line_guard.py", line 140, in test_short_sha_prefix_matches_full_head
+    self.assertEqual(0, done.returncode, "stdout=%r stderr=%r" % (done.stdout, done.stderr))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : stdout='' stderr="C:\\Users\\<user>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe: can't open file 'C:\\\\Users\\\\<user>\\\\projects\\\\phrase-lang\\\\scripts\\\\check-cycle-line.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_save_writes_guard_result (tests.test_cycle_line_guard.GuardResultSaved.test_save_writes_guard_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_cycle_line_guard.py", line 204, in test_save_writes_guard_result
+    self.assertEqual(0, done.returncode, "stdout=%r stderr=%r" % (done.stdout, done.stderr))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : stdout='' stderr="C:\\Users\\<user>\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe: can't open file 'C:\\\\Users\\\\<user>\\\\projects\\\\phrase-lang\\\\scripts\\\\check-cycle-line.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_pre_push_invokes_the_cycle_line_guard (tests.test_cycle_line_guard.PrePushCallsTheGuard.test_pre_push_invokes_the_cycle_line_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_cycle_line_guard.py", line 215, in test_pre_push_invokes_the_cycle_line_guard
+    self.assertIn("scripts/check-cycle-line.py", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'scripts/check-cycle-line.py' not found in '#!/bin/sh\n# D134: unlike optional convenience checks, process accountability blocks pushes.\ntop="$(git rev-parse --show-toplevel)"\nif ! gh auth status >/dev/null 2>&1; then\n  echo "pre-push: mob-process skipped because gh is not authenticated; push blocked. Run \'gh auth login\'." >&2\n  exit 1\nfi\nif command -v python3 >/dev/null 2>&1; then\n  python3 "$top/scripts/mob_process.py" check\nelse\n  python "$top/scripts/mob_process.py" check\nfi\n'
+
+----------------------------------------------------------------------
+Ran 13 tests in 6.683s
+
+FAILED (failures=11, errors=2)
