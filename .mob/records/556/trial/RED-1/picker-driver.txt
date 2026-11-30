@@ -1,0 +1,9 @@
+copilot  last=2026-11-07T17:54 launches= 581 probe=2026-11-30T17:40:04 not eligible: probe quota-reached
+claude   last=2026-11-30T06:18 launches= 903 probe=2026-11-30T17:40:04 not eligible: excluded on the command line
+qwen     last=2026-11-30T06:49 launches= 145 probe=2026-11-30T17:40:05 not eligible: excluded on the command line
+muse     last=2026-11-30T17:27 launches= 116 probe=2026-11-30T17:40:04 not eligible: excluded on the command line
+cursor   last=2026-11-30T17:27 launches= 256 probe=2026-11-30T17:40:04 not eligible: excluded on the command line
+grok     last=2026-11-30T17:27 launches= 468 probe=2026-11-30T17:40:04 ELIGIBLE
+codex    last=2026-11-30T17:27 launches= 238 probe=2026-11-30T17:40:04 not eligible: no write seats until card 305
+agy      last=2026-11-30T17:27 launches= 508 probe=2026-11-30T17:40:04 not eligible: excluded on the command line
+PICK grok
