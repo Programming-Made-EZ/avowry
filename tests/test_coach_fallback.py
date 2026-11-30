@@ -1,0 +1,111 @@
+import importlib.util, json, sys, tempfile, time, unittest
+from pathlib import Path
+
+SPEC = importlib.util.spec_from_file_location("coach_fallback", Path(__file__).resolve().parents[1] / "scripts/coach/coach_fallback.py")
+fb = importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(fb)
+
+
+class CoachFallbackTests(unittest.TestCase):
+    # Criterion 1: an account-wide limit goes straight to the LRU non-Claude coach
+    def test_five_hour_limit_skips_sonnet(self):
+        # Given a Claude launch output that says it hit the 5-hour limit
+        out = "You've hit your 5-hour limit · resets 9pm"
+        # When the wake classifies it
+        step = fb.next_step_after_claude(out)
+        # Then it goes straight to the non-Claude fallback, never to sonnet
+        self.assertEqual("fallback", step)
+
+    def test_weekly_limit_skips_sonnet(self):
+        # Given a weekly-limit output (account-wide, like the 5-hour limit)
+        out = "You've hit your weekly limit · resets Dec 1, 10pm"
+        # When classified
+        step = fb.next_step_after_claude(out)
+        # Then straight to fallback
+        self.assertEqual("fallback", step)
+
+    def test_lru_pick_excludes_and_orders(self):
+        # Given probes where codex, grok and agy are ok, and launches where codex was used least recently
+        probes = {"codex": {"ok": True}, "grok": {"ok": True}, "agy": {"ok": True},
+                  "claude": {"ok": True}, "qwen": {"ok": True}, "muse": {"ok": True}, "copilot": {"ok": False}}
+        launches = [{"seat": "grok", "ts": "2026-11-30T10:00:00Z"}, {"seat": "agy", "ts": "2026-11-30T11:00:00Z"},
+                    {"seat": "codex", "ts": "2026-11-30T09:00:00Z"}]
+        # When the coach service is picked, excluding the facilitator's service (muse)
+        order = fb.pick_order(probes, launches, facilitator_service="muse")
+        # Then codex is first (least recently used), claude/qwen/muse/copilot never appear, codex stays eligible (no --write rule)
+        self.assertEqual("codex", order[0])
+        self.assertEqual(["codex", "grok", "agy"], order)
+
+    def test_launch_argv_shapes(self):
+        # Given the coach folder and brief
+        coach_dir, brief = "COACHDIR", "BRIEF.md"
+        # When each supported service's argv is built
+        muse = fb.launch_argv("muse", coach_dir, brief)
+        codex = fb.launch_argv("codex", coach_dir, brief)
+        cursor = fb.launch_argv("cursor", coach_dir, brief)
+        # Then muse is sandboxed with approvals off, codex is read-only, cursor is ask mode, and an unknown service gets no launch
+        self.assertIn("--approval-mode", muse); self.assertIn("never", muse)
+        self.assertIn("--disable-request-user-input", muse); self.assertNotIn("--disable-sandbox", muse)
+        self.assertIn("read-only", codex)
+        self.assertIn("ask", cursor)
+        self.assertIsNone(fb.launch_argv("qwen", coach_dir, brief))
+
+    def test_coach_launch_row_written(self):
+        # Given a temp seat-use file
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "seat-use.jsonl"
+            # When a coach launch row is appended
+            fb.append_coach_launch_row(path, "codex", "gpt-5.6-sol", "2026-11-30T19:00:00Z", "fallback after weekly limit")
+            # Then the row carries role coach and the service
+            row = json.loads(path.read_text(encoding="utf-8").strip())
+            self.assertEqual("coach", row["role"]); self.assertEqual("codex", row["seat"])
+
+    # Criterion 2: a model-specific limit tries the smaller Claude model first
+    def test_model_specific_limit_tries_sonnet_first(self):
+        # Given an Opus output naming a model-specific limit (not the 5-hour limit)
+        out = "claude-opus-5-5 model limit reached for this model; try again later"
+        # When classified
+        step = fb.next_step_after_claude(out)
+        # Then sonnet is tried before any other service
+        self.assertEqual("sonnet", step)
+
+    def test_no_limit_text_means_no_fallback(self):
+        # Given a normal launch output
+        # When classified
+        step = fb.next_step_after_claude("session started ok")
+        # Then no fallback step is taken
+        self.assertEqual("none", step)
+
+    # Criterion 3: a hang or no candidate ends with a reason, never a block
+    def test_hung_process_stopped_at_timeout(self):
+        # Given a process that never returns
+        argv = [sys.executable, "-c", "import time; time.sleep(30)"]
+        # When it is run under a 1-second hard timeout
+        started = time.monotonic()
+        rc, out, timed_out = fb.run_hard_timeout(argv, 1)
+        elapsed = time.monotonic() - started
+        # Then it is stopped by its PID at the timeout and the call returns promptly
+        self.assertTrue(timed_out); self.assertLess(elapsed, 15)
+
+    def test_no_candidate_ends_with_reason(self):
+        # Given no eligible service at all
+        probes = {"claude": {"ok": True}, "qwen": {"ok": True}}
+        # When the fallback runs
+        result = fb.run_fallback(probes, [], facilitator_service="muse", coach_dir=".", brief_file="b", runner=lambda a, t: (0, "", False))
+        # Then it ends with exit-3 semantics and a stated reason, not a FAIL
+        self.assertEqual(3, result["exit"]); self.assertIn("no eligible", result["reason"])
+
+    def test_inbox_pending_flushed(self):
+        # Given a sandboxed coach's inbox-pending.md in the coach folder and the real inbox
+        with tempfile.TemporaryDirectory() as td:
+            coach_dir = Path(td) / "coach"; coach_dir.mkdir()
+            (coach_dir / "inbox-pending.md").write_text("### COACH FINDING: test entry\n", encoding="utf-8")
+            inbox = Path(td) / "inbox.md"; inbox.write_text("## OPEN\n\n## ACKNOWLEDGED\n", encoding="utf-8")
+            # When the unsandboxed wrapper flushes it
+            flushed = fb.flush_inbox_pending(coach_dir, inbox)
+            # Then the entry lands in the inbox and the pending file is emptied
+            self.assertTrue(flushed)
+            self.assertIn("COACH FINDING: test entry", inbox.read_text(encoding="utf-8"))
+            self.assertEqual("", (coach_dir / "inbox-pending.md").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__": unittest.main()
