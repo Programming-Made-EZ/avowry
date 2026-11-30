@@ -1,4 +1,9 @@
-# Card 551 review (facilitator, cursor, non-author)
+# Card 551 review (facilitator, cursor): NOT a non-author review
+
+Correction (coach FAIL AC-332, 2026-11-30): this file was written by the same cursor facilitator seat that wrote the fix and its test in 2af2153, so it is the author's own check, not the non-author review D332 proposed; D332 was never adopted. The real non-author review is .mob/records/551/review.md (a picker seat, prompt-551-review.md).
+
+Original text:
+
 
 Verdict: **ACCEPT**
 

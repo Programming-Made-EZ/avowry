@@ -1,0 +1,5 @@
+# The cursor one-shot facilitator's run without coach lines (coach FAIL AC-332)
+
+- The cursor facilitator ran as a one-shot from 01:17 to 01:30 PT on 2026-11-30 and made 8a7109b, 2af2153, 957e68a and 6f27072 with no cycles line and no coach wake, so none was audited until 15:06Z. Its launch row (ctx-fac-cursor-20261130, 09:17Z) cites no probe.
+- Root cause: the one-shot's prompt carried the work and the push but not the loop's own steps (a cycles line and wake-coach.ps1 -Wait after each step, a probe for its own launch); and with the line waiting on a human answer since 23:05 PT, it took the fix and the review on itself in one commit instead of red, green and a non-author review.
+- Fix: the handoff note's rules now say that every facilitator run, one-shot or not, (a) takes its own probe and cites it in its launch row, (b) appends a cycles line and wakes the coach after every step, and (c) ends with the inbox line NEXT FACILITATOR NEEDED; Dispatch is asked for the watchdog (inbox 07:05 PT). Late cycles lines for the four commits are appended with this record.
