@@ -2321,3 +2321,18 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ruling (a), facilitator: when Claude's limit runs out, Dispatch starts the facilitator on the least-recently-used other eligible service; applied in TEAM_WORKING_AGREEMENT.md and on the first rotation (commit 67398cc, seat cursor, picker PICK cursor with claude excluded).
 - Ruling (b), coach: the 2026-11-26 ruling (D287) that pinned the coach to claude-opus-5-5 is superseded to this extent: the coach may use a smaller Claude model, and another service while Claude is out; Dispatch does not change the coach itself; applying (b) is the mob's (for example recording the model or service Dispatch uses and aligning mob-defaults when it lands).
 - Reversal: documents and seat configuration; the rulings stand until the product owner changes them.
+
+<a id="d328"></a>
+#### Decider D328: The owner proposal's part 1 (amended D324), an epic, feature and story hierarchy on the board (ADOPTED)
+
+- Date: 2026-11-30 UTC. Proposer: the facilitator, on the product owner's 15:14 PT inbox entry of 2026-11-29 (part 3 amended 15:21 PT), relayed by the owner's assistant. Proposal .mob/records/process/owner-2026-11-28/proposal-d328.md (amended D324).
+- Voters picked with claude last (D327; .mob/records/process/seat-picker/2026-11-30-d328-voters.txt): architect muse, test author qwen (under the heavy lock), developer codex, product manager grok, QA agy. Integrity ok. The developer's vote was not counted (cite check failed); four counted Yes votes adopt.
+- Applied: TEAM_WORKING_AGREEMENT.md, Board and cards: epic, feature, Tracker hierarchy, Story Feature and Epic fields, inheritance for Contract and bug cards.
+- Expected outcome (D301): within the next five cards filed, every new Story card names a feature and an epic that exist on the board as Tracker issues, and no Tracker is ranked or pulled; measured by the card check on the board files.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-30T02:55:55Z d328 PICK muse,qwen,codex,grok,agy roles architect=muse,testauthor=qwen,developer=codex,productmanager=grok,qareviewer=agy
+  - 2026-11-30T02:55:55Z heavy-avowry.lock taken (qwen test author role)
+  - 2026-11-30T03:05:55Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d328-ballots/): architect Yes, testauthor Yes, developer Yes (not counted), productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d328-ballots/decider-result.json): result passed; counted seats architect, testauthor, productmanager, qareviewer; counted votes 4 Yes.
+- Result: **adopted**.

@@ -1,0 +1,225 @@
+{
+  "result": "passed",
+  "prompt_sha": "aad37d9b10f9e00dc0f6d8f35b8ca0cc39ac616aef744332baa53f508662785e",
+  "probe": {
+    "taken_at": "2026-11-30T02:57:14.961692Z",
+    "results": {
+      "claude": {
+        "ok": false,
+        "evidence": "You've hit your 5-hour limit \u00b7 resets 9:10pm (America/Los_Angeles)"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 8500:3256CC:D77DF:EB1EE:6B0CE5DC)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": true,
+        "evidence": "\u2026ion: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: an epic is one particular user doing one big thing muse: workspace root: C:\\Users\\<user> (cwd default) muse: Agent delegation: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are no",
+      "reply": "Yes\nCITE: an epic is one particular user doing one big thing\n\nmuse: workspace root: C:\\Users\\<user> (cwd default)\nmuse: Agent delegation: auto unavailable: workspace is untrusted.\nmuse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "muse",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: an epic is one particular user doing one big thing muse: workspace root: C:\\Users\\<user> (cwd default) muse: Agent delegation: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are no"
+        }
+      ],
+      "command_scan": {
+        "status": "clean",
+        "commands": 1,
+        "findings": []
+      },
+      "duration_s": 214.62554300000193,
+      "role": "architect",
+      "seat": "muse",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T02:57:14.961692Z",
+      "probe_ok": true,
+      "probe_evidence": "\u2026ion: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them",
+      "line_index": 4776
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: takes no Rank and is never pulled as work in progress",
+      "reply": "Yes\nCITE: takes no Rank and is never pulled as work in progress\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: takes no Rank and is never pulled as work in progress"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 331.1099312999868,
+      "role": "testauthor",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T02:57:14.961692Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 4777
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: every new Story card names its Feature and its Epic",
+      "reply": "Yes\n\nCITE: every new Story card names its Feature and its Epic\n\nReading additional input from stdin...\nOpenAI Codex v0.149.1\n--------\nworkdir: C:\\Users\\<user>\nmodel: gpt-5.6-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: low\nreasoning summaries: none\nsession id: 01a22a65-50b3-7672-b87f-762d7573125e\n--------\nuser\nDECIDER vote. You are a voting seat on the task force. You are in a scratch copy of the repository (committed files only) that is thrown away afterwards: do NOT create, edit or delete any file and run nothing that changes anything. You may read files and run git log, git show and git diff.  PROPOSAL: # D328 (amended D324): the owner proposal's part 1, an epic, feature and story hierarchy on the board  Proposer: the facilitator, on the product owner's 15:14 PT inbox entry of 2026-11-29 (part 3 amended 15:21 PT), relayed by the owner's assistant; full text in mob-defaults' TEAM_WORKING_AGREEMENT.md, section \"Outside-in structure and mob involvement\", on main at 34e0d5f. Classed under D299 as a proposal, voted by part as the entry allows, because the three parts fit Avowry's agreement differently.  Amended after D324 (3 Yes, 2 No): the test author's No (grok) asked that epic and feature trackers be a third card shape that lists its children, takes no Rank and is never pulled as work in progress; the QA's No (muse) asked that clause 2 cover Story cards only, with Contract and bug cards inheriting the Feature and Epic of the Story they enable. Both are made below; nothing else changes.  ## Fit with the agreement  Avowry's cards are user stories with ZOMBIES acceptance criteria (Connextra story, at most three criteria, TEAM_WORKING_AGREEMENT.md Board and cards) and bugs; each card names a Milestone (a purpose). Epic and feature appear only as loop names in the retro's feedback-loop lens (D165). There is no feature layer and no epic record.  ## The proposal  1. The agreement's Board and cards section takes the hierarchy as written: an epic is one particular user doing one big thing across a series of user journeys; a feature is the bundle of user stories for one user journey inside an epic; each user story sits under one feature and carries ZOMBIES acceptance criteria. 2. Every new Story card names its Feature and its Epic in two new card fields; a Contract card or a bug card inherits the Feature and Epic of the Story it enables and does not name its own. An epic and a feature are each a tracking issue of a third card shape (Tracker) on the Phrase Board: it lists its children, takes no Rank and is never pulled as work in progress. Existing cards are not rewritten; each gets its fields when it is next refined or kicked off. 3. A card is filed to add the two fields to the card template, scripts/board/new_card.py and the card checks, test-first, ranked after #542.  Expected outcome (D301): within the next five cards filed, every new Story card names a feature and an epic that exist on the board as Tracker issues, and no Tracker is ranked or pulled; measured by the card check on the board files.  ## Vote  Yes adopts this part as described. A No names the one change it needs.  After the vote and any sentence, end with one line: `CITE: ` followed by a phrase of six or more words copied exactly from this proposal.  Vote exactly one of: Yes, Support-it, No, or ABSOLUTELY NO. Your reply must start with that vote as its first words. Only if you vote No or ABSOLUTELY NO, add ONE sentence saying what would bring you to yes. Nothing else.\ncodex\nYes\n\nCITE: every new Story card names its Feature and its Epic\ntokens used\n4,823\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "codex",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every new Story card names its Feature and its Epic"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 185.5528326999629,
+      "role": "developer",
+      "seat": "codex",
+      "model_reported": "gpt-5.6-sol",
+      "cite_ok": false,
+      "counted": false,
+      "probe_taken_at": "2026-11-30T02:57:14.961692Z",
+      "probe_ok": true,
+      "probe_evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access",
+      "line_index": 4778
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: it lists its children, takes no Rank and is never pulled as work in progress",
+      "reply": "I'll read the working agreement, the Decider protocol, and the board/card rules so the vote matches the repo as it stands.I\u2019ll read the Board and cards rules, the Decider log, and how cards are shaped today so the vote sits on the current agreement.I\u2019ll read D324, the Board and cards section, and the card-check scripts to see whether the amendment still leaves a test-author gap.I\u2019ll check how bugs and contracts are linked today, and whether card checks could actually enforce Tracker inheritance.Yes\nCITE: it lists its children, takes no Rank and is never pulled as work in progress\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: it lists its children, takes no Rank and is never pulled as work in progress"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 268.39713180001127,
+      "role": "productmanager",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T02:57:14.961692Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4779
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: takes no Rank and is never pulled as work in progress",
+      "reply": "Yes\n\nCITE: takes no Rank and is never pulled as work in progress\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: takes no Rank and is never pulled as work in progress"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 245.6595893999911,
+      "role": "qareviewer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T02:57:14.961692Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4780
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "23b04a8bf42906326ee40de397606f663a1e7959",
+  "head_end": "23b04a8bf42906326ee40de397606f663a1e7959",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 4
+    }
+  },
+  "absent": []
+}

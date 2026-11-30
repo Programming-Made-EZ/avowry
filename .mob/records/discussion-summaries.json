@@ -760,6 +760,14 @@
   "outcome": "Adopted, five of five.",
   "owner": "Nothing needed."
  },
+ "D328": {
+  "decided": "Stories name Feature and Epic; Tracker issues list children and are never pulled.",
+  "why": "The owner's 15:14 PT proposal part 1.",
+  "changes": "TEAM_WORKING_AGREEMENT.md Board and cards: hierarchy and Tracker shape.",
+  "options": "Amended D324 after two Nos; re-voted as D328.",
+  "outcome": "Adopted, four counted Yes votes.",
+  "owner": "Nothing needed."
+ },
  "D326": {
   "decided": "Nothing yet: watching each small step live with two extra reviewers got four yes votes and one no.",
   "why": "The owner proposed that every small coding step be watched by two other team members before it is saved.",

@@ -2139,5 +2139,12 @@
     "status": "adopted",
     "title": "Product owner rulings on D327 part 4: facilitator rotates to least-recently-used eligible service when Claude is out; coach may use a smaller Claude model or another service while Claude is out",
     "order": 318
+  },
+  "D328": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "The owner proposal's part 1 (amended D324), an epic, feature and story hierarchy on the board",
+    "order": 319,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/546"
   }
 }
