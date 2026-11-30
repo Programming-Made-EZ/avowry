@@ -1,0 +1,232 @@
+{
+  "result": "failed",
+  "prompt_sha": "075ad2cc06f2a3b363abd6887883724a7743334b1ec94f2cce2f17a4937f7ec1",
+  "probe": {
+    "taken_at": "2026-11-30T06:49:15.513506Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 3486:270D52:2557D30:28BC1E4:6B0D1C44)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": true,
+        "evidence": "\u2026ion: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: every push is refused until card 551 lands",
+      "reply": "Yes\nCITE: every push is refused until card 551 lands\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: every push is refused until card 551 lands"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 334.338751400006,
+      "role": "architect",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T06:49:15.513506Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 4853
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: this proposal and the card text serve as its kickoff and slice",
+      "reply": "Yes\n\nCITE: this proposal and the card text serve as its kickoff and slice\n\nReading additional input from stdin...\nOpenAI Codex v0.149.1\n--------\nworkdir: C:\\Users\\<user>\nmodel: gpt-5.6-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: low\nreasoning summaries: none\nsession id: 01a22b39-bdaa-7443-b50f-617e70275cd5\n--------\nuser\nDECIDER vote. You are a voting seat on the task force. You are in a scratch copy of the repository (committed files only) that is thrown away afterwards: do NOT create, edit or delete any file and run nothing that changes anything. You may read files and run git log, git show and git diff.  PROPOSAL: # D332: a dated exception for card 551 only (the repair that unblocks every push): one red seat and one green seat, a non-author review before the push, and the D329 trial starting with card 548's kickoff  Proposer: the facilitator, on coach WARN AC-330 (2026-11-30 06:45Z): card 551 is the first card kicked off since D329, so the trial (four seats per step, Live-review trailers) and D328's Feature and Epic fields apply to it; the coach asks for the trial or a dated exception through the Decider or the owner.  Why an exception: every push is refused until card 551 lands (coach WARN AC-328; card 536's retro push 052144b was refused because the retro check's card-number limit counts only closed issues), so the line is stopped; the trial's tooling (staged-diff observers, Live-review trailers, the commit-msg hook card) does not exist yet and would take hours to set up for a one-line fix.  ## The proposal  1. Card 551 only, dated 2026-11-30: its red step is one test-author seat and its green step one developer seat, each committing its own step through the hooks, as the committed prompts (.mob/records/551/prompt-551-red.md and prompt-551-green.md) say; this proposal and the card text serve as its kickoff and slice (one criterion per cycle; cap 1 cycle each). 2. Before the push, a non-author reviewer seat from the picker (read-only) reads the red and green diffs and the test run and answers ACCEPT, DENY or CHALLENGE plus one line; the push waits for no standing DENY and every challenge answered, and the verdict is committed as a record. 3. Card 551's Feature and Epic (D328) are named in its record (\"Feature: the pre-push process check; Epic: push on commit\") and added to the issue when its Tracker issues exist. 4. The D329 trial starts with the kickoff of card 548, the next card, and runs for three cards from there; card 551 does not count as a trial card.  Expected outcome (D301): card 551 lands within two hours of this decision, pushes through the hook succeed again (the push log shows rc 0 for 052144b and what follows), and card 548's kickoff record shows the D329 seats.  ## Vote  Yes adopts the four parts as described. A No names the one change it needs.  After the vote and any sentence, end with one line: `CITE: ` followed by a phrase of six or more words copied exactly from this proposal.  Vote exactly one of: Yes, Support-it, No, or ABSOLUTELY NO. Your reply must start with that vote as its first words. Only if you vote No or ABSOLUTELY NO, add ONE sentence saying what would bring you to yes. Nothing else.\ncodex\nYes\n\nCITE: this proposal and the card text serve as its kickoff and slice\ntokens used\n1,965\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "codex",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: this proposal and the card text serve as its kickoff and slice"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 198.3608011000324,
+      "role": "testauthor",
+      "seat": "codex",
+      "model_reported": "gpt-5.6-sol",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T06:49:15.513506Z",
+      "probe_ok": true,
+      "probe_evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access",
+      "line_index": 4854
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: card 551 does not count as a trial card",
+      "reply": "I'll read the Decider protocol and the card-551 / D329 records before voting, without changing anything.I'll pull the TWA, D329/D328, and cards 551 and 548 next so the vote matches the committed process.I'll read card 551, D329, and the committed 551 prompts next.I'll read card 551, the D332 proposal, and the committed red/green prompts.I'll check ranking, D329's trial start, and how past dated exceptions were scoped.Yes\nCITE: card 551 does not count as a trial card\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: card 551 does not count as a trial card"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 349.7137982000131,
+      "role": "developer",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T06:49:15.513506Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4855
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: a dated exception for card 551 only",
+      "reply": "Yes.\nCITE: a dated exception for card 551 only\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: a dated exception for card 551 only"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 220.65287949994672,
+      "role": "productmanager",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T06:49:15.513506Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4856
+    },
+    "qareviewer": {
+      "vote": "none",
+      "reason": "launch failed: rc 3221225794: ",
+      "reply": "",
+      "attempts": 2,
+      "wrote_files": false,
+      "model": "muse",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 1,
+          "failure_excerpt": "muse: workspace root: C:\\Users\\<user> (cwd default) muse: Agent delegation: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them",
+          "reason": "launch failed: rc 1: muse: workspace root: C:\\Users\\<user> (cwd default) muse: Agent delegation: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them"
+        },
+        {
+          "rc": 3221225794,
+          "failure_excerpt": "",
+          "reason": "launch failed: rc 3221225794: "
+        }
+      ],
+      "command_scan": {
+        "status": "no command source",
+        "commands": 2,
+        "findings": []
+      },
+      "duration_s": 250.52007349999622,
+      "role": "qareviewer",
+      "seat": "muse",
+      "model_reported": "default",
+      "cite_ok": false,
+      "counted": false,
+      "probe_taken_at": "2026-11-30T06:49:15.513506Z",
+      "probe_ok": true,
+      "probe_evidence": "\u2026ion: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them",
+      "line_index": 4857
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": false,
+    "changes": [
+      "HEAD moved da5dd5d -> "
+    ]
+  },
+  "head_start": "da5dd5dd7b018ced2258b0053a39fe25a7195afe",
+  "head_end": "",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "none"
+    },
+    "counts": {
+      "Yes": 4
+    }
+  },
+  "absent": []
+}

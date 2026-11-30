@@ -1,0 +1,7 @@
+2026-11-30T06:47:05Z d332 PICK qwen,codex,grok,agy,muse roles architect=qwen,testauthor=codex,developer=grok,productmanager=agy,qareviewer=muse
+2026-11-30T06:48:05Z lock check: seen: no other heavy-*.lock file;free;
+seen: no other heavy-*.lock file
+acquired: pid=773749 winpid=53640
+2026-11-30T06:48:05Z heavy-avowry.lock taken
+2026-11-30T06:57:59Z heavy-avowry.lock released
+2026-11-30T06:58:16Z heavy-avowry.lock released by the facilitator: the vote script (pid 773749) was stopped by Claude Code for low system memory; the decider ended on its own at 06:58Z
