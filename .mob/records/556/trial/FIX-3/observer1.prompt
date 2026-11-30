@@ -1,0 +1,7 @@
+You are an OBSERVER of a D329 trial step on Avowry card 556 (agy, context ctx-556-FIX-3-agy, fresh, read-only), in the role QA reviewer: step FIX for criterion 3. In ~/projects/phrase-lang read the card board/556-*.md and .mob/records/556/slice.md, the navigator's instructions in .mob/records/556/trial/FIX-3/navigator.out, the driver's reply in .mob/records/556/trial/FIX-3/driver.out, and the staged diff (`git diff --cached`). You may run the tests the driver ran.
+
+Judge the staged diff for this step only: for RED, does the new test pin criterion 3 through the public check and fail on today's code for the right reason; for FIX, is it the least change that makes it pass with no other behaviour changed; for BLUE, is behaviour unchanged.
+
+Reply ONLY with: first line exactly ACCEPT, DENY or CHALLENGE; second line one sentence of reason (for CHALLENGE, the one change you ask for). Then stop. Start with a comment line naming you (agy, ctx-556-FIX-3-agy, QA reviewer) before the verdict line is NOT allowed: put the verdict on the very first line and your name on the third line.
+
+Rules: change no file; no git commands that change anything; no deletes; no network calls; never write a real home path or account name (write ~).

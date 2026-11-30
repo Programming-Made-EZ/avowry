@@ -1,0 +1,5 @@
+driver=muse navigator=grok observer1=agy observer2=codex
+probe=2026-11-30T22:44:43Z
+picker_driver=.mob/records/process/seat-picker/2026-11-30-556-FIX-3-driver.txt
+picker_others=.mob/records/process/seat-picker/2026-11-30-556-FIX-3-others.txt
+step=FIX-3 criterion 3
