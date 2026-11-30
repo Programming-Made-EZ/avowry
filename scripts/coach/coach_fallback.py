@@ -164,7 +164,7 @@ def run_fallback(probes, launches, facilitator_service, coach_dir, brief_file, r
         if timed_out:
             tried.append(f"{service} timed out at {timeout_s}s and was stopped by PID")
             continue
-        return {"exit": 0, "service": service, "model": MODELS.get(service, "default"), "rc": rc,
+        return {"exit": 0, "service": service, "model": MODELS.get(service, "default"), "rc": rc, "output": out,
                 "reason": f"fallback coach ran on {service} ({MODELS.get(service, 'default')})"}
     return {"exit": 3, "service": None, "reason": "every fallback candidate timed out or failed: " + "; ".join(tried) + " (not a FAIL)"}
 
@@ -185,7 +185,11 @@ def main(argv=None):
                           a.coach_dir, brief, timeout_s=a.timeout,
                           seat_use_path=Path(a.repo) / ".mob/records/seat-use.jsonl")
     flush_inbox_pending(a.coach_dir, Path.home() / ".mob-inbox" / "avowry.md")
+    if result.get("output"):
+        Path(a.coach_dir, "fallback-last.txt").write_text(result["output"], encoding="utf-8")
     print(f"coach fallback: exit={result['exit']} service={result.get('service')} reason={result['reason']}")
+    if result.get("output"):
+        print(result["output"][-4000:])
     return result["exit"]
 
 
