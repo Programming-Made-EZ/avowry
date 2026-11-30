@@ -9,10 +9,10 @@ save_dir="${TEMP:-/tmp}/avowry-fac"
 mkdir -p "$save_dir"
 if command -v python3 >/dev/null 2>&1; then
   python3 "$top/scripts/check-card-record-home-paths.py" --repo "$top" || exit 1
-  python3 "$top/scripts/check-cycle-line.py" --repo "$top" --save "$save_dir/cycle-line-guard-last.txt" || exit 1
+  python3 "$top/scripts/check-cycle-line.py" --repo "$top" --require-verdict --save "$save_dir/cycle-line-guard-last.txt" || exit 1
   python3 "$top/scripts/mob_process.py" check
 else
   python "$top/scripts/check-card-record-home-paths.py" --repo "$top" || exit 1
-  python "$top/scripts/check-cycle-line.py" --repo "$top" --save "$save_dir/cycle-line-guard-last.txt" || exit 1
+  python "$top/scripts/check-cycle-line.py" --repo "$top" --require-verdict --save "$save_dir/cycle-line-guard-last.txt" || exit 1
   python "$top/scripts/mob_process.py" check
 fi
