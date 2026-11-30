@@ -2146,5 +2146,11 @@
     "title": "The owner proposal's part 1 (amended D324), an epic, feature and story hierarchy on the board",
     "order": 319,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/546"
+  },
+  "D329": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "The owner proposal's part 3 (amended D326), driver-navigator and two observers per TDD step as a trial",
+    "order": 320
   }
 }

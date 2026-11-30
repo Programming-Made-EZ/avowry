@@ -1,0 +1,226 @@
+{
+  "result": "passed",
+  "prompt_sha": "c44d700aa0aa3bf23cee90eaaced841d00cac80c38ba91300ceb748f945eb6f4",
+  "probe": {
+    "taken_at": "2026-11-30T03:09:04.845971Z",
+    "results": {
+      "claude": {
+        "ok": false,
+        "evidence": "You've hit your 5-hour limit \u00b7 resets 9:10pm (America/Los_Angeles)"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: 1AC3:F49FA:1E24F3:20A39C:6B0CE8A8)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": true,
+        "evidence": "\u2026ion: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: seats and wall-clock per TDD step against today's one-seat baseline muse: workspace root: C:\\Users\\<user> (cwd default) muse: Agent delegation: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.jso",
+      "reply": "Yes\nCITE: seats and wall-clock per TDD step against today's one-seat baseline\n\nmuse: workspace root: C:\\Users\\<user> (cwd default)\nmuse: Agent delegation: auto unavailable: workspace is untrusted.\nmuse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "muse",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: seats and wall-clock per TDD step against today's one-seat baseline muse: workspace root: C:\\Users\\<user> (cwd default) muse: Agent delegation: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.jso"
+        }
+      ],
+      "command_scan": {
+        "status": "clean",
+        "commands": 3,
+        "findings": []
+      },
+      "duration_s": 244.31133280001814,
+      "role": "architect",
+      "seat": "muse",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T03:09:04.845971Z",
+      "probe_ok": true,
+      "probe_evidence": "\u2026ion: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them",
+      "line_index": 4791
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: each step becomes four seats instead of one",
+      "reply": "Yes\nCITE: each step becomes four seats instead of one\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: each step becomes four seats instead of one"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 371.22086599998875,
+      "role": "testauthor",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T03:09:04.845971Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 4792
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: each step becomes four seats instead of one.",
+      "reply": "Yes\n\nCITE: each step becomes four seats instead of one.\n\nReading additional input from stdin...\nOpenAI Codex v0.149.1\n--------\nworkdir: C:\\Users\\<user>\nmodel: gpt-5.6-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: low\nreasoning summaries: none\nsession id: 01a22a70-56b1-7e41-ae1d-69b6b4270832\n--------\nuser\nDECIDER vote. You are a voting seat on the task force. You are in a scratch copy of the repository (committed files only) that is thrown away afterwards: do NOT create, edit or delete any file and run nothing that changes anything. You may read files and run git log, git show and git diff.  PROPOSAL: # D329 (amended D326): the owner proposal's part 3 (amended 15:21 PT), mob involvement: driver-navigator and two observer seats on every TDD step, as a trial  Proposer: the facilitator, on the product owner's 15:14 PT inbox entry of 2026-11-29 (part 3 amended 15:21 PT), relayed by the owner's assistant; full text in mob-defaults' TEAM_WORKING_AGREEMENT.md, section \"Outside-in structure and mob involvement\", on main at 34e0d5f. Classed under D299 as a proposal, voted by part as the entry allows, because the three parts fit Avowry's agreement differently.  Amended after D326 (4 Yes, 1 No): the product manager's No (grok) asked that seats and wall-clock per TDD step, against today's one-seat baseline, be registered as the Goodhart counter-metric in the experiment and in the expected outcome. Both are added below; nothing else changes.  ## Fit with the agreement  Nothing in the agreement matches part 3: no driver-navigator pairing, no observer seats, no Live-review trailer and no commit-msg hook. Today each red, green or refactor step is one seat that writes and commits its own step, reviewed afterwards by QA's revert table and the product manager's sign-off. Part 3 as amended: each step (RED, fix, Blue) is one turn; the driver types and stages but does not commit and the navigator directs; two observer seats from the rotation, each in a role different from the driver's and the navigator's, read the staged diff in the same turn and answer ACCEPT, DENY or CHALLENGE plus one line; the commit happens only with no standing DENY and every challenge answered; the verdicts go into the commit as Live-review trailers naming each observer's role; the commit-msg hook refuses a step with no Live-review trailer; and before an acceptance criterion counts as done, the card's task force reviews its passing acceptance test.  Cost: each step becomes four seats instead of one. Under D322 the observers go to the least-recently-used eligible services, and under D323 they should not be Claude while Claude carries the facilitator and coach, so the trial spreads its cost across the other services.  ## The proposal  1. Adopt part 3 as written, as an experiment in the agreement's Experimental section (a process hypothesis, D317): hypothesis, a step reviewed by two observers before its commit catches defects that today reach QA's revert table; metric, defects found per card before commit against those found by QA after; counter-metric (registered before the trial, the Goodhart guard), seats and wall-clock per TDD step against today's one-seat baseline, taken from seat-use.jsonl and the commit times of the last three cards before the trial; check, the Live-review trailers and QA's table on the trial cards. 2. It starts on the next card kicked off after this decision and runs for three cards, then the retro keeps, revises or drops it by Decider. 3. A card is filed for the commit-msg hook that refuses a TDD step commit with no Live-review trailer, test-first, ranked directly after #542; until it is Done the facilitator checks the trailers by hand and the coach audits them.  Expected outcome (D301): on each of the three trial cards every red, green and refactor commit carries a Live-review trailer from two observers in roles different from the driver's and navigator's, and the retro reports the defects caught before commit against QA's after, beside the seats and wall-clock per step against the one-seat baseline.  ## Vote  Yes adopts this part as described. A No names the one change it needs.  After the vote and any sentence, end with one line: `CITE: ` followed by a phrase of six or more words copied exactly from this proposal.  Vote exactly one of: Yes, Support-it, No, or ABSOLUTELY NO. Your reply must start with that vote as its first words. Only if you vote No or ABSOLUTELY NO, add ONE sentence saying what would bring you to yes. Nothing else.\ncodex\nYes\n\nCITE: each step becomes four seats instead of one.\ntokens used\n2,193\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "codex",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: each step becomes four seats instead of one."
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 199.40396199998213,
+      "role": "developer",
+      "seat": "codex",
+      "model_reported": "gpt-5.6-sol",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T03:09:04.845971Z",
+      "probe_ok": true,
+      "probe_evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access",
+      "line_index": 4793
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: seats and wall-clock per TDD step against today's one-seat baseline",
+      "reply": "I'll read the working agreement and related decision records so the vote matches the current text.I'll check the agreement, Decider log, and my role so the vote is grounded in the current text.I'll check the experimental section, TDD practice, and D323 so the vote matches the agreement as written.Yes\nCITE: seats and wall-clock per TDD step against today's one-seat baseline\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: seats and wall-clock per TDD step against today's one-seat baseline"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 259.7943237000145,
+      "role": "productmanager",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T03:09:04.845971Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4794
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: catches defects that today reach QA's revert table",
+      "reply": "Yes\n\nCITE: catches defects that today reach QA's revert table\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: catches defects that today reach QA's revert table"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 271.32181950000813,
+      "role": "qareviewer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T03:09:04.845971Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4795
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "7c63586b60d070686435435bc992be911ff9ee9a",
+  "head_end": "7c63586b60d070686435435bc992be911ff9ee9a",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 5
+    }
+  },
+  "absent": []
+}

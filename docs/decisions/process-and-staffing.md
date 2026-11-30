@@ -2336,3 +2336,18 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/owner-2026-11-28/d328-ballots/): architect Yes, testauthor Yes, developer Yes (not counted), productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/process/owner-2026-11-28/d328-ballots/decider-result.json): result passed; counted seats architect, testauthor, productmanager, qareviewer; counted votes 4 Yes.
 - Result: **adopted**.
+
+<a id="d329"></a>
+#### Decider D329: The owner proposal's part 3 (amended D326), driver-navigator and two observers per TDD step as a trial (ADOPTED)
+
+- Date: 2026-11-30 UTC. Proposer: the facilitator, on the product owner's 15:14 PT inbox entry of 2026-11-29 (part 3 amended 15:21 PT), relayed by the owner's assistant. Proposal .mob/records/process/owner-2026-11-28/proposal-d329.md (amended D326).
+- Voters picked with claude last (D327; .mob/records/process/seat-picker/2026-11-30-d329-voters.txt): architect muse, test author qwen (under the heavy lock), developer codex, product manager grok, QA agy. Integrity ok.
+- Applied: TEAM_WORKING_AGREEMENT.md, Experimental section: driver-navigator with two Live-review observers; three-card trial from the next card kickoff; follow-up board card for the commit-msg hook after #542.
+- Expected outcome (D301): on each of the three trial cards every red, green and refactor commit carries a Live-review trailer from two observers in roles different from the driver's and navigator's, and the retro reports defects caught before commit against QA's after, beside seats and wall-clock per step against the one-seat baseline.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-30T03:07:52Z d329 PICK muse,qwen,codex,grok,agy roles architect=muse,testauthor=qwen,developer=codex,productmanager=grok,qareviewer=agy
+  - 2026-11-30T03:07:52Z heavy-avowry.lock taken (qwen test author role)
+  - 2026-11-30T03:18:26Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d329-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d329-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

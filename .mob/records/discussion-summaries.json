@@ -775,5 +775,13 @@
   "options": "The objection asked that the trial also measure its cost, the number of seats and the time per step, against today.",
   "outcome": "Not adopted: four yes, one no; the corrected proposal is voted as D329.",
   "owner": "Nothing needed yet."
+ },
+ "D329": {
+  "decided": "Each small coding step is watched live by a navigator and two other reviewers before the commit lands; cost is measured against today.",
+  "why": "The owner's 15:14 PT proposal part 3, amended after D326.",
+  "changes": "New experiment in TEAM_WORKING_AGREEMENT.md; hook card filed after #542.",
+  "options": "Amended D326 after one No on measuring cost per step.",
+  "outcome": "Adopted, five of five.",
+  "owner": "Nothing needed."
  }
 }
