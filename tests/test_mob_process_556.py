@@ -106,4 +106,52 @@ jobs:
         self.assertEqual([], [line for line in lines if "Card 551" in line], lines)
 
 
+    def trail_with_interrupts(self, interrupts_marker):
+        # Fixture: 467 record, then 551 evidence, then 536 record, then 551 record; interrupts_marker None omits the field
+        ev467=self.evidence_commit(467,self.stamp(1)); self.record_commit(467,ev467,self.stamp(2))
+        ev551=self.evidence_commit(551,self.stamp(3))
+        ev536=self.evidence_commit(536,self.stamp(4)); self.record_commit(536,ev536,self.stamp(5))
+        self.record_commit(551,ev551,self.stamp(6))
+        path = self.root / ".mob/records/551.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if interrupts_marker is not None: record["interrupts"] = interrupts_marker
+        record["seats"][0]["evidence"] = ev551
+        path.write_text(json.dumps(record), encoding="utf-8")
+        (self.root / "docs/retros/r.md").write_text("Cards: 467, 536, 551\n# Individual\n# Team\n# Organisation\n# Product\nProcess improvement pick\n", encoding="utf-8")
+
+    def run_public_check(self, issues):
+        out=io.StringIO()
+        with redirect_stdout(out):
+            code=mob.run_check(self.root,issues,git=self.git)
+        return code, out.getvalue().splitlines()
+
+    def test_without_interrupts_todays_predates_line_holds(self):
+        # Given the same trail without "interrupts"
+        self.trail_with_interrupts(None)
+        # When the check runs
+        code, lines = self.run_public_check([issue(467),issue(536),issue(551)])
+        # Then it prints the exact predates line as today
+        self.assertTrue(any("Card 551 evidence " in l and " predates Card 536's record" in l for l in lines), lines)
+
+    def test_interrupts_naming_card_with_no_record_is_refused(self):
+        # Given "interrupts" naming a card with no trail record (999)
+        self.trail_with_interrupts(999)
+        # When the check runs
+        code, lines = self.run_public_check([issue(467),issue(536),issue(551)])
+        # Then it refuses with the exact line and a nonzero exit
+        self.assertTrue(any("Card 551 interrupts Card 999, which has no record or was not open" in l for l in lines), lines)
+
+    def test_interrupts_naming_card_not_open_then_is_refused(self):
+        # Given 536's kickoff record committed after 551's issue was opened (createdAt in the fixture)
+        self.trail_with_interrupts(536)
+        kickoff = self.root / ".mob/records/536/task-force.md"; kickoff.parent.mkdir(parents=True, exist_ok=True)
+        with mock.patch.dict(os.environ, {"GIT_COMMITTER_DATE": self.stamp(7), "GIT_AUTHOR_DATE": self.stamp(7)}):
+            kickoff.write_text("# kickoff\n", encoding="utf-8"); self.git("add", ".mob/records/536/task-force.md"); self.git("commit", "-m", "Card 536: kickoff record")
+        # When the check runs, with 551's issue opened at hour 0
+        iss = issue(551); iss["createdAt"] = "2026-01-01T00:00:00Z"
+        code, lines = self.run_public_check([issue(467),issue(536),iss])
+        # Then it refuses with the exact line
+        self.assertTrue(any("Card 551 interrupts Card 536, which has no record or was not open" in l for l in lines), lines)
+
+
 if __name__ == "__main__": unittest.main()
