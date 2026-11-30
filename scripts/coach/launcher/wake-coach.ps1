@@ -186,6 +186,27 @@ function Wait-ForAudit {
   return $null
 }
 
+# --- card 548 fallback: a Claude limit never blocks the wake (D330 (b)) ---
+# Account-wide limits (5-hour, weekly) go straight to the LRU non-Claude coach in
+# scripts/coach/coach_fallback.py; a model-specific limit tries claude-sonnet-5-5 first
+# (handled at the launch site below). Exit 3 from the fallback means "no coach could
+# run, reason stated" and is not a FAIL. Blocked Claude copies are stopped by PID by
+# the existing keep-one logic below, never by name.
+function Invoke-CoachFallback {
+  param([string]$ClaudeOutput)
+  $repo = Join-Path (Join-Path $env:USERPROFILE 'projects') 'phrase-lang'
+  $fb = Join-Path $repo 'scripts\coach\coach_fallback.py'
+  if (-not (Test-Path -LiteralPath $fb)) {
+    Write-Output 'coach fallback: coach_fallback.py not found; no coach could run (not a FAIL)'
+    exit 3
+  }
+  Write-Output 'coach fallback: Claude coach unavailable; trying the least-recently-used non-Claude coach under a hard timeout...'
+  & python $fb --repo $repo --coach-dir $CoachDir --timeout 900 --claude-output $ClaudeOutput
+  $rc = $LASTEXITCODE
+  if ($rc -ne 0) { Write-Output "coach fallback: no fallback coach ran (exit $rc, not a FAIL)" }
+  exit $rc
+}
+
 # --- already-audited short circuit for -Wait (no wake; used to test read-only too) ---
 $before = Get-CycleState
 $busy = @((Get-AvowryCoaches) | Where-Object { $_.status -eq 'busy' })
@@ -231,9 +252,20 @@ if ($busy.Count -gt 0) {
   Write-Output $launchOut.Trim()
   $didWake = $true
 
+  # Card 548, criterion 2: a model-specific limit (not 5-hour/weekly) tries sonnet first.
+  if ($launchOut -match 'model limit|model-specific|model specific' -and $launchOut -notmatch '5-hour|5 hour|weekly') {
+    Write-Output 'coach fallback: model-specific Claude limit; trying claude-sonnet-5-5 first...'
+    $sonnetOut = claude --bg -n avowry-coach --model 'claude-sonnet-5-5' --permission-mode dontAsk --settings $Settings --add-dir $projects --add-dir $inbox --add-dir $locks -- $msg 2>&1 | Out-String
+    Write-Output $sonnetOut.Trim()
+    if ($sonnetOut -match 'limit|blocked') { Invoke-CoachFallback -ClaudeOutput $sonnetOut }
+    $launchOut = $sonnetOut
+  }
+  # Card 548, criteria 1 and 3: an account-wide limit or a blocked launch never waits.
+  if ($launchOut -match 'hit your .*limit|weekly limit|5-hour|5 hour') { Invoke-CoachFallback -ClaudeOutput $launchOut }
+
   Start-Sleep -Seconds 8
   $after = @(Get-AvowryCoaches)
-  if ($after.Count -eq 0) { throw 'wake launched but no avowry-coach session appeared' }
+  if ($after.Count -eq 0) { Invoke-CoachFallback -ClaudeOutput $launchOut }
 
   $keep = $null
   $newOnes = @($after | Where-Object { $old.Pid -notcontains [int]$_.pid })

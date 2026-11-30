@@ -31,9 +31,10 @@ class CoachFallbackTests(unittest.TestCase):
                     {"seat": "codex", "ts": "2026-11-30T09:00:00Z"}]
         # When the coach service is picked, excluding the facilitator's service (muse)
         order = fb.pick_order(probes, launches, facilitator_service="muse")
-        # Then codex is first (least recently used), claude/qwen/muse/copilot never appear, codex stays eligible (no --write rule)
+        # Then codex is first (least recently used), claude/qwen/muse/copilot never appear, codex stays eligible (no --write rule),
+        # and grok/agy are skipped because they have no read-tool coach launcher in launch_argv
         self.assertEqual("codex", order[0])
-        self.assertEqual(["codex", "grok", "agy"], order)
+        self.assertEqual(["codex"], order)
 
     def test_launch_argv_shapes(self):
         # Given the coach folder and brief
