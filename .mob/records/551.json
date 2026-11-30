@@ -1,0 +1,46 @@
+{
+ "schema": 1,
+ "card": 551,
+ "title": "The process check's retro card-number limit counts open cards, so a retro written before its card closes can be pushed",
+ "process": "a stop-the-line repair: filed and ranked after #536 when every push was refused; D332 (an exception) proposed and its vote voided by low memory; the fix and a helper test in one commit by the cursor one-shot facilitator with a self-review (coach FAIL AC-332); the repair: a behavioural red by a picker seat (fails criteria 1 and 2 on the code before the fix), a non-author review by a picker seat, kickoff and slice records written afterwards and labelled so, a product manager's sign-off, a retro from four voices; the issue reopened (coach WARN AC-333) and closed only after this record was pushed",
+ "seats": [
+  {
+   "role": "ready",
+   "seat": "Claude ctx-0",
+   "model": "the facilitator session (claude opus = claude-opus-5-5); the kickoff record task-force.md, written after the fix and labelled so",
+   "evidence": "4b35910"
+  },
+  {
+   "role": "slice",
+   "seat": "Claude ctx-0",
+   "model": "the facilitator's slice record for a one-function repair, written after the fix and labelled so, with the contract table and hostile inputs",
+   "evidence": "616696d"
+  },
+  {
+   "role": "red",
+   "seat": "grok ctx-551r2",
+   "model": "grok grok-4.6, the test author role, picked by the D322 picker: the behavioural red through the public check",
+   "evidence": "3307ae1"
+  },
+  {
+   "role": "green",
+   "seat": "cursor ctx-fac-cursor-20261130",
+   "model": "cursor default, the one-shot facilitator acting as developer (fix and helper test in one commit)",
+   "evidence": "2af2153"
+  },
+  {
+   "role": "ship",
+   "seat": "codex ctx-551q",
+   "model": "codex gpt-5.6-sol, the QA reviewer role (non-author), read-only sandbox, picked by the D322 picker: ACCEPT",
+   "evidence": "9bc1928"
+  },
+  {
+   "role": "signoff",
+   "seat": "agy ctx-551pm",
+   "model": "agy gemini-3.8-flash-medium, the product manager role, read-only, picked by the D322 picker: SIGN-OFF",
+   "evidence": "f59649c"
+  }
+ ],
+ "retro": "docs/retros/card-551-2026-11-30.md",
+ "notes": "The red (3307ae1) is later than the green (2af2153): the first test, in the green's own commit, called the new helper and could not show today's defect, so the behavioural red was written after the fix against the code before it (367aaf3), where criteria 1 and 2 fail and 3 passes. Card #553 makes the check refuse a red that is not earlier than its green. The issue was closed once before this record existed and reopened (coach WARN AC-333)."
+}
