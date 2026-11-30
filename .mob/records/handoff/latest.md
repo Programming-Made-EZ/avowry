@@ -1,16 +1,16 @@
-# Facilitator handoff (cursor one-shot, Dispatch 09:55 PT 2026-11-30)
+# Facilitator handoff (grok one-shot, Dispatch 11:55 PT 2026-11-30)
 
-- **Seat:** cursor (override: picker PICK muse; Dispatch chose cursor; probe 2026-11-30T17:54:54Z).
-- **Card 556:** D329 trial criterion 1 — RED-1 committed (f924cb6, Live-review ACCEPT/ACCEPT) and FIX-1 committed (92ed841; one-shot developer deviation in `.mob/records/556/trial/FIX-1/step-close.md`). Tests: `test_mob_process_556` + existing mob_process suites green.
-- **Process:** closed orphan ctx-fac-cursor-20261130 outcome; RED-1 four seat outcomes; picker override recorded.
-- **Pushed:** origin/main through 92ed841 (push-log); a18ce0a (MOB + push-log) push started via Git Bash `push_main.sh`.
-- **Coach:** cycles lines `556-red-1` and `556-fix-1` appended; wake-coach -Wait may still be running from RED-1 — next facilitator confirms verdict before the next step.
-- **Inbox:** PROGRESS block and NEXT FACILITATOR NEEDED added 2026-11-30T18:10Z.
+- **Seat:** grok grok-4.6, ctx-fac-grok-20261130-1155. Picker PICK grok with override exclusions claude (weekly limit until Dec 1 10 PM PT), qwen (D332 memory peak), agy (delete guard not enforced), codex (no write seats until card 305). Probe 2026-11-30T19:56:34Z; later probe 2026-11-30T20:37:33Z.
+- **Muse 11:00:** outcome quota_exhausted 429, duration_s 1348, recorded in seat-use. Reset was 12:09 PT; Muse probe is OK again.
+- **Card 548:** fallback coach works. latest.md names OpenAI Codex / gpt-5.6-sol (12:36 PT audit, last_audited_line 367). Non-author review ACCEPT: agy ctx-548q, 308.6 s, `.mob/records/548/review.md`. GitHub Status In Progress. **Not Done:** open FAILs AC-334, AC-335, AC-339, AC-340. AC-336/337/338 resolved by the coach. Ancestor-order guard and PM sign-off still owed (AC-339 / CC-006).
+- **HEAD:** 6b4915d on origin/main at the launch-row commit; this handoff commit follows the review.
+- **Coach:** fallback path is the live coach (Claude weekly-blocked). wake-coach.ps1 stops a blocked copy by id, Push-Locations the repo, and passes --repo into the Codex adapter.
+- **Inbox:** 23 open, 0 unparsed. AC-339 CC-006 and AC-340 CC-007 flushed from the 12:18 audit.
 
 ## Pick up here
 
-1. Confirm coach verdict for `556-red-1` / `556-fix-1` (and finish push of a18ce0a if ahead of origin).
-2. **Card 556** next: D329 **BLUE-1** for criterion 1 (or **RED-2** if Blue is skipped), four picker seats, formal driver—not the facilitator.
-3. Criterion 2 and 3 cycles remain; then card 551 trail with `interrupts`:536, ship/signoff/retro.
-4. **Board:** after 556, top Ready per rerank (548 coach fallback, 285 Muse sandbox, etc.).
-5. **Rules:** push every commit (`C:\Program Files\Git\bin\bash.exe` + `push_main.sh` on this machine); cycles + coach wake each step; claude weekly limit until Dec 1 10pm PT.
+1. Do not mark 548 Done while AC-339/334/335/340 are open. Next 548 items: ancestor-order guard (task-force record must be an ancestor of the first work commit), product-manager sign-off, then coach re-check.
+2. **Card 556** next work: D335 four picker seats (developer not facilitator), **one criterion per cycle**, launch rows committed before every seat (CC-003, CC-004, CC-007). BLUE-1 for criterion 1, then criterion 3 green. Non-author review of 92ed841 and d404789.
+3. Then card 551 trail with `interrupts`:536, ship/signoff/retro.
+4. **Rules:** Git Bash `push_main.sh`; no force-push; no `--no-verify`; stop Claude only with `claude stop <id>`; one facilitator, one coach; do not wait on Claude (weekly limit until Dec 1 10 PM PT).
+5. After every commit: cycle line + `wake-coach.ps1 -Wait` (it will fallback).
