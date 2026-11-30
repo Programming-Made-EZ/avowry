@@ -258,7 +258,10 @@ def check_records(root, issues, git):
     for card, record in sorted(records.items()):
         path = root / f".mob/records/{card:03}.json"
         required = {"schema", "card", "title", "process", "seats", "retro", "notes"}
-        if record.get("_error") or set(record) != required or record.get("schema") != 1 or record.get("card") != card:
+        record_keys = set(record)
+        allowed_keys = required if "interrupts" not in record else required | {"interrupts"}
+        if (record.get("_error") or record_keys != allowed_keys or record.get("schema") != 1 or record.get("card") != card
+                or ("interrupts" in record and not isinstance(record["interrupts"], int))):
             errors.append(f"Card {card:03} record does not match schema 1 or its filename")
             continue
         seats = record.get("seats", [])
@@ -302,7 +305,8 @@ def check_records(root, issues, git):
                         errors.append(f"Card {card:03} evidence {value} is the record's own commit")
                     if card in closed and dt.datetime.fromisoformat(when.replace("Z", "+00:00")) > dt.datetime.fromisoformat(closed[card]["closedAt"].replace("Z", "+00:00")):
                         errors.append(f"Card {card:03} evidence {value} is dated after issue closure")
-                    previous = previous_record(card, record_commits, commit_order)
+                    interrupted = record.get("interrupts")
+                    previous = previous_record(interrupted if interrupted is not None else card, record_commits, commit_order)
                     if previous and dt.datetime.fromisoformat(when.replace("Z", "+00:00")) < dt.datetime.fromisoformat(record_dates[previous].replace("Z", "+00:00")):
                         errors.append(f"Card {card:03} evidence {value} predates Card {previous:03}'s record")
                     if resolved in commit_evidence and commit_evidence[resolved] != card:
