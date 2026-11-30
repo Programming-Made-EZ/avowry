@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "card": 536,
+ "title": "The pre-push process check reads every card record's first commit in one git pass and runs in under 30 seconds",
+ "process": "kickoff with task-force.md committed before any work commit (D302) and Deciders D319 and D320 (the corrected slice with Cap lines and a hostile-input list); the architect's design with the contract table (D312 (a)) and its addendum; red and a second red after Amendment 1 widened the scope to the evidence reads; green and a second green; boundary test B1 and Notes 3 and 4 (today's annotated-tag behaviour kept, card 541 filed; the characterisation compared live with main's check); the QA revert table on the green with CHANGES and boundary tests BT1 to BT3; the refactor and QA's re-run on it; the product manager's sign-off (agy refused, then codex by the D322 picker); a merge, the gate with the CLI built first, loop_checklists and the retro-pushed comparison under the heavy lock, a second records-only merge and a fast-forward (D296); a retro from five voices on the picker's services and Decider D331",
+ "seats": [
+  {"role": "ready", "seat": "Claude ctx-0", "model": "the facilitator session (claude opus = claude-opus-5-5); card 536 was the top-ranked Ready card after D318; Deciders D319 and D320 adopted it with its task force", "evidence": "ea4a884"},
+  {"role": "slice", "seat": "agy ctx-536a", "model": "agy gemini-3.8-flash-medium, the architect role, read-only on a committed bundle (D292), with the D312 (a) contract table", "evidence": "b2092ad"},
+  {"role": "red", "seat": "Claude ctx-536r", "model": "claude sonnet = claude-sonnet-5-5, the test author role, fresh contexts ctx-536r (red), ctx-536r2 (the second red) and ctx-536r3 (B1, the live characterisation, BT1 to BT3)", "evidence": "3883008"},
+  {"role": "green", "seat": "Claude ctx-536g", "model": "claude sonnet = claude-sonnet-5-5, the developer role, fresh context, resumed as new launches for the second green and B1's fix", "evidence": "b1a9a69"},
+  {"role": "refactor", "seat": "Claude ctx-536g", "model": "claude sonnet = claude-sonnet-5-5, the developer role, a new launch after QA's boundary tests", "evidence": "efbf462"},
+  {"role": "ship", "seat": "Claude ctx-536q", "model": "claude opus = claude-opus-5-5, the QA reviewer role (non-author): the revert table on the green, its re-check of BT1 to BT3 and its re-run on the refactor; the gate by the facilitator under the heavy lock", "evidence": "170fe64"},
+  {"role": "signoff", "seat": "codex ctx-536pm2", "model": "codex gpt-5.6-sol, the product manager role, read-only sandbox on a committed bundle, picked by the D322 picker after agy's first attempt was refused", "evidence": "5aa0940"}
+ ],
+ "retro": "docs/retros/card-536-2026-11-29.md",
+ "notes": "Gate on 862b4ea (19:25Z to 20:45Z on 2026-11-29): compiler 344 of 344, acceptance 1583 of 1583, card and board tests 123 OK; the full Python suite 1203 tests with only the 15 older failures of card #447 (.mob/records/536/gate-python-suite.md); main merged a second time (records-only) and fast-forwarded to b1281ef; the first push after the fix took 59 s (2028144). The retro's push was first refused by the retro card-number limit, fixed by card 551. Issue #536 was closed before this trail record existed and before the Done push passed (coach WARN AC-333); this record was added after, with only commits made before the closure as evidence."
+}
