@@ -57,13 +57,16 @@ def pick_order(probes, launches, facilitator_service=None, excluded=()):
     return sorted(eligible, key=lambda s: (last.get(s, ""), count.get(s, 0), s))
 
 
-def launch_argv(service, coach_dir, brief_file, mob_crosscli=None):
+def launch_argv(service, coach_dir, brief_file, mob_crosscli=None, repo_dir="."):
     coach_dir, brief_file = str(coach_dir), str(brief_file)
     if service == "muse":
         return ["muse", "exec", "--workspace", coach_dir, "--trust-workspace", "--approval-mode", "never",
                 "--disable-request-user-input", "--json", "--max-model-steps", "120", "--prompt-file", brief_file]
     if service == "codex":
-        return ["codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "-"]
+        # On this machine `codex` is a PowerShell shim a child process cannot start; the committed
+        # adapter runs the machine-local launcher and passes the brief on stdin (card 162 record).
+        adapter = Path(repo_dir) / ".mob/records/162/codex_stdin_adapter.py"
+        return [sys.executable, str(adapter), "exec", "--skip-git-repo-check", "--sandbox", "read-only"]
     if service == "cursor":
         base = mob_crosscli or str(Path.home() / "mob-crosscli")
         return [sys.executable, str(Path(base) / "cursor_reply.py"), "--mode", "ask", "--prompt-file", brief_file]
@@ -151,9 +154,13 @@ def run_fallback(probes, launches, facilitator_service, coach_dir, brief_file, r
                                     f"LRU fallback pick; tried so far: {', '.join(tried) or 'none'}")
         brief_text = Path(brief_file).read_text(encoding="utf-8") if Path(brief_file).exists() else ""
         try:
-            rc, out, timed_out = runner(argv, timeout_s, brief_text)
-        except TypeError:
-            rc, out, timed_out = runner(argv, timeout_s)
+            try:
+                rc, out, timed_out = runner(argv, timeout_s, brief_text)
+            except TypeError:
+                rc, out, timed_out = runner(argv, timeout_s)
+        except OSError as exc:
+            tried.append(f"{service} could not start ({exc.__class__.__name__})")
+            continue
         if timed_out:
             tried.append(f"{service} timed out at {timeout_s}s and was stopped by PID")
             continue
