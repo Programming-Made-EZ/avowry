@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "exceptions": [
+    {
+      "card": 548,
+      "first_work": "323180f",
+      "reason": "task-force.md and tests/test_coach_fallback.py landed in 323180f; history is never rewritten (D302)"
+    }
+  ]
+}

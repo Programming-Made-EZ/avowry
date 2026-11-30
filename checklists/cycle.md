@@ -9,4 +9,5 @@ When: at every cycle boundary, before the next cycle starts. A seat in a cycle r
 - A commit held back names its hold reason in MOB.md (the unpushed gate keeps refusing it until it is pushed). Evidence: the hold line in MOB.md.
 - The domain-expert question is asked again and answered ("should a role with different domain knowledge join?"). Gate: `mob_process.py record`
 - Any mid-card task-force addition or removal is recorded with its Decider number; a removal reads `removed: retro`. Gate: `facilitator.py` (card mode). Gate: `mob_process.py record`
+- The task-force record is already an ancestor of first work (AC-339). Evidence: `scripts/check-task-force-ancestor.py --card N` on history, and `--index` before the first work commit; a recorded exception covers 323180f only; the index check never consults it. Card: #548
 - Any Decider run at this boundary follows `checklists/decider.md`. Evidence: the Decider record.
