@@ -1,0 +1,8 @@
+# Card 556 task force (kickoff; D302: committed before any work commit)
+
+- Card: #556, ranked first among the Ready cards by D333, the first D329 trial card.
+- Feature: the pre-push process check. Epic: push on commit (D328; named here until their Tracker issues exist).
+- Process: D329's trial: every TDD step (RED, fix, Blue) is one turn with four seats: a navigator who writes the step's instructions, a driver who types and stages the step but does not commit, and two observers from the rotation, each in a different role from the driver's and the navigator's, who read the staged diff in the same turn and answer ACCEPT, DENY or CHALLENGE plus one line. The facilitator commits the step only when no DENY stands and every challenge is answered (fixed, or rebutted in one line the challenger accepts), with a trailer `Live-review: <role> <verdict>[ <line> -> fixed]; <role> <verdict>`. Until the commit-msg hook card lands, the facilitator checks the trailer by hand and the coach audits it. Before an acceptance criterion counts as done, the task force reviews its passing acceptance test.
+- Roles (seats by the D322 picker at each step, claude last, qwen excluded for memory, write seats only on services the safety rules let write): navigator (architect perspective), driver (developer), observer 1 (QA reviewer), observer 2 (product manager or test author), and the product manager's acceptance sign-off at the end.
+- D331 (a timed card's profile) does not apply: no criterion bounds time.
+- Inbox read at kickoff: open entries are Dispatch's and the coach's older items and the facilitator's watchdog request; none blocks this card.
