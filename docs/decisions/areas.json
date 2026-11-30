@@ -2101,5 +2101,11 @@
     "title": "Every seat goes to the least-recently-used service eligible for it, with a picker before each launch, recorded overrides and an enforcing card (amended D321)",
     "order": 312,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/543"
+  },
+  "D323": {
+    "area": "process-and-staffing",
+    "status": "not adopted",
+    "title": "Keep the mob moving through a Claude limit (one unresolved No on the seat order; the amended proposal follows as D327)",
+    "order": 313
   }
 }

@@ -2236,3 +2236,19 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/owner-2026-11-28/d322-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/process/owner-2026-11-28/d322-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
 - Result: **adopted**.
+
+#### Decider D323: Keep the mob moving through a Claude limit (one unresolved No on the seat order; the amended proposal follows as D327) (NOT ADOPTED)
+
+- Date: 2026-11-30 UTC (2026-11-29 PT). Proposer: the facilitator, on Dispatch's 09:58 PT entry and the product owner's 10:05 PT proposal. Proposal .mob/records/process/owner-2026-11-28/proposal-d323.md (part 1 amended under coach WARN AC-309 before the voters), committed with its own line and coach verdict before the voters.
+- Voters picked on the 00:23:07Z probe with Claude excluded as a recorded override (Dispatch, 16:15 PT: prefer non-Claude seats so one provider's limit cannot stop the line): architect muse, test author grok, developer agy, product manager qwen (under the heavy lock), QA codex.
+- The test author's No (grok) names one change: commit the launch row and the picker output before the seat starts, and drop only that commit's coach wake. Taken into the amended proposal D327.
+- Integrity: decider.py reported HEAD moved 6f21c79 to f4c9189 during the vote: the facilitator committed proposals D324 to D326 while the voters ran. No voter's input changed (each reads its scratch copy taken at the start), but the run is not clean; from now on the facilitator commits nothing while a vote runs.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-30T00:27:24Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=763441 winpid=47136
+  - 2026-11-30T00:27:25Z heavy-avowry.lock taken: PID=763441 WINPID=47136 UTC=2026-11-30T00:27:25Z OWNER=avowry D323 vote (qwen product manager role)
+  - 2026-11-30T00:37:33Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d323-ballots/): architect Yes, testauthor No, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d323-ballots/decider-result.json): result failed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 4 Yes, 1 No.
+- Result: **not adopted**: one unresolved No; the amended proposal is re-voted with fresh seats.

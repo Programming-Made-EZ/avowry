@@ -727,5 +727,13 @@
   "options": "The first version promised every model a turn before any repeat, which a write-only seat cannot keep; the adopted version counts only the models able to do each seat.",
   "outcome": "Adopted, five of five, with the voters themselves chosen by the new picker.",
   "owner": "Dispatch's OK is needed to add the same refusal to the shared launcher in mob-defaults."
+ },
+ "D323": {
+  "decided": "Nothing yet: the plan to keep work moving when the Claude limit is reached got four yes votes and one no.",
+  "why": "Three stops today on the Claude limit cost most of the working hours; the measurement found the coach used about half of Claude's tokens.",
+  "changes": "None from this vote; the one objection, about when a seat's launch record is saved, is taken into a corrected proposal.",
+  "options": "The objection asked that a seat's launch record be saved before the seat starts rather than with its result.",
+  "outcome": "Not adopted: four yes, one no; the corrected proposal is voted as D327.",
+  "owner": "Nothing needed yet."
  }
 }
