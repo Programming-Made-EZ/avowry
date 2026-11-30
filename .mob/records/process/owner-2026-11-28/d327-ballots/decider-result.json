@@ -1,0 +1,226 @@
+{
+  "result": "passed",
+  "prompt_sha": "391a43637f3966b6045d698d76ece8a85b8b2a145094a5c1407c9b5ec71c57f1",
+  "probe": {
+    "taken_at": "2026-11-30T00:53:18.662876Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: F5CB:2F5694:913C66:A12E66:6B0CC8D7)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": true,
+        "evidence": "\u2026ion: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: the launch row and the picker output are committed in one commit before the seat starts",
+      "reply": "I'll read the Decider protocol and the related agreement, D323, and AC-099 records so the vote is based on committed state.I'll pull the Decider checklist, D323, AC-099, and the picker/coach records next.I'll read D323's No, AC-099, D322, and the D287 coach rules so the amendment can be judged against them.I'll compare D323's wording with D327 and check AC-099 so the amendment is judged against the earlier No.Yes\nCITE: the launch row and the picker output are committed in one commit before the seat starts\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: the launch row and the picker output are committed in one commit before the seat starts"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 258.41171960002976,
+      "role": "architect",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T00:53:18.662876Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4683
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "CITE: keep the mob moving through a Claude limit",
+      "reply": "Yes\n\nCITE: keep the mob moving through a Claude limit\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: keep the mob moving through a Claude limit"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 220.56727260001935,
+      "role": "testauthor",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T00:53:18.662876Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4684
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "The amendment matches the test author's D323 objection while keeping launch artifacts on HEAD before the seat starts and leaving prompt and outcome wakes plus step-line audit intact; the committed usage file backs targeting coach wakes, and",
+      "reply": "Yes. The amendment matches the test author's D323 objection while keeping launch artifacts on HEAD before the seat starts and leaving prompt and outcome wakes plus step-line audit intact; the committed usage file backs targeting coach wakes, and parts 4\u20135 correctly stay with Dispatch and the owner.\n\nCITE: only the launch commit's line and wake are dropped\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "cursor",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "The amendment matches the test author's D323 objection while keeping launch artifacts on HEAD before the seat starts and leaving prompt and outcome wakes plus step-line audit intact; the committed usage file backs targeting coach wakes, and"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 196.51728129998082,
+      "role": "developer",
+      "seat": "cursor",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T00:53:18.662876Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4685
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: A cycles line and a coach wake come at the end muse: workspace root: C:\\Users\\<user> (cwd default) muse: Agent delegation: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not lo",
+      "reply": "Yes\nCITE: A cycles line and a coach wake come at the end\n\nmuse: workspace root: C:\\Users\\<user> (cwd default)\nmuse: Agent delegation: auto unavailable: workspace is untrusted.\nmuse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "muse",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: A cycles line and a coach wake come at the end muse: workspace root: C:\\Users\\<user> (cwd default) muse: Agent delegation: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not lo"
+        }
+      ],
+      "command_scan": {
+        "status": "no command source",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 171.6370256000082,
+      "role": "productmanager",
+      "seat": "muse",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T00:53:18.662876Z",
+      "probe_ok": true,
+      "probe_evidence": "\u2026ion: auto unavailable: workspace is untrusted. muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them",
+      "line_index": 4686
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: keep the mob moving through a Claude limit",
+      "reply": "Yes\nCITE: keep the mob moving through a Claude limit\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "qwen",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: keep the mob moving through a Claude limit"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 286.79437529999996,
+      "role": "qareviewer",
+      "seat": "qwen",
+      "model_reported": "qwen3.6-35b-a3b",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T00:53:18.662876Z",
+      "probe_ok": true,
+      "probe_evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)",
+      "line_index": 4687
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "c164f8a884b32235cecc268a57c217ee09d31697",
+  "head_end": "c164f8a884b32235cecc268a57c217ee09d31697",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 5
+    }
+  },
+  "absent": []
+}

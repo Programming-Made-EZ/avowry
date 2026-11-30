@@ -1,0 +1,5 @@
+2026-11-30T00:52:07Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+seen: no other heavy-*.lock file
+acquired: pid=764347 winpid=35512
+2026-11-30T00:52:07Z heavy-avowry.lock taken: PID=764347 WINPID=35512 UTC=2026-11-30T00:52:07Z OWNER=avowry D327 vote (qwen qa role) 
+2026-11-30T01:00:58Z heavy-avowry.lock released

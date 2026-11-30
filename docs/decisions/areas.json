@@ -2107,5 +2107,12 @@
     "status": "not adopted",
     "title": "Keep the mob moving through a Claude limit (one unresolved No on the seat order; the amended proposal follows as D327)",
     "order": 313
+  },
+  "D327": {
+    "area": "process-and-staffing",
+    "status": "adopted",
+    "title": "Keep the mob moving through a Claude limit: coach wakes per feedback loop, claude last in the picker, a handoff note at each boundary, and the facilitator and coach seats put to Dispatch and the owner (amended D323)",
+    "order": 314,
+    "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/544"
   }
 }

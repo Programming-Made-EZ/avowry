@@ -5,7 +5,7 @@ python lru_pick.py [--seats N] [--write] [--exclude svc,svc]
 Reads each service's newest probe row (.mob/records/probes/YYYY-MM-DD.jsonl) and every launch row in
 .mob/records/seat-use.jsonl (rows without an "event" field). Eligible: the newest probe row is ok. --write keeps only
 services the safety rules let write (codex is out until card 305 is Done). Order: never-launched first, then oldest last
-launch; ties by fewest launches, then by name. With --seats N it assigns N seats so every eligible service is seated
+launch; ties by fewest launches, then by name; claude last while the facilitator or coach runs on Claude (D327). With --seats N it assigns N seats so every eligible service is seated
 once before any is seated twice. Prints one line per service and a PICK line."""
 import argparse, glob, json
 
@@ -50,7 +50,9 @@ for s in sorted(set(probe) | set(last)):
         why.append("excluded on the command line")
     rows.append((last.get(s, ""), count.get(s, 0), s, p.get("taken_at", "")[:19], not why, "; ".join(why)))
 
-eligible = sorted((r for r in rows if r[4]), key=lambda r: (r[0], r[1], r[2]))
+# D327: while the facilitator or the coach runs on Claude, claude ranks last among the eligible services
+CLAUDE_LAST = True
+eligible = sorted((r for r in rows if r[4]), key=lambda r: (CLAUDE_LAST and r[2] == 'claude', r[0], r[1], r[2]))
 for r in sorted(rows, key=lambda r: (r[0], r[1], r[2])):
     print(f"{r[2]:8} last={r[0][:16] or 'never':16} launches={r[1]:4} probe={r[3] or '-':19} "
           + ("ELIGIBLE" if r[4] else "not eligible: " + r[5]))

@@ -735,5 +735,13 @@
   "options": "The objection asked that a seat's launch record be saved before the seat starts rather than with its result.",
   "outcome": "Not adopted: four yes, one no; the corrected proposal is voted as D327.",
   "owner": "Nothing needed yet."
+ },
+ "D327": {
+  "decided": "How the team keeps working when the Claude usage limit is reached.",
+  "why": "Three stops on the Claude limit cost most of the day's working hours, and the checker used about half of Claude's tokens.",
+  "changes": "The checker is woken once per piece of work instead of after every small save; Claude is chosen last for new work; a short handoff note is kept so another model can carry on.",
+  "options": "An earlier version saved a seat's launch record with its result; the adopted version saves it before the seat starts.",
+  "outcome": "Adopted, five of five, by voters on services other than Claude.",
+  "owner": "Two questions for the owner and Dispatch: may the facilitator be started on another service when Claude runs out, and may the checker run on a smaller or different model."
  }
 }

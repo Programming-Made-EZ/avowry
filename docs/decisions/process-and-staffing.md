@@ -2252,3 +2252,20 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/process/owner-2026-11-28/d323-ballots/): architect Yes, testauthor No, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/process/owner-2026-11-28/d323-ballots/decider-result.json): result failed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 4 Yes, 1 No.
 - Result: **not adopted**: one unresolved No; the amended proposal is re-voted with fresh seats.
+
+#### Decider D327: Keep the mob moving through a Claude limit: coach wakes per feedback loop, claude last in the picker, a handoff note at each boundary, and the facilitator and coach seats put to Dispatch and the owner (amended D323) (ADOPTED)
+
+- Date: 2026-11-30 UTC (2026-11-29 PT). Proposer: the facilitator, on Dispatch's 09:58 PT entry (the Claude 5-hour limit stopped the mob) and the product owner's 10:05 PT proposal (rotate the facilitator and coach seats). Proposal .mob/records/process/owner-2026-11-28/proposal-d327.md: D323 with the one change its test author's No asked for (the launch row and picker output committed before the seat starts).
+- The measurement: in the two windows that stopped the mob the coach spent 48% and 56% of Claude's output tokens, the facilitator 16% and 43%, the seats 36% and 0% (.mob/records/process/claude-limit/claude-usage.txt); 58 of 80 coach wakes on 2026-11-29 were records-only lines. The reason found for the fixed seats: the coach's model is set by the owner ruling of 2026-11-26 (D287); none is recorded for the facilitator.
+- Voters picked with claude excluded as a recorded override (Dispatch 16:15 PT, .mob/records/process/dispatch-2026-11-29-1615.md): architect grok, test author agy, developer cursor, product manager muse, QA qwen (under the heavy lock). Nothing was committed during the vote (integrity ok).
+- Applied: TEAM_WORKING_AGREEMENT.md, the coach section's new bullet 'Which commits get a cycles line' and the D322 rule's picker sentence; the picker ranks claude last (lru_pick.py); the first handoff note .mob/records/handoff/latest.md; part 4's two questions put to Dispatch and the owner in the two inbox entries' MOVED lines; part 5 goes to card 536's retro.
+- Expected outcome (D301): over the next two cards coach wakes per card fall by at least half against card 536 (cycles.jsonl); in any measured 5-hour window the coach's share of Claude output tokens is below 35%; the handoff note exists at each Done.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - 2026-11-30T00:52:07Z lock check (other mobs by PID): seen: no other heavy-*.lock file;free;
+  - seen: no other heavy-*.lock file
+  - acquired: pid=764347 winpid=35512
+  - 2026-11-30T00:52:07Z heavy-avowry.lock taken: PID=764347 WINPID=35512 UTC=2026-11-30T00:52:07Z OWNER=avowry D327 vote (qwen qa role)
+  - 2026-11-30T01:00:58Z heavy-avowry.lock released
+- Ballots (.mob/records/process/owner-2026-11-28/d327-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/process/owner-2026-11-28/d327-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.
