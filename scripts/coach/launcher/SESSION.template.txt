@@ -1,0 +1,19 @@
+avowry-coach session
+session_id: <written by wake-coach.ps1>
+short_id: <written by wake-coach.ps1>
+model: claude-opus-5-5
+started: 2026-11-26 19:34 PT by Dispatch (Avowry), from %USERPROFILE%\.mob-coach\avowry
+settings: %USERPROFILE%\.mob-coach\avowry\coach-settings.json (permission mode dontAsk, read-only allow list, plus write in this folder and inbox appends)
+
+How the facilitator wakes it (after appending a line to cycles.jsonl):
+  powershell -NoProfile -File %USERPROFILE%\.mob-coach\avowry\wake-coach.ps1 -Wait
+
+Use only that script, and always pass -Wait. Do not run `claude --bg --resume` yourself. A resume of a still-running session always starts a copy, and a resume without --add-dir and --settings drops the coach's permissions (it cannot read the repo or inbox, or write this folder). The script always passes those flags, and if a copy is started it verifies the old process and stops only that one by PID, leaving exactly one live avowry-coach session. If the coach is already working, the script starts nothing; only append to cycles.jsonl (the coach re-reads it before it goes idle). If the latest cycles.jsonl line is already audited and the coach is idle, the script also starts nothing and prints that existing verdict.
+
+With -Wait the script then polls state.json and latest.md (cap 20 minutes) until an audit covers the latest cycles.jsonl line, prints the verdict and any open FAIL ids, and exits 1 if a FAIL is open. Do not go idle until the script prints the verdict. Then act on that verdict before any other work: a FAIL still stops the line.
+
+The facilitator never starts a new coach session by hand, never stops this one except through the script, and never edits files in this folder except appending to cycles.jsonl.
+
+After every retro: append a retro line to cycles.jsonl, then run the wake script with -Wait, and act on the verdict before any other work. At every retro and every kickoff, take a top-5 Ready snapshot (card, rank, top 5 Ready). Prefer a live Phrase Board read; if gh is unavailable, write .mob/records/board/<ts>.json and the coach will audit that file.
+
+A fresh session follows the committed startup runbook top to bottom (suggested path docs/mob/STARTUP.md, or the path a Decider records). The coach checks this at the first cycle of any new session; a missed step is a FINDING.

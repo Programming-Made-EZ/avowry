@@ -2317,7 +2317,7 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 <a id="d330"></a>
 #### Decider D330: product owner rulings on D327 part 4 (facilitator and coach seats when Claude is out)
 
-- Date: 2026-11-30 UTC (2026-11-29 PT). Source: product-owner inbox entry 2026-11-29 18:45 PT PRODUCT OWNER + DISPATCH (owner rulings, not proposals), answering the two questions Decider D327 put to Dispatch and the owner; the owner answered in his own words at 2026-11-29 18:41 PT.
+- Date: 2026-11-30 UTC (2026-11-29 PT). Source: product-owner inbox entry 2026-11-29 18:45 PT PRODUCT OWNER + DISPATCH (owner rulings, not proposals), answering the two questions Decider D327 put to Dispatch and the owner; the owner answered in their own words at 2026-11-29 18:41 PT.
 - Ruling (a), facilitator: when Claude's limit runs out, Dispatch starts the facilitator on the least-recently-used other eligible service; applied in TEAM_WORKING_AGREEMENT.md and on the first rotation (commit 67398cc, seat cursor, picker PICK cursor with claude excluded).
 - Ruling (b), coach: the 2026-11-26 ruling (D287) that pinned the coach to claude-opus-5-5 is superseded to this extent: the coach may use a smaller Claude model, and another service while Claude is out; Dispatch does not change the coach itself; applying (b) is the mob's (for example recording the model or service Dispatch uses and aligning mob-defaults when it lands).
 - Reversal: documents and seat configuration; the rulings stand until the product owner changes them.

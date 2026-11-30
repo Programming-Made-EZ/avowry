@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Read", "Glob", "Grep",
+      "Bash(cd:*)", "Bash(pwd)", "Bash(ls:*)", "Bash(cat:*)", "Bash(head:*)", "Bash(tail:*)", "Bash(wc:*)", "Bash(grep:*)", "Bash(date:*)", "Bash(stat:*)", "Bash(sha256sum:*)", "Bash(sort:*)", "Bash(cut:*)",
+      "Bash(git log:*)", "Bash(git show:*)", "Bash(git diff:*)", "Bash(git status:*)", "Bash(git rev-parse:*)", "Bash(git worktree list:*)", "Bash(git ls-remote:*)", "Bash(git branch:*)", "Bash(git cat-file:*)", "Bash(git ls-files:*)", "Bash(git blame:*)", "Bash(git merge-base:*)",
+      "Bash(python *inbox_open.py*)", "Bash(py *inbox_open.py*)",
+      "Bash(claude agents:*)", "Bash(claude logs:*)",
+      "Bash(gh run list:*)", "Bash(gh run view:*)", "Bash(gh issue view:*)", "Bash(gh issue list:*)", "Bash(gh project item-list:*)", "Bash(gh project list:*)",
+      "Edit(~/.mob-coach/avowry/**)", "Write(~/.mob-coach/avowry/**)", "Edit(~/.mob-inbox/avowry.md)"
+    ],
+    "deny": [
+      "Bash(git push:*)", "Bash(git commit:*)", "Bash(git reset:*)", "Bash(git checkout:*)", "Bash(git switch:*)", "Bash(git fetch:*)", "Bash(git pull:*)", "Bash(git stash:*)", "Bash(git merge:*)", "Bash(git rebase:*)", "Bash(git worktree add:*)", "Bash(git worktree remove:*)",
+      "Bash(rm:*)", "Bash(del:*)", "Bash(rmdir:*)", "Bash(kill:*)", "Bash(taskkill:*)", "Bash(Stop-Process:*)",
+      "Bash(claude stop:*)", "Bash(claude kill:*)", "Bash(claude rm:*)", "Bash(claude --resume:*)", "Bash(claude --bg:*)",
+      "Edit(~/projects/**)", "Write(~/projects/**)", "Edit(~/mob-crosscli/**)", "Write(~/mob-crosscli/**)", "Write(~/.mob-locks/**)", "Edit(~/.mob-locks/**)", "Write(~/.mob-coach/*.jsonl)", "Edit(~/.mob-coach/*.jsonl)", "Edit(~/.mob-coach/audits/**)", "Write(~/.mob-coach/audits/**)", "Write(~/.mob-inbox/avowry.md)"
+    ]
+  }
+}
