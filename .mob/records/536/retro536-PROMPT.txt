@@ -1,0 +1,12 @@
+You are the ROLE of Avowry card 536's task force, giving your own retro voice: SERVICE, context CTX, fresh, read-only. The files in the current folder are the card's committed records: the card (536-the-pre-push-process-check-reads-every-card-record-s-first-commit-in-one-git-pass-and-runs-in-under-30-seconds.md), slice.md (with its amendments, corrections and Notes 1 to 4), red-record.md, green-record.md, review.md (QA's revert tables and sign-offs), pm-signoff.md, gate.md and gate-python-suite.md (the gate), and push-log.jsonl (every push with its duration: before the card each push took 1115 to 1629 s; the first push after it, 59 s). Read them with your file-reading tool only; change nothing and run no command that writes.
+
+Card 536 made the pre-push process check read every card record's first commit in one git pass, so it runs in about 20 s instead of about 20 minutes. Along the way: a test author's boundary test found that an annotated tag cited as evidence crashes today's check (kept on purpose, filed as card 541); QA asked for three boundary tests before the refactor; the gate log printed another card's suite summary (a sed slip, corrected); the facilitator was stopped three times by the Claude 5-hour limit during the card.
+
+Reply ONLY with the voice text, at most one page of Markdown:
+1. What held and what failed, with the record that shows it.
+2. One process improvement you would pick for the next similar card, the outcome it should improve and how that would be observed afterwards (not a number to hit).
+3. Follow-ups your role sees, each one line, each ending with what should carry it (a new card, or "none: <a reason of at least three words>").
+4. Should your role stay on the task force for the next similar card? Keep or drop, with a reason.
+Start with a comment line naming you (SERVICE, CTX).
+
+Rules: write no file; no network calls; no git commands that change anything; no deletes; never write a real home path or account name (write ~).

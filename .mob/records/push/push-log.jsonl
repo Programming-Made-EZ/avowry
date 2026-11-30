@@ -102,3 +102,5 @@
 {"event": "note", "sha": "7c63586", "at": "2026-11-30T05:54:42Z", "late": true, "note": "coach WARN AC-325 backfill: after the 23b04a8 push failed at 02:56:55Z (rc 1, MOB.md stale), a push that wrote no row landed 58323c2..7c63586 (23b04a8, 5646f9f, 7c63586) between 02:56:55Z and 03:22:16Z: the next row (03:22:16Z) starts from 7c63586, so origin had it then. Pushes go through .mob/records/push/push_main.sh, which writes both rows."}
 {"event": "start", "sha": "158a7fc", "start": "2026-11-30T06:01:47Z", "from": "609385b", "pid": "771906"}
 {"event": "end", "sha": "158a7fc", "start": "2026-11-30T06:01:47Z", "end": "2026-11-30T06:02:48Z", "duration_s": "61", "rc": "0", "range": "609385b..158a7fc", "error": ""}
+{"event": "start", "sha": "80b3e08", "start": "2026-11-30T06:06:32Z", "from": "158a7fc", "pid": "772118"}
+{"event": "end", "sha": "80b3e08", "start": "2026-11-30T06:06:32Z", "end": "2026-11-30T06:07:39Z", "duration_s": "67", "rc": "0", "range": "158a7fc..80b3e08", "error": ""}
