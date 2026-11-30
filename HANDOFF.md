@@ -1,4 +1,4 @@
-# Restart here (updated 2026-11-30T20:47:18Z: Avowry RUNNING; facilitator grok ctx-fac-grok-20261130-1155; card 548 In Progress, not Done)
+# Restart here (updated 2026-11-30T21:05:00Z: Avowry RUNNING; facilitator grok ctx-fac-grok-20261130-1155; card 548 In Progress, not Done; 12:36 PT latest.md restored)
 
 - **Status:** Avowry runs its normal cycle. Rulings arrive in %USERPROFILE%/.mob-inbox/avowry.md from Dispatch; read it at every cycle start (docs/process-wiki/rules/cycle-start.md). Owner statements default to proposals decided by Decider; only an explicit requirement or constraint, and the standing rules, bind (D299). A fresh session follows docs/mob/STARTUP.md from the top, and writes its first-cycle notes under .mob/records/sessions/.
 - **The coach:** avowry-coach audits every cycle. After each commit, append a cycles.jsonl line naming that commit and run `powershell -NoProfile -File %USERPROFILE%/.mob-coach/avowry/wake-coach.ps1 -Wait`; exit 1 is an open FAIL that stops the line. Never edit findings.json.

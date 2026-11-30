@@ -135,13 +135,113 @@ def _is_markdown_heading_line(text, match_start):
     return text[line_start:line_end].lstrip().startswith("#")
 
 
+def _audit_rank(block):
+    """(last_audited_line, last_audit_utc) from a latest.md or state.json block.
+
+    Missing values rank as -1 / "" so a dated audit beats an undated fixture.
+    """
+    line = -1
+    m = re.search(r'"last_audited_line"\s*:\s*(\d+)', block)
+    if m:
+        line = int(m.group(1))
+    else:
+        m = re.search(r'lines?\s+\d+\s*[-–]\s*(\d+)', block, flags=re.I)
+        if m:
+            line = int(m.group(1))
+    ts = ""
+    m = re.search(r'"last_audit_utc"\s*:\s*"([^"]+)"', block)
+    if m:
+        ts = m.group(1)
+    else:
+        m = re.search(r'Time:\s*(\d{4}-\d{2}-\d{2}T[\d:]+Z)', block)
+        if m:
+            ts = m.group(1)
+    return (line, ts)
+
+
+def existing_audited_line(coach_dir):
+    path = Path(coach_dir) / "state.json"
+    if not path.exists():
+        return None
+    try:
+        return int(json.loads(path.read_text(encoding="utf-8")).get("last_audited_line"))
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        return None
+
+
+def would_rewind(existing_line, incoming_text):
+    """True when incoming latest.md/state.json names an earlier last_audited_line."""
+    if existing_line is None:
+        return False
+    incoming_line, _ = _audit_rank(incoming_text or "")
+    return incoming_line >= 0 and incoming_line < existing_line
+
+
+def later_cycles(coach_dir):
+    """(last_audited_line, [(line_no, row), ...]) for cycles after state.json."""
+    last = existing_audited_line(coach_dir) or 0
+    rows = []
+    path = Path(coach_dir) / "cycles.jsonl"
+    if path.exists():
+        n = 0
+        for raw in path.read_text(encoding="utf-8").splitlines():
+            if not raw.strip():
+                continue
+            n += 1
+            if n <= last:
+                continue
+            try:
+                rows.append((n, json.loads(raw)))
+            except json.JSONDecodeError:
+                rows.append((n, {"cycle_id": f"line-{n}"}))
+    return last, rows
+
+
+def build_fallback_brief(coach_dir, head_sha=""):
+    """Wake brief from live state.json + cycles.jsonl, never a frozen cycle list.
+
+    Live 12:51 PT: a stale wake-message.txt asked Codex to re-audit lines 359-365,
+    so the reply re-emitted the 12:18 latest.md and last-match rewound line 367.
+    """
+    last, rows = later_cycles(coach_dir)
+    if rows:
+        listed = ", ".join(
+            f"{n} {row.get('cycle_id') or ''} {row.get('sha') or ''}".strip()
+            for n, row in rows
+        )
+        audit_bit = (
+            f"state.json last_audited_line is {last}. "
+            f"Audit every later cycles.jsonl line in order ({listed})."
+        )
+    else:
+        audit_bit = (
+            f"state.json last_audited_line is {last} and cycles.jsonl has no later line. "
+            "Re-check every open finding and the inbox; write the heartbeat."
+        )
+    head = f"HEAD = origin/main = {head_sha}. " if head_sha else ""
+    return (
+        "audit new cycles: you are the fallback Avowry coach (card 548, D330 (b)) on a "
+        "non-Claude service while Claude is on its weekly limit until Dec 1 10 PM PT. "
+        "Read COACH-BRIEF.md in this folder. "
+        f"{audit_bit} Re-check open FAILs against current git ({head}"
+        "do not rewind last_audited_line). You are read-only on ~/projects/phrase-lang. "
+        "If the sandbox cannot write this folder, put the FULL audit in your reply "
+        "(latest.md, findings additions, state.json, audits.jsonl, dated report, "
+        "inbox-pending) and end with COACH VERDICT. End with exactly: "
+        "COACH VERDICT <PASS|WARN|FAIL> <cycle ids> open-FAILs=<ids or none>\n"
+    )
+
+
 def extract_fenced(text, heading):
     """The fenced block after `heading` in a fallback-coach reply.
 
-    Last usable match wins if the reply repeats. Git-diff heading lines (`+## ...`
-    or `-## ...`) and fence bodies that are themselves a unified diff are skipped
-    so a coach that echoes our tests cannot overwrite the real audit (card 548,
-    live 12:18 PT apply). Markdown heading lines (`## ...`) beat inline mentions.
+    Among usable matches, a higher last_audited_line / later Time wins so a new
+    reply that embeds an older latest.md (live 12:51 PT, 12:18 fence after 12:36)
+    cannot rewind the ledger. Git-diff heading lines (`+## ...` or `-## ...`)
+    and fence bodies that are themselves a unified diff are skipped so a coach
+    that echoes our tests cannot overwrite the real audit (card 548, live 12:18
+    PT apply). Markdown heading lines (`## ...`) beat inline mentions. Equal
+    ranks keep last-match as the tie-breaker.
     """
     headings = heading if isinstance(heading, (tuple, list)) else (heading,)
     usable = []
@@ -161,7 +261,7 @@ def extract_fenced(text, heading):
         return None
     headed = [item for item in usable if item[2]]
     chosen = headed or usable
-    chosen.sort(key=lambda item: item[0])
+    chosen.sort(key=lambda item: (_audit_rank(item[1]), item[0]))
     return chosen[-1][1]
 
 
@@ -239,13 +339,15 @@ def apply_fallback_outputs(coach_dir, output_text):
     """
     coach_dir = Path(coach_dir)
     coach_dir.mkdir(parents=True, exist_ok=True)
+    prior_line = existing_audited_line(coach_dir)
     latest = extract_fenced(output_text, (
         "latest.md text that would have been written",
         "`latest.md`",
     ))
     if not latest:
         return False
-    (coach_dir / "latest.md").write_text(latest, encoding="utf-8")
+    if not would_rewind(prior_line, latest):
+        (coach_dir / "latest.md").write_text(latest, encoding="utf-8")
     incoming = []
     findings_text = extract_fenced(output_text, (
         "findings.json additions that would have been written",
@@ -283,7 +385,7 @@ def apply_fallback_outputs(coach_dir, output_text):
         "state.json text that would have been written",
         "`state.json`",
     ))
-    if state_text:
+    if state_text and not would_rewind(prior_line, state_text):
         (coach_dir / "state.json").write_text(state_text if state_text.endswith("\n") else state_text + "\n", encoding="utf-8")
     audits_text = extract_fenced(output_text, (
         "audits.jsonl lines that would have been appended",
@@ -434,6 +536,15 @@ def main(argv=None):
     if step == "sonnet":
         print("coach fallback: model-specific limit; wake-coach.ps1 tries claude-sonnet-5-5 first (not a FAIL)"); return 3
     brief = a.brief_file or str(Path(a.coach_dir) / "wake-message.txt")
+    if not a.brief_file:
+        head = ""
+        try:
+            head = subprocess.check_output(
+                ["git", "-C", a.repo, "rev-parse", "HEAD"], text=True, timeout=30
+            ).strip()
+        except (OSError, subprocess.SubprocessError):
+            head = ""
+        Path(brief).write_text(build_fallback_brief(a.coach_dir, head_sha=head), encoding="utf-8")
     result = run_fallback(latest_probes(a.repo), seat_launches(a.repo), a.facilitator_service or None,
                           a.coach_dir, brief, timeout_s=a.timeout,
                           seat_use_path=Path(a.repo) / ".mob/records/seat-use.jsonl",

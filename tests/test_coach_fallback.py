@@ -308,5 +308,109 @@ diff --git a/tests/test_coach_fallback.py b/tests/test_coach_fallback.py
             report = (coach_dir / "2026-11-30.md").read_text(encoding="utf-8")
             self.assertIn("12:18 PT audit", report)
 
+    def test_extract_prefers_newer_audited_line_over_later_older_fence(self):
+        # Given a fallback reply whose last latest.md fence is the older 12:18
+        # audit (last_audited_line 365) after an earlier 12:36 fence (line 367)
+        sample = """
+## `latest.md`
+
+```markdown
+# avowry-coach latest: FAIL
+- Time: 2026-11-30T20:36:18Z (12:36 PT, 2026-11-30).
+- Cycles audited: 548-adapter-fix; lines 359-367.
+- Fallback service/model: OpenAI Codex, gpt-5.6-sol.
+```
+
+## `state.json`
+
+```json
+{"last_audited_line": 367, "last_audit_utc": "2026-11-30T20:36:18Z", "coach_session": "fallback-openai-codex-gpt-5.6-sol"}
+```
+
+## `latest.md`
+
+```markdown
+# avowry-coach latest: FAIL
+- Time: 2026-11-30T20:18:04Z (12:18 PT, 2026-11-30).
+- Cycles audited: 548-apply; lines 359-365.
+- Fallback service/model: OpenAI Codex, gpt-5.6-sol.
+```
+
+## `state.json`
+
+```json
+{"last_audited_line": 365, "last_audit_utc": "2026-11-30T20:18:04Z", "coach_session": "fallback-openai-codex-gpt-5.6-sol"}
+```
+"""
+        # When extract_fenced chooses among the repeated fences
+        latest = fb.extract_fenced(sample, "`latest.md`")
+        state = fb.extract_fenced(sample, "`state.json`")
+        # Then the 12:36 / line-367 audit wins, not the later 12:18 fence
+        self.assertIn("12:36", latest)
+        self.assertIn("359-367", latest)
+        self.assertNotIn("12:18", latest)
+        self.assertIn("367", state)
+        self.assertNotIn("365", state)
+
+    def test_apply_does_not_rewind_last_audited_line(self):
+        # Given a coach folder already at line 367 and a later reply that
+        # re-emits only the older 12:18 latest.md (live 12:51 PT regression)
+        sample = """
+## `latest.md`
+
+```markdown
+# avowry-coach latest: FAIL
+- Time: 2026-11-30T20:18:04Z (12:18 PT, 2026-11-30).
+- Cycles audited: 548-apply; lines 359-365.
+- Fallback service/model: OpenAI Codex, gpt-5.6-sol.
+```
+
+## `state.json`
+
+```json
+{"last_audited_line": 365, "last_audit_utc": "2026-11-30T20:18:04Z", "coach_session": "fallback-openai-codex-gpt-5.6-sol"}
+```
+"""
+        with tempfile.TemporaryDirectory() as td:
+            coach_dir = Path(td)
+            (coach_dir / "latest.md").write_text(
+                "# avowry-coach latest: FAIL\n- Time: 2026-11-30T20:36:18Z (12:36 PT).\n",
+                encoding="utf-8",
+            )
+            (coach_dir / "state.json").write_text(
+                '{"last_audited_line": 367, "last_audit_utc": "2026-11-30T20:36:18Z", '
+                '"coach_session": "fallback-openai-codex-gpt-5.6-sol"}\n',
+                encoding="utf-8",
+            )
+            (coach_dir / "findings.json").write_text("[]\n", encoding="utf-8")
+            # When the wrapper applies the older reply
+            applied = fb.apply_fallback_outputs(coach_dir, sample)
+            # Then latest.md and state.json stay at line 367
+            self.assertTrue(applied)
+            self.assertIn("12:36", (coach_dir / "latest.md").read_text(encoding="utf-8"))
+            state = json.loads((coach_dir / "state.json").read_text(encoding="utf-8"))
+            self.assertEqual(367, state["last_audited_line"])
+            self.assertEqual("2026-11-30T20:36:18Z", state["last_audit_utc"])
+
+    def test_build_fallback_brief_names_unaudited_cycles(self):
+        # Given state.json at line 367 and a later 548-review cycle
+        with tempfile.TemporaryDirectory() as td:
+            coach = Path(td)
+            (coach / "state.json").write_text(
+                '{"last_audited_line": 367, "last_audit_utc": "2026-11-30T20:36:18Z"}\n',
+                encoding="utf-8",
+            )
+            lines = ['{"cycle_id": "old", "sha": "aaaaaaa"}'] * 367
+            lines.append('{"cycle_id": "548-review", "sha": "e136093"}')
+            (coach / "cycles.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+            # When the fallback brief is built from live state
+            brief = fb.build_fallback_brief(coach, head_sha="e136093")
+            # Then it names the unaudited 548-review line and does not freeze 359-365
+            self.assertIn("548-review", brief)
+            self.assertIn("368", brief)
+            self.assertIn("last_audited_line is 367", brief)
+            self.assertIn("e136093", brief)
+            self.assertNotIn("359 fac-muse", brief)
+
 
 if __name__ == "__main__": unittest.main()

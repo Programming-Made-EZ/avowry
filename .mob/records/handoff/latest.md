@@ -2,8 +2,8 @@
 
 - **Seat:** grok grok-4.6, ctx-fac-grok-20261130-1155. Picker PICK grok with override exclusions claude (weekly limit until Dec 1 10 PM PT), qwen (D332 memory peak), agy (delete guard not enforced), codex (no write seats until card 305). Probe 2026-11-30T19:56:34Z; later probe 2026-11-30T20:37:33Z.
 - **Muse 11:00:** outcome quota_exhausted 429, duration_s 1348, recorded in seat-use. Reset was 12:09 PT; Muse probe is OK again.
-- **Card 548:** fallback coach works. latest.md names OpenAI Codex / gpt-5.6-sol (12:36 PT audit, last_audited_line 367). Non-author review ACCEPT: agy ctx-548q, 308.6 s, `.mob/records/548/review.md`. GitHub Status In Progress. **Not Done:** open FAILs AC-334, AC-335, AC-339, AC-340. AC-336/337/338 resolved by the coach. Ancestor-order guard and PM sign-off still owed (AC-339 / CC-006).
-- **HEAD:** 6b4915d on origin/main at the launch-row commit; this handoff commit follows the review.
+- **Card 548:** fallback coach works. latest.md names OpenAI Codex / gpt-5.6-sol (12:36 PT audit, last_audited_line 367; restored after the 12:51 PT last-match rewind). Non-author review ACCEPT: agy ctx-548q, 308.6 s, `.mob/records/548/review.md`. GitHub Status In Progress. **Not Done:** open FAILs AC-334, AC-335, AC-339, AC-340. AC-336/337/338 resolved by the coach. Ancestor-order guard and PM sign-off still owed (AC-339 / CC-006). apply-no-rewind repair: extract ranks by last_audited_line, apply refuses rewind, brief is built from live state.json.
+- **HEAD:** e136093 on origin/main at the review ACCEPT; this commit is the apply-no-rewind repair. Cycle 368 (548-review) is still unaudited.
 - **Coach:** fallback path is the live coach (Claude weekly-blocked). wake-coach.ps1 stops a blocked copy by id, Push-Locations the repo, and passes --repo into the Codex adapter.
 - **Inbox:** 23 open, 0 unparsed. AC-339 CC-006 and AC-340 CC-007 flushed from the 12:18 audit.
 

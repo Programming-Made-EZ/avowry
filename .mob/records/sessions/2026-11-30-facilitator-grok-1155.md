@@ -5,5 +5,9 @@
 - Inbox at start: `open entries: 16; unparsed lines: 0` (`inbox_open.py`).
 - Locks: none checked by name; no stale lock acted on.
 - Duplicate sessions: none stopped. One facilitator (this grok run). Claude weekly-limited copies are left; they are not stopped by name.
-- Applied fallback-last.txt at 20:10Z: latest.md names OpenAI Codex / gpt-5.6-sol; state last_audited_line 358; findings-pending.json AC-334 to AC-338 (existing findings.json left untouched: extra `},` after AC-049); inbox COACH FINDING entries flushed.
-- Next: commit the apply + gh colour fix, non-author review of card 548, 556 BLUE-1 / criterion-3 green, 551 trail.
+- Applied fallback-last.txt at 20:10Z: first apply grabbed a git-diff test fixture. extract_fenced now skips `+##` headings; 12:18 and 12:36 Codex audits landed. latest.md names OpenAI Codex / gpt-5.6-sol; state last_audited_line 367 at 20:36:18Z. findings.json left untouched (invalid); findings-pending holds AC-334 to AC-341.
+- Live blocked Claude copies (6b0c0af9, a8c7db0d, 56b9cffb) stopped by id; wake-coach falls back on session state `blocked` and stops the copy by id. Codex adapter uses `--repo`, not the coach-folder cwd.
+- Non-author review ACCEPT: agy ctx-548q, 308.6 s, `.mob/records/548/review.md`. GitHub 548 In Progress. Not Done: AC-334, AC-335, AC-339, AC-340 open. AC-336/337/338 resolved by the coach.
+- 12:51 PT wake regression: extract last-match re-applied the 12:18 audit (line 365) over the 12:36 audit (line 367) because wake-message.txt was frozen at lines 359-365. Restored 12:36 latest.md/state; apply now refuses a rewind; brief is built from live state.json. Cycle 368 (548-review) still unaudited until the next wake.
+- Card 556 not continued this run (stop-the-line except evidence-producing 548 repairs; next step is D335 four seats, one criterion, launch rows first).
+- Next facilitator: ancestor-order guard + PM sign-off for 548, or 556 BLUE-1 with D335.
