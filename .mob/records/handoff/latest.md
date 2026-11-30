@@ -1,8 +1,16 @@
-# Facilitator handoff note (cursor default; one-shot stop 2026-11-30 ~09:22Z)
+# Facilitator handoff (cursor one-shot, Dispatch 09:55 PT 2026-11-30)
 
-- **Seat:** cursor (PICK cursor, D330 (a); Claude excluded, 5-hour limit).
-- **Done this run:** stall root cause **8a7109b**; mob-defaults **7098e32** (CURSOR_AGENT path fix, Muse read-only sandbox git env; coach launcher was already **b1b379a** in the unpushed queue); card 551 green **2af2153**; push started via `push_main.sh` (8 commits ahead of origin 367aaf3).
-- **Push:** run `.mob/records/push/push_main.sh` after every commit; first push may run ~20 min through the hook.
-- **Open:** coach fallback card 548; Muse writing sandbox card 285; D332 formal adoption optional; inbox PROGRESS on 01:15 entry; D324 owner proposal; normal Ready queue after push catches up.
-- **Rules:** git commit and hooks only (no commit-tree, no --no-verify); push every commit; never sit blocked on a reversible choice; stop other facilitators only with a handoff note.
-- **Every facilitator run (one-shot or not), coach FAIL AC-332:** take its own probe and cite it in its launch row; append a cycles line and run wake-coach.ps1 -Wait after every step; red, green and a non-author review are separate seats; end with an inbox line NEXT FACILITATOR NEEDED naming the next step.
+- **Seat:** cursor (override: picker PICK muse; Dispatch chose cursor; probe 2026-11-30T17:54:54Z).
+- **Card 556:** D329 trial criterion 1 — RED-1 committed (f924cb6, Live-review ACCEPT/ACCEPT) and FIX-1 committed (92ed841; one-shot developer deviation in `.mob/records/556/trial/FIX-1/step-close.md`). Tests: `test_mob_process_556` + existing mob_process suites green.
+- **Process:** closed orphan ctx-fac-cursor-20261130 outcome; RED-1 four seat outcomes; picker override recorded.
+- **Pushed:** origin/main through 92ed841 (push-log); a18ce0a (MOB + push-log) push started via Git Bash `push_main.sh`.
+- **Coach:** cycles lines `556-red-1` and `556-fix-1` appended; wake-coach -Wait may still be running from RED-1 — next facilitator confirms verdict before the next step.
+- **Inbox:** PROGRESS block and NEXT FACILITATOR NEEDED added 2026-11-30T18:10Z.
+
+## Pick up here
+
+1. Confirm coach verdict for `556-red-1` / `556-fix-1` (and finish push of a18ce0a if ahead of origin).
+2. **Card 556** next: D329 **BLUE-1** for criterion 1 (or **RED-2** if Blue is skipped), four picker seats, formal driver—not the facilitator.
+3. Criterion 2 and 3 cycles remain; then card 551 trail with `interrupts`:536, ship/signoff/retro.
+4. **Board:** after 556, top Ready per rerank (548 coach fallback, 285 Muse sandbox, etc.).
+5. **Rules:** push every commit (`C:\Program Files\Git\bin\bash.exe` + `push_main.sh` on this machine); cycles + coach wake each step; claude weekly limit until Dec 1 10pm PT.
