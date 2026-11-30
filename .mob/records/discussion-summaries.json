@@ -799,5 +799,13 @@
   "options": "A frozen exemption list could not take it, and changing dates would have been dishonest.",
   "outcome": "Adopted, four counted yes.",
   "owner": "Nothing needed."
+ },
+ "D334": {
+  "decided": "Nothing yet: starting the first trial piece of work got four yes votes and one no.",
+  "why": "The team agreed to try a new way of working, with two members watching each small step before it is saved.",
+  "changes": "None from this vote; the objection asked for the team list to say who does what and why, which is now written down.",
+  "options": "The objection asked for each role's reason and for who writes tests and who writes the fix.",
+  "outcome": "Not adopted: four yes, one no; the corrected proposal is voted as D335.",
+  "owner": "Nothing needed."
  }
 }

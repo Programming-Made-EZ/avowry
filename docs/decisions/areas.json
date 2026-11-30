@@ -2166,5 +2166,11 @@
     "title": "A stop-the-line card names the card it interrupts in its trail, and the order rule compares its evidence with the record before that card (card 551)",
     "order": 322,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/555"
+  },
+  "D334": {
+    "area": "process-and-staffing",
+    "status": "not adopted",
+    "title": "Card 556 kickoff as the first D329 trial card (one unresolved No on the task force; the amended proposal follows as D335)",
+    "order": 323
   }
 }

@@ -2377,3 +2377,14 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/551/d333-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/551/d333-ballots/decider-result.json): result passed; counted seats architect, developer, productmanager, qareviewer; counted votes 4 Yes; not counted: testauthor (unread: no exact CITE).
 - Result: **adopted**.
+
+#### Decider D334: Card 556 kickoff as the first D329 trial card (one unresolved No on the task force; the amended proposal follows as D335) (NOT ADOPTED)
+
+- Date: 2026-11-30. Proposer: the facilitator at card 556's kickoff. Proposal .mob/records/556/kickoff-proposal-d334.md, with task-force.md and slice.md committed before the voters.
+- Voters from the D322 picker on a fresh probe, claude last, qwen excluded (memory): architect muse, test author cursor, developer grok, product manager codex, QA agy; nothing committed during the vote (integrity ok).
+- The developer's No (grok) names one change: the task force names each picked menu role with a why, each left-out menu role with a reason and the domain-knowledge answer, with the test author driving each red and the developer each fix and Blue. Taken into task-force.md Amendment 1 and the amended proposal D335.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - no qwen seat: no heavy lock
+- Ballots (.mob/records/556/d334-ballots/): architect Yes, testauthor Yes, developer No, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/556/d334-ballots/decider-result.json): result failed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 4 Yes, 1 No.
+- Result: **not adopted**: one unresolved No; the amended proposal is re-voted with fresh seats.
