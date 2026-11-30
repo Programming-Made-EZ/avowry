@@ -1,0 +1,26 @@
+I'll start by reading the navigator instructions, the card, and the slice so I can type RED for criterion 1 exactly as specified.Navigator wants a new test file only. Next I’ll read card 556 and the existing harness so the RED test matches the current check.The harness helpers live further down in the existing tests. I’ll pull those next along with the card text.I'll copy the harness from the existing 551 tests so the new 556 file matches the project's style.Writing the RED test file from the harness, then staging only that file.Dropping the unused `contextlib` import, then staging and running the named test.Staged only the new test. Running it next to confirm the RED failure.# grok, ctx-556-RED-1-grok
+
+RED-1 for criterion 1: added `tests/test_mob_process_556.py` only (harness copied from `tests/test_mob_process.py`; one test, `MobProcess556Tests.test_interrupting_card_passes_against_record_before_interrupted_card`). Staged with `git add tests/test_mob_process_556.py`. No commit. `scripts/mob_process.py` unchanged.
+
+One test ran. It fails on the last 551 assert because today's key check rejects `"interrupts"`. Neighbours stay clean; the check itself does not traceback. After FIX this assert passes only if 551 is compared with 467 (the record before 536).
+
+```
+test_interrupting_card_passes_against_record_before_interrupted_card (tests.test_mob_process_556.MobProcess556Tests.test_interrupting_card_passes_against_record_before_interrupted_card) ... FAIL
+
+======================================================================
+FAIL: test_interrupting_card_passes_against_record_before_interrupted_card (tests.test_mob_process_556.MobProcess556Tests.test_interrupting_card_passes_against_record_before_interrupted_card)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_mob_process_556.py", line 106, in test_interrupting_card_passes_against_record_before_interrupted_card
+    self.assertEqual([], [line for line in lines if "Card 551" in line], lines)
+AssertionError: Lists differ: [] != ['::error::mob-process: Card 551 record do[34 chars]ame']
+
+First extra element 0:
+'::error::mob-process: Card 551 record does not match schema 1 or its filename'
+
+----------------------------------------------------------------------
+Ran 1 test in 4.283s
+
+FAILED (failures=1)
+Mon Nov 30 17:48:48 UTC 2026
+```

@@ -1,0 +1,25 @@
+muse: workspace root: ~/projects/phrase-lang (explicit)
+muse: Agent delegation: auto unavailable: workspace is untrusted.
+muse: warning: project MCP servers from .mcp.json, if any, are not loaded because the workspace is untrusted; restart with --trust-workspace to load them
+# muse, ctx-556-RED-1-muse
+RED-1 (criterion 1 only): create tests/test_mob_process_556.py; change no other file, especially not scripts/mob_process.py.
+Copy the harness from tests/test_mob_process.py: SPEC load (lines 5-6), issue(), setUp temp git repo, valid_record(), git(), evidence_commit(), record_commit(), stamp() (hours as "2026-01-01T{hour:02}:00:00+00:00"). Keep the FROZEN_LEGACY_SHA256 patch and DRIVERS/decisions/workflows/CODEOWNERS from setUp.
+Add exactly one test, class MobProcess556Tests, method test_interrupting_card_passes_against_record_before_interrupted_card, with # Given/# When/# Then comments.
+Given chronology (commit in this order, fixed committer dates):
+ev467=evidence_commit(467,stamp(1)); record_commit(467,ev467,stamp(2))  # 467 record dated hour 2
+ev551=evidence_commit(551,stamp(3))  # 551 evidence after 467 record, before 536 record
+ev536=evidence_commit(536,stamp(4)); record_commit(536,ev536,stamp(5))  # 536 record dated hour 5, so ev551 predates it today
+record_commit(551,ev551,stamp(6)); then edit working-copy .mob/records/551.json: load JSON, set record["interrupts"]=536, keep seats[0] evidence=ev551, rewrite file (no extra commit).
+Overwrite docs/retros/r.md with "Cards: 467, 536, 551" plus the four headings and "Process improvement pick" (as valid_record writes).
+When: out=io.StringIO(); with redirect_stdout(out): code=mob.run_check(self.root,[issue(467),issue(536),issue(551)],git=self.git); lines=out.getvalue().splitlines()
+Then assert on output lines only (public check, not check_records/previous_record directly):
+self.assertFalse(any("Card 467" in line or "Card 536" in line for line in lines), lines)  # fixture sanity: neighbours clean
+self.assertEqual([], [line for line in lines if "Card 551" in line and "predates" in line], lines)
+self.assertEqual([], [line for line in lines if "Card 551" in line], lines)  # no schema/predates/any 551 finding; do not assert the predates line alone.
+Why the last assert matters: today set(record)!=required in check_records (scripts/mob_process.py:260-262) rejects "interrupts", so the predates-only assert would pass born-green; the last assert makes RED fail for the right reason.
+Expected today: FAIL showing "::error::mob-process: Card 551 record does not match schema 1 or its filename", no traceback; after FIX both 551 asserts pass only if 551 is compared with 467 (record before 536).
+Do not add criterion 2/3, hostile, or interrupts-validation tests; do not assert global exit code (run_check also reports MOB/wiki checks the temp root lacks).
+Run: python -m unittest tests.test_mob_process_556 -v
+Show: the single FAIL with the Card 551 schema line above; confirm no other test ran and no traceback.
+Stage only: git add tests/test_mob_process_556.py (no commit); end reply with exact FAIL lines and `date -u` output.
+

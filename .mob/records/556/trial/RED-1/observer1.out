@@ -1,0 +1,3 @@
+ACCEPT
+The staged test alone exercises criterion 1 via `run_check`, guards against a born-green predates-only assert, and fails today on the schema rejection for `interrupts` as intended.
+cursor, ctx-556-RED-1-cursor, QA reviewer
