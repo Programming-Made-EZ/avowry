@@ -211,9 +211,10 @@ class PrePushCallsTheGuard(unittest.TestCase):
     def test_pre_push_invokes_the_cycle_line_guard(self):
         # Given the committed pre-push hook
         text = HOOK.read_text(encoding="utf-8")
-        # Then it runs the cycle-line guard and saves the result
+        # Then it runs the cycle-line guard with a saved result and a required coach verdict
         self.assertIn("scripts/check-cycle-line.py", text)
         self.assertIn("--save", text)
+        self.assertIn("--require-verdict", text)
 
 
 if __name__ == "__main__":

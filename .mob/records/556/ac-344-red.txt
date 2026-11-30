@@ -1,0 +1,15 @@
+test_pre_push_invokes_the_cycle_line_guard (tests.test_cycle_line_guard.PrePushCallsTheGuard.test_pre_push_invokes_the_cycle_line_guard) ... FAIL
+
+======================================================================
+FAIL: test_pre_push_invokes_the_cycle_line_guard (tests.test_cycle_line_guard.PrePushCallsTheGuard.test_pre_push_invokes_the_cycle_line_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_cycle_line_guard.py", line 217, in test_pre_push_invokes_the_cycle_line_guard
+    self.assertIn("--require-verdict", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--require-verdict' not found in '#!/bin/sh\n# D134: unlike optional convenience checks, process accountability blocks pushes.\ntop="$(git rev-parse --show-toplevel)"\nif ! gh auth status >/dev/null 2>&1; then\n  echo "pre-push: mob-process skipped because gh is not authenticated; push blocked. Run \'gh auth login\'." >&2\n  exit 1\nfi\nsave_dir="${TEMP:-/tmp}/avowry-fac"\nmkdir -p "$save_dir"\nif command -v python3 >/dev/null 2>&1; then\n  python3 "$top/scripts/check-card-record-home-paths.py" --repo "$top" || exit 1\n  python3 "$top/scripts/check-cycle-line.py" --repo "$top" --save "$save_dir/cycle-line-guard-last.txt" || exit 1\n  python3 "$top/scripts/mob_process.py" check\nelse\n  python "$top/scripts/check-card-record-home-paths.py" --repo "$top" || exit 1\n  python "$top/scripts/check-cycle-line.py" --repo "$top" --save "$save_dir/cycle-line-guard-last.txt" || exit 1\n  python "$top/scripts/mob_process.py" check\nfi\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
