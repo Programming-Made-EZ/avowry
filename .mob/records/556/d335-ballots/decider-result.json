@@ -1,0 +1,226 @@
+{
+  "result": "passed",
+  "prompt_sha": "3028b88b5ce8649ce8e724884dd37c4dd37b1d49b461229f319e270827052fb0",
+  "probe": {
+    "taken_at": "2026-11-30T17:27:29.024013Z",
+    "results": {
+      "claude": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "codex": {
+        "ok": true,
+        "evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access"
+      },
+      "copilot": {
+        "ok": false,
+        "evidence": "You have no quota (Request ID: FD34:8991F:28B9E0D:2A86349:6B0DB1DC)"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "muse": {
+        "ok": true,
+        "evidence": "OK muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: each TDD step (RED, fix, Blue) is one turn with a navigator muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag",
+      "reply": "Yes\nCITE: each TDD step (RED, fix, Blue) is one turn with a navigator\n\nmuse: workspace root: C:/home/<user> (explicit)\nmuse: workspace trust: trusted source=run-flag\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "muse",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: each TDD step (RED, fix, Blue) is one turn with a navigator muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag"
+        }
+      ],
+      "command_scan": {
+        "status": "clean",
+        "commands": 1,
+        "findings": []
+      },
+      "duration_s": 236.2864231999847,
+      "role": "architect",
+      "seat": "muse",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T17:27:29.024013Z",
+      "probe_ok": true,
+      "probe_evidence": "OK muse: workspace root: C:/home/<user> (explicit) muse: workspace trust: trusted source=run-flag",
+      "line_index": 4986
+    },
+    "testauthor": {
+      "vote": "Yes",
+      "reason": "Amendment 1 answers D334's role-and-driver gaps, and the slice stays tightly bounded to `check_records`' order rule and the trail key check with three one-cycle criteria. CITE: the test author drives each RED and the developer each FIX and ",
+      "reply": "Yes. Amendment 1 answers D334\u2019s role-and-driver gaps, and the slice stays tightly bounded to `check_records`' order rule and the trail key check with three one-cycle criteria.\n\nCITE: the test author drives each RED and the developer each FIX and BLUE\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "cursor",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "Amendment 1 answers D334's role-and-driver gaps, and the slice stays tightly bounded to `check_records`' order rule and the trail key check with three one-cycle criteria. CITE: the test author drives each RED and the developer each FIX and "
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 190.74510519998148,
+      "role": "testauthor",
+      "seat": "cursor",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T17:27:29.024013Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4987
+    },
+    "developer": {
+      "vote": "Yes",
+      "reason": "CITE: the test author drives each RED and the developer each FIX and BLUE",
+      "reply": "I'll read the working agreement, card 556 records, and the Decider protocol before casting a vote.I'll read the card 556 task force, slice, and the Decider records next.I'll compare D334 and D335, then check the board card and the task-force role rules.I'll check D302's role menu against Amendment 1 so the leftover-roles list is complete.I'll confirm Amendment 1 is committed and matches a prior D302 task force.Yes\nCITE: the test author drives each RED and the developer each FIX and BLUE\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: the test author drives each RED and the developer each FIX and BLUE"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 237.82179399998859,
+      "role": "developer",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T17:27:29.024013Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4988
+    },
+    "productmanager": {
+      "vote": "Yes",
+      "reason": "CITE: Card 556 is adopted as written on the board",
+      "reply": "Yes\n\nCITE: Card 556 is adopted as written on the board\n\nReading additional input from stdin...\nOpenAI Codex v0.149.1\n--------\nworkdir: C:\\Users\\<user>\nmodel: gpt-5.6-sol\nprovider: openai\napproval: never\nsandbox: read-only\nreasoning effort: low\nreasoning summaries: none\nsession id: 01a22d81-d910-7eb1-a43d-9a10e928c95d\n--------\nuser\nDECIDER vote. You are a voting seat on the task force. You are in a scratch copy of the repository (committed files only) that is thrown away afterwards: do NOT create, edit or delete any file and run nothing that changes anything. You may read files and run git log, git show and git diff.  PROPOSAL: # D335 (amended D334): card 556 adopted with its task force and slice, as the first D329 trial card  Proposer: the facilitator, at card 556's kickoff (D302, D313-style kickoff Decider). Card #556 is ranked first by D333. Its task force (.mob/records/556/task-force.md) and slice (.mob/records/556/slice.md) are committed before this vote.  Amended after D334 (4 Yes, 1 No): the test author's No (grok) asked the task force to name each picked menu role with a why, each left-out menu role with a reason, and the domain-knowledge answer, with the test author driving each red and the developer driving each fix and Blue. task-force.md's Amendment 1 does that; nothing else changes.  ## The proposal  1. Card 556 is adopted as written on the board, with its Feature (the pre-push process check) and Epic (push on commit) named in the task force (D328). 2. The task force runs D329's trial: each TDD step (RED, fix, Blue) is one turn with a navigator, a driver who stages but does not commit, and two observers in roles different from the driver's and navigator's who answer ACCEPT, DENY or CHALLENGE on the staged diff; the facilitator commits only with no standing DENY and every challenge answered, with a Live-review trailer naming each observer's role; seats come from the D322 picker at each step; the test author drives each RED and the developer each FIX and BLUE, the architect navigates, and the QA reviewer and the product manager observe (task-force.md, Amendment 1). 3. The slice: scope window check_records' order rule and the record key check; one criterion per cycle with a cap of 1 cycle each (3 in all); the hostile inputs listed in slice.md.  Expected outcome (D301): card 556 lands with three trial steps per criterion or fewer, every step commit carrying a Live-review trailer from two observers, and card 551's draft trail with \"interrupts\": 536 passing the check; the trial's counter-metric (seats and wall-clock per step against the one-seat baseline) is recorded at its retro.  ## Vote  Yes adopts the three parts as described. A No names the one change it needs.  After the vote and any sentence, end with one line: `CITE: ` followed by a phrase of six or more words copied exactly from this proposal.  Vote exactly one of: Yes, Support-it, No, or ABSOLUTELY NO. Your reply must start with that vote as its first words. Only if you vote No or ABSOLUTELY NO, add ONE sentence saying what would bring you to yes. Nothing else.\ncodex\nYes\n\nCITE: Card 556 is adopted as written on the board\ntokens used\n1,924\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "codex",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: Card 556 is adopted as written on the board"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 172.28784850001102,
+      "role": "productmanager",
+      "seat": "codex",
+      "model_reported": "gpt-5.6-sol",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T17:27:29.024013Z",
+      "probe_ok": true,
+      "probe_evidence": "OK: shell started; shell_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe sandbox_mode=danger-full-access",
+      "line_index": 4989
+    },
+    "qareviewer": {
+      "vote": "Yes",
+      "reason": "CITE: card 556 adopted with its task force and slice, as the first D329 trial card",
+      "reply": "Yes\n\nCITE: card 556 adopted with its task force and slice, as the first D329 trial card\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "agy",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: card 556 adopted with its task force and slice, as the first D329 trial card"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 233.64760840003146,
+      "role": "qareviewer",
+      "seat": "agy",
+      "model_reported": "gemini-3.8-flash-medium",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-11-30T17:27:29.024013Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 4990
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "testauthor",
+    "developer",
+    "productmanager",
+    "qareviewer"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "a5907ed1dbdf5e7438be3accb4d0e4a0d37e1fdb",
+  "head_end": "a5907ed1dbdf5e7438be3accb4d0e4a0d37e1fdb",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "testauthor": "Yes",
+      "developer": "Yes",
+      "productmanager": "Yes",
+      "qareviewer": "Yes"
+    },
+    "counts": {
+      "Yes": 5
+    }
+  },
+  "absent": []
+}

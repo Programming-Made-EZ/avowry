@@ -2388,3 +2388,15 @@ C7 Delivery, thin cards within D136 limits (a card that would exceed them is spl
 - Ballots (.mob/records/556/d334-ballots/): architect Yes, testauthor Yes, developer No, productmanager Yes, qareviewer Yes.
 - Tally (copied from .mob/records/556/d334-ballots/decider-result.json): result failed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 4 Yes, 1 No.
 - Result: **not adopted**: one unresolved No; the amended proposal is re-voted with fresh seats.
+
+#### Decider D335: Card 556 adopted with its task force and slice as the first D329 trial card (amended D334) (ADOPTED)
+
+- Date: 2026-11-30. Proposer: the facilitator at Card 556's kickoff. Proposal .mob/records/556/kickoff-proposal-d335.md: D334 with task-force.md Amendment 1 (the menu roles picked and left out with reasons, the domain-knowledge answer, and who drives each step).
+- Voters from the D322 picker on a fresh probe, claude last, qwen excluded (memory): architect muse, test author cursor, developer grok, product manager codex, QA agy; nothing committed during the vote (integrity ok).
+- Applied: Card 556 In Progress; each TDD step runs D329's trial: the architect navigates, the test author drives each RED and the developer each FIX and BLUE (staging only), and the QA reviewer and the product manager observe and answer ACCEPT, DENY or CHALLENGE before the facilitator commits with a Live-review trailer; seats by the D322 picker per step; the prompt templates in .mob/records/556/trial/templates/.
+- Expected outcome (D301): Card 556 lands with three trial steps per criterion or fewer, every step commit carrying a Live-review trailer from two observers, and Card 551's draft trail with interrupts 536 passing the check; the trial's counter-metric (seats and wall-clock per step against the one-seat baseline) is recorded at its retro.
+- The vote's heavy-run seat ran under the lock (D289). Lock lines:
+  - no qwen seat: no heavy lock
+- Ballots (.mob/records/556/d335-ballots/): architect Yes, testauthor Yes, developer Yes, productmanager Yes, qareviewer Yes.
+- Tally (copied from .mob/records/556/d335-ballots/decider-result.json): result passed; counted seats architect, testauthor, developer, productmanager, qareviewer; counted votes 5 Yes.
+- Result: **adopted**.

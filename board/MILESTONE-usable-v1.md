@@ -17,7 +17,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 ## Cards, in PM rank order (the single source of ranks)
 
 <!-- board-table:start -->
-<!-- board-table-sha256:b3b1b0cc7b029234e3b3eb7c2f95f1a920bd9bb9058765de4d3aa296683b3253 -->
+<!-- board-table-sha256:8ee6d4b2de835997ec1ee681cddbbad8aea75322b5c8bb206a5eb0b1b8a58edc -->
 | Rank | Card | Status | Depends on |
 |---|---|---|---|
 | 1 | 002 Complete resolver malformed-input hardening | Done | 001 |
@@ -155,7 +155,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 | 133 | 467 The kickoff refuses unless a re-rank note was committed in or after the previous retro's commit | Done | none |
 | 134 | 536 The pre-push process check reads every card record's first commit in one git pass and runs in under 30 seconds | Done | none |
 | 135 | 551 The process check's retro card-number limit counts open cards, so a retro written before its card closes can be pushed | In Progress | none |
-| 136 | 556 A stop-the-line card's trail names the card it interrupted, and the order rule then compares its evidence with the record before that card | Ready | none |
+| 136 | 556 A stop-the-line card's trail names the card it interrupted, and the order rule then compares its evidence with the record before that card | In Progress | none |
 | 137 | 548 The coach wake falls back to a least-recently-used non-Claude service under a hard timeout and never blocks | Ready | none |
 | 138 | 542 The pre-push process check refuses a seat launch that skipped the least-recently-used eligible service without a recorded override | Ready | 536 |
 | 139 | 305 A Codex build seat's commands go through the delete scan | Done | card 297 (the command probe and placement), card 228 (the scan for hidden, encoded and file-content forms) |

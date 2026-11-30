@@ -807,5 +807,13 @@
   "options": "The objection asked for each role's reason and for who writes tests and who writes the fix.",
   "outcome": "Not adopted: four yes, one no; the corrected proposal is voted as D335.",
   "owner": "Nothing needed."
+ },
+ "D335": {
+  "decided": "The first piece of work under the new trial starts: every small coding step is typed by one member, guided by another and checked by two more before it is saved.",
+  "why": "The owner proposed this to catch mistakes before they are saved rather than after.",
+  "changes": "The team list now says who writes tests, who writes the fix, who guides and who checks, each with a reason.",
+  "options": "The first version left the roles' reasons out; this one adds them.",
+  "outcome": "Adopted, five of five.",
+  "owner": "Nothing needed."
  }
 }
