@@ -17,7 +17,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 ## Cards, in PM rank order (the single source of ranks)
 
 <!-- board-table:start -->
-<!-- board-table-sha256:4fb8529046e275f269eaed813df3165b2f7233c7b030e877927b0442dd656c9b -->
+<!-- board-table-sha256:f739261cc60a8ceb1ceed656f4e516f80b9b7ab516f1f2b5b4c638c8305fcdad -->
 | Rank | Card | Status | Depends on |
 |---|---|---|---|
 | 1 | 002 Complete resolver malformed-input hardening | Done | 001 |
@@ -153,7 +153,7 @@ Principle: the product owner needs one unmistakable signal for when the language
 | 131 | 466 A retro's process improvement pick names a numbered Decider with a counted tally, or says none with a reason | Done | 463 (the retro section reader and the 2026-11-27 cutoff are reused from `scripts/check-retro-followups.py`) |
 | 132 | 464 A retro is not complete until its commit is reachable from origin/main, checked from the local remote-tracking ref without the network | Done | none |
 | 133 | 467 The kickoff refuses unless a re-rank note was committed in or after the previous retro's commit | Done | none |
-| 134 | 536 The pre-push process check reads every card record's first commit in one git pass and runs in under 30 seconds | In Progress | none |
+| 134 | 536 The pre-push process check reads every card record's first commit in one git pass and runs in under 30 seconds | Done | none |
 | 135 | 551 The process check's retro card-number limit counts open cards, so a retro written before its card closes can be pushed | In Progress | none |
 | 136 | 548 The coach wake falls back to a least-recently-used non-Claude service under a hard timeout and never blocks | Ready | none |
 | 137 | 542 The pre-push process check refuses a seat launch that skipped the least-recently-used eligible service without a recorded override | Ready | 536 |
