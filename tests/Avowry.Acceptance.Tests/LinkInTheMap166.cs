@@ -23,6 +23,24 @@ public class LinkInTheMap166
             ping input.n
         """;
 
+    private const string ProbeWithSpecSource = """
+        module Probe
+
+        avow to "ping {n: Int}"
+          native csharp
+            return;
+
+        endpoint Probe : POST /probe
+          input
+            n: Int
+          steps
+            ping input.n
+          spec "pings"
+            given input { n: 1 }
+            when handled
+            then succeeds
+        """;
+
     [Fact]
     [Trait("Slice", "166")]
     [Trait("Criterion", "166-1")]
@@ -79,6 +97,43 @@ public class LinkInTheMap166
         Assert.DoesNotContain("// ping input.n", generated, StringComparison.Ordinal);
         Assert.DoesNotContain("native csharp", generated, StringComparison.Ordinal);
         Assert.Contains("// Emitted by the Avowry C# provider.", generated, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-3")]
+    [Trait("Flag", "link-in-the-map")]
+    [Trait("State", "On")]
+    public void On_puts_the_handler_opening_brace_on_its_own_line()
+    {
+        // Given the C# adapter with link-in-the-map on
+        var output = Compile(on: true);
+
+        // Then no generated C# line starts with `{` and then more text (R166-2)
+        var findings = output.Files.Where(file => file.Key.EndsWith(".cs", StringComparison.Ordinal))
+            .SelectMany(file => file.Value.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n')
+                .Where(line => line.StartsWith('{') && line.Length > 1)
+                .Select(line => $"{file.Key}: {line}"))
+            .ToArray();
+        Assert.True(findings.Length == 0, string.Join("\n", findings));
+    }
+
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-3")]
+    [Trait("Flag", "link-in-the-map")]
+    [Trait("State", "On")]
+    public void On_strips_spec_comments_that_restate_the_steps()
+    {
+        // Given an endpoint with a spec, compiled with link-in-the-map on
+        var flags = FeatureFlags.Enable(FeatureFlags.LinkInTheMap);
+        var output = AvowryCompiler.Compile(ProbeWithSpecSource, new CSharpProvider(flags), "Probe.avowry");
+        var generated = string.Join("\n", output.Files.Where(file => file.Key.EndsWith(".cs", StringComparison.Ordinal)).Select(file => file.Value));
+
+        // Then no generated comment restates Given / When handled / Then (D285, R166-3 M1)
+        Assert.DoesNotContain("// Given", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain("// When handled", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain("// Then", generated, StringComparison.Ordinal);
     }
 
     private static CompilationOutput Compile(bool on)
