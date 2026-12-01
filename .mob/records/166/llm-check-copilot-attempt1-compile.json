@@ -1,0 +1,15 @@
+{
+  "model": "copilot",
+  "date": "2026-12-01",
+  "attempts": 1,
+  "tokens_in": 7243,
+  "tokens_out": 256,
+  "passed": false,
+  "proof_level": "none",
+  "specs": 2,
+  "specs_passed": 0,
+  "build_warnings": 0,
+  "grammar_sha256": "43d7be126bb9d11f55e51310c46e394f7f1fd53641097b9e52d841c2ab5d0c33",
+  "cheatsheet_sha256": "3edd3c439e6abfef14e694620aace44116af06835a53a8c1c7138611c11ef255",
+  "reason": "compile"
+}

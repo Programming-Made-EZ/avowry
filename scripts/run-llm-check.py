@@ -212,7 +212,7 @@ def count_specs(source: str) -> int:
 
 
 def default_model_command(model: str) -> str:
-    return {"codex": "codex", "grok": "grok"}[model]
+    return {"codex": "codex", "grok": "grok", "copilot": "copilot"}[model]
 
 
 def prepare_suite(repo: Path, work: Path) -> Path:
@@ -555,7 +555,7 @@ def run_check(args: argparse.Namespace) -> int:
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run the Usable v1 LLM-customer check.")
-    parser.add_argument("--model", required=True, choices=("codex", "grok"))
+    parser.add_argument("--model", required=True, choices=("codex", "grok", "copilot"))
     parser.add_argument("--model-command", dest="model_command", default=None)
     parser.add_argument("--out", default=None)
     parser.add_argument("--repo", default=None)

@@ -226,7 +226,7 @@ The full resolver diagnostic table (`AV001`, `AV002`, `AV010`, `AV020`, and `AV3
 | `AV335` | More than one outcome in a spec |
 | `AV337` | A native csharp block raises `Fail("X")` where `X` is not in the avow's `fails with` |
 | `AV340` | The C# target does not support a construct yet (a plain-call step or `fail with` in a composite, more than one effect, a call argument that is not a variable, a spec `given` or `then returns` of `none`, an effectful avow in a composite `let`, a `then succeeds` seed of a stored field that is not Text, Id or Bool) |
-| `AV341` | The C# target reserves a name the generated code declares itself: a type named `AvowAttribute`, `AvowryFailure`, `Avows` or `AvowSpecs`, a module named `Program`, an avow whose method name is `Avows` or `AvowryFailure`, a field named like its own type, or an endpoint named `Avow` (message names the reserved name and the line to rename) |
+| `AV341` | The C# target reserves a name the generated code declares itself: a type named `AvowryFailure`, `Avows` or `AvowSpecs`, a module named `Program`, an avow whose method name is `Avows` or `AvowryFailure`, a field named like its own type, or an endpoint named `Avow` (message names the reserved name and the line to rename) |
 
 Rules fixed by the resolver tests:
 
@@ -294,7 +294,7 @@ The lexer always returns a complete token stream with balanced `INDENT`/`DEDENT`
   -> provider (C#: FastEndpoints + xUnit | TS: Hono + Vitest | Python: FastAPI + pytest)
 ```
 
-Each generated target symbol carries its source avow (C#: `[Avow("...")]` attribute), so an LLM reading generated code can always trace back to the avow.
+Each generated target symbol is linked from the source map, not from an attribute on the generated type. `avowry trace` prints the map record, including the template text the symbol came from.
 
 ## 7. Out of scope for v0.1
 

@@ -1,14 +1,14 @@
 {
   "model": "grok",
-  "date": "2026-11-10",
+  "date": "2026-12-01",
   "attempts": 1,
-  "tokens_in": 7234,
-  "tokens_out": 1175,
+  "tokens_in": 7243,
+  "tokens_out": 1171,
   "passed": true,
   "proof_level": "specs-passed",
   "specs": 13,
   "specs_passed": 13,
   "build_warnings": 0,
-  "grammar_sha256": "92029d22b0aaf52d266ef2710238a75cb5908afeacf1146e44343a808dc9d222",
-  "cheatsheet_sha256": "3611d24bac1de57a2b0de0225a6125916c9a610a899697cb37660b65107cc189"
+  "grammar_sha256": "43d7be126bb9d11f55e51310c46e394f7f1fd53641097b9e52d841c2ab5d0c33",
+  "cheatsheet_sha256": "3edd3c439e6abfef14e694620aace44116af06835a53a8c1c7138611c11ef255"
 }

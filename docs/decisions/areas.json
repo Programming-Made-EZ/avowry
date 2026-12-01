@@ -2179,5 +2179,11 @@
     "title": "Card 556 adopted with its task force and slice as the first D329 trial card (amended D334)",
     "order": 324,
     "discussion": "https://github.com/Programming-Made-EZ/avowry/discussions/557"
+  },
+  "D336": {
+    "area": "language-and-grammar",
+    "status": "adopted",
+    "title": "Card 166 part 2 re-freeze of the documents the LLM-customer check reads (D72, D127, D238)",
+    "order": 325
   }
 }

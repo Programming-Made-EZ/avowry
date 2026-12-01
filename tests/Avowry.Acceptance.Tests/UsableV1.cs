@@ -106,17 +106,18 @@ public class UsableV1 : IClassFixture<UsableV1Fixture>
         var cheatsheet = Sha256(RepoPaths.Find("docs", "CHEATSHEET.md"));
         // When each of the two model files is checked for a complete, current successful run
         var failure = Bar6Failure(RepoPaths.Find("docs", "usable-v1"), grammar, cheatsheet);
-        // Then both Codex and Grok passed every spec warning-free against both current documents
+        // Then both Grok and Copilot passed every spec warning-free against both current documents
         Assert.True(failure is null, "Bar 6 not met." + Environment.NewLine + failure);
     }
 
-    // Card 162 criterion 2 rule: exactly llm-check-codex.json and llm-check-grok.json count, each must be current and
-    // passing, its model must equal the file name and its proof level must be specs-passed. Other llm-check-*.json
-    // files are ignored. Returns null when bar 6 is met, else the lines that say what is missing.
+    // Card 166 / D336: exactly llm-check-grok.json and llm-check-copilot.json count while Codex is out, each must be
+    // current and passing, its model must equal the file name and its proof level must be specs-passed. Other
+    // llm-check-*.json files (including llm-check-codex.json) are ignored. Returns null when bar 6 is met, else the
+    // lines that say what is missing.
     internal static string? Bar6Failure(string dir, string grammar, string sheet)
     {
         var failures = new List<string>();
-        foreach (var model in new[] { "codex", "grok" })
+        foreach (var model in new[] { "grok", "copilot" })
         {
             var name = $"llm-check-{model}.json";
             var path = Path.Combine(dir, name);
@@ -166,9 +167,9 @@ public class UsableV1 : IClassFixture<UsableV1Fixture>
     [Trait("Slice", "162")]
     public void Evidence_rule_V0_both_current_files_meet_bar_6()
     {
-        // Given a current passing Codex file and a current passing Grok file
+        // Given a current passing Grok file and a current passing Copilot file
         // When bar 6 is evaluated
-        var failure = PlantedBar6(dir => { Plant(dir, "codex", PlantedEvidence("codex")); Plant(dir, "grok", PlantedEvidence("grok")); });
+        var failure = PlantedBar6(dir => { Plant(dir, "grok", PlantedEvidence("grok")); Plant(dir, "copilot", PlantedEvidence("copilot")); });
         // Then it is met
         Assert.Null(failure);
     }
@@ -177,7 +178,7 @@ public class UsableV1 : IClassFixture<UsableV1Fixture>
     [Trait("Slice", "162")]
     public void Evidence_rule_E1_a_stale_grok_file_next_to_a_current_codex_file_fails_naming_grok()
     {
-        var failure = PlantedBar6(dir => { Plant(dir, "codex", PlantedEvidence("codex")); Plant(dir, "grok", PlantedEvidence("grok", grammar: "stale")); });
+        var failure = PlantedBar6(dir => { Plant(dir, "copilot", PlantedEvidence("copilot")); Plant(dir, "grok", PlantedEvidence("grok", grammar: "stale")); });
         Assert.NotNull(failure);
         Assert.Contains("llm-check-grok.json", failure, StringComparison.Ordinal);
         Assert.Contains("grammar_sha256 is stale", failure, StringComparison.Ordinal);
@@ -185,27 +186,27 @@ public class UsableV1 : IClassFixture<UsableV1Fixture>
 
     [Fact]
     [Trait("Slice", "162")]
-    public void Evidence_rule_E2_a_missing_codex_file_fails_naming_codex()
+    public void Evidence_rule_E2_a_missing_copilot_file_fails_naming_copilot()
     {
         var failure = PlantedBar6(dir => Plant(dir, "grok", PlantedEvidence("grok")));
         Assert.NotNull(failure);
-        Assert.Contains("llm-check-codex.json: evidence file is missing", failure, StringComparison.Ordinal);
+        Assert.Contains("llm-check-copilot.json: evidence file is missing", failure, StringComparison.Ordinal);
     }
 
     [Fact]
     [Trait("Slice", "162")]
     public void Evidence_rule_E3_a_file_with_passed_false_fails_naming_it()
     {
-        var failure = PlantedBar6(dir => { Plant(dir, "codex", PlantedEvidence("codex", passed: false)); Plant(dir, "grok", PlantedEvidence("grok")); });
+        var failure = PlantedBar6(dir => { Plant(dir, "copilot", PlantedEvidence("copilot", passed: false)); Plant(dir, "grok", PlantedEvidence("grok")); });
         Assert.NotNull(failure);
-        Assert.Contains("llm-check-codex.json: passed is not true", failure, StringComparison.Ordinal);
+        Assert.Contains("llm-check-copilot.json: passed is not true", failure, StringComparison.Ordinal);
     }
 
     [Fact]
     [Trait("Slice", "162")]
     public void Evidence_rule_E4_a_partial_run_with_specs_passed_below_specs_fails_naming_it()
     {
-        var failure = PlantedBar6(dir => { Plant(dir, "codex", PlantedEvidence("codex")); Plant(dir, "grok", PlantedEvidence("grok", specsPassed: 12)); });
+        var failure = PlantedBar6(dir => { Plant(dir, "copilot", PlantedEvidence("copilot")); Plant(dir, "grok", PlantedEvidence("grok", specsPassed: 12)); });
         Assert.NotNull(failure);
         Assert.Contains("llm-check-grok.json: specs_passed must equal specs (13)", failure, StringComparison.Ordinal);
     }
@@ -214,7 +215,7 @@ public class UsableV1 : IClassFixture<UsableV1Fixture>
     [Trait("Slice", "162")]
     public void Evidence_rule_E5_a_file_whose_model_is_not_its_file_name_fails_naming_it()
     {
-        var failure = PlantedBar6(dir => { Plant(dir, "codex", PlantedEvidence("codex")); Plant(dir, "grok", PlantedEvidence("grok", modelField: "codex")); });
+        var failure = PlantedBar6(dir => { Plant(dir, "copilot", PlantedEvidence("copilot")); Plant(dir, "grok", PlantedEvidence("grok", modelField: "copilot")); });
         Assert.NotNull(failure);
         Assert.Contains("llm-check-grok.json: model must be \"grok\"", failure, StringComparison.Ordinal);
     }
@@ -225,9 +226,9 @@ public class UsableV1 : IClassFixture<UsableV1Fixture>
     {
         var failure = PlantedBar6(dir =>
         {
-            Plant(dir, "codex", PlantedEvidence("codex"));
             Plant(dir, "grok", PlantedEvidence("grok"));
-            Plant(dir, "other", PlantedEvidence("other", grammar: "stale", passed: false));
+            Plant(dir, "copilot", PlantedEvidence("copilot"));
+            Plant(dir, "codex", PlantedEvidence("codex", grammar: "stale", passed: false));
         });
         Assert.Null(failure);
     }

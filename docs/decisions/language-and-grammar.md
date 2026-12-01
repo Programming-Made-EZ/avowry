@@ -111,3 +111,24 @@ Related decisions: [D3](board-and-delivery.md#d3), [D70](benchmarks-and-measurem
 - refreeze-162 tools/Avowry.Bench/Program.cs 0e9e91c2a7f2a6c5c579ede6d87161f9160d59be55723769842e7fae42b20f8c 0e9e91c2a7f2a6c5c579ede6d87161f9160d59be55723769842e7fae42b20f8c
 - refreeze-162 scripts/run-llm-check.py 88e17459c8c2d226821948745baf43d722c2510cb48ff390461d0b4c0d31e465 88e17459c8c2d226821948745baf43d722c2510cb48ff390461d0b4c0d31e465
 - refreeze-162-tokens sheet 693
+
+<a id="d336"></a>
+#### Decider D336: card 166 part 2 re-freeze of the documents the LLM-customer check reads (D72, D127, D238) (ADOPTED)
+
+- Date: 2026-12-01. Proposer: the facilitator (.mob/records/166/refreeze-proposal-d336.md). One concern: adopt the re-freeze of D72 and D127 for card 166 part 2, including the Bar 6 seating while Codex is out. Counted votes (D171): architect copilot Yes, qa copilot Yes, dev cursor Yes, decider cursor Yes (4 of 4). coach grok and auditlens grok launched, replied, no vote in the reply, not counted. Result: **adopted**. Votes in .mob/records/166/d336-ballots/.
+- Content plan (green matches this): GRAMMAR.md compilation-pipeline sentence names the source map and `avowry trace`; AV341 drops `AvowAttribute`; CHEATSHEET.md gains "`avowry trace` reads the source map." and drops "No `else`: plain call." so estimated tokens stay at most 700. Flag `link-in-the-map` stays default-off.
+- Bar 6 while Codex is out: the two evidence files that count are `docs/usable-v1/llm-check-grok.json` and `docs/usable-v1/llm-check-copilot.json`; `llm-check-codex.json` stays historical until Codex reruns at its reset (Dec 5 11:55 AM). No bar is suspended (D285).
+- R1 reads the newest freeze marker. Old hashes are D238's new hashes. Token report: cheat sheet 693 before, 697 after (2785 chars; cap 700).
+
+<a id="refreeze-166"></a>
+
+- refreeze-166 docs/GRAMMAR.md 92029d22b0aaf52d266ef2710238a75cb5908afeacf1146e44343a808dc9d222 43d7be126bb9d11f55e51310c46e394f7f1fd53641097b9e52d841c2ab5d0c33
+- refreeze-166 docs/CHEATSHEET.md 3611d24bac1de57a2b0de0225a6125916c9a610a899697cb37660b65107cc189 3edd3c439e6abfef14e694620aace44116af06835a53a8c1c7138611c11ef255
+- refreeze-166 bench/usable-v1-llm-check/tasks/U1-add-endpoint/prompt.md 61c0e7b02ad5caffa1a319dceb268c56b5f6528974dfb1b533ae9869daed4019 61c0e7b02ad5caffa1a319dceb268c56b5f6528974dfb1b533ae9869daed4019
+- refreeze-166 bench/usable-v1-llm-check/tasks/U1-add-endpoint/outcomes.json 57d330cc5fad87974aa23dab133fa86bfe0b5422644a36b7c37e09aabe5380d1 57d330cc5fad87974aa23dab133fa86bfe0b5422644a36b7c37e09aabe5380d1
+- refreeze-166 bench/usable-v1-llm-check/suite.json 5ad91957db8fc1703287d4bd98f3fad91af35e4122e718cc1b9ec82eb3fe7962 5ad91957db8fc1703287d4bd98f3fad91af35e4122e718cc1b9ec82eb3fe7962
+- refreeze-166 demo/tasks/Tasks.avowry eee88242de7ffba4b5860420231b32545c7f229c61cd8600bcab3cf81f200306 eee88242de7ffba4b5860420231b32545c7f229c61cd8600bcab3cf81f200306
+- refreeze-166 tests/Avowry.Acceptance.Tests/Fixtures/orders.avowry 4d7a24b9877a79b43b308d5052cb3a807af0dd88465399b9fc639958a4f637f8 4d7a24b9877a79b43b308d5052cb3a807af0dd88465399b9fc639958a4f637f8
+- refreeze-166 tools/Avowry.Bench/Program.cs ac840d7fde45991fd7f1ec37ad8504aafe8d6ab07c1eb2833c862acc45ce8102 ac840d7fde45991fd7f1ec37ad8504aafe8d6ab07c1eb2833c862acc45ce8102
+- refreeze-166 scripts/run-llm-check.py 88e17459c8c2d226821948745baf43d722c2510cb48ff390461d0b4c0d31e465 916aa080e28733d3b14c8631a55333dbdd924c503444c7ce6246910f4eecc197
+- refreeze-166-tokens sheet 697
