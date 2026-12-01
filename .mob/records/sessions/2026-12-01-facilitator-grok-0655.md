@@ -19,10 +19,17 @@
 - Card 548 remaining D302 retro voices before GitHub Done
 - Coach-ledger side fixes
 - Muse coach FileNotFoundError follow-ups
-- Open process coach findings: AC-364, AC-366, AC-367, AC-368, AC-370, AC-371, AC-372, AC-374, AC-378, AC-379, AC-380; CC-018 through CC-021; WARN AC-365, AC-373, AC-377
-- AC-379 and AC-380 treated seat_log launch-row timestamps as process start. Actual copilot processes started after the launch commits were on origin (ctx-166-green-q after 6670278; ctx-166-map-q 08:01:46Z after 95540c6). Parked.
+- Open process coach findings: AC-364, AC-366, AC-367, AC-368, AC-370, AC-371, AC-372, AC-374, AC-378, AC-379, AC-380, AC-381, AC-382, AC-383, AC-384, AC-385, AC-386; CC-018 through CC-021; WARN AC-365, AC-373, AC-377
+- AC-379/380/381/384 treated seat_log launch-row timestamps as process start. Actual copilot processes started after the launch commits were on origin (ctx-166-green-q after 6670278; ctx-166-map-q 08:01:46Z after 95540c6; ctx-166-bench-q 15:58:42Z after b69f3dc). AC-385/386 follow from that. Parked.
 - At the next retro, list every process/tooling card on the board (556, 554, 553, 551, 550, 549, 548, 542, 541, 538, 534, 530, 527, 524, 523, 520, 515, 514, 468, 465, 440 and the other non-product tooling cards), move each into the retro as a team/organization/individual item, and take it off the board (20:31 ruling)
 
 ## Next
 
 1. Card 166 remaining: bench scorer reads the map (dual-path behind `link-in-the-map`), remaining D285 goldens/reference, On reserved-name pin for `AvowAttribute`. Test-first, default-off flag, non-author review. Then part 2.
+
+## Ended (2026-12-01T16:23:16Z)
+
+- Outcome: success. Session continued after two mid-exit compactions. Launch 2026-12-01T15:00:09Z. Duration 4986.1 s. HEAD 1534652 on origin (product tip 705c335).
+- Leftover 2155 coach/push-log and card 176 isolation snapshots committed at launch 81419e9.
+- Bench-scorer RED b0ee154 / GREEN e5b6c74. Copilot ctx-166-bench-q SIGN-OFF on e5b6c74 (1dda177). On reserved-name pin (`record AvowAttribute`) and D285 Tasks/orders comment pins 705c335. `LinkInTheMap166` 17 passed.
+- Remaining 166: part 2 GRAMMAR.md / cheat-sheet re-freeze and LLM check. NEXT FACILITATOR NEEDED inbox line names that work.
