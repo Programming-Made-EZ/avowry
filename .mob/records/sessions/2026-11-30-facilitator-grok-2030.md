@@ -18,6 +18,12 @@
 - Open process coach findings (including WARN AC-362 as a process status-file finding; process FAILs and checklists)
 - At the next retro, list every process/tooling card on the board (556, 554, 553, 551, 550, 549, 548, 542, 541, 538, 534, 530, 527, 524, 523, 520, 515, 514, 468, 465, 440 and the other non-product tooling cards), move each into the retro as a team/organization/individual item, and take it off the board (20:31 ruling)
 
+## ESUC (done this run)
+
+- RED 64c7247, GREEN 0557acb on origin (push 70718e0..0557acb, rc 0, 93s after a first refuse on untracked esuc-red.txt home paths).
+- Card 166 answers on issue #166: Environment no, Scope no, Unknown no, Communication no.
+- Process coach FAILs AC-363/364/366/367/368/370/371/372 parked for retro under the 20:30 product-only rule.
+
 ## Next
 
-Owner ESUC ruling (20:32): Ready-check RED then GREEN, template field, TWA sentence if still owed, then record card 166's four answers on the issue. Then product work on card 166 (In Progress; parts 1 and 3 green on stale `card-166` / `wt-166` at ee5416d, never merged; part 2 grammar/cheat-sheet re-freeze still owed).
+Product card 166. Land parts 1 and 3 from `card-166` / `wt-166` at ee5416d onto current main, test-first, default-off flag, non-author review. Part 2 grammar/cheat-sheet re-freeze still owed. ESUC GREEN still needs a non-author review.
