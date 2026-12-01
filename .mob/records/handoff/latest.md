@@ -33,7 +33,7 @@
 
 ## Pick up here
 
-1. Card 166 part 2 GREEN is written (docs + refreeze-166 + Bar 6 grok+copilot + both LLM checks passed). Next: non-author review of that green (copilot/cursor), then sign-off and ship. Flag `link-in-the-map` stays default-off.
+1. Card 166 part 2 GREEN is on origin (37888ac). Next: copilot non-author review (PICK copilot; launch row ctx-166-part2-q committed before the seat starts). Then sign-off and ship. Flag `link-in-the-map` stays default-off.
 2. A coach FAIL on product work stops the line. Process-rule coach findings go on the retro list (20:30). Do not open new process cards. Do not work 556/551/548.
 3. After every commit: cycle line, then `wake-coach.ps1 -Wait`. Push through Git Bash `.mob/records/push/push_main.sh`. MOB.md-only commits reset the stale counter; a commit that mixes MOB.md with other files still counts as non-MOB (`rev-list :(exclude)MOB.md`).
 4. **Rules:** Git Bash `push_main.sh`; no force-push; no `--no-verify`; stop Claude only with `claude stop <id>`; one facilitator, one coach; never write the local account name.
