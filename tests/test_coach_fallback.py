@@ -527,5 +527,47 @@ diff --git a/tests/test_coach_fallback.py b/tests/test_coach_fallback.py
             muse_out = next(r for r in rows if r.get("event") == "outcome" and r["seat"] == "muse")
             self.assertIn("FileNotFoundError", muse_out.get("reason") or "")
 
+    def test_brief_echo_of_verdict_template_is_not_usable(self):
+        # Given Muse JSON that only echoes the brief's "COACH VERDICT <PASS|WARN|FAIL>" template, then 429
+        echoed = (
+            'prompt":"end with COACH VERDICT. End with exactly: COACH VERDICT <PASS|WARN|FAIL> ids"}\n'
+            'API error 429: Subscription quota exhausted. (rate_limit_error)\n'
+        )
+        # When usability is judged
+        # Then it is not a coach audit (a real verdict is COACH VERDICT PASS|WARN|FAIL)
+        self.assertFalse(fb.coach_reply_usable(0, echoed))
+        self.assertTrue(fb.coach_reply_usable(0, "COACH VERDICT WARN fac-1750-ac350 open-FAILs=none\n"))
+
+    def test_muse_quota_stream_without_real_verdict_tries_next_candidate(self):
+        # Given Muse starts (no FileNotFoundError) but its JSON stream has only the brief echo and a 429
+        probes = {"muse": {"ok": True}, "codex": {"ok": True}}
+        launches = [{"seat": "codex", "ts": "2026-12-01T00:00:00Z"}]
+        muse_out = (
+            'prompt":"end with COACH VERDICT. End with exactly: COACH VERDICT <PASS|WARN|FAIL> <cycle ids>"}\n'
+            '{"payload":{"reason":"API error 429: Subscription quota exhausted. (rate_limit_error)"}}\n'
+            "run ended with Failed: API error 429\n"
+        )
+        def runner(argv, timeout, stdin_text=None):
+            if "muse" in str(argv[0]).lower():
+                return 0, muse_out, False
+            return 0, "COACH VERDICT PASS x open-FAILs=none", False
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "seat-use.jsonl"
+            brief = Path(td) / "brief.txt"
+            brief.write_text("audit", encoding="utf-8")
+            # When the fallback runs
+            result = fb.run_fallback(
+                probes, launches, facilitator_service="grok", coach_dir=td,
+                brief_file=str(brief), runner=runner, seat_use_path=path,
+                ts="2026-12-01T02:15:15Z", repo_dir=".",
+            )
+            rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+            # Then Muse is not reported as a successful coach; Codex is
+            self.assertEqual(0, result["exit"])
+            self.assertEqual("codex", result["service"])
+            outcomes = {(r["seat"], r.get("event"), r.get("outcome")) for r in rows}
+            self.assertIn(("muse", "outcome", "failed"), outcomes)
+            self.assertIn(("codex", "outcome", "success"), outcomes)
+
 
 if __name__ == "__main__": unittest.main()

@@ -526,16 +526,23 @@ def seat_launches(repo):
 
 
 def coach_reply_usable(rc, out):
-    """True when the candidate actually produced a coach audit, not a launcher miss."""
+    """True when the candidate produced a real COACH VERDICT PASS|WARN|FAIL, not a brief echo.
+
+    Muse JSON streams echo the wake brief, which contains the template
+    'COACH VERDICT <PASS|WARN|FAIL>'. That substring is not an audit (AC-352).
+    """
     text = out or ""
-    if "COACH VERDICT" in text:
+    stripped = text.replace("COACH VERDICT <PASS|WARN|FAIL>", "")
+    if re.search(r"COACH VERDICT (PASS|WARN|FAIL)\b", stripped):
         return True
     if rc not in (0, None) or not text.strip():
         return False
     low = text.lower()
     if "can't open file" in low or "no such file" in low:
         return False
-    return True
+    if "quota exhausted" in low or "rate_limit_error" in low:
+        return False
+    return False
 
 
 def run_fallback(probes, launches, facilitator_service, coach_dir, brief_file, runner=run_hard_timeout,

@@ -24,3 +24,9 @@
 - Push 492ad95 via Git Bash push_main.sh rc 0, 99s; origin/main = 492ad95.
 - This commit: no-refactor record, HANDOFF/latest refresh (AC-350), post-hoc RED on 7e914a2 (AC-351), cursor coach seat-use rows, push-log.
 - Next: cycle + wake this records commit, then 556 BLUE-1 if still no open FAIL.
+
+## After line 393 wake (Muse live start, then 429 false-success)
+
+- Muse started at 02:15:15Z (AC-349 start-path live; no FileNotFoundError). 228.3s then 429 quota exhausted. `coach_reply_usable` treated the brief echo as a verdict; last_audited_line stayed 392; cannot push 04b0943.
+- AC-352: TDD fix requiring a real `COACH VERDICT PASS|WARN|FAIL`; 429 without it tries the next candidate.
+- Next: commit AC-352, cycle, wake (usable coach must audit 393 and 394), push, then 556 BLUE-1.
