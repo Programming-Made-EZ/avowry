@@ -30,3 +30,10 @@
 - Muse started at 02:15:15Z (AC-349 start-path live; no FileNotFoundError). 228.3s then 429 quota exhausted. `coach_reply_usable` treated the brief echo as a verdict; last_audited_line stayed 392; cannot push 04b0943.
 - AC-352: TDD fix requiring a real `COACH VERDICT PASS|WARN|FAIL`; 429 without it tries the next candidate.
 - Next: commit AC-352, cycle, wake (usable coach must audit 393 and 394), push, then 556 BLUE-1.
+
+## AC-352 RED/GREEN and live Muse skip
+
+- Coach FAIL on 7f2bed0 (combined RED/GREEN). RED f49f345 tests-only (3 ERROR, script missing). GREEN 4786ca3 production-only. Coach 18:32 PT WARN open-FAILs=none; AC-352 resolved.
+- Live AC-352: Muse launched at 02:30:40Z, failed 5.4s without a verdict; Codex then succeeded 109.8s.
+- This commit: no-refactor of 4786ca3; HANDOFF/latest/MOB refresh (AC-353); coach seat-use rows.
+- Next after this wake+push: 556 BLUE-1 through D335.
