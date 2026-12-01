@@ -4,6 +4,7 @@ using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Avowry.Adapters.CSharp;
 using Avowry.Compiler;
 using Avowry.Compiler.Semantics;
@@ -46,7 +47,7 @@ try
 {
     var compiled = AvowryCompiler.Compile(File.ReadAllText(file), new CSharpProvider(flags), file);
     compiled.WriteTo(output);
-    WriteMap(compiled, output);
+    WriteMap(compiled, output, flags);
     return 0;
 }
 catch (CompilationFailedException exception)
@@ -55,11 +56,12 @@ catch (CompilationFailedException exception)
     return 1;
 }
 
-static void WriteMap(CompilationOutput output, string root)
+static void WriteMap(CompilationOutput output, string root, FeatureFlags flags)
 {
     if (output.Module is not { } module)
         throw new InvalidOperationException("The adapter did not return a module for the source map.");
-    var ordered = Records(output, module)
+    // Off maps omit template so existing map JSON stays unchanged (card 166 dual-path).
+    var ordered = Records(output, module, flags.IsEnabled(FeatureFlags.LinkInTheMap))
         .OrderBy(record => record.Kind, StringComparer.Ordinal)
         .ThenBy(record => record.Name, StringComparer.Ordinal)
         .ThenBy(record => record.Endpoint, StringComparer.Ordinal)
@@ -71,18 +73,20 @@ static void WriteMap(CompilationOutput output, string root)
     File.WriteAllText(Path.Combine(root, module.Name + ".avowrymap.json"), json, new UTF8Encoding(false));
 }
 
-static IEnumerable<MapRecord> Records(CompilationOutput output, ModuleModel module)
+static IEnumerable<MapRecord> Records(CompilationOutput output, ModuleModel module, bool on)
 {
     foreach (var endpoint in module.Endpoints)
     {
         var cs = output.EndpointFiles[endpoint.Name];
         var endpointSpec = endpoint.Specs.FirstOrDefault();
         yield return Record(
-            output, module, "endpoint", endpoint.Name, endpoint.Line, endpoint, null, endpointSpec, cs);
+            output, module, "endpoint", endpoint.Name, endpoint.Line, endpoint, null, endpointSpec, cs,
+            on ? output.EndpointTemplates[endpoint.Name] : null);
         foreach (var step in endpoint.Steps)
         {
             yield return Record(
-                output, module, "step", step.Source, step.Line, endpoint, step, SpecFor(endpoint, step), cs);
+                output, module, "step", step.Source, step.Line, endpoint, step, SpecFor(endpoint, step), cs,
+                on ? "" : null);
         }
     }
     foreach (var phrase in module.Avows)
@@ -94,7 +98,8 @@ static IEnumerable<MapRecord> Records(CompilationOutput output, ModuleModel modu
         yield return new MapRecord(
             StepId(AvowKind, phrase.Line, phrase.Template), AvowKind, phrase.Template, module.AvowFile,
             phrase.Line, owner?.Name ?? "", step?.Source ?? "", Lines(spec?.SourceSpan), cs,
-            output.AvowMethods[phrase.Key], Hash(output.Files[cs]));
+            output.AvowMethods[phrase.Key], Hash(output.Files[cs]),
+            on ? output.AvowTemplates[phrase.Key] : null);
     }
     foreach (var endpoint in module.Endpoints)
     {
@@ -109,7 +114,8 @@ static IEnumerable<MapRecord> Records(CompilationOutput output, ModuleModel modu
                     candidate => candidate.Outcome is FailsModel fails && fails.Code == failure);
                 var cs = output.EndpointFiles[endpoint.Name];
                 yield return Record(
-                    output, module, "failure", failure, declaration.Line, endpoint, failureStep, failureSpec, cs);
+                    output, module, "failure", failure, declaration.Line, endpoint, failureStep, failureSpec, cs,
+                    on ? "" : null);
             }
         }
     }
@@ -123,10 +129,11 @@ static bool StepFails(BoundStep step, string code) =>
 static MapLines Lines(SourceSpan? span) => new(span?.FirstLine ?? 0, span?.LastLine ?? 0);
 static MapRecord Record(
     CompilationOutput output, ModuleModel module, string kind, string name, int line, EndpointModel endpoint,
-    BoundStep? step, EndpointSpecModel? spec, string cs) =>
+    BoundStep? step, EndpointSpecModel? spec, string cs, string? template) =>
     new(
         StepId(kind, line, name, endpoint.Name), kind, name, module.AvowFile, line, endpoint.Name,
-        step?.Source ?? "", Lines(spec?.SourceSpan), cs, output.EndpointMethods[endpoint.Name], Hash(output.Files[cs]));
+        step?.Source ?? "", Lines(spec?.SourceSpan), cs, output.EndpointMethods[endpoint.Name], Hash(output.Files[cs]),
+        template);
 static string StepId(string kind, int line, string name, string endpoint = "") =>
     SourceMapIds.StepId(kind, line, name, endpoint);
 
@@ -308,6 +315,8 @@ static void Print(MapFile map, MapRecord record, string check)
     Console.WriteLine($"  spec: {record.SourceFile}:{record.SpecLines.First}-{record.SpecLines.Last}");
     Console.WriteLine($"  C#: {record.CsFile}  {record.CsMethod}");
     Console.WriteLine($"  build: {map.BuildId} ({check})");
+    if (!string.IsNullOrEmpty(record.Template))
+        Console.WriteLine($"  template {record.Template}");
 }
 
 static bool ParseTrace(string[] values, out string name, out string? path, out string? assemblyPath, out bool strict)
@@ -375,5 +384,7 @@ static bool ParseBuild(string[] values, out string file, out string output)
 sealed record MapFile(int SchemaVersion, string BuildId, IReadOnlyList<MapRecord> Records);
 sealed record MapRecord(
     string StepId, string Kind, string Name, string SourceFile, int Line, string Endpoint, string Step,
-    MapLines SpecLines, string CsFile, string CsMethod, string CsHash);
+    MapLines SpecLines, string CsFile, string CsMethod, string CsHash,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    string? Template = null);
 sealed record MapLines(int First, int Last);
