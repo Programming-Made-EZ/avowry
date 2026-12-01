@@ -105,5 +105,49 @@ class ContractCardTests(unittest.TestCase):
         self.assertIn("Observes", self.verdict(text))
 
 
+DIMENSIONS_ALL_NO = (
+    "- **Environment:** no\n"
+    "- **Scope:** no\n"
+    "- **Unknown:** no\n"
+    "- **Communication:** no\n"
+)
+
+
+class DimensionsOfDifficultyTests(unittest.TestCase):
+    """Owner ruling 2026-11-30 20:32 PT: Ready check refuses a missing ESUC answer and a yes with no fix."""
+
+    def verdict(self, extra):
+        with tempfile.TemporaryDirectory() as tmp:
+            personas = Path(tmp) / "PERSONAS.md"
+            personas.write_text(PERSONAS, encoding="utf-8")
+            path = Path(tmp) / "166-x.md"
+            path.write_text(
+                card("As Ari, I want a phrase to compile, so that I can see it work in one attempt.") + extra,
+                encoding="utf-8",
+            )
+            return check.check_card(path, check.persona_names(personas))
+
+    def test_a_card_missing_a_dimensions_answer_is_refused(self):
+        extra = (
+            "\n- **Environment:** no\n"
+            "- **Scope:** no\n"
+            "- **Unknown:** no\n"
+        )
+        found = self.verdict(extra)
+        self.assertIsNotNone(found)
+        self.assertIn("Communication", found)
+
+    def test_a_yes_with_no_fix_is_refused(self):
+        extra = "\n" + DIMENSIONS_ALL_NO.replace(
+            "- **Environment:** no\n",
+            "- **Environment:** yes\n",
+        )
+        found = self.verdict(extra)
+        self.assertIsNotNone(found)
+        joined = found.lower()
+        self.assertTrue("mitigation" in joined or "fix" in joined, found)
+
+
 if __name__ == "__main__":
     unittest.main()
+

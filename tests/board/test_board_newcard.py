@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -142,6 +143,28 @@ class NewCardTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 new_card.new_card(fake, self.draft(tmp, text=bad), dry_run=False, sleep=lambda s: None)
         self.assertEqual(fake.mutating(), [])
+
+    def test_a_draft_missing_a_dimensions_answer_is_refused(self):
+        fake = FakeGH()
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError) as ctx:
+                new_card.new_card(fake, self.draft(tmp), dry_run=True, sleep=lambda s: None)
+        self.assertEqual(fake.mutating(), [])
+        self.assertRegex(str(ctx.exception), r"Environment|Scope|Unknown|Communication|dimension", flags=re.I)
+
+    def test_a_draft_with_a_yes_and_no_fix_is_refused(self):
+        fake = FakeGH()
+        yes_no_fix = DRAFT + (
+            "\n- **Environment:** yes\n"
+            "- **Scope:** no\n"
+            "- **Unknown:** no\n"
+            "- **Communication:** no\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError) as ctx:
+                new_card.new_card(fake, self.draft(tmp, text=yes_no_fix), dry_run=True, sleep=lambda s: None)
+        self.assertEqual(fake.mutating(), [])
+        self.assertRegex(str(ctx.exception), r"mitigation|fix", flags=re.I)
 
     def test_no_delete_and_the_wrong_repo_is_refused(self):
         fake = FakeGH()
