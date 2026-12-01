@@ -1,11 +1,17 @@
-# Facilitator handoff (grok one-shot, Dispatch 21:55 PT 2026-11-30)
+# Facilitator handoff (grok one-shot, Dispatch 06:55 PT 2026-12-01)
 
-- **Seat:** grok grok-4.6, ctx-fac-grok-20261130-2155. Picker PICK copilot; Dispatch override to grok (copilot has no proven facilitator launch path on this machine yet; rotation fairness is a retro item).
+- **Seat:** grok grok-4.6, ctx-fac-grok-20261201-0655. Picker PICK grok (copilot and cursor also eligible).
 - **Owner standing rules (live call 20:24-20:32 PT, inbox 20:30/20:31/20:32):** product only during sprints; process-change ideas and process-rule coach findings wait for the retrospective; process work only if strictly required to unblock product already in flight, and then only that minimal unblock. Retros cover product, team, organization and individual; only product items go on the product board. ESUC Dimensions of Difficulty on every story: on origin.
-- **HEAD at this handoff:** 08fb6c6 on origin.
+- **Previous run:** ctx-fac-grok-20261130-2155 ended success at 00:11 PT. HEAD 87518a6 on origin. Idle gap 00:11-06:55 PT.
+- **HEAD at this handoff:** 87518a6 on origin. Launch commit of this seat follows.
 - **Product next:** card 166 (In Progress). Generator slice, copilot CHANGES, and map/trace slice are on main behind default-off flag `link-in-the-map`. Remaining 166 work is still owed.
 
-## Landed this run (on origin)
+## Leftover at pickup (committed with this launch)
+
+- Coach seat-use and push-log for 87518a6 (cursor coach 08:12:06Z-08:13:42Z, 96.4 s; push start 08:13:49Z end 08:15:24Z, 95 s, rc 0). Writer: ctx-fac-grok-20261130-2155 after its last commit.
+- Five untracked `.mob/records/176/main-checkout-before-*.txt` from 2026-11-07. Writer: card 176 facilitator, isolation snapshots of main HEAD before each writing seat. Card 176 is Done. Record: `.mob/records/176/isolation-snapshots.md`.
+
+## Landed on origin (previous run)
 
 - ESUC GREEN 0557acb non-author review: copilot CHANGES; finding 3 adopted (end-anchored mitigation forms). RED 2903362, GREEN e019698.
 - Flag `link-in-the-map` (D136): `docs/FLAGS.md`, `FeatureFlags`, CLI `--enable` / `AVOWRY_FEATURES` through that class.
