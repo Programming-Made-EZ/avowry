@@ -1,0 +1,7 @@
+# grok, ctx-556-BLUE-1-grok
+BLUE-1 (criterion 1 only): **no refactor**. Change no file. Stage nothing (`git add` nothing; do not commit).
+
+Reason to record in your reply: C1’s new code in `scripts/mob_process.py` is already the least change that makes `test_interrupting_card_passes_against_record_before_interrupted_card` pass — the key check admits one optional integer `"interrupts"`, and the order line is `previous_record(interrupted if interrupted is not None else card, record_commits, commit_order)`. `previous_record` itself is unchanged. A helper, a rewrite of `allowed_keys`, or hoisting that call would not clarify C1 and would risk C2’s exact predates line and C3’s false-interrupt line. The evidence-loop `record.get("interrupts")` is C1’s read at the call site; the earlier get is C3’s FIX-3 block, not C1 debt. Do not edit `tests/test_mob_process_556.py`.
+
+Run: `python -m unittest tests.test_mob_process tests.test_mob_process_551_behaviour tests.test_mob_process_556`
+Show: the three modules OK; end with those OK lines, this no-refactor reason, and `date -u`.

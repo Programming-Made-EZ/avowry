@@ -1,0 +1,6 @@
+navigator rc=0 dur=224 attempt=worktree-isolated (spawn_subagent isolation=worktree)
+driver rc=0 dur=189
+ 0 files changed (no refactor)
+observer1 rc=0 dur=20
+observer2 rc=0 dur=42
+facilitator unittest: 94 tests OK in 138.484s

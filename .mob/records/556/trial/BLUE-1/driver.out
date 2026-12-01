@@ -1,0 +1,9 @@
+copilot, ctx-556-BLUE-1-copilot
+
+
+tests.test_mob_process OK
+tests.test_mob_process_551_behaviour OK
+tests.test_mob_process_556 OK
+no refactor: C1’s new code is already the least change that passes the interrupt behavior; further refactoring would risk C2/C3.
+2026-12-01T03:25:21.1908287Z
+
