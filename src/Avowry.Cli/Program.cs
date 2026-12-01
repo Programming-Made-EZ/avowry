@@ -26,7 +26,8 @@ if (args is ["--version"])
 }
 if (args.Length > 0 && args[0] == "trace")
     return Trace(args[1..]);
-if (!ParseBuild(args, out var file, out var output))
+var flags = FeatureFlags.FromEnvironmentAndArgs(args);
+if (!ParseBuild(FeatureFlags.WithoutEnable(args), out var file, out var output))
 {
     Console.Error.WriteLine(Usage);
     return 2;
@@ -43,7 +44,7 @@ if (!string.Equals(Path.GetExtension(file), ".avowry", StringComparison.OrdinalI
 }
 try
 {
-    var compiled = AvowryCompiler.Compile(File.ReadAllText(file), new CSharpProvider(), file);
+    var compiled = AvowryCompiler.Compile(File.ReadAllText(file), new CSharpProvider(flags), file);
     compiled.WriteTo(output);
     WriteMap(compiled, output);
     return 0;
