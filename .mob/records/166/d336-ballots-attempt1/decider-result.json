@@ -1,0 +1,241 @@
+{
+  "result": "failed",
+  "prompt_sha": "85c3c9b091f0479f14c8f14a97128981e2270d25ba5b374a7700a41e4c61283e",
+  "probe": {
+    "taken_at": "2026-12-01T17:27:46.830266Z",
+    "results": {
+      "claude": {
+        "ok": false,
+        "evidence": "You've hit your weekly limit \u00b7 resets 10pm (America/Los_Angeles)"
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026:\u001b[0m\u001b[0m You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Dec 5th, 2026 11:55 AM."
+      },
+      "copilot": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": false,
+        "evidence": "\u2026gh) Gemini 4 Hydrogen (Medium) Gemini 4 Hydrogen (Low) Claude Opus 5.5 (Low) Claude Opus 5.5 (Medium) Claude Opus 5.5 (High) Claude Sonnet 5.5 (Low) Claude Sonnet 5.5 (Medium) Claude Sonnet 5.5 (High)"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026lag agent loop failed: model failed: API error 429 [request_id=1c331df4-e7d3-4f84-bc67-3ee2fc5c6d72]: Subscription quota exhausted. Your usage window resets at 2026-12-07T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "none",
+      "reason": "could not clone: error: unable to create file board/523-the-retro-pick-checker-s-untested-rules-are-pinned-the-reuse-of-the-older-checker",
+      "reply": "",
+      "attempts": 0,
+      "wrote_files": false,
+      "model": "copilot",
+      "structured_launch": false,
+      "duration_s": 192.64839620003477,
+      "role": "architect",
+      "seat": "copilot",
+      "model_reported": "",
+      "cite_ok": false,
+      "counted": false,
+      "probe_taken_at": "2026-12-01T17:27:46.830266Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5371
+    },
+    "coach": {
+      "vote": "none",
+      "reason": "no vote in the reply",
+      "reply": "I'll verify the proposal against the repo (read-only) before voting.I'll check the freeze hashes, bound docs, and standing Deciders next.HEAD is a voter scratch commit; I'll check hashes and the standing Deciders against that.\n",
+      "attempts": 2,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "no vote in the reply"
+        },
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "no vote in the reply"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 239.39555730001302,
+      "role": "coach",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": false,
+      "counted": false,
+      "probe_taken_at": "2026-12-01T17:27:46.830266Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5372
+    },
+    "dev": {
+      "vote": "Yes",
+      "reason": "The working GRAMMAR and CHEATSHEET bytes match the proposal's old hashes, the listed edits match card 166 criterion 2 and R166-3 M6, and swapping Bar 6 to grok plus copilot while Codex is quota-blocked keeps the bar enforced without changin",
+      "reply": "Yes. The working GRAMMAR and CHEATSHEET bytes match the proposal\u2019s old hashes, the listed edits match card 166 criterion 2 and R166-3 M6, and swapping Bar 6 to grok plus copilot while Codex is quota-blocked keeps the bar enforced without changing agreement text.\n\nCITE: bar 6 stays unsuspended; the two evidence files that count after this freeze are `docs/usable-v1/llm-check-grok.json` and `docs/usable-v1/llm-check-copilot.json`\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "cursor",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "The working GRAMMAR and CHEATSHEET bytes match the proposal's old hashes, the listed edits match card 166 criterion 2 and R166-3 M6, and swapping Bar 6 to grok plus copilot while Codex is quota-blocked keeps the bar enforced without changin"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 251.42570580000756,
+      "role": "dev",
+      "seat": "cursor",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-12-01T17:27:46.830266Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5373
+    },
+    "qa": {
+      "vote": "none",
+      "reason": "could not clone: error: unable to create file board/523-the-retro-pick-checker-s-untested-rules-are-pinned-the-reuse-of-the-older-checker",
+      "reply": "",
+      "attempts": 0,
+      "wrote_files": false,
+      "model": "copilot",
+      "structured_launch": false,
+      "duration_s": 191.55845110001974,
+      "role": "qa",
+      "seat": "copilot",
+      "model_reported": "",
+      "cite_ok": false,
+      "counted": false,
+      "probe_taken_at": "2026-12-01T17:27:46.830266Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5374
+    },
+    "auditlens": {
+      "vote": "none",
+      "reason": "no vote in the reply",
+      "reply": "I'll verify the proposal against the repo and standing rules before casting a vote, reading only and running git commands that don't change anything.I'll check HEAD, hashes, standing decisions, and the bound pages against the proposal.HEAD is later than the cited 14f636e. I\u2019ll hash the bound files, read D238/D285, and check the pages the freeze covers.\n",
+      "attempts": 2,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "no vote in the reply"
+        },
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "no vote in the reply"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 235.59573330002604,
+      "role": "auditlens",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": false,
+      "counted": false,
+      "probe_taken_at": "2026-12-01T17:27:46.830266Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5375
+    },
+    "decider": {
+      "vote": "Yes",
+      "reason": "CITE: so that the LLM-customer check runs against those bytes.",
+      "reply": "Yes\n\nCITE: so that the LLM-customer check runs against those bytes.\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "cursor",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: so that the LLM-customer check runs against those bytes."
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 230.82183189998614,
+      "role": "decider",
+      "seat": "cursor",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-12-01T17:27:46.830266Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5376
+    }
+  },
+  "counted_seats": [
+    "dev",
+    "decider"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "f62def65e0735d9835b2fdc47049603eeead0971",
+  "head_end": "f62def65e0735d9835b2fdc47049603eeead0971",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "none",
+      "coach": "none",
+      "dev": "Yes",
+      "qa": "none",
+      "auditlens": "none",
+      "decider": "Yes"
+    },
+    "counts": {
+      "Yes": 2
+    }
+  },
+  "absent": []
+}

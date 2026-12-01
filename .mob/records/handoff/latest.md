@@ -30,7 +30,7 @@
 
 ## Pick up here
 
-1. Card 166 part 2: D336 proposal is on origin at 42405ff. AC-099 probe 2026-12-01T17:19:45Z; picker PICK copilot,grok,cursor,copilot,grok,cursor (roles architect=copilot,coach=grok,dev=cursor,qa=copilot,auditlens=grok,decider=cursor). After this commit is on origin: run `decider.py --proposal-file .mob/records/166/refreeze-proposal-d336.md --roles architect=copilot,coach=grok,dev=cursor,qa=copilot,auditlens=grok,decider=cursor`. Do not edit GRAMMAR.md or the cheat sheet until D336 is adopted.
+1. Card 166 part 2: D336 adopted (4 counted Yes: architect copilot, qa copilot, dev cursor, decider cursor; grok coach/auditlens no vote in the reply, not counted). Next: red tests that GRAMMAR.md and the cheat sheet describe the source map and `avowry trace` and drop `AvowAttribute` from AV341; then one green matching the content plan; then grok+copilot LLM checks. Do not edit the bound pages until that red is committed.
 2. A coach FAIL on product work stops the line. Process-rule coach findings go on the retro list (20:30). Do not open new process cards. Do not work 556/551/548.
 3. After every commit: cycle line, then `wake-coach.ps1 -Wait`. Push through Git Bash `.mob/records/push/push_main.sh`. MOB.md-only commits reset the stale counter; a commit that mixes MOB.md with other files still counts as non-MOB (`rev-list :(exclude)MOB.md`).
 4. **Rules:** Git Bash `push_main.sh`; no force-push; no `--no-verify`; stop Claude only with `claude stop <id>`; one facilitator, one coach; never write the local account name.

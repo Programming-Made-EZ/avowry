@@ -1,0 +1,272 @@
+{
+  "result": "passed",
+  "prompt_sha": "85c3c9b091f0479f14c8f14a97128981e2270d25ba5b374a7700a41e4c61283e",
+  "probe": {
+    "taken_at": "2026-12-01T17:37:42.438490Z",
+    "results": {
+      "claude": {
+        "ok": false,
+        "evidence": "You've hit your weekly limit \u00b7 resets 10pm (America/Los_Angeles)"
+      },
+      "codex": {
+        "ok": false,
+        "evidence": "\u2026:\u001b[0m\u001b[0m You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Dec 5th, 2026 11:55 AM."
+      },
+      "copilot": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "grok": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "agy": {
+        "ok": false,
+        "evidence": "\u2026gh) Gemini 4 Hydrogen (Medium) Gemini 4 Hydrogen (Low) Claude Opus 5.5 (Low) Claude Opus 5.5 (Medium) Claude Opus 5.5 (High) Claude Sonnet 5.5 (Low) Claude Sonnet 5.5 (Medium) Claude Sonnet 5.5 (High)"
+      },
+      "muse": {
+        "ok": false,
+        "evidence": "\u2026lag agent loop failed: model failed: API error 429 [request_id=6210dc7f-4348-4c1d-b578-de0d6b06c663]: Subscription quota exhausted. Your usage window resets at 2026-12-07T00:00:00Z. (rate_limit_error)"
+      },
+      "cursor": {
+        "ok": true,
+        "evidence": "OK"
+      },
+      "qwen": {
+        "ok": true,
+        "evidence": "OK (probe-only: server and model files present, gate idle, no other local model loaded; the model was NOT loaded)"
+      }
+    }
+  },
+  "votes": {
+    "architect": {
+      "vote": "Yes",
+      "reason": "CITE: D72 and D127 (a re-freeze in",
+      "reply": "Yes\n\nCITE: D72 and D127 (a re-freeze in\n\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "copilot",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: D72 and D127 (a re-freeze in"
+        }
+      ],
+      "command_scan": {
+        "status": "no command source",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 233.1296563000069,
+      "role": "architect",
+      "seat": "copilot",
+      "model_reported": "auto",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-12-01T17:37:42.438490Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5383
+    },
+    "coach": {
+      "vote": "none",
+      "reason": "no vote in the reply",
+      "reply": "I'll verify the proposal against the repo and standing rules, then vote. No files will be changed.I'll read the standing Deciders and the bound pages, then recompute the hashes.\n",
+      "attempts": 2,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "no vote in the reply"
+        },
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "no vote in the reply"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 178.49901860003592,
+      "role": "coach",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": false,
+      "counted": false,
+      "probe_taken_at": "2026-12-01T17:37:42.438490Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5384
+    },
+    "dev": {
+      "vote": "Yes",
+      "reason": "The working tree still matches the proposal's facts (compilation-pipeline `[Avow]` wording, `AvowAttribute` on AV341, cheat-sheet 'No `else`: plain call.', Bar 6 gating codex and grok only), and the content plan matches TRACEABILITY.md and ",
+      "reply": "Yes. The working tree still matches the proposal\u2019s facts (compilation-pipeline `[Avow]` wording, `AvowAttribute` on AV341, cheat-sheet \u201cNo `else`: plain call.\u201d, Bar 6 gating codex and grok only), and the content plan matches TRACEABILITY.md and default-off `link-in-the-map` without contradicting unchanged generated C# until Done. Seating Bar 6 on grok and copilot while Codex is quota-reached keeps D285\u2019s unsuspended bar and a clear freeze window through `refreeze-166`.\n\nCITE: nothing else edits the seven bound content files\n",
+      "attempts": 2,
+      "wrote_files": false,
+      "model": "cursor",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "\u2026; updating `GRAMMAR.md` and `CHEATSHEET.md` under D72/D127 and gating Bar 6 on grok and copilot while Codex is quota-blocked is consistent with D111, D285, and the stated expected outcome. CITE: adopt this re-freeze of D72 and D127 for card 166 part 2, including the Bar 6 seating while Codex is out.",
+          "reason": "read as a usage-limit notice: \u2026; updating `GRAMMAR.md` and `CHEATSHEET.md` under D72/D127 and gating Bar 6 on grok and copilot while Codex is quota-blocked is consistent with D111, D285, and the stated expected outcome. CITE: adopt this re-freeze of D72 and D127 for card 166 part 2, including the Bar 6 seating while Codex is out."
+        },
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "The working tree still matches the proposal's facts (compilation-pipeline `[Avow]` wording, `AvowAttribute` on AV341, cheat-sheet 'No `else`: plain call.', Bar 6 gating codex and grok only), and the content plan matches TRACEABILITY.md and "
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 197.77611470001284,
+      "role": "dev",
+      "seat": "cursor",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-12-01T17:37:42.438490Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5385
+    },
+    "qa": {
+      "vote": "Yes",
+      "reason": "CITE: source map and `avowry trace` instead",
+      "reply": "Yes\n\nCITE: source map and `avowry trace` instead\n\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "copilot",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: source map and `avowry trace` instead"
+        }
+      ],
+      "command_scan": {
+        "status": "no command source",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 233.12751469999785,
+      "role": "qa",
+      "seat": "copilot",
+      "model_reported": "auto",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-12-01T17:37:42.438490Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5386
+    },
+    "auditlens": {
+      "vote": "none",
+      "reason": "no vote in the reply",
+      "reply": "I'll verify the standing rules, hashes, and bound-page text against the proposal before casting a vote.I'll check HEAD, the bound-file hashes, and the standing decisions next.HEAD is later than the proposal\u2019s `14f636e`. I\u2019ll hash the bound files and read D285, D238, and card 166 against that.\n",
+      "attempts": 2,
+      "wrote_files": false,
+      "model": "grok",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "no vote in the reply"
+        },
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "no vote in the reply"
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 183.61323020001873,
+      "role": "auditlens",
+      "seat": "grok",
+      "model_reported": "grok-4.6",
+      "cite_ok": false,
+      "counted": false,
+      "probe_taken_at": "2026-12-01T17:37:42.438490Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5387
+    },
+    "decider": {
+      "vote": "Yes",
+      "reason": "CITE: adopt this re-freeze of D72 and D127 for card 166 part 2, including the Bar 6 seating while Codex is out.",
+      "reply": "Yes\n\nCITE: adopt this re-freeze of D72 and D127 for card 166 part 2, including the Bar 6 seating while Codex is out.\n",
+      "attempts": 1,
+      "wrote_files": false,
+      "model": "cursor",
+      "structured_launch": true,
+      "attempt_log": [
+        {
+          "rc": 0,
+          "failure_excerpt": "",
+          "reason": "CITE: adopt this re-freeze of D72 and D127 for card 166 part 2, including the Bar 6 seating while Codex is out."
+        }
+      ],
+      "command_scan": {
+        "status": "unscanned",
+        "commands": 0,
+        "findings": []
+      },
+      "duration_s": 178.2232468999573,
+      "role": "decider",
+      "seat": "cursor",
+      "model_reported": "default",
+      "cite_ok": true,
+      "counted": true,
+      "probe_taken_at": "2026-12-01T17:37:42.438490Z",
+      "probe_ok": true,
+      "probe_evidence": "OK",
+      "line_index": 5388
+    }
+  },
+  "counted_seats": [
+    "architect",
+    "dev",
+    "qa",
+    "decider"
+  ],
+  "violations": [],
+  "integrity": {
+    "ok": true,
+    "changes": []
+  },
+  "head_start": "f62def65e0735d9835b2fdc47049603eeead0971",
+  "head_end": "f62def65e0735d9835b2fdc47049603eeead0971",
+  "voters": "roles",
+  "tally": {
+    "by_role": {
+      "architect": "Yes",
+      "coach": "none",
+      "dev": "Yes",
+      "qa": "Yes",
+      "auditlens": "none",
+      "decider": "Yes"
+    },
+    "counts": {
+      "Yes": 4
+    }
+  },
+  "absent": []
+}
