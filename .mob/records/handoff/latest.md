@@ -30,7 +30,7 @@
 
 ## Pick up here
 
-1. Card 166 part 2: GRAMMAR.md / cheat-sheet re-freeze and LLM check, behind the same product-only rules. Re-freeze Decider first. LLM check with a seat that has quota (codex out until Dec 5 11:55 AM).
+1. Card 166 part 2: D336 re-freeze proposal is committed (this commit; AC-126). After the coach verdict on this line: AC-099 fresh probe, LRU-pick three eligible voters (grok, copilot, cursor), launch rows, then `decider.py --proposal-file .mob/records/166/refreeze-proposal-d336.md`. Do not edit GRAMMAR.md or the cheat sheet until D336 is adopted.
 2. A coach FAIL on product work stops the line. Process-rule coach findings go on the retro list (20:30). Do not open new process cards. Do not work 556/551/548.
 3. After every commit: cycle line, then `wake-coach.ps1 -Wait`. Push through Git Bash `.mob/records/push/push_main.sh`. MOB.md-only commits reset the stale counter; a commit that mixes MOB.md with other files still counts as non-MOB (`rev-list :(exclude)MOB.md`).
 4. **Rules:** Git Bash `push_main.sh`; no force-push; no `--no-verify`; stop Claude only with `claude stop <id>`; one facilitator, one coach; never write the local account name.
