@@ -1,0 +1,12 @@
+claude   last=2026-11-30T06:18 launches= 903 probe=2026-12-01T17:19:45 not eligible: probe unavailable; excluded on the command line
+qwen     last=2026-11-30T21:06 launches= 146 probe=2026-12-01T17:19:47 not eligible: excluded on the command line
+agy      last=2026-11-30T22:47 launches= 511 probe=2026-12-01T17:19:45 not eligible: probe unavailable; excluded on the command line
+muse     last=2026-12-01T02:30 launches= 137 probe=2026-12-01T17:19:45 not eligible: probe quota-reached; excluded on the command line
+codex    last=2026-12-01T04:52 launches= 271 probe=2026-12-01T17:19:45 not eligible: probe quota-reached; excluded on the command line
+copilot  last=2026-12-01T15:52 launches= 587 probe=2026-12-01T17:19:45 ELIGIBLE
+grok     last=2026-12-01T16:59 launches= 479 probe=2026-12-01T17:19:45 ELIGIBLE
+cursor   last=2026-12-01T17:13 launches= 303 probe=2026-12-01T17:19:45 ELIGIBLE
+PICK copilot,grok,cursor,copilot,grok,cursor
+roles architect=copilot,coach=grok,dev=cursor,qa=copilot,auditlens=grok,decider=cursor
+exclude claude (weekly limit until Dec 1 10 PM PT), qwen (D332 memory peak), agy (delete guard not enforced), codex (no write seats until card 305; quota reached until Dec 5 11:55 AM), muse (quota-reached)
+probe .mob/records/probes/2026-12-01.jsonl taken_at 2026-12-01T17:19:45Z head 42405ff (AC-099 after 166-d336-proposal verdict)
