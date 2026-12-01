@@ -311,6 +311,66 @@ public class LinkInTheMap166
         Assert.DoesNotContain("[Avow(", generated, StringComparison.Ordinal);
     }
 
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-3")]
+    [Trait("Flag", "link-in-the-map")]
+    [Trait("State", "Off")]
+    public void Off_tasks_golden_and_orders_reference_still_carry_the_old_comment_shape()
+    {
+        // Pin: default Off goldens stay Off-shaped. Do not re-record them as On.
+        var golden = File.ReadAllText(RepoPaths.Find("tests", "Avowry.Acceptance.Tests", "TasksDemoGeneratedCsharp.golden"));
+        Assert.Contains(".avowry", golden, StringComparison.Ordinal);
+        Assert.Contains("native csharp", golden, StringComparison.Ordinal);
+        Assert.Contains("// When handled", golden, StringComparison.Ordinal);
+
+        var reference = File.ReadAllText(RepoPaths.Find("reference", "csharp", "Orders.Specs", "CreateOrderSpecs.cs"));
+        Assert.Contains(".avowry", reference, StringComparison.Ordinal);
+        Assert.Contains("// When handled", reference, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-3")]
+    [Trait("Flag", "link-in-the-map")]
+    [Trait("State", "On")]
+    public void On_tasks_demo_generated_csharp_has_no_source_file_or_step_copy_comments()
+    {
+        // Given the Tasks demo compiled with link-in-the-map on
+        var source = File.ReadAllText(RepoPaths.Find("demo", "tasks", "Tasks.avowry"));
+        var flags = FeatureFlags.Enable(FeatureFlags.LinkInTheMap);
+        var output = AvowryCompiler.Compile(source, new CSharpProvider(flags), "Tasks.avowry");
+        var generated = string.Join("\n", output.Files.Where(file => file.Key.EndsWith(".cs", StringComparison.Ordinal)).Select(file => file.Value));
+
+        // Then D285 comment verdicts hold on the demo (headers lose source names; no step-copy comments)
+        Assert.DoesNotContain(".avowry", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain("native csharp", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain("// When handled", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain("// Given", generated, StringComparison.Ordinal);
+        Assert.Contains("// Emitted by the Avowry C# provider.", generated, StringComparison.Ordinal);
+        Assert.Contains("Generated code; do not edit.", generated, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-3")]
+    [Trait("Flag", "link-in-the-map")]
+    [Trait("State", "On")]
+    public void On_orders_fixture_generated_csharp_has_no_source_file_or_step_copy_comments()
+    {
+        // Given the orders fixture compiled with link-in-the-map on
+        var source = File.ReadAllText(RepoPaths.Find("tests", "Avowry.Acceptance.Tests", "Fixtures", "orders.avowry"));
+        var flags = FeatureFlags.Enable(FeatureFlags.LinkInTheMap);
+        var output = AvowryCompiler.Compile(source, new CSharpProvider(flags), "orders.avowry");
+        var generated = string.Join("\n", output.Files.Where(file => file.Key.EndsWith(".cs", StringComparison.Ordinal)).Select(file => file.Value));
+
+        // Then D285 comment verdicts hold on orders (the Off reference/csharp stays Off-shaped)
+        Assert.DoesNotContain(".avowry", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain("native csharp", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain("// When handled", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain("// Given", generated, StringComparison.Ordinal);
+    }
+
     private static CompilationOutput Compile(bool on)
     {
         var flags = on ? FeatureFlags.Enable(FeatureFlags.LinkInTheMap) : FeatureFlags.None;
