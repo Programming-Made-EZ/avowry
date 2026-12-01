@@ -23,3 +23,9 @@
 
 1. Non-author review of ESUC GREEN 0557acb (facilitator-authored; owed before or with the first 166 product commit).
 2. Card 166 product: land parts 1 and 3 from `card-166` / `wt-166` at ee5416d onto current main, test-first, default-off flag, non-author review. Then part 2 (GRAMMAR.md / cheat sheet re-freeze and LLM check).
+
+## Ended (2026-12-01T07:21:15Z)
+
+- Outcome: success. Duration 5095 s (launch 2026-12-01T05:56:20Z to 2026-12-01T07:21:15Z). HEAD b3ed07b on origin.
+- ESUC 0557acb copilot review done; finding 3 adopted (e019698). Card 166 first generator slice on main behind `link-in-the-map` (0496bf5 / a61148e / 5231138 / b3ed07b). Copilot CHANGES on the first GREEN adopted.
+- Remaining 166: map template field, trace, bench scorer, goldens/reference, part 2. NEXT FACILITATOR NEEDED inbox line names that work.
