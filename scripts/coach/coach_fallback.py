@@ -197,11 +197,37 @@ def later_cycles(coach_dir):
     return last, rows
 
 
-def build_fallback_brief(coach_dir, head_sha=""):
+def read_git_refs(repo):
+    """HEAD and origin/main from separate git rev-parse calls (AC-346)."""
+    def rev(name):
+        try:
+            return subprocess.check_output(
+                ["git", "-C", repo, "rev-parse", name], text=True, timeout=30
+            ).strip()
+        except (OSError, subprocess.SubprocessError):
+            return ""
+    return rev("HEAD"), rev("origin/main")
+
+
+def ref_clause(head_sha="", origin_sha=""):
+    """Git ref sentence for the wake brief. Equal only when both shas match."""
+    if head_sha and origin_sha:
+        if head_sha == origin_sha:
+            return f"HEAD = origin/main = {head_sha}. "
+        return f"HEAD = {head_sha}. origin/main = {origin_sha}. "
+    if head_sha:
+        return f"HEAD = {head_sha}. "
+    if origin_sha:
+        return f"origin/main = {origin_sha}. "
+    return ""
+
+
+def build_fallback_brief(coach_dir, head_sha="", origin_sha=""):
     """Wake brief from live state.json + cycles.jsonl, never a frozen cycle list.
 
     Live 12:51 PT: a stale wake-message.txt asked Codex to re-audit lines 359-365,
     so the reply re-emitted the 12:18 latest.md and last-match rewound line 367.
+    AC-346: never write HEAD = origin/main unless both refs were read and match.
     """
     last, rows = later_cycles(coach_dir)
     if rows:
@@ -218,7 +244,7 @@ def build_fallback_brief(coach_dir, head_sha=""):
             f"state.json last_audited_line is {last} and cycles.jsonl has no later line. "
             "Re-check every open finding and the inbox; write the heartbeat."
         )
-    head = f"HEAD = origin/main = {head_sha}. " if head_sha else ""
+    head = ref_clause(head_sha, origin_sha)
     return (
         "audit new cycles: you are the fallback Avowry coach (card 548, D330 (b)) on a "
         "non-Claude service while Claude is on its weekly limit until Dec 1 10 PM PT. "
@@ -537,14 +563,11 @@ def main(argv=None):
         print("coach fallback: model-specific limit; wake-coach.ps1 tries claude-sonnet-5-5 first (not a FAIL)"); return 3
     brief = a.brief_file or str(Path(a.coach_dir) / "wake-message.txt")
     if not a.brief_file:
-        head = ""
-        try:
-            head = subprocess.check_output(
-                ["git", "-C", a.repo, "rev-parse", "HEAD"], text=True, timeout=30
-            ).strip()
-        except (OSError, subprocess.SubprocessError):
-            head = ""
-        Path(brief).write_text(build_fallback_brief(a.coach_dir, head_sha=head), encoding="utf-8")
+        head, origin = read_git_refs(a.repo)
+        Path(brief).write_text(
+            build_fallback_brief(a.coach_dir, head_sha=head, origin_sha=origin),
+            encoding="utf-8",
+        )
     result = run_fallback(latest_probes(a.repo), seat_launches(a.repo), a.facilitator_service or None,
                           a.coach_dir, brief, timeout_s=a.timeout,
                           seat_use_path=Path(a.repo) / ".mob/records/seat-use.jsonl",
