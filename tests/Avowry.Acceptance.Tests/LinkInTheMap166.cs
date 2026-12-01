@@ -285,6 +285,32 @@ public class LinkInTheMap166
         Assert.Contains("\"template\"", bench, StringComparison.Ordinal);
     }
 
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-1")]
+    [Trait("Flag", "link-in-the-map")]
+    [Trait("State", "On")]
+    public void On_a_type_named_AvowAttribute_is_not_reserved()
+    {
+        // Pin of a61148e: On skips AvowAttribute in RequireNoReservedNames. Author's record is generated.
+        const string source = """
+            module M
+
+            type AvowAttribute
+              n: Int
+
+            avow to "ping {n: Int}"
+              native csharp
+                return;
+            """;
+        var flags = FeatureFlags.Enable(FeatureFlags.LinkInTheMap);
+        var output = AvowryCompiler.Compile(source, new CSharpProvider(flags), "M.avowry");
+        var generated = string.Join("\n", output.Files.Values);
+
+        Assert.Contains("record AvowAttribute", generated, StringComparison.Ordinal);
+        Assert.DoesNotContain("[Avow(", generated, StringComparison.Ordinal);
+    }
+
     private static CompilationOutput Compile(bool on)
     {
         var flags = on ? FeatureFlags.Enable(FeatureFlags.LinkInTheMap) : FeatureFlags.None;

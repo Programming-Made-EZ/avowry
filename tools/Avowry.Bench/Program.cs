@@ -844,7 +844,9 @@ static async Task<BenchmarkScore> ScoreExecuted(string source, BenchmarkTask tas
     CompilationOutput output;
     try
     {
-        output = AvowryCompiler.Compile(source, new CSharpProvider());
+        // Dual-path (card 166): Off still emits AvowAttribute; On fills template maps. AVOWRY_FEATURES / default-off.
+        var flags = FeatureFlags.FromEnvironmentAndArgs([]);
+        output = AvowryCompiler.Compile(source, new CSharpProvider(flags));
     }
     catch (CompilationFailedException exception)
     {
@@ -876,12 +878,17 @@ static async Task<BenchmarkScore> ScoreExecuted(string source, BenchmarkTask tas
 
     var generated = Path.Combine(scratchDirectory, $"attempt-{attempt}", "generated");
     output.WriteTo(generated);
+    var linkInTheMap = output.EndpointTemplates.Count > 0;
+    WriteScorerMap(output, generated, linkInTheMap);
+    var endpointTemplates = output.Module is { } module
+        ? ReadEndpointTemplatesFromMap(generated, module.Name)
+        : [];
     var relativeSpecs = output.Files.Keys.FirstOrDefault(path => path.EndsWith(".Specs.csproj", StringComparison.Ordinal));
     if (relativeSpecs is null)
         return FailedExecuted("generated specs project is missing");
 
     var specsProject = Path.GetFullPath(Path.Combine(generated, relativeSpecs.Replace('/', Path.DirectorySeparatorChar)));
-    await File.WriteAllTextAsync(Path.Combine(Path.GetDirectoryName(specsProject)!, "GeneratedOutcomeTests.cs"), GenerateOutcomeTests(task, outcomes));
+    await File.WriteAllTextAsync(Path.Combine(Path.GetDirectoryName(specsProject)!, "GeneratedOutcomeTests.cs"), GenerateOutcomeTests(task, outcomes, endpointTemplates));
     var (exitCode, log) = await RunDotnet(
         Path.GetDirectoryName(specsProject)!,
         TimeSpan.FromMinutes(5),
@@ -916,10 +923,10 @@ static IReadOnlyList<Outcome> ReadOutcomes(string path)
         item.GetProperty("then").Clone())).ToArray();
 }
 
-static string GenerateOutcomeTests(BenchmarkTask task, IReadOnlyList<Outcome> outcomes)
+static string GenerateOutcomeTests(BenchmarkTask task, IReadOnlyList<Outcome> outcomes, IReadOnlyList<(string Name, string Template)> endpointTemplates)
 {
     if (outcomes.Any(outcome => outcome.Then.TryGetProperty("responds", out _)))
-        return GenerateEndpointOutcomeTests(outcomes);
+        return GenerateEndpointOutcomeTests(outcomes, endpointTemplates);
     if (task.Id == "008-modify-type")
         return GenerateCustomerOutcomeTests(outcomes);
 
@@ -1002,8 +1009,53 @@ static string GenerateOutcomeTests(BenchmarkTask task, IReadOnlyList<Outcome> ou
     return code.ToString();
 }
 
-static string GenerateEndpointOutcomeTests(IReadOnlyList<Outcome> outcomes)
+static void WriteScorerMap(CompilationOutput output, string generated, bool on)
 {
+    if (output.Module is not { } module)
+        return;
+    var records = new List<Dictionary<string, object?>>();
+    foreach (var endpoint in module.Endpoints)
+    {
+        var record = new Dictionary<string, object?>
+        {
+            ["kind"] = "endpoint",
+            ["name"] = endpoint.Name,
+        };
+        if (on && output.EndpointTemplates.TryGetValue(endpoint.Name, out var template))
+            record["template"] = template;
+        records.Add(record);
+    }
+    var json = JsonSerializer.Serialize(
+        new Dictionary<string, object?>
+        {
+            ["schemaVersion"] = 1,
+            ["buildId"] = module.BuildId,
+            ["records"] = records,
+        },
+        new JsonSerializerOptions { WriteIndented = true });
+    File.WriteAllText(
+        Path.Combine(generated, module.Name + ".avowrymap.json"),
+        json.Replace("\r\n", "\n", StringComparison.Ordinal) + "\n");
+}
+
+static IReadOnlyList<(string Name, string Template)> ReadEndpointTemplatesFromMap(string generatedRoot, string moduleName)
+{
+    var mapPath = Path.Combine(generatedRoot, moduleName + ".avowrymap.json");
+    if (!File.Exists(mapPath))
+        return [];
+    using var document = JsonDocument.Parse(File.ReadAllText(mapPath));
+    return document.RootElement.GetProperty("records").EnumerateArray()
+        .Where(record => record.GetProperty("kind").GetString() == "endpoint")
+        .Select(record => (
+            Name: record.GetProperty("name").GetString() ?? "",
+            Template: record.TryGetProperty("template", out var template) ? template.GetString() ?? "" : ""))
+        .ToArray();
+}
+
+static string GenerateEndpointOutcomeTests(IReadOnlyList<Outcome> outcomes, IReadOnlyList<(string Name, string Template)> endpointTemplates)
+{
+    var routeTable = string.Join(",\n            ", endpointTemplates.Select(
+        entry => $"({CsString(entry.Template)}, {CsString(entry.Name)})"));
     var methods = string.Join(Environment.NewLine, outcomes.Select(outcome => $$"""
           [Fact]
           public async global::System.Threading.Tasks.Task Outcome_{{Identifier(outcome.Name)}}()
@@ -1028,6 +1080,11 @@ static string GenerateEndpointOutcomeTests(IReadOnlyList<Outcome> outcomes)
           {
               "CreateTaskEndpoint", "GetTaskEndpoint", "ListTasksEndpoint",
               "CompleteTaskEndpoint", "DeleteTaskEndpoint"
+          };
+          private static readonly (string Template, string EndpointName)[] RouteTemplates =
+          {
+        """ + routeTable + """
+
           };
 
           private static IEnumerable<Type> TypesOf(Assembly assembly)
@@ -1074,6 +1131,15 @@ static string GenerateEndpointOutcomeTests(IReadOnlyList<Outcome> outcomes)
 
           private static Type? FindByRoute(Type[] endpoints, string route)
           {
+              foreach (var (template, endpointName) in RouteTemplates)
+              {
+                  if (!template.Contains(route, StringComparison.OrdinalIgnoreCase))
+                      continue;
+                  var endpointTypeName = endpointName + "Endpoint";
+                  var match = endpoints.FirstOrDefault(endpoint => endpoint.Name == endpointTypeName);
+                  if (match is not null)
+                      return match;
+              }
               foreach (var type in AllTypes())
               {
                   var attribute = type.GetCustomAttributes().FirstOrDefault(item => item.GetType().Name == "AvowAttribute");
