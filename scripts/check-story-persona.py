@@ -27,10 +27,10 @@ DIMENSION_FORMS = {
     "Communication": "synchronous: <who> joins <how>",
 }
 DIMENSION_NEEDS = {
-    "Environment": re.compile(r"^escalated\s+to\s+\S.*$", re.I),
-    "Scope": re.compile(r"^split\s+into\s+#\d+\s*,\s*#\d+$", re.I),
-    "Unknown": re.compile(r"^spike\s+#\d+$", re.I),
-    "Communication": re.compile(r"^synchronous\s*:\s*.+\s+joins?\s+\S.*$", re.I),
+    "Environment": re.compile(r"^escalated\s+to\s+\S", re.I),
+    "Scope": re.compile(r"^split\s+into\s+#\d+", re.I),
+    "Unknown": re.compile(r"^spike\s+#\d+", re.I),
+    "Communication": re.compile(r"^synchronous\s*:\s*.+\s+joins?\s+\S", re.I),
 }
 
 

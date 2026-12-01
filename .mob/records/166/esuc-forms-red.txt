@@ -1,0 +1,40 @@
+test_a_card_missing_a_dimensions_answer_is_refused (tests.board.test_story_persona.DimensionsOfDifficultyTests.test_a_card_missing_a_dimensions_answer_is_refused) ... ok
+test_a_live_card_with_no_dimensions_lines_is_left_for_the_next_refinement (tests.board.test_story_persona.DimensionsOfDifficultyTests.test_a_live_card_with_no_dimensions_lines_is_left_for_the_next_refinement) ... ok
+test_a_yes_whose_mitigation_has_trailing_junk_is_refused (tests.board.test_story_persona.DimensionsOfDifficultyTests.test_a_yes_whose_mitigation_has_trailing_junk_is_refused) ... FAIL
+test_a_yes_with_no_fix_is_refused (tests.board.test_story_persona.DimensionsOfDifficultyTests.test_a_yes_with_no_fix_is_refused) ... ok
+test_four_no_answers_pass (tests.board.test_story_persona.DimensionsOfDifficultyTests.test_four_no_answers_pass) ... ok
+test_four_yes_answers_with_the_fixed_forms_pass (tests.board.test_story_persona.DimensionsOfDifficultyTests.test_four_yes_answers_with_the_fixed_forms_pass) ... ok
+test_scope_mitigation_needs_two_issue_numbers (tests.board.test_story_persona.DimensionsOfDifficultyTests.test_scope_mitigation_needs_two_issue_numbers) ... FAIL
+test_a_draft_with_a_malformed_mitigation_is_refused (tests.board.test_board_newcard.NewCardTests.test_a_draft_with_a_malformed_mitigation_is_refused) ... FAIL
+
+======================================================================
+FAIL: test_a_yes_whose_mitigation_has_trailing_junk_is_refused (tests.board.test_story_persona.DimensionsOfDifficultyTests.test_a_yes_whose_mitigation_has_trailing_junk_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\board\test_story_persona.py", line 174, in test_a_yes_whose_mitigation_has_trailing_junk_is_refused
+    self.assertIsNotNone(found)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_scope_mitigation_needs_two_issue_numbers (tests.board.test_story_persona.DimensionsOfDifficultyTests.test_scope_mitigation_needs_two_issue_numbers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\board\test_story_persona.py", line 185, in test_scope_mitigation_needs_two_issue_numbers
+    self.assertIsNotNone(found)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_a_draft_with_a_malformed_mitigation_is_refused (tests.board.test_board_newcard.NewCardTests.test_a_draft_with_a_malformed_mitigation_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\board\test_board_newcard.py", line 184, in test_a_draft_with_a_malformed_mitigation_is_refused
+    with self.assertRaises(ValueError) as ctx:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.084s
+
+FAILED (failures=3)
