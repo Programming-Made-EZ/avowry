@@ -1,0 +1,5 @@
+driver=copilot navigator=grok observer1=codex observer2=cursor
+probe=2026-12-01T02:40:48Z
+picker_driver=.mob/records/process/seat-picker/2026-12-01-556-BLUE-1-driver.txt
+picker_others=.mob/records/process/seat-picker/2026-12-01-556-BLUE-1-others.txt
+step=BLUE-1 criterion 1
