@@ -1,17 +1,31 @@
-# Facilitator handoff (grok one-shot, Dispatch 17:50 PT 2026-11-30, still in seat)
+# Facilitator handoff (grok one-shot, Dispatch 20:30 PT 2026-11-30)
 
-- **Seat:** grok grok-4.6, ctx-fac-grok-20261130-1750. Picker PICK grok.
-- **Card 548:** AC-339, AC-348, AC-349, AC-352 resolved. Independent review ACCEPT (agy ctx-548q). PM SIGN-OFF (qwen ctx-548pm). GitHub Status In Progress. Retro voices (D302) still owed before Done. Do not close on GitHub until those voices exist.
-- **Card 556:** FIX-3 closed. BLUE-1b closed (criterion 1 replacement for AC-358/CC-016): PICK copilot / PICK grok,codex,cursor; probe 2026-12-01T03:45:14Z under `.mob/records/probes/`; launch rows `ctx-556-BLUE-1b-*` in 19a2209 before process start; Live-review QA ACCEPT and product manager ACCEPT; 94 tests OK in 130.518s. AC-357 GREEN `scripts/check-coach-ledger.py` in 19a2209; live salvage of the coach ledger (355+ rows, pending `[]`).
-- **HEAD:** 0f92956. origin/main `8eb592e` until this handoff's MOB.md commit is pushed. Last coach: cycle 406 `COACH VERDICT WARN fac-1750-ac357-green,556-blue1b open-FAILs=none`. Open WARNs: AC-360 (stale MOB/handoff — this refresh), AC-361 (one-writer inventory).
-- Owner ruling: the mob fixes root causes; do not wait on the owner.
+- **Seat:** grok grok-4.6, ctx-fac-grok-20261130-2030. Picker PICK grok.
+- **Owner standing rules (live call 20:24-20:29 PT):** product only during sprints; process-change ideas wait for the retro; process work only if strictly required to unblock product already in flight, and then only that minimal unblock. Retros cover product, team, organization and individual; only product items go on the product board. ESUC Dimensions of Difficulty on every story: apply now, before further work on card 166.
+- **Previous run:** ctx-fac-grok-20261130-1750 stopped by Dispatch at 20:28 PT. Outcome: stopped by Dispatch: owner product-only rule. Commits 5d8af61 and 2b1bcdf are on origin/main (2b1bcdf).
+- **HEAD:** 2b1bcdf at pickup; this commit adds launch/outcome rows, parked-for-retro list, and status files. Coach at pickup: WARN, open-FAILs=none, AC-361 resolved, WARN AC-362.
+- **Product next:** ESUC Ready-check (RED then GREEN) then card 166.
+
+## Parked for the retrospective (do not work; do not open new process cards)
+
+- Card 556 remaining D335 criterion 2/3 BLUE and related process repairs
+- Card 551 trail with interrupts:536, ship, sign-off, retro
+- Card 548 remaining D302 retro voices before GitHub Done
+- Coach-ledger side fixes
+- Muse coach FileNotFoundError follow-ups
+- Open process coach findings (WARN AC-362 and other process findings/checklists)
+- At the next retro: list process/tooling cards (556, 554, 553, 551, 550, 549, 548, 542, 541, 538, 534, 530, 527, 524, 523, 520, 515, 514, 468, 465, 440 and the rest), move each into the retro, take them off the board
 
 ## Pick up here
 
-1. Push `2ec8469..` through Git Bash `.mob/records/push/push_main.sh` after this MOB.md/handoff commit's cycle+wake if open-FAILs=none.
-2. Remaining D335: criterion 2 BLUE if still owed; criterion 3 BLUE (RED-3/FIX-3 exist). Four seats, developer is not the facilitator, one criterion, launch rows committed before each seat, non-author review.
-3. Card 548 GitHub stays In Progress until D302 retro voices.
-4. Then card 551 trail with `interrupts`:536, ship/signoff/retro.
-5. After every commit: cycle line, then `wake-coach.ps1 -Wait`. Push only after PASS/WARN with open-FAILs=none.
-6. **Rules:** Git Bash `push_main.sh`; no force-push; no `--no-verify`; stop Claude only with `claude stop <id>`; one facilitator, one coach.
-7. `wt-556-fix3` and `wt-556-blue1` are linked; remove later with `git worktree remove` (not a recursive delete).
+1. ESUC (owner 20:32, before card 166): RED tests that the Ready check refuses a missing Dimensions answer and a yes with no fix; GREEN the template field, Ready check, TWA if still owed; record card 166's four answers on the issue body; push each commit.
+2. Card 166 product work, test-first, non-author review. Parts 1 and 3 exist on `card-166` (`wt-166`, ee5416d) and never reached main; part 2 (GRAMMAR.md / cheat sheet re-freeze and LLM check) is still owed. User-visible generator change needs a default-off feature flag (D136/D315).
+3. A coach FAIL on product work stops the line. Process-rule coach findings go on the retro list.
+4. After every commit: cycle line, then `wake-coach.ps1 -Wait`. Push through Git Bash `.mob/records/push/push_main.sh` after PASS/WARN with open-FAILs=none on product FAILs.
+5. **Rules:** Git Bash `push_main.sh`; no force-push; no `--no-verify`; stop Claude only with `claude stop <id>`; one facilitator, one coach; never write the local account name.
+
+## Rules
+
+- Every commit goes through `git commit` and its hooks. No commit-tree, no `--no-verify`.
+- Push every commit through Git Bash `.mob/records/push/push_main.sh`.
+- One facilitator, one coach.
