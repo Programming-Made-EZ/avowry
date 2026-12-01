@@ -1,5 +1,6 @@
 driver=copilot navigator=grok observer1=codex observer2=cursor
-probe=2026-12-01T02:40:48Z
-picker_driver=.mob/records/process/seat-picker/2026-12-01-556-BLUE-1-driver.txt
-picker_others=.mob/records/process/seat-picker/2026-12-01-556-BLUE-1-others.txt
-step=BLUE-1 criterion 1
+probe=2026-12-01T03:45:14Z
+picker_driver=.mob/records/process/seat-picker/2026-12-01-556-BLUE-1b-driver.txt
+picker_others=.mob/records/process/seat-picker/2026-12-01-556-BLUE-1b-others.txt
+step=BLUE-1b criterion 1 replacement (AC-358/CC-016)
+contexts=ctx-556-BLUE-1b-grok,ctx-556-BLUE-1b-copilot,ctx-556-BLUE-1b-codex,ctx-556-BLUE-1b-cursor

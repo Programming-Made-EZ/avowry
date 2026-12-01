@@ -1,0 +1,9 @@
+claude   last=2026-11-30T06:18 launches= 903 probe=2026-12-01T03:45:14 not eligible: probe unavailable; excluded on the command line
+qwen     last=2026-11-30T21:06 launches= 146 probe=2026-12-01T03:45:16 not eligible: excluded on the command line
+agy      last=2026-11-30T22:47 launches= 511 probe=2026-12-01T03:45:14 not eligible: probe unavailable; excluded on the command line
+muse     last=2026-12-01T02:30 launches= 137 probe=2026-12-01T03:45:14 not eligible: probe quota-reached; excluded on the command line
+grok     last=2026-12-01T02:45 launches= 474 probe=2026-12-01T03:45:14 not eligible: excluded on the command line
+copilot  last=2026-12-01T02:45 launches= 582 probe=2026-12-01T03:45:14 ELIGIBLE
+codex    last=2026-12-01T03:30 launches= 266 probe=2026-12-01T03:45:14 not eligible: no write seats until card 305
+cursor   last=2026-12-01T03:39 launches= 266 probe=2026-12-01T03:45:14 ELIGIBLE
+PICK copilot
