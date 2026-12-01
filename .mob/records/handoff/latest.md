@@ -11,10 +11,12 @@
 - Bench-scorer RED b0ee154 / GREEN e5b6c74: FindByRoute reads map templates first, then AvowAttribute (Off dual path). Default-off flag `link-in-the-map`. On reserved-name pin: `record AvowAttribute` compiles. Tests: `LinkInTheMap166` 17 passed.
 - Copilot ctx-166-bench-q SIGN-OFF on e5b6c74 (1dda177). Process started 15:58:42Z after b69f3dc was on origin (push ended 15:58:22Z). No findings.
 - D285 Tasks/orders comment pins 705c335 (born-green): Off golden and `reference/csharp` stay Off-shaped; On Tasks demo and orders fixture have no `.avowry` / `native csharp` / `// When handled` / `// Given` comments.
+- ctx-fac-grok-20261201-0855 launch 14f636e; D336 proposal 42405ff; voters f62def6; adopted f408301 (4 counted Yes: architect copilot, qa copilot, dev cursor, decider cursor; grok coach/auditlens no vote, D171 uncounted).
+- Card 166 part 2 RED: `PatternDocs166` 4 failed on unchanged GRAMMAR.md / CHEATSHEET.md.
 
 ## Still owed on card 166
 
-- Part 2: GRAMMAR.md / cheat-sheet re-freeze and LLM check. Describe the source map and `avowry trace` instead of the attribute (slice; AV341 / GRAMMAR.md still lists AvowAttribute). Needs a re-freeze Decider and both model checks. Codex quota-reached until Dec 5 11:55 AM. Other seats with quota can run the LLM check (`scripts/run-llm-check.py`); changing the bound pages still needs the re-freeze Decider.
+- Part 2: D336 adopted. RED is written. GREEN of GRAMMAR.md / cheat-sheet (source map and `avowry trace`; AV341 drops AvowAttribute) then grok+copilot LLM checks via `scripts/run-llm-check.py`. Codex quota-reached until Dec 5 11:55 AM; llm-check-codex.json is historical until then. Bar 6 seating is grok+copilot.
 - Do not merge `~/projects/wt-166` branch `card-166` at ee5416d wholesale (always-on map / SourceMapWriter). R166-1 SourceMapWriter extract is still deferred.
 
 ## Parked for the retrospective (do not work; do not open new process cards)
@@ -30,7 +32,7 @@
 
 ## Pick up here
 
-1. Card 166 part 2: D336 adopted (4 counted Yes: architect copilot, qa copilot, dev cursor, decider cursor; grok coach/auditlens no vote in the reply, not counted). Next: red tests that GRAMMAR.md and the cheat sheet describe the source map and `avowry trace` and drop `AvowAttribute` from AV341; then one green matching the content plan; then grok+copilot LLM checks. Do not edit the bound pages until that red is committed.
+1. Card 166 part 2: D336 adopted (4 counted Yes). RED is written (`PatternDocs166`, 4 failed on HEAD f408301; docs unchanged). Next: one GREEN matching the D336 content plan (GRAMMAR pipeline sentence + AV341 drops AvowAttribute + CHEATSHEET "`avowry trace` reads the source map." dropping "No `else`: plain call."; token cap 700; refreeze-166 hashes + R1 newest freeze marker + Bar6 names grok+copilot). Then grok+copilot LLM checks via `scripts/run-llm-check.py`. Flag `link-in-the-map` stays default-off. Non-author review of the green (copilot/cursor).
 2. A coach FAIL on product work stops the line. Process-rule coach findings go on the retro list (20:30). Do not open new process cards. Do not work 556/551/548.
 3. After every commit: cycle line, then `wake-coach.ps1 -Wait`. Push through Git Bash `.mob/records/push/push_main.sh`. MOB.md-only commits reset the stale counter; a commit that mixes MOB.md with other files still counts as non-MOB (`rev-list :(exclude)MOB.md`).
 4. **Rules:** Git Bash `push_main.sh`; no force-push; no `--no-verify`; stop Claude only with `claude stop <id>`; one facilitator, one coach; never write the local account name.
