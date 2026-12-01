@@ -412,5 +412,58 @@ diff --git a/tests/test_coach_fallback.py b/tests/test_coach_fallback.py
             self.assertIn("e136093", brief)
             self.assertNotIn("359 fac-muse", brief)
 
+    def test_brief_does_not_claim_origin_equals_head_from_head_alone(self):
+        # Given only a HEAD sha (origin/main was not read)
+        with tempfile.TemporaryDirectory() as td:
+            coach = Path(td)
+            (coach / "state.json").write_text(
+                '{"last_audited_line": 385}\n', encoding="utf-8"
+            )
+            (coach / "cycles.jsonl").write_text(
+                '{"cycle_id": "556-ac344-green", "sha": "f72b834"}\n', encoding="utf-8"
+            )
+            # When the fallback brief is built from that HEAD sha
+            brief = fb.build_fallback_brief(coach, head_sha="f72b83451a0bc0df61e336bbe033f36e381f41ae")
+            # Then it does not claim origin/main equals HEAD, and it still names HEAD
+            self.assertNotIn("HEAD = origin/main =", brief)
+            self.assertIn("f72b83451a0bc0df61e336bbe033f36e381f41ae", brief)
+
+    def test_brief_names_head_and_origin_separately_when_they_differ(self):
+        # Given a HEAD sha that is ahead of origin/main
+        with tempfile.TemporaryDirectory() as td:
+            coach = Path(td)
+            (coach / "state.json").write_text(
+                '{"last_audited_line": 385}\n', encoding="utf-8"
+            )
+            (coach / "cycles.jsonl").write_text(
+                '{"cycle_id": "556-ac344-green", "sha": "f72b834"}\n', encoding="utf-8"
+            )
+            # When the brief is built with both refs
+            brief = fb.build_fallback_brief(
+                coach,
+                head_sha="f72b83451a0bc0df61e336bbe033f36e381f41ae",
+                origin_sha="f28503fe947242fdd45965a2919d568dfea6a74f",
+            )
+            # Then it reports them separately and never claims they are equal
+            self.assertIn("HEAD = f72b83451a0bc0df61e336bbe033f36e381f41ae", brief)
+            self.assertIn("origin/main = f28503fe947242fdd45965a2919d568dfea6a74f", brief)
+            self.assertNotIn("HEAD = origin/main =", brief)
+
+    def test_brief_may_say_equal_only_when_both_refs_match(self):
+        # Given HEAD and origin/main that resolve to the same sha
+        with tempfile.TemporaryDirectory() as td:
+            coach = Path(td)
+            (coach / "state.json").write_text(
+                '{"last_audited_line": 386}\n', encoding="utf-8"
+            )
+            (coach / "cycles.jsonl").write_text(
+                '{"cycle_id": "556-ac344-norefactor", "sha": "a5df0c5"}\n', encoding="utf-8"
+            )
+            sha = "a5df0c5187a765280d68fa786089c9c12b36fa05"
+            # When the brief is built with matching refs
+            brief = fb.build_fallback_brief(coach, head_sha=sha, origin_sha=sha)
+            # Then it may report them as equal
+            self.assertIn(f"HEAD = origin/main = {sha}", brief)
+
 
 if __name__ == "__main__": unittest.main()

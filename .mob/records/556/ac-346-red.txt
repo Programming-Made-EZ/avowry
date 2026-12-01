@@ -1,0 +1,37 @@
+test_brief_does_not_claim_origin_equals_head_from_head_alone (tests.test_coach_fallback.CoachFallbackTests.test_brief_does_not_claim_origin_equals_head_from_head_alone) ... FAIL
+test_brief_names_head_and_origin_separately_when_they_differ (tests.test_coach_fallback.CoachFallbackTests.test_brief_names_head_and_origin_separately_when_they_differ) ... ERROR
+test_brief_may_say_equal_only_when_both_refs_match (tests.test_coach_fallback.CoachFallbackTests.test_brief_may_say_equal_only_when_both_refs_match) ... ERROR
+
+======================================================================
+ERROR: test_brief_names_head_and_origin_separately_when_they_differ (tests.test_coach_fallback.CoachFallbackTests.test_brief_names_head_and_origin_separately_when_they_differ)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_coach_fallback.py", line 442, in test_brief_names_head_and_origin_separately_when_they_differ
+    brief = fb.build_fallback_brief(
+        coach,
+        head_sha="f72b83451a0bc0df61e336bbe033f36e381f41ae",
+        origin_sha="f28503fe947242fdd45965a2919d568dfea6a74f",
+    )
+TypeError: build_fallback_brief() got an unexpected keyword argument 'origin_sha'
+
+======================================================================
+ERROR: test_brief_may_say_equal_only_when_both_refs_match (tests.test_coach_fallback.CoachFallbackTests.test_brief_may_say_equal_only_when_both_refs_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_coach_fallback.py", line 464, in test_brief_may_say_equal_only_when_both_refs_match
+    brief = fb.build_fallback_brief(coach, head_sha=sha, origin_sha=sha)
+TypeError: build_fallback_brief() got an unexpected keyword argument 'origin_sha'
+
+======================================================================
+FAIL: test_brief_does_not_claim_origin_equals_head_from_head_alone (tests.test_coach_fallback.CoachFallbackTests.test_brief_does_not_claim_origin_equals_head_from_head_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\<user>\projects\phrase-lang\tests\test_coach_fallback.py", line 428, in test_brief_does_not_claim_origin_equals_head_from_head_alone
+    self.assertNotIn("HEAD = origin/main =", brief)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'HEAD = origin/main =' unexpectedly found in 'audit new cycles: you are the fallback Avowry coach (card 548, D330 (b)) on a non-Claude service while Claude is on its weekly limit until Dec 1 10 PM PT. Read COACH-BRIEF.md in this folder. state.json last_audited_line is 385 and cycles.jsonl has no later line. Re-check every open finding and the inbox; write the heartbeat. Re-check open FAILs against current git (HEAD = origin/main = f72b83451a0bc0df61e336bbe033f36e381f41ae. do not rewind last_audited_line). You are read-only on ~/projects/phrase-lang. If the sandbox cannot write this folder, put the FULL audit in your reply (latest.md, findings additions, state.json, audits.jsonl, dated report, inbox-pending) and end with COACH VERDICT. End with exactly: COACH VERDICT <PASS|WARN|FAIL> <cycle ids> open-FAILs=<ids or none>\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.022s
+
+FAILED (failures=1, errors=2)
