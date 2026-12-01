@@ -9,7 +9,7 @@ Usable v1: 6 bars ratcheted, suspended: [none]
 
 ## Process state
 
-- card mode restored; facilitator session retiring: Card 195 ran in card mode (D138). A fresh facilitator takes over from HANDOFF.md and does its first required items before pulling any card.
+- card mode restored; facilitator grok ctx-fac-grok-20261130-2155 (Dispatch 21:55 PT; product-only; card 166 next). Card 195 ran in card mode (D138).
 
 ## Recently Done
 
