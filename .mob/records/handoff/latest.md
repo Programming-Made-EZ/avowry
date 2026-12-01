@@ -1,9 +1,9 @@
-# Facilitator handoff (grok one-shot, Dispatch 06:55 PT 2026-12-01)
+# Facilitator handoff (grok one-shot, Dispatch 08:55 PT 2026-12-01)
 
-- **Seat:** grok grok-4.6, ctx-fac-grok-20261201-0655. Picker PICK grok (copilot and cursor also eligible).
+- **Seat:** grok grok-4.6, ctx-fac-grok-20261201-0855. Picker PICK grok (copilot and cursor also eligible).
 - **Owner standing rules (live call 20:24-20:32 PT, inbox 20:30/20:31/20:32):** product only during sprints; process-change ideas and process-rule coach findings wait for the retrospective; process work only if strictly required to unblock product already in flight, and then only that minimal unblock. Retros cover product, team, organization and individual; only product items go on the product board. ESUC Dimensions of Difficulty on every story: on origin.
-- **HEAD at this handoff:** 1534652 on origin (MOB.md as_of 705c335). Product tip 705c335.
-- **Product next:** card 166 (In Progress), part 2.
+- **HEAD at pickup:** 246ee8a on origin (MOB.md as_of 705c335). Product tip 705c335.
+- **Product next:** card 166 (In Progress), part 2. This run is in flight.
 
 ## Landed this run (on origin)
 
