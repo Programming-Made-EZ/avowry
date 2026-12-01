@@ -1,3 +1,8 @@
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Avowry.Acceptance.Tests.Support;
 using Avowry.Adapters.CSharp;
 using Avowry.Compiler;
 
@@ -136,9 +141,184 @@ public class LinkInTheMap166
         Assert.DoesNotContain("// Then", generated, StringComparison.Ordinal);
     }
 
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-1")]
+    [Trait("Flag", "link-in-the-map")]
+    [Trait("State", "Off")]
+    public async Task Off_cli_map_omits_the_template_field()
+    {
+        // Given a Probe module built with the flag off (the default)
+        using var workspace = TempWorkspace.Create();
+        var map = await BuildProbeMap(workspace, on: false);
+
+        // Then no map record carries a template property (Off maps stay byte-shaped as before this card)
+        using var document = JsonDocument.Parse(await File.ReadAllTextAsync(map));
+        Assert.Equal(1, document.RootElement.GetProperty("schemaVersion").GetInt32());
+        foreach (var record in document.RootElement.GetProperty("records").EnumerateArray())
+            Assert.False(record.TryGetProperty("template", out _), $"Off map record '{Text(record, "name")}' has a template field.");
+    }
+
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-1")]
+    [Trait("Flag", "link-in-the-map")]
+    [Trait("State", "On")]
+    public async Task On_cli_map_ends_every_record_with_the_template_the_attribute_carried()
+    {
+        // Given a Probe module built with link-in-the-map on
+        using var workspace = TempWorkspace.Create();
+        var map = await BuildProbeMap(workspace, on: true);
+
+        // Then schemaVersion stays 1 and template is the last property of every record
+        using var document = JsonDocument.Parse(await File.ReadAllTextAsync(map));
+        var records = document.RootElement.GetProperty("records").EnumerateArray().ToArray();
+        Assert.Equal(1, document.RootElement.GetProperty("schemaVersion").GetInt32());
+        foreach (var record in records)
+            Assert.Equal("template", record.EnumerateObject().Last().Name);
+
+        // And an avow record holds the attribute text, an endpoint record holds its attribute text, a step record holds ""
+        Assert.Equal("ping {n: Int}", TemplateOf(records, "avow"));
+        Assert.Equal("endpoint Probe : POST /probe", TemplateOf(records, "endpoint"));
+        Assert.Equal("", TemplateOf(records, "step"));
+    }
+
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-1")]
+    [Trait("Flag", "link-in-the-map")]
+    [Trait("State", "On")]
+    public async Task On_trace_prints_the_template_line_for_an_avow_and_an_endpoint()
+    {
+        // Given a Probe map written with the flag on
+        using var workspace = TempWorkspace.Create();
+        var map = await BuildProbeMap(workspace, on: true);
+
+        // When Morgan traces the avow and the endpoint
+        var avow = await PhraseCli.RunAsync("trace", "ping {n: Int}", "--map", map);
+        var endpoint = await PhraseCli.RunAsync("trace", "Probe", "--map", map);
+
+        // Then each prints a template line whose trimmed text is "template <text>"
+        Assert.True(avow.ExitCode == 0, avow.Text);
+        Assert.True(endpoint.ExitCode == 0, endpoint.Text);
+        Assert.Contains(TemplateLines(avow.Stdout), line => line == "template ping {n: Int}");
+        Assert.Contains(TemplateLines(endpoint.Stdout), line => line == "template endpoint Probe : POST /probe");
+    }
+
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-1")]
+    public async Task Trace_prints_the_template_text_the_map_holds()
+    {
+        // Given a planted map whose avow record carries a template no adapter would produce
+        using var workspace = TempWorkspace.Create();
+        var map = Plant(workspace, "planted template text {x: Int}");
+
+        // When Morgan traces that record
+        var trace = await PhraseCli.RunAsync("trace", "planted avow", "--map", map);
+
+        // Then the printed line is the map's text, not a recomputed signature
+        Assert.True(trace.ExitCode == 0, trace.Text);
+        Assert.Contains(TemplateLines(trace.Stdout), line => line == "template planted template text {x: Int}");
+    }
+
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-1")]
+    public async Task A_map_without_a_template_field_still_traces_and_prints_no_template_line()
+    {
+        // Given a planted map written before this card: its record has no template property (card 172's planted maps look like this)
+        using var workspace = TempWorkspace.Create();
+        var map = Plant(workspace, template: null);
+        var trace = await PhraseCli.RunAsync("trace", "planted avow", "--map", map);
+
+        // Then trace exits 0, prints the record and no template line
+        Assert.True(trace.ExitCode == 0, trace.Text);
+        Assert.Contains("planted avow", trace.Stdout, StringComparison.Ordinal);
+        Assert.Empty(TemplateLines(trace.Stdout));
+    }
+
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-1")]
+    public async Task A_record_whose_template_is_JSON_null_traces_as_an_empty_template()
+    {
+        // Card 166 and R166-3 (M4): a planted map whose record holds "template": null
+        using var workspace = TempWorkspace.Create();
+        var map = Plant(workspace, template: null, jsonNull: true);
+        Assert.Contains("\"template\": null", await File.ReadAllTextAsync(map), StringComparison.Ordinal);
+        var trace = await PhraseCli.RunAsync("trace", "planted avow", "--map", map);
+
+        // Then trace exits 0, prints the record, no template line, and no exception text
+        Assert.True(trace.ExitCode == 0, trace.Text);
+        Assert.Contains("planted avow", trace.Stdout, StringComparison.Ordinal);
+        Assert.Empty(TemplateLines(trace.Stdout));
+        Assert.DoesNotContain("Unhandled exception", trace.Text, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static CompilationOutput Compile(bool on)
     {
         var flags = on ? FeatureFlags.Enable(FeatureFlags.LinkInTheMap) : FeatureFlags.None;
         return AvowryCompiler.Compile(ProbeSource, new CSharpProvider(flags), "Probe.avowry");
+    }
+
+    private static async Task<string> BuildProbeMap(TempWorkspace workspace, bool on)
+    {
+        var source = Path.Combine(workspace.Root, "Probe.avowry");
+        await File.WriteAllTextAsync(source, ProbeSource);
+        var output = Path.Combine(workspace.Root, "out");
+        var build = on
+            ? await PhraseCli.RunAsync("build", source, "-o", output, "--enable", FeatureFlags.LinkInTheMap)
+            : await PhraseCli.RunAsync("build", source, "-o", output);
+        Assert.True(build.ExitCode == 0, build.Text);
+        return Path.Combine(output, "Probe.avowrymap.json");
+    }
+
+    private static string TemplateOf(JsonElement[] records, string kind)
+    {
+        var record = Assert.Single(records, candidate => Text(candidate, "kind") == kind);
+        return Text(record, "template");
+    }
+
+    private static string Text(JsonElement record, string name) =>
+        record.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
+            ? value.GetString() ?? ""
+            : "";
+
+    private static string[] TemplateLines(string stdout) =>
+        stdout.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n')
+            .Select(line => line.Trim())
+            .Where(line => line.StartsWith("template ", StringComparison.Ordinal))
+            .ToArray();
+
+    private const string PlantedGenerated = "// planted generated file\nnamespace Planted;\n";
+
+    private static string Plant(TempWorkspace workspace, string? template, bool jsonNull = false)
+    {
+        var generated = Path.Combine(workspace.Root, "Gen", "Planted.cs");
+        Directory.CreateDirectory(Path.GetDirectoryName(generated)!);
+        File.WriteAllText(generated, PlantedGenerated);
+        var record = new JsonObject
+        {
+            ["stepId"] = "plantedstepid",
+            ["kind"] = "avow",
+            ["name"] = "planted avow",
+            ["sourceFile"] = "Planted.avowry",
+            ["line"] = 1,
+            ["endpoint"] = "Get",
+            ["step"] = "planted",
+            ["specLines"] = new JsonObject { ["first"] = 1, ["last"] = 2 },
+            ["csFile"] = "Gen/Planted.cs",
+            ["csMethod"] = "Planted.Run",
+            ["csHash"] = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(PlantedGenerated))).ToLowerInvariant(),
+        };
+        if (jsonNull)
+            record["template"] = null;
+        else if (template is not null)
+            record["template"] = template;
+        var root = new JsonObject { ["schemaVersion"] = 1, ["buildId"] = "planted", ["records"] = new JsonArray { record } };
+        var map = Path.Combine(workspace.Root, "Planted.avowrymap.json");
+        File.WriteAllText(map, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+        return map;
     }
 }
