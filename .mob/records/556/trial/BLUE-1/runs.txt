@@ -1,6 +1,6 @@
-navigator rc=0 dur=224 attempt=worktree-isolated (spawn_subagent isolation=worktree)
-driver rc=0 dur=189
+navigator rc=0 dur=170 attempt=worktree-isolated (spawn_subagent isolation=worktree) start=2026-12-01T03:48:43Z ctx=ctx-556-BLUE-1b-grok
+driver rc=0 dur=187 start=2026-12-01T03:51:36Z ctx=ctx-556-BLUE-1b-copilot
  0 files changed (no refactor)
-observer1 rc=0 dur=20
-observer2 rc=0 dur=42
-facilitator unittest: 94 tests OK in 138.484s
+observer1 rc=0 dur=20 start=2026-12-01T03:55:59Z ctx=ctx-556-BLUE-1b-codex (retry via stdin adapter after nostore closed stdin)
+observer2 rc=0 dur=37 start=2026-12-01T03:55:05Z ctx=ctx-556-BLUE-1b-cursor
+facilitator unittest: 94 tests OK in 130.518s
