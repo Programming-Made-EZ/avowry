@@ -20,7 +20,7 @@ FIELDS = [
     {"id": "F_status", "name": "Status", "type": "ProjectV2SingleSelectField", "options": [{"id": f"St_{i}", "name": n} for i, n in enumerate(STATUS_OPTIONS)]},
 ]
 
-DRAFT = """# Plain C# baseline on the same tasks
+DRAFT_STORY = """# Plain C# baseline on the same tasks
 
 - **Status:** Ready
 - **Shape:** Story
@@ -31,6 +31,12 @@ DRAFT = """# Plain C# baseline on the same tasks
 - **Story:** As Riley, I want a plain C# baseline, so that I can see what Phrase must beat.
 - **Done checks:**
   1. Given x, When y, Then z
+"""
+DRAFT = DRAFT_STORY + """
+- **Environment:** no
+- **Scope:** no
+- **Unknown:** no
+- **Communication:** no
 """
 
 
@@ -148,13 +154,13 @@ class NewCardTests(unittest.TestCase):
         fake = FakeGH()
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError) as ctx:
-                new_card.new_card(fake, self.draft(tmp), dry_run=True, sleep=lambda s: None)
+                new_card.new_card(fake, self.draft(tmp, text=DRAFT_STORY), dry_run=True, sleep=lambda s: None)
         self.assertEqual(fake.mutating(), [])
-        self.assertRegex(str(ctx.exception), r"Environment|Scope|Unknown|Communication|dimension", flags=re.I)
+        self.assertRegex(str(ctx.exception), r"(?i)Environment|Scope|Unknown|Communication|dimension")
 
     def test_a_draft_with_a_yes_and_no_fix_is_refused(self):
         fake = FakeGH()
-        yes_no_fix = DRAFT + (
+        yes_no_fix = DRAFT_STORY + (
             "\n- **Environment:** yes\n"
             "- **Scope:** no\n"
             "- **Unknown:** no\n"
@@ -164,7 +170,7 @@ class NewCardTests(unittest.TestCase):
             with self.assertRaises(ValueError) as ctx:
                 new_card.new_card(fake, self.draft(tmp, text=yes_no_fix), dry_run=True, sleep=lambda s: None)
         self.assertEqual(fake.mutating(), [])
-        self.assertRegex(str(ctx.exception), r"mitigation|fix", flags=re.I)
+        self.assertRegex(str(ctx.exception), r"(?i)mitigation|fix")
 
     def test_no_delete_and_the_wrong_repo_is_refused(self):
         fake = FakeGH()

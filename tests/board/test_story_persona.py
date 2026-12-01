@@ -147,6 +147,9 @@ class DimensionsOfDifficultyTests(unittest.TestCase):
         joined = found.lower()
         self.assertTrue("mitigation" in joined or "fix" in joined, found)
 
+    def test_four_no_answers_pass(self):
+        self.assertIsNone(self.verdict("\n" + DIMENSIONS_ALL_NO))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -13,6 +13,25 @@ import re
 import sys
 
 SKIP = ("done", "superseded", "withdrawn")
+DIMENSION_NAMES = ("Environment", "Scope", "Unknown", "Communication")
+DIMENSION_LINE = re.compile(
+    r"^\s*-\s*(?:\*\*)?(Environment|Scope|Unknown|Communication)(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*?)\s*$",
+    re.I,
+)
+DIMENSION_ANSWER = re.compile(r"^(yes|no)\b(.*)$", re.I)
+DIMENSION_MITIGATION = re.compile(r"\bmitigation\s*:\s*(.*)$", re.I)
+DIMENSION_FORMS = {
+    "Environment": "escalated to <who>",
+    "Scope": "split into #N, #M",
+    "Unknown": "spike #N",
+    "Communication": "synchronous: <who> joins <how>",
+}
+DIMENSION_NEEDS = {
+    "Environment": re.compile(r"^escalated\s+to\s+\S", re.I),
+    "Scope": re.compile(r"^split\s+into\s+#\d+", re.I),
+    "Unknown": re.compile(r"^spike\s+#\d+", re.I),
+    "Communication": re.compile(r"^synchronous\s*:\s*.+\s+joins?\s+\S", re.I),
+}
 
 
 def persona_names(personas_path):
@@ -28,6 +47,56 @@ def persona_names(personas_path):
         if name and name.lower() not in ("how to write a story with these",):
             names.append(name)
     return names
+
+
+def _dimension_name(raw):
+    key = raw.strip().lower()
+    for name in DIMENSION_NAMES:
+        if name.lower() == key:
+            return name
+    return raw.strip().capitalize()
+
+
+def check_dimensions(text, required=True):
+    """Refuse a missing ESUC answer, or a YES with no recorded mitigation (owner 20:32 PT).
+
+    required=True: a card with no Dimensions lines fails (new drafts).
+    required=False: skip when none of the four lines are present (existing archive cards).
+    """
+    seen = {}
+    for line in text.splitlines():
+        match = DIMENSION_LINE.match(line)
+        if not match:
+            continue
+        name = _dimension_name(match.group(1))
+        if name in seen:
+            return f"dimension {name} is answered twice"
+        seen[name] = match.group(2).strip().strip("*").strip()
+    if not seen:
+        if required:
+            return "the four Dimensions of Difficulty are unanswered (Environment, Scope, Unknown, Communication)"
+        return None
+    for name in DIMENSION_NAMES:
+        if name not in seen:
+            return f"{name} is unanswered (yes or no)"
+        answer = DIMENSION_ANSWER.match(seen[name].strip())
+        if not answer:
+            return f"{name} must be yes or no"
+        if answer.group(1).lower() == "no":
+            continue
+        mitigation = DIMENSION_MITIGATION.search(answer.group(2))
+        recorded = mitigation.group(1).strip() if mitigation else ""
+        if not recorded:
+            return (
+                f"{name} is YES with no recorded mitigation "
+                f"('{name}: yes; mitigation: {DIMENSION_FORMS[name]}')"
+            )
+        if not DIMENSION_NEEDS[name].search(recorded):
+            return (
+                f"{name}'s mitigation is not in the form "
+                f"'mitigation: {DIMENSION_FORMS[name]}'"
+            )
+    return None
 
 
 def check_card(path, names):
@@ -46,7 +115,7 @@ def check_card(path, names):
         return f"the story does not start with 'As <persona>' for a persona in PERSONAS.md ({', '.join(names)}): {line[:70]}"
     if not re.search(r"\bso that\b", line, re.IGNORECASE):
         return "the story has no 'so that' (value to the persona)"
-    return None
+    return check_dimensions(text, required=False)
 
 
 BARE_OUTCOMES = re.compile(r"^(?:it |the \w+ )?(?:succeeds|compiles|builds|works|exists|is implemented|does not throw|no exception(?: is thrown)?)\.?$", re.IGNORECASE)

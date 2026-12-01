@@ -3,8 +3,8 @@
 
 Usage: new_card.py DRAFT.md [--apply]
 
-DRAFT.md is named NNN-slug.md (three digits) and written like a board card (Connextra story naming a persona, or a Contract with an Actor
-and Enables, Depends on, Done when). It lives OUTSIDE board/ (board/ is a generated archive). Default is a dry run; --apply creates the issue
+DRAFT.md is named NNN-slug.md (three digits) and written like a board card from scripts/board/CARD.template.md (Connextra story naming a persona, or a Contract with an Actor
+and Enables, Depends on, Done when, and the four Dimensions of Difficulty lines). It lives OUTSIDE board/ (board/ is a generated archive). Default is a dry run; --apply creates the issue
 (labels card, and tooling for tooling cards), adds it to project 1 and sets Status, Card number, Depends on, Kind, Phase, Card author, Shape
 and Enables from the draft. It never sets Rank (use rerank.py), never deletes, refuses any owner or repo but Programming-Made-EZ/avowry,
 and creates nothing if the card already has a marked issue. Afterwards run scripts/board/generate_archive.py --apply to refresh the archive."""
@@ -42,6 +42,9 @@ def check_draft(path):
     problem = lint.check_card(path, lint.persona_names(ROOT / "PERSONAS.md"))
     if problem:
         raise ValueError(f"the draft fails the Ready check: {problem}")
+    dim = lint.check_dimensions(text, required=True)
+    if dim:
+        raise ValueError(f"the draft fails the Ready check: {dim}")
 
 
 def new_card(gh, draft_path, owner=OWNER, repo=REPO, dry_run=True, sleep=None):
