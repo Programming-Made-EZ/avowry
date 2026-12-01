@@ -172,6 +172,20 @@ class NewCardTests(unittest.TestCase):
         self.assertEqual(fake.mutating(), [])
         self.assertRegex(str(ctx.exception), r"(?i)mitigation|fix")
 
+    def test_a_draft_with_a_malformed_mitigation_is_refused(self):
+        fake = FakeGH()
+        junk = DRAFT_STORY + (
+            "\n- **Environment:** no\n"
+            "- **Scope:** yes; mitigation: split into #12junk, later\n"
+            "- **Unknown:** no\n"
+            "- **Communication:** no\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError) as ctx:
+                new_card.new_card(fake, self.draft(tmp, text=junk), dry_run=True, sleep=lambda s: None)
+        self.assertEqual(fake.mutating(), [])
+        self.assertRegex(str(ctx.exception), r"(?i)mitigation|Scope")
+
     def test_no_delete_and_the_wrong_repo_is_refused(self):
         fake = FakeGH()
         with tempfile.TemporaryDirectory() as tmp:

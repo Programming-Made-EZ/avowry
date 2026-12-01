@@ -150,6 +150,41 @@ class DimensionsOfDifficultyTests(unittest.TestCase):
     def test_four_no_answers_pass(self):
         self.assertIsNone(self.verdict("\n" + DIMENSIONS_ALL_NO))
 
+    def test_a_live_card_with_no_dimensions_lines_is_left_for_the_next_refinement(self):
+        # TWA D258: existing archive cards are rewritten when next refined; check_card uses required=False.
+        self.assertIsNone(self.verdict(""))
+
+    def test_four_yes_answers_with_the_fixed_forms_pass(self):
+        extra = (
+            "\n- **Environment:** yes; mitigation: escalated to Dispatch\n"
+            "- **Scope:** yes; mitigation: split into #12, #13\n"
+            "- **Unknown:** yes; mitigation: spike #14\n"
+            "- **Communication:** yes; mitigation: synchronous: Morgan joins the refinement call\n"
+        )
+        self.assertIsNone(self.verdict(extra))
+
+    def test_a_yes_whose_mitigation_has_trailing_junk_is_refused(self):
+        extra = (
+            "\n- **Environment:** no\n"
+            "- **Scope:** no\n"
+            "- **Unknown:** yes; mitigation: spike #12junk\n"
+            "- **Communication:** no\n"
+        )
+        found = self.verdict(extra)
+        self.assertIsNotNone(found)
+        self.assertIn("mitigation", found.lower())
+
+    def test_scope_mitigation_needs_two_issue_numbers(self):
+        extra = (
+            "\n- **Environment:** no\n"
+            "- **Scope:** yes; mitigation: split into #12\n"
+            "- **Unknown:** no\n"
+            "- **Communication:** no\n"
+        )
+        found = self.verdict(extra)
+        self.assertIsNotNone(found)
+        self.assertIn("Scope", found)
+
 
 if __name__ == "__main__":
     unittest.main()
