@@ -17,3 +17,10 @@
 - Tests: `python -m unittest tests.test_coach_fallback tests.test_seat_launch_guard` 28 OK.
 - inbox_open.py: open entries: 40; unparsed lines: 0.
 - Next after this cycle's wake: if coach clears AC-348/349, start 556 BLUE-1 (developer is not grok facilitator). A coach FAIL stops the line.
+
+## After line 392 (cursor fallback coach, 18:10 PT)
+
+- Wake: Claude copy ff87a5fa blocked, stopped by id. LRU pick cursor (not muse). Outcome success 124.4s. Verdict WARN fac-1750-ac349 open-FAILs=none. AC-348 and AC-349 resolved. WARNs AC-350, AC-351.
+- Push 492ad95 via Git Bash push_main.sh rc 0, 99s; origin/main = 492ad95.
+- This commit: no-refactor record, HANDOFF/latest refresh (AC-350), post-hoc RED on 7e914a2 (AC-351), cursor coach seat-use rows, push-log.
+- Next: cycle + wake this records commit, then 556 BLUE-1 if still no open FAIL.
