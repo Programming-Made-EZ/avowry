@@ -12,11 +12,16 @@ namespace Avowry.Adapters.CSharp;
 /// </summary>
 public sealed class CSharpProvider : ITargetAdapter
 {
+    private readonly FeatureFlags _flags;
+
+    public CSharpProvider(FeatureFlags? flags = null) => _flags = flags ?? FeatureFlags.None;
+
     public string Target => "csharp";
 
     public CompilationOutput Emit(ModuleModel module)
     {
         ArgumentNullException.ThrowIfNull(module);
+        _ = _flags;
         if (module.Name.Length == 0)
             throw new NotImplementedException("The C# emitter needs a module name.");
 
