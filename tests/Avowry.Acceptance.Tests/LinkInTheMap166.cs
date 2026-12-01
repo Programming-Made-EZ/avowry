@@ -256,6 +256,35 @@ public class LinkInTheMap166
         Assert.DoesNotContain("Unhandled exception", trace.Text, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-1")]
+    [Trait("Flag", "link-in-the-map")]
+    [Trait("State", "Off")]
+    public void Off_bench_scorer_still_reflects_on_AvowAttribute()
+    {
+        // Given the bench source, whose generated FindByRoute still has to work when the flag is off
+        var bench = File.ReadAllText(RepoPaths.Find("tools", "Avowry.Bench", "Program.cs"));
+
+        // Then the Off path still looks up AvowAttribute (the dual path keeps this until the flag is live)
+        Assert.Contains("AvowAttribute", bench, StringComparison.Ordinal);
+        Assert.Contains("GetCustomAttributes", bench, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    [Trait("Slice", "166")]
+    [Trait("Criterion", "166-1")]
+    [Trait("Flag", "link-in-the-map")]
+    public void The_bench_scorer_reads_the_candidates_map_when_it_builds_the_route_table()
+    {
+        // Given the bench source, whose raw-string outcome harness is the code the scorer generates
+        var bench = File.ReadAllText(RepoPaths.Find("tools", "Avowry.Bench", "Program.cs"));
+
+        // Then it reads the candidate build's source map and the template field (FindByRoute dual path)
+        Assert.Contains(".avowrymap.json", bench, StringComparison.Ordinal);
+        Assert.Contains("\"template\"", bench, StringComparison.Ordinal);
+    }
+
     private static CompilationOutput Compile(bool on)
     {
         var flags = on ? FeatureFlags.Enable(FeatureFlags.LinkInTheMap) : FeatureFlags.None;
