@@ -7,3 +7,13 @@
 - Owner ruling applied (verbatim, 21:22 PT entry): FAILs are the mob's to fix; do not wait on the owner.
 - Previous run ctx-fac-grok-20261130-1350 (8d47c68) resolved AC-343..347, did not start 556 BLUE-1. Idle gap 16:38-17:48 PT (NEXT FACILITATOR NEEDED sat with no facilitator); noted under the 07:05 watchdog entry.
 - Next: Muse coach FileNotFoundError root cause (TDD) and coach outcome rows; confirm fallback coach audits HEAD; then card 556 BLUE-1 through D335.
+
+## AC-349 / AC-348 (this commit)
+
+- Muse root cause: `Popen(["muse"])` FileNotFoundError on Windows; wrapper is `%LOCALAPPDATA%\Programs\muse\muse.cmd` (same path `muse_write.py` already uses). `resolve_muse_executable` plus outcome rows on start failure, timeout, unusable reply, and success. Flush inbox-pending after apply.
+- Live proof: resolved path ends with muse.cmd, `Popen([resolved, "--version"])` rc 0. Outcome rows backfilled for 23:19Z, 00:39Z and 01:53Z.
+- AC-348: Dispatch one-shot cannot pre-commit its own launch row; `scripts/check-seat-launch.py` refuses a missing row or a probe older than 60 minutes. Fresh probe `.mob/records/probes/2026-12-01.jsonl` after the 01:54:25Z verdict.
+- Coach DID audit HEAD of 7e914a2 (line 391, last_audit_utc 2026-12-01T01:54:25Z) via Codex after Muse FileNotFoundError. Open FAILs AC-348, AC-349 until this re-audit.
+- Tests: `python -m unittest tests.test_coach_fallback tests.test_seat_launch_guard` 28 OK.
+- inbox_open.py: open entries: 40; unparsed lines: 0.
+- Next after this cycle's wake: if coach clears AC-348/349, start 556 BLUE-1 (developer is not grok facilitator). A coach FAIL stops the line.

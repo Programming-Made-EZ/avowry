@@ -1,5 +1,6 @@
-import importlib.util, json, sys, tempfile, time, unittest
+import importlib.util, json, os, sys, tempfile, time, unittest
 from pathlib import Path
+from unittest import mock
 
 SPEC = importlib.util.spec_from_file_location("coach_fallback", Path(__file__).resolve().parents[1] / "scripts/coach/coach_fallback.py")
 fb = importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(fb)
@@ -305,7 +306,8 @@ diff --git a/tests/test_coach_fallback.py b/tests/test_coach_fallback.py
             self.assertIn("AC-339", inbox)
             audits = (coach_dir / "audits.jsonl").read_text(encoding="utf-8")
             self.assertIn("2026-11-30T20:18:04Z", audits)
-            report = (coach_dir / "2026-11-30.md").read_text(encoding="utf-8")
+            stamp = time.strftime("%Y-%m-%d", time.gmtime())
+            report = (coach_dir / f"{stamp}.md").read_text(encoding="utf-8")
             self.assertIn("12:18 PT audit", report)
 
     def test_extract_prefers_newer_audited_line_over_later_older_fence(self):
@@ -464,6 +466,66 @@ diff --git a/tests/test_coach_fallback.py b/tests/test_coach_fallback.py
             brief = fb.build_fallback_brief(coach, head_sha=sha, origin_sha=sha)
             # Then it may report them as equal
             self.assertIn(f"HEAD = origin/main = {sha}", brief)
+
+    def test_muse_argv_uses_cmd_wrapper_not_bare_name(self):
+        # Given LOCALAPPDATA holds Programs/muse/muse.cmd (Windows wrapper; Popen(['muse']) is FileNotFoundError)
+        with tempfile.TemporaryDirectory() as td:
+            cmd = Path(td) / "Programs" / "muse" / "muse.cmd"
+            cmd.parent.mkdir(parents=True)
+            cmd.write_text("@echo off\n", encoding="utf-8")
+            env = {**os.environ, "LOCALAPPDATA": td}
+            env.pop("MUSE_CMD", None)
+            # When the muse coach argv is built
+            with mock.patch.dict(os.environ, env, clear=True):
+                argv = fb.launch_argv("muse", "COACHDIR", "BRIEF.md")
+            # Then argv[0] is that muse.cmd path, never the bare name that Popen cannot start
+            self.assertEqual(str(cmd), argv[0])
+            self.assertNotEqual("muse", argv[0])
+            self.assertIn("--approval-mode", argv)
+            self.assertIn("never", argv)
+
+    def test_muse_argv_prefers_MUSE_CMD(self):
+        # Given MUSE_CMD names an existing launcher
+        with tempfile.TemporaryDirectory() as td:
+            custom = Path(td) / "muse-custom.cmd"
+            custom.write_text("@echo off\n", encoding="utf-8")
+            # When the muse coach argv is built
+            with mock.patch.dict(os.environ, {"MUSE_CMD": str(custom)}):
+                argv = fb.launch_argv("muse", "COACHDIR", "BRIEF.md")
+            # Then argv[0] is MUSE_CMD
+            self.assertEqual(str(custom), argv[0])
+
+    def test_run_fallback_writes_outcome_when_muse_cannot_start(self):
+        # Given muse raises FileNotFoundError and codex then returns a coach verdict
+        probes = {"muse": {"ok": True}, "codex": {"ok": True}}
+        launches = [{"seat": "codex", "ts": "2026-12-01T00:00:00Z"}]
+        calls = []
+        def runner(argv, timeout, stdin_text=None):
+            calls.append(argv[0])
+            if argv[0] == "muse" or str(argv[0]).lower().endswith("muse.cmd"):
+                raise FileNotFoundError("The system cannot find the file specified")
+            return 0, "COACH VERDICT PASS x open-FAILs=none", False
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "seat-use.jsonl"
+            brief = Path(td) / "brief.txt"
+            brief.write_text("audit", encoding="utf-8")
+            # When the fallback runs
+            result = fb.run_fallback(
+                probes, launches, facilitator_service="grok", coach_dir=td,
+                brief_file=str(brief), runner=runner, seat_use_path=path,
+                ts="2026-12-01T01:53:22Z", repo_dir=".",
+            )
+            rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+            # Then muse has a failed outcome, codex has a success outcome, and the coach ran
+            self.assertEqual(0, result["exit"])
+            self.assertEqual("codex", result["service"])
+            outcomes = {(r["seat"], r.get("event"), r.get("outcome")) for r in rows}
+            self.assertIn(("muse", None, "launched"), outcomes)
+            self.assertIn(("muse", "outcome", "failed"), outcomes)
+            self.assertIn(("codex", None, "launched"), outcomes)
+            self.assertIn(("codex", "outcome", "success"), outcomes)
+            muse_out = next(r for r in rows if r.get("event") == "outcome" and r["seat"] == "muse")
+            self.assertIn("FileNotFoundError", muse_out.get("reason") or "")
 
 
 if __name__ == "__main__": unittest.main()

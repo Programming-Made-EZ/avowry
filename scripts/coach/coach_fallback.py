@@ -11,7 +11,7 @@ CLI (run by the unsandboxed wake-coach.ps1 wrapper):
       [--brief-file <path>] [--timeout 900] [--claude-output <text>]
 Exit codes: 0 a fallback coach ran; 3 no coach could run (reason printed, not a FAIL).
 """
-import argparse, glob, json, os, re, subprocess, sys, time
+import argparse, glob, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 ACCOUNT_WIDE = ("5-hour limit", "5 hour limit", "weekly limit")
@@ -71,10 +71,25 @@ def pick_order(probes, launches, facilitator_service=None, excluded=()):
     return sorted(eligible, key=lambda s: (last.get(s, ""), count.get(s, 0), s))
 
 
+def resolve_muse_executable():
+    """Windows Popen(['muse']) is FileNotFoundError; muse.cmd is the wrapper (card 548, AC-349)."""
+    env = os.environ.get("MUSE_CMD")
+    if env and Path(env).is_file():
+        return env
+    local = os.environ.get("LOCALAPPDATA") or ""
+    cmd = Path(local) / "Programs" / "muse" / "muse.cmd"
+    if cmd.is_file():
+        return str(cmd)
+    found = shutil.which("muse")
+    if found:
+        return found
+    return "muse"
+
+
 def launch_argv(service, coach_dir, brief_file, mob_crosscli=None, repo_dir="."):
     coach_dir, brief_file = str(coach_dir), str(brief_file)
     if service == "muse":
-        return ["muse", "exec", "--workspace", coach_dir, "--trust-workspace", "--approval-mode", "never",
+        return [resolve_muse_executable(), "exec", "--workspace", coach_dir, "--trust-workspace", "--approval-mode", "never",
                 "--disable-request-user-input", "--json", "--max-model-steps", "120", "--prompt-file", brief_file]
     if service == "codex":
         # On this machine `codex` is a PowerShell shim a child process cannot start; the committed
@@ -109,6 +124,18 @@ def append_coach_launch_row(seat_use_path, service, model, ts, reason):
            "card": "process", "ts": ts, "declared_model": model,
            "declared_reason": f"override: coach fallback (card 548, D330 (b)): {reason}",
            "work_type": "coach", "outcome": "launched"}
+    with open(seat_use_path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row) + "\n")
+    return row
+
+
+def append_coach_outcome_row(seat_use_path, service, launched_at, ts, outcome, duration_s, reason=None):
+    row = {"seat": service, "service": service, "role": "coach",
+           "context": f"coach-{service}-{launched_at[:10]}", "card": "process", "ts": ts,
+           "event": "outcome", "outcome": outcome, "duration_s": duration_s,
+           "launched_at": launched_at, "actual_model_by_wrapper_config": MODELS.get(service, "default")}
+    if reason:
+        row["reason"] = reason
     with open(seat_use_path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row) + "\n")
     return row
@@ -520,24 +547,41 @@ def run_fallback(probes, launches, facilitator_service, coach_dir, brief_file, r
     tried = []
     for service in order:
         argv = launch_argv(service, coach_dir, brief_file, repo_dir=repo_dir)
+        launched_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) if ts is None else ts
         if seat_use_path:
-            append_coach_launch_row(seat_use_path, service, MODELS.get(service, "default"), ts,
+            append_coach_launch_row(seat_use_path, service, MODELS.get(service, "default"), launched_at,
                                     f"LRU fallback pick; tried so far: {', '.join(tried) or 'none'}")
         brief_text = Path(brief_file).read_text(encoding="utf-8") if Path(brief_file).exists() else ""
+        t0 = time.monotonic()
         try:
             try:
                 rc, out, timed_out = runner(argv, timeout_s, brief_text)
             except TypeError:
                 rc, out, timed_out = runner(argv, timeout_s)
         except OSError as exc:
+            duration_s = round(time.monotonic() - t0, 1)
+            end_ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             tried.append(f"{service} could not start ({exc.__class__.__name__})")
+            if seat_use_path:
+                append_coach_outcome_row(seat_use_path, service, launched_at, end_ts, "failed", duration_s,
+                                        f"could not start ({exc.__class__.__name__})")
             continue
+        duration_s = round(time.monotonic() - t0, 1)
+        end_ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         if timed_out:
             tried.append(f"{service} timed out at {timeout_s}s and was stopped by PID")
+            if seat_use_path:
+                append_coach_outcome_row(seat_use_path, service, launched_at, end_ts, "timeout", duration_s,
+                                        f"timed out at {timeout_s}s and was stopped by PID")
             continue
         if not coach_reply_usable(rc, out):
             tried.append(f"{service} exited {rc} without a coach verdict")
+            if seat_use_path:
+                append_coach_outcome_row(seat_use_path, service, launched_at, end_ts, "failed", duration_s,
+                                        f"exited {rc} without a coach verdict")
             continue
+        if seat_use_path:
+            append_coach_outcome_row(seat_use_path, service, launched_at, end_ts, "success", duration_s)
         return {"exit": 0, "service": service, "model": MODELS.get(service, "default"), "rc": rc, "output": out,
                 "reason": f"fallback coach ran on {service} ({MODELS.get(service, 'default')})"}
     return {"exit": 3, "service": None, "reason": "every fallback candidate timed out or failed: " + "; ".join(tried) + " (not a FAIL)"}
@@ -572,10 +616,10 @@ def main(argv=None):
                           a.coach_dir, brief, timeout_s=a.timeout,
                           seat_use_path=Path(a.repo) / ".mob/records/seat-use.jsonl",
                           repo_dir=a.repo)
-    flush_inbox_pending(a.coach_dir, Path.home() / ".mob-inbox" / "avowry.md")
     if result.get("exit") == 0 and result.get("output"):
         Path(a.coach_dir, "fallback-last.txt").write_text(result["output"], encoding="utf-8")
         apply_fallback_outputs(a.coach_dir, result["output"])
+    flush_inbox_pending(a.coach_dir, Path.home() / ".mob-inbox" / "avowry.md")
     print(f"coach fallback: exit={result['exit']} service={result.get('service')} reason={result['reason']}")
     if result.get("output"):
         print(result["output"][-4000:])
