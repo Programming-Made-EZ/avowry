@@ -740,6 +740,8 @@ public sealed class CSharpProvider : ITargetAdapter
         if (!LinkInTheMap)
             code.Append("[Avow(\"endpoint ").Append(endpoint.Name).Append(" : ").Append(endpoint.Verb).Append(' ').Append(endpoint.Route).Append("\")]\n");
         code.Append("public static class ").Append(EndpointHandlerName(endpoint.Name)).Append("\n{");
+        if (LinkInTheMap)
+            code.Append('\n');
         code.Append("    public static ").Append(endpoint.OutputType is null ? "void" : EndpointResponseName(endpoint.Name)).Append(' ');
         code.Append("Handle(").Append(EndpointRequestName(endpoint.Name)).Append(" input");
         foreach (var effect in effects)
@@ -865,7 +867,8 @@ public sealed class CSharpProvider : ITargetAdapter
             code.Append("\n    [Fact(DisplayName = ").Append(CsString($"{endpoint.Name}: {spec.Description}")).Append(")]\n");
             code.Append("    public async ").Append(AsyncTaskType(module)).Append(' ').Append(EndpointSpecMethodName(endpoint.Name, spec.Description)).Append("()\n");
             code.Append("    {\n");
-            code.Append("        // Given input ").Append(CSharpValue(spec.Input)).Append('\n');
+            if (!LinkInTheMap)
+                code.Append("        // Given input ").Append(CSharpValue(spec.Input)).Append('\n');
             code.Append("        var input = ").Append(CSharpValue(spec.Input)).Append(";\n");
             foreach (var effect in effects)
             {
@@ -883,7 +886,8 @@ public sealed class CSharpProvider : ITargetAdapter
                     code.Append("        ").Append(CSharpIdent(effect.ToLowerInvariant())).Append(".Save(").Append(seed).Append(");\n");
                 }
             }
-            code.Append("        // When handled\n");
+            if (!LinkInTheMap)
+                code.Append("        // When handled\n");
             code.Append("        var endpoint = Factory.Create<").Append(endpoint.Name).Append("Endpoint>(context => context.Response.Body = new MemoryStream()");
             foreach (var effect in effects)
                 code.Append(", ").Append(CSharpIdent(effect.ToLowerInvariant()));
@@ -894,19 +898,22 @@ public sealed class CSharpProvider : ITargetAdapter
             switch (spec.Outcome)
             {
                 case RespondsModel responds:
-                    code.Append("        // Then responds ").Append(CSharpValue(responds.Value)).Append('\n');
+                    if (!LinkInTheMap)
+                        code.Append("        // Then responds ").Append(CSharpValue(responds.Value)).Append('\n');
                     code.Append("        Assert.Equal(200, endpoint.HttpContext.Response.StatusCode);\n");
                     AppendAssertion(code, spec.Description, CSharpAssertionValue(responds.Value), "endpoint.Response");
                     break;
                 case FailsModel fails:
-                    code.Append("        // Then fails with ").Append(fails.Code).Append('\n');
+                    if (!LinkInTheMap)
+                        code.Append("        // Then fails with ").Append(fails.Code).Append('\n');
                     code.Append("        Assert.Equal(422, endpoint.HttpContext.Response.StatusCode);\n");
                     code.Append("        endpoint.HttpContext.Response.Body.Position = 0;\n");
                     code.Append("        var body = await new StreamReader(endpoint.HttpContext.Response.Body).ReadToEndAsync();\n");
                     code.Append("        Assert.Contains(").Append(CsString(fails.Code)).Append(", body, StringComparison.Ordinal);\n");
                     break;
                 case SucceedsModel:
-                    code.Append("        // Then succeeds\n");
+                    if (!LinkInTheMap)
+                        code.Append("        // Then succeeds\n");
                     code.Append("        Assert.Equal(200, endpoint.HttpContext.Response.StatusCode);\n");
                     break;
             }
@@ -933,24 +940,29 @@ public sealed class CSharpProvider : ITargetAdapter
             code.Append("\n    [Fact(DisplayName = ").Append(CsString($"{endpoint.Name}: {spec.Description}")).Append(")]\n");
             code.Append("    public void ").Append(EndpointSpecMethodName(endpoint.Name, spec.Description)).Append("()\n");
             code.Append("    {\n");
-            code.Append("        // Given input ").Append(CSharpValue(spec.Input)).Append('\n');
+            if (!LinkInTheMap)
+                code.Append("        // Given input ").Append(CSharpValue(spec.Input)).Append('\n');
             code.Append("        var input = ").Append(CSharpValue(spec.Input)).Append(";\n");
-            code.Append("        // When handled\n");
+            if (!LinkInTheMap)
+                code.Append("        // When handled\n");
             switch (spec.Outcome)
             {
                 case RespondsModel responds:
                     code.Append("        var response = ").Append(EndpointHandlerName(endpoint.Name)).Append(".Handle(input);\n");
-                    code.Append("        // Then responds ").Append(CSharpValue(responds.Value)).Append('\n');
+                    if (!LinkInTheMap)
+                        code.Append("        // Then responds ").Append(CSharpValue(responds.Value)).Append('\n');
                     AppendAssertion(code, spec.Description, CSharpAssertionValue(responds.Value), "response");
                     break;
                 case FailsModel fails:
                     code.Append("        var failure = Assert.Throws<").Append(ReservedNames.AvowryFailure).Append(">(() => ").Append(EndpointHandlerName(endpoint.Name)).Append(".Handle(input));\n");
-                    code.Append("        // Then fails with ").Append(fails.Code).Append('\n');
+                    if (!LinkInTheMap)
+                        code.Append("        // Then fails with ").Append(fails.Code).Append('\n');
                     AppendAssertion(code, spec.Description, CsString(fails.Code), "failure.Code");
                     break;
                 case SucceedsModel:
                     code.Append("        var response = ").Append(EndpointHandlerName(endpoint.Name)).Append(".Handle(input);\n");
-                    code.Append("        // Then succeeds\n");
+                    if (!LinkInTheMap)
+                        code.Append("        // Then succeeds\n");
                     break;
             }
             code.Append("    }\n");
@@ -1027,7 +1039,7 @@ public sealed class CSharpProvider : ITargetAdapter
         return CSharpIdent(type.Name);
     }
 
-    private static string AvowSpecs(ModuleModel module)
+    private string AvowSpecs(ModuleModel module)
     {
         var code = new StringBuilder();
         code.Append("// <auto-generated>\n");
@@ -1063,7 +1075,7 @@ public sealed class CSharpProvider : ITargetAdapter
         return code.ToString();
     }
 
-    private static void AppendSpec(StringBuilder code, AvowModel phrase, AvowSpecModel spec)
+    private void AppendSpec(StringBuilder code, AvowModel phrase, AvowSpecModel spec)
     {
         code.Append("    [Fact(DisplayName = ").Append(CsString($"{Summary(phrase)}: {spec.Description}")).Append(")]\n");
         code.Append("    public void ").Append(SpecMethodName(phrase, spec.Description)).Append("()\n");
@@ -1071,17 +1083,22 @@ public sealed class CSharpProvider : ITargetAdapter
         var index = 0;
         foreach (var given in spec.Givens)
         {
-            code.Append("        // ").Append(Capitalize(spec.Lines[index++])).Append('\n');
+            if (!LinkInTheMap)
+                code.Append("        // ").Append(Capitalize(spec.Lines[index])).Append('\n');
+            index++;
             code.Append("        ").Append(CSharpType(given.Hole.Type)).Append(" ").Append(CSharpIdent(given.Hole.Name)).Append(" = ").Append(CSharpValue(given.Value)).Append(";\n");
         }
 
-        code.Append("        // ").Append(Capitalize(spec.Lines[index++])).Append('\n');
+        if (!LinkInTheMap)
+            code.Append("        // ").Append(Capitalize(spec.Lines[index])).Append('\n');
+        index++;
         var fails = spec.Outcome as FailsModel;
         var succeeds = spec.Outcome is SucceedsModel;
         code.Append(fails is not null ? "        var failure = Assert.Throws<" + ReservedNames.AvowryFailure + ">(() => " + ReservedNames.Avows + "." : succeeds ? "        " + ReservedNames.Avows + "." : "        var result = " + ReservedNames.Avows + ".").Append(MethodName(phrase)).Append('(');
         code.Append(string.Join(", ", phrase.Effects.Select(effect => $"new {CSharpIdent(effect)}Double()").Concat(phrase.Holes.Select(hole => CSharpIdent(hole.Name)))));
         code.Append(fails is null ? ");\n" : "));\n");
-        code.Append("        // ").Append(Capitalize(spec.Lines[index])).Append('\n');
+        if (!LinkInTheMap)
+            code.Append("        // ").Append(Capitalize(spec.Lines[index])).Append('\n');
         if (spec.Outcome is ReturnsModel returns)
             AppendAssertion(code, spec.Description, CSharpAssertionValue(returns.Value), "result");
         else if (fails is not null)
